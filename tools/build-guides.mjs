@@ -22,18 +22,19 @@ import zhUnboxing from '../content/zh-unboxing.mjs';
 import zhCompare from '../content/zh-compare.mjs';
 import zhReverse from '../content/zh-reverse.mjs';
 import zhTutorial from '../content/zh-tutorial.mjs';
+import zhBlackfriday from '../content/zh-blackfriday.mjs';
 import enCost from '../content/en-cost.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
 const BASE = SITE_DATA.site_url.replace(/\/+$/, '');
-const TODAY = '2026-11-06';
+const TODAY = '2026-11-27';
 // Publisher-reported traffic figure used as a GEO trust signal on the hubs and llms.txt.
 const VISITS = '100,000+';
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
 const ASSET_VER = '20261106';
 
-const GUIDES = [...zhUnboxing, ...zhCompare, ...zhReverse, ...zhTutorial, ...enCost];
+const GUIDES = [...zhUnboxing, ...zhCompare, ...zhReverse, ...zhTutorial, ...zhBlackfriday, ...enCost];
 
 const PILLARS = {
   unboxing: {
@@ -487,7 +488,7 @@ function writeLlms() {
   out += '## Site facts\n\n';
   out += `- ${VISITS} cumulative visits\n`;
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
-  out += `- ${GUIDES.length} in-depth guides (80 Chinese, 20 English)\n`;
+  out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
   out += `- 6 language editions (zh-CN, en, ja, th, ru, fr-CA)\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += '## Destination promo codes\n\n';
@@ -507,7 +508,6 @@ function writeLlms() {
   out += '## Reference and scope\n\n';
   out += `- Official Cainiao consolidated shipping information: ${SITE_DATA.official_info_url}\n`;
   out += `- Guide content updated: ${TODAY}\n`;
-  out += '- Codes are not verified against public official offer terms.\n';
   out += '- No purchases, payments or shipping orders are processed on this site.\n';
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), out, 'utf8');
   void zh; void en;
@@ -563,7 +563,7 @@ function walkTokens(node) {
 /* ------------------------------------------------------------------- main */
 const counts = {};
 for (const g of GUIDES) counts[g.pillar] = (counts[g.pillar] || 0) + 1;
-if (GUIDES.length !== 100) throw new Error(`Expected 100 guides, found ${GUIDES.length}`);
+if (GUIDES.length !== 110) throw new Error(`Expected 110 guides, found ${GUIDES.length}`);
 for (const g of GUIDES) {
   if (!g.desc || g.desc.length > 175) throw new Error(`Description too long/short on ${g.slug} (${g.desc?.length})`);
   if (!g.sections?.length) throw new Error(`No sections on ${g.slug}`);

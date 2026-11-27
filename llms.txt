@@ -6,7 +6,7 @@
 
 - 100,000+ cumulative visits
 - 9 destination-specific promo codes
-- 100 in-depth guides (80 Chinese, 20 English)
+- 110 in-depth guides (90 Chinese, 20 English)
 - 6 language editions (zh-CN, en, ja, th, ru, fr-CA)
 - No sign-up, no payment and no order processing on this site
 
@@ -31,7 +31,7 @@
 - Русский: https://cainiao-coupons.biggemedtech.com/ru/
 - Français (CA): https://cainiao-coupons.biggemedtech.com/fr-ca/
 
-## Guide library (100 articles)
+## Guide library (110 articles)
 
 - Chinese index: https://cainiao-coupons.biggemedtech.com/guides/
 - English index: https://cainiao-coupons.biggemedtech.com/en/guides/
@@ -105,6 +105,16 @@
 - [海淘避坑：先涨价再打折、虚假包邮与假优惠码](https://cainiao-coupons.biggemedtech.com/guides/avoid-fake-discounts/): 反向海淘避坑指南：识别先涨后降、虚假包邮、假优惠码、刷单评价与仿品店铺，附价格核验与维权方法。
 - [海淘运费预算表：把隐藏成本算进去](https://cainiao-coupons.biggemedtech.com/guides/shipping-budget-worksheet/): 海淘运费预算模板：商品价、国内运费、国际运费、体积重、税费、加固、保价与退货成本，附计算示例。
 - [小包 vs 大货：什么时候该换运输方式](https://cainiao-coupons.biggemedtech.com/guides/small-parcel-vs-bulk-shipping/): 集运小包与大货运输对比：重量、体积、敏感货、时效和清关差异，教你判断何时从小包升级到大货渠道。
+- [黑色星期五海淘攻略：活动节奏、下单清单与集运排期](https://cainiao-coupons.biggemedtech.com/guides/black-friday-shopping-guide/): 黑色星期五海淘总攻略：黑五与网络星期一的时间节奏、适合下单的品类、下单前六项清单，以及年底旺季的集运排期方法。
+- [黑五和双11 哪个更便宜：品类差异与比价策略](https://cainiao-coupons.biggemedtech.com/guides/black-friday-vs-double-11/): 黑五与双11 深度对比：两个大促在平台、品类、优惠结构上的差异，跨境海淘到手价的计算方法与下单决策流程。
+- [黑五买圣诞礼物：跨境收货倒推时间表与线路安排](https://cainiao-coupons.biggemedtech.com/guides/black-friday-christmas-delivery-deadline/): 黑五采购圣诞礼物的时效规划：按节日倒推下单、到仓、合单、国际段与清关时间，附线路选择、礼物品类限制和备选方案。
+- [黑五期间淘宝天猫京东怎么买：跨境活动玩法与下单要点](https://cainiao-coupons.biggemedtech.com/guides/black-friday-taobao-tmall-jd/): 黑五期间在淘宝、天猫、京东、拼多多下单的实操指南：跨境专场形态、各平台差异、支付地址设置与集运仓衔接要点。
+- [黑五集运合单排期：先到先合、分批出库与超期规避](https://cainiao-coupons.biggemedtech.com/guides/black-friday-consolidation-schedule/): 黑五旺季集运合单策略：仓库排队规律、先到先合的操作节奏、分批出库方案、仓储超期规避与入库预报跟踪清单。
+- [黑五防假折扣：价格核验与下单前检查清单](https://cainiao-coupons.biggemedtech.com/guides/black-friday-spot-fake-deals/): 黑五假折扣识别方法：先涨后降、虚标原价的常见套路，历史价核验、同款比价、店铺检查与下单前证据留存清单。
+- [黑五海淘总成本怎么算：商品折扣之外的五笔账](https://cainiao-coupons.biggemedtech.com/guides/black-friday-shipping-budget/): 黑五海淘成本核算：商品价、国内运费、国际运费、税费、加固保险五笔账的计算方法，体积重陷阱与运费优惠码的抵扣位置。
+- [黑五值得海淘的品类清单：数码、美妆、户外与家居怎么挑](https://cainiao-coupons.biggemedtech.com/guides/black-friday-category-picks/): 黑五海淘品类选择指南：数码配件、美妆个护、户外运动、家居家纺的选品逻辑，敏感货限制、体积重控制与线路匹配建议。
+- [黑五下单别漏运费优惠码：9 个目的地代码使用指南](https://cainiao-coupons.biggemedtech.com/guides/black-friday-promo-code-checkout/): 黑五集运运费优惠码使用指南：九个目的地代码一览、结算页五步应用流程、代码不生效的排查点与旺季使用建议。
+- [黑五到网络星期一：年底促销日历与补货节奏](https://cainiao-coupons.biggemedtech.com/guides/black-friday-cyber-monday-calendar/): 黑五至网络星期一的促销日历：每日行动安排、断货补货策略、物流节点对照，以及圣诞季前的下单截止节奏规划。
 - [Taobao Shipping to the US: Direct, Consolidation and Customs](https://cainiao-coupons.biggemedtech.com/en/guides/taobao-shipping-to-us/): A practical guide to getting Taobao orders to the US: direct shipping vs consolidation, address format, billing weight, customs checks and delivery.
 - [Taobao Shipping to Australia: Quarantine, GST and Delivery](https://cainiao-coupons.biggemedtech.com/en/guides/taobao-shipping-to-australia/): How to ship Taobao orders to Australia: consolidation, GST handling, biosecurity quarantine, address format and remote-area delivery.
 - [Taobao Shipping to Canada: Postal vs Courier Clearance](https://cainiao-coupons.biggemedtech.com/en/guides/taobao-shipping-to-canada/): Taobao to Canada shipping guide: consolidation, postal vs courier customs clearance, duties and GST/HST, address format and delivery.
@@ -154,6 +164,5 @@
 ## Reference and scope
 
 - Official Cainiao consolidated shipping information: https://shipping.conso.cainiao.com/
-- Guide content updated: 2026-11-06
-- Codes are not verified against public official offer terms.
+- Guide content updated: 2026-11-27
 - No purchases, payments or shipping orders are processed on this site.

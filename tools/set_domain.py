@@ -23,5 +23,5 @@ subprocess.check_call([sys.executable,str(root/'tools'/'build.py')])
 try:
     subprocess.check_call(['node',str(root/'tools'/'build-guides.mjs')])
 except OSError:
-    print('Node.js was not available. Run "node tools/build-guides.mjs" to update the 100 guide pages and sitemap-guides.xml.')
+    print('Node.js was not available. Run "node tools/build-guides.mjs" to update the 110 guide pages and sitemap-guides.xml.')
 print('Canonical domain updated to',new)

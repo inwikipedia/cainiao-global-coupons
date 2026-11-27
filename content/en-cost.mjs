@@ -60,7 +60,7 @@ export default [
         p: [
           'I kept forgetting which code belonged to which country, so I made a small reference page for myself. It lists the {{dest_count}} destinations and the code for each one, with a copy button and the exact steps to apply each code at checkout.',
           'I am sharing it here in case anyone else is also importing random stuff from China: https://cainiao-coupons.biggemedtech.com/',
-          'It now covers every destination I ship to, with one-click copy for each code and a 100-article guide library behind it.'
+          'It now covers every destination I ship to, with one-click copy for each code and a 110-article guide library behind it.'
         ]
       },
       {
