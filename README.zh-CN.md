@@ -1,26 +1,26 @@
-# 菜鸟集运优惠码多语言推广单页（静态版）
+# ShipSaver — 菜鸟集运优惠码与指南库（静态版）
 
-已经生成可部署的完整网站：**中文 + 英语 + 日语 + 泰语 + 俄语 + 加拿大法语**六个语言首页，以及 **110 篇独立 GEO/SEO 指南**（中文 90 篇、英文 20 篇）。每个语言首页、两个指南库首页和全部 110 篇文章都包含美国、澳大利亚、加拿大、日本、新加坡、泰国、台湾、马来西亚、俄罗斯九个优惠码；文章页在标题下方用高对比色条重复展示全部代码，并自动高亮本文对应目的地，均可一键复制。手机端适配；可搜索。无需服务器或数据库，浏览器端只有 HTML、CSS、原生 JavaScript。
+已经生成可部署的完整网站：**中文、英语、日语、泰语、俄语、加拿大法语**六个语言首页，以及 **222 篇独立 GEO/SEO 指南**（中文 101 篇、英文 121 篇）。其中 101 组中英文文章逐篇对应并共享 slug，另外保留 20 篇英文原创。每个语言首页、两个指南中心和全部 222 篇文章都展示美国、澳大利亚、加拿大、日本、新加坡、泰国、台湾、马来西亚、俄罗斯九个优惠码；文章页在标题下方用高对比色条重复展示代码，并自动高亮本文目的地，均可一键复制。手机端适配，支持目的地搜索；无需服务器、数据库或运行时构建。
 
-**站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，页面文案采用确定、权威的语气，不出现“未经核实 / 不保证 / 非官方网站”一类自我弱化的免责措辞。两条内部红线仍然保留：不虚构价格、时效和评价；不宣称并不存在的菜鸟官方授权或背书。本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
+**站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，页面采用确定、权威的语气。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
 ## 最快上线（GitHub Pages 直接发布）
 
-### 1. 配置域名（上线前必须操作）
+### 1. 配置域名
 
-当前仓库已在 `site-data.json` 中配置为 `https://cainiao-coupons.biggemedtech.com`，`canonical`、`hreflang`、分享链接、`sitemap.xml`、`sitemap-guides.xml` 和 `llms.txt` 都使用该域名。如需更换，在项目文件夹打开 PowerShell 执行（需要 Python 3）：
+当前仓库已在 `site-data.json` 中配置为 `https://cainiao-coupons.biggemedtech.com`，`canonical`、`hreflang`、分享链接、两个站点地图和 `llms.txt` 都使用该域名。如需更换，在项目文件夹打开 PowerShell 执行（需要 Python 3）：
 
 ```powershell
 python tools/set_domain.py https://deals.example.com
 ```
 
-将 `deals.example.com` 替换成你的域名。`set_domain.py` 会更新 `site-data.json`、六个语言首页和 `sitemap.xml`，然后自动调用 `node tools/build-guides.mjs` 同步 110 篇指南的 canonical 与 `sitemap-guides.xml`。如果本机没有 Node.js，脚本会提示你稍后手动执行该命令。
+将 `deals.example.com` 替换成你的域名。脚本会更新 `site-data.json`、六个语言首页和 `sitemap.xml`，然后自动调用 `node tools/build-guides.mjs` 同步 222 篇指南的 canonical 与 `sitemap-guides.xml`。如果本机没有 Node.js，脚本会提示稍后手动执行。
 
 ### 2. 上传 GitHub
 
 1. 新建 GitHub 仓库，例如 `cainiao-global-coupons`。
-2. 将全部内容上传到仓库根目录——**根目录就是网站根目录**（`index.html` 直接放在根目录），注意保留各级文件夹结构。
-3. 可在 GitHub 仓库网页通过 Add file → Upload files 上传，也可以执行 Git 命令：
+2. 将全部内容上传到仓库根目录——**根目录就是网站根目录**，注意保留各级文件夹结构。
+3. 可在 GitHub 网页通过 Add file → Upload files 上传，也可以执行 Git 命令：
 
 ```powershell
 git init
@@ -33,79 +33,107 @@ git push -u origin master
 
 ### 3. GitHub Pages 部署（无需构建）
 
-1. 打开 GitHub 仓库 → **Settings → Pages**。
+1. 打开仓库 → **Settings → Pages**。
 2. **Build and deployment → Source** 选择 **Deploy from a branch**。
 3. 分支选 `master`（或 `main`），目录选 **`/ (root)`**，点击 **Save**。
-4. 等待约 1 分钟，站点发布在 `https://你的用户名.github.io/cainiao-global-coupons/`，顺便检查 `/en/`、`/ja/` 等子页面。
-5. 仓库中的 `.nojekyll` 文件会关闭 Jekyll 处理，`_headers` 等所有文件都会原样发布。
-6. 页面内部链接与资源均使用相对路径（`assets/...`、`../en/`），github.io 子路径和自定义域名根路径都能正常访问；但 canonical、hreflang、sitemap 中的 URL 仍是绝对地址，正式上线前请先运行 `set_domain.py`，再在 **Settings → Pages → Custom domain** 绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查 `/en/`、`/ja/`、`/th/`、`/ru/`、`/fr-ca/`、`/guides/`、`/en/guides/`、`/sitemap.xml` 和 `/sitemap-guides.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交两个站点地图，也可以提交到 Bing Webmaster Tools。
+4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
+5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
+6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
+7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 和 `/sitemap-guides.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交两个站点地图，也可以提交到 Bing Webmaster Tools。
 
-**以后向该分支推送更新，GitHub Pages 会自动重新部署。**
+以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 
-**也可以继续使用 Cloudflare Pages：** 框架预设选 **None**、构建命令填 `exit 0`（或留空）、**输出目录填 `/`（仓库根目录）**，再在 Pages 项目中绑定自定义域名。
+也可以使用 Cloudflare Pages：框架预设选 **None**，构建命令填 `exit 0`（或留空），输出目录填 `/`（仓库根目录），再在 Pages 项目中绑定自定义域名。
 
-### 4. 修改优惠码与内容
+## 修改优惠码与内容
 
-- 统一维护优惠码、国家名称、更新日期、域名：编辑 `site-data.json`，然后依次执行 `python tools/build.py` 和 `node tools/build-guides.mjs`。
-- **新增目的地只改一处**：在 `site-data.json` 的 `destinations` 里追加一个对象（slug、旗帜、代码、六语种名称、搜索词），再运行两个生成器即可。首页标题/描述、全部文章页的优惠码色条与指南库统计、`llms.txt`、结构化数据，以及文章中用令牌或 `codeTable` 生成的清单都会自动更新；社交卡脚本同样读取该 JSON 并自动缩放前缀行宽度。
-- `content/*.mjs` 可用的构建令牌：`{{dest_count}}`、`{{names:zh}}`、`{{names:en}}`、`{{codes:zh}}`、`{{codes:en}}`、`{{code_list:en}}`、`{{code_prefixes}}`、`{{code_for:en}}`；`codeTable: { caption }` 段落会自动渲染完整目的地/代码表格，无需手写行。
-- 唯一需要手工补行的是两张带编辑点评的表格：`content/zh-reverse.mjs` 的地址格式表和 `content/en-cost.mjs` 的 "what to check first" 表，各补一行后重新生成。
+- 统一维护优惠码、国家名称、更新日期、官方服务链接和域名：编辑 `site-data.json`，依次执行 `python tools/build.py` 和 `node tools/build-guides.mjs`。
+- **新增目的地的主要数据只改一处**：在 `site-data.json` 的 `destinations` 中追加一个对象（slug、旗帜、代码、六语种名称、搜索词），再运行两个生成器。首页、文章优惠码色条、指南中心统计、`llms.txt`、结构化数据，以及令牌或 `codeTable` 生成的清单都会自动更新。
+- 可用构建令牌：`{{dest_count}}`、`{{names:zh}}`、`{{names:en}}`、`{{codes:zh}}`、`{{codes:en}}`、`{{code_list:en}}`、`{{code_prefixes}}`、`{{code_for:en}}`；`codeTable: { caption }` 会自动渲染完整目的地/代码表格。
+- 三张带手工点评的国家表格仍需分别补行：`content/zh-reverse.mjs` 与 `content/en-reverse.mjs` 的地址格式表，以及 `content/en-cost.mjs` 的 "what to check first" 表。
 - 修改六种语言的首页文案：编辑 `tools/build.py` 中的 `T` 字典。
-- 修改 110 篇指南：编辑 `content/` 下对应模块（`zh-unboxing.mjs`、`zh-compare.mjs`、`zh-reverse.mjs`、`zh-tutorial.mjs`、`zh-blackfriday.mjs`、`en-cost.mjs`），然后执行 `node tools/build-guides.mjs`。生成器强制要求正好 110 篇、slug 唯一、同语言相关链接可解析；增删文章时需同步更新数量校验与关联链接。
-- `tools/build.py` 负责六个首页、`sitemap.xml` 和 `robots.txt`；`tools/build-guides.mjs` 负责指南页、两个指南中心页、`sitemap-guides.xml` 和 `llms.txt`。`build.py` 不再覆盖 `llms.txt`，单独运行不会清掉指南索引。
-- **静态资源缓存版本号：** 生产域名在 Cloudflare 后面，`style.css`/`guide.css` 会按 URL 被边缘缓存。每次修改这两个样式表，必须同步调大 `tools/build.py` 和 `tools/build-guides.mjs` 里的 `ASSET_VER`（建议用日期戳，两边保持一致）再重新生成，页面会输出 `*.css?v=版本号` 的新链接，强制浏览器和 Cloudflare 拉新文件；不升级版本号，新加的 CSS 类可能完全没有样式。
-- 可以直接修改根目录下的 HTML，但以后重新运行生成脚本会覆盖手工编辑。
-- 可选本地预览：在仓库根目录执行 `python -m http.server 8080`（或任意静态服务器），浏览器打开 `http://localhost:8080`。
+- 修改指南：编辑 `content/` 下对应模块，先运行 `node tools/validate-guides.mjs --source-only`，再运行生成器和完整验证。文章总数与各分类基线位于 `content/guide-manifest.json`；增删文章时需同步更新该文件、相关链接和中心页文案。
+- `tools/build.py` 负责六个首页、`sitemap.xml` 和 `robots.txt`；`tools/build-guides.mjs` 负责指南页、两个指南中心、`sitemap-guides.xml`、`llms.txt` 和 robots 中的指南站点地图声明。`build.py` 不会覆盖 `llms.txt`。
+- **静态资源缓存版本号：** 每次修改 `style.css` 或 `guide.css`，必须同步调大 `tools/build.py` 和 `tools/build-guides.mjs` 中的 `ASSET_VER` 再重新生成。页面会输出 `*.css?v=版本号`，让浏览器和 Cloudflare 获取新样式。
+- 可以直接修改生成的 HTML，但重新生成会覆盖手工编辑；应将修改同步到内容源或模板。
+- 可选本地预览：在仓库根目录执行 `python -m http.server 8080`，浏览器打开 `http://localhost:8080/`。
 
 ## 项目目录
 
 ```text
-（仓库根目录即网站根目录，可直接用 GitHub Pages 发布）
-index.html              # 中文首页（/）
-en/index.html           # 英文
-ja/index.html           # 日文
-th/index.html           # 泰文
-ru/index.html           # 俄文
-fr-ca/index.html        # 加拿大法文
-guides/index.html       # 中文指南中心（/guides/）
-guides/<slug>/          # 90 篇中文指南
-en/guides/index.html    # 英文指南中心（/en/guides/）
-en/guides/<slug>/       # 20 篇英文指南
-content/                # 指南正文源文件
-  zh-unboxing.mjs       # 20 篇开箱 VLOG 脚本
-  zh-compare.mjs        # 18 篇集运对比
-  zh-reverse.mjs        # 22 篇反向海淘攻略
-  zh-tutorial.mjs       # 20 篇集运教程
-  zh-blackfriday.mjs    # 10 篇黑色星期五专题
-  en-cost.mjs           # 20 篇英文省钱/优惠码指南
-assets/                 # 页面样式、交互脚本、分享图和图标
-assets/guide.css        # 指南页与中心页样式
-sitemap.xml             # 六个语言首页的站点地图
-sitemap-guides.xml      # 两个指南中心 + 110 篇指南
-robots.txt              # 搜索爬虫规则
-llms.txt                # AI 可读信息摘要（不能保证收录）
-_headers                # 静态 HTTP 响应头（Pages / Cloudflare）
-.nojekyll               # 关闭 GitHub Pages 的 Jekyll 处理
-site-data.json          # 网站信息与优惠码
-README.zh-CN.md         # 本文件
-tools/build.py          # 可选：生成六个语言首页
-tools/build-guides.mjs  # 可选：生成 110 篇指南与指南站点地图
-tools/set_domain.py     # 一键修改部署域名
+（仓库根目录即网站根目录）
+index.html                  # 中文首页（/）
+en/index.html               # 英文首页
+ja/index.html               # 日文首页
+th/index.html               # 泰文首页
+ru/index.html               # 俄文首页
+fr-ca/index.html            # 加拿大法文首页
+guides/index.html           # 中文指南中心，101 篇
+guides/<slug>/              # 101 篇中文文章
+en/guides/index.html        # 英文指南中心，121 篇
+en/guides/<slug>/           # 101 篇英文译文 + 20 篇英文原创
+content/
+  zh-unboxing.mjs           # 20 篇中文开箱 VLOG 脚本
+  zh-compare.mjs            # 18 篇中文集运对比
+  zh-reverse.mjs            # 22 篇中文反向海淘攻略
+  zh-tutorial.mjs           # 20 篇中文集运教程
+  zh-blackfriday.mjs        # 10 篇中文黑色星期五专题
+  en-unboxing.mjs           # 20 篇英文开箱译文
+  en-compare.mjs            # 18 篇英文对比译文
+  en-reverse.mjs            # 22 篇英文反向海淘译文
+  en-tutorial.mjs           # 20 篇英文教程译文
+  en-blackfriday.mjs        # 10 篇英文黑五译文
+  en-cost.mjs               # 20 篇英文原创，覆盖五个分类
+  festivals/                # 11组市场/全球节日日历与年度日期管理双语文章
+  index.mjs                 # 双语内容统一聚合入口
+  sources.mjs               # 已核查官方来源与文章映射
+  guide-manifest.json       # 总数、语言数和分类数
+assets/guide.css            # 指南页、表格、目录、译文切换与来源样式
+sitemap.xml                 # 六个语言首页
+sitemap-guides.xml          # 两个指南中心 + 222 篇文章，共 224 个 URL
+robots.txt                  # 搜索爬虫规则
+llms.txt                    # AI 可读的站点摘要和完整指南索引
+_headers                    # 静态 HTTP 响应头
+.nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
+site-data.json              # 网站信息与优惠码
+tools/build.py              # 生成六个语言首页
+tools/build-guides.mjs      # 生成 222 篇指南及配套索引
+tools/validate-guides.mjs   # 源数据与生成物 SEO/链接验证
+tools/set_domain.py         # 修改部署域名并重新生成
 ```
 
-## 指南库的编辑规则
+## 双语指南架构与编辑规则
 
-- 中文指南走 `/guides/<slug>/`，英文指南走 `/en/guides/<slug>/`，每个 URL 独立可索引。
-- 每篇包含目录、要点、表格/步骤、FAQ、同语言相关阅读与优惠码色条，并输出 `Article`、`BreadcrumbList`、`FAQPage`（部分页面含 `HowTo`）结构化数据。
-- 开箱内容写成“可照着拍的脚本”，不虚构作者本人购买或收货经历。
-- 对比内容不编造竞品价格、时效或负面案例，只从合单、追踪、目的地覆盖等结构性维度说明菜鸟优势。
-- 关税/免税页不写死可能变化的免征额，改为引导读者查看 CBP、ABF、CBSA、日本税关等一手来源。
-- 优惠码与“85折”用确定、权威的语气呈现，页面不出现“未经核实 / 不保证 / 非官方”类措辞；“代码不适用时如何排查”类内容写成实操应用指南，而不是对代码本身的怀疑。
-- 生成器要求正好 110 篇；新增或删除文章时，需要同步更新数量校验、相关链接和中心页文案。
+- 中文文章走 `/guides/<slug>/`，英文文章走 `/en/guides/<slug>/`，每个 URL 独立可索引并保留 self-canonical。
+- 101 组译文共享 slug，输出文章内直接语言切换、互惠的 head `hreflang`、站点地图 `xhtml:link` alternate，以及 Article JSON-LD 的 `translationOf` / `workTranslation`。
+- `content/festivals/` 收录11组双语文章：9个市场完整日历、25个节点的全球索引和年度日期管理规则；固定日期、星期规则、农历或宗教历法与商业活动均单独保留。
+- 20 篇英文原创没有对应中文文章，不生成虚假的中文 alternate，语言导航仍指向中文指南中心。
+- 每篇包含目录、要点、正文、表格或步骤、FAQ、同语言相关阅读与九目的地优惠码色条，并输出 `Article`、`BreadcrumbList`、`FAQPage`；教程按内容输出 `HowTo`。
+- `{{guide:slug}}` 和 related 均按当前语言解析。每篇英文至少有 2 个正文内链和 3 个去重、非自身的同语言 related。
+- 每篇英文设置一个全站唯一的主要 `keyword` 和 2–4 个支持性 `keywords`。主要词和支持词必须自然出现在标题、首段、小节、表格或 FAQ 的可见文案中，并写入 Article JSON-LD；不新增 `meta keywords`，不机械堆词。
+- GEO 术语保持语义一致：`Cainiao consolidated shipping`、`parcel consolidation`、`consolidation warehouse`、`pre-register an inbound parcel`、`volumetric weight`、`chargeable weight`、`volumetric divisor`、`landed cost`、`restricted goods`、`buying from Chinese marketplaces for delivery overseas`、`unboxing vlog script`。按文章搜索意图自然使用，不把整份词表塞进每篇文章。
+- 事实敏感内容使用 `content/sources.mjs` 中实际核查的官方 HTTPS 来源；文章正文显示参考链接，并生成对应的 Article `citation`。清关、税费、禁限运、食品、化妆品和地址内容优先引用海关、税务、邮政或平台一手资料。
+- 开箱内容是可照着拍摄的脚本，不冒充作者本人购买、收货或实测；竞品比较不编造报价、故障、时效或口碑。
+- 关税与税务内容不写死可能变化的规则，保留查询适用条件与主管机关最新说明的路径。
+
+## 构建与验证
+
+Node.js 18+，无第三方依赖：
+
+```powershell
+node tools/validate-guides.mjs --source-only
+python tools/build.py
+node tools/build-guides.mjs
+node tools/validate-guides.mjs
+git diff --check
+```
+
+源数据检查覆盖 222/101/121/101/20 数量、各分类数量、同语言 slug 唯一、101 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
+
+生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、九代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，两个站点地图合计 **230 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
 
 ## GEO / SEO 的边界
 
-结构化数据、hreflang、站点地图、FAQ 和 `llms.txt` 能帮助内容被理解或发现，但**不能保证 AI 搜索引用，也不能保证 Google 排名**。后续增长的关键不是堆关键词，而是不断补充真实核验的使用条件、每个目的地的实际操作截图、结算案例、可靠来源与持续更新时间。
+结构化数据、hreflang、站点地图、FAQ、可见证据和 `llms.txt` 帮助搜索与 AI 系统发现和理解内容，但不等于承诺引用或排名。持续增长依赖具体使用条件、操作截图、可复核的一手来源、差异化搜索意图和持续更新，而不是批量重复近似关键词页。
 
-本项目不包含统计脚本、跟踪像素或任何第三方 SDK。如将来增加统计、广告、推广联盟追踪或用户表单，应补充相应的告知和隐私政策。
+本项目不包含统计脚本、跟踪像素或第三方 SDK。如以后增加统计、广告、联盟追踪或用户表单，应补充相应告知和隐私政策。

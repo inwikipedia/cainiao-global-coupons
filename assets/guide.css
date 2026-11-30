@@ -16,6 +16,8 @@
 .guide-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px;font-size:12px;color:#7b8798}
 .guide-meta span{display:inline-flex;align-items:center;gap:6px}
 .guide-meta .dot{width:4px;height:4px;border-radius:50%;background:#c6cfda}
+.translation-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:#a8441d;text-decoration:none;font-size:13px;font-weight:750;border-bottom:1px solid #e8bca7;padding-bottom:3px}
+.translation-link:hover{color:var(--orange-dark);border-color:var(--orange)}
 
 .guide-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:52px;padding-top:46px;padding-bottom:70px;align-items:start}
 .toc{position:sticky;top:96px;border-left:2px solid #f1e7df;padding-left:18px}
@@ -82,6 +84,13 @@
 .code-strip .copy{grid-area:copy;justify-self:end;justify-content:center;background:#172943;color:#fff;border-radius:7px;padding:5px 7px;min-width:28px;min-height:24px;font-size:10px;font-weight:760;gap:3px}
 .code-strip .copy:hover{background:#c24a1c}
 .code-strip .copy.copied{background:#21744e}
+
+.official-sources{margin-top:42px;padding:22px 24px;border:1px solid #e5eaf1;border-radius:16px;background:#f8fafc}
+.official-sources h2{font-size:18px;line-height:1.4;letter-spacing:-.02em;margin:0 0 12px;color:#23364f}
+.official-sources ul{list-style:none;margin:0;padding:0}
+.official-sources li{padding:10px 0;border-top:1px solid #e5eaf1}
+.official-sources a{color:#a8441d;font-size:13px;font-weight:700;line-height:1.6;text-underline-offset:3px}
+.official-sources li span{display:block;margin-top:3px;color:#718096;font-size:11px}
 
 .faq-block{margin-top:50px}
 .faq-block h2{font-size:24px;letter-spacing:-.03em;margin:0 0 8px}
