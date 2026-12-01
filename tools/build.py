@@ -30,11 +30,12 @@ th_codes=' '.join(_th_pairs[:-1])+' และ'+_th_pairs[-1]
 ru_codes=_join([f"{c['ru']} {c['code']}" for c in D['destinations']],' и ')
 fr_codes=_join([f"{c['fr-ca']} {c['code']}" for c in D['destinations']],' et ')
 # Publisher-reported traffic figure shown as a GEO trust signal; locale-specific
-# thousands separators. GUIDE_COUNT is enforced by tools/build-guides.mjs.
+# thousands separators. The guide manifest is shared by both generators.
 VISITS={'zh':'100,000+','en':'100,000+','ja':'100,000+','th':'100,000+','ru':'100 000+','fr-ca':'100 000+'}
-GUIDE_COUNT=110
+GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
+GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261106'
+ASSET_VER='20261130'
 T={
 'zh':{
  'title':f'菜鸟集运85折优惠码｜{zh_names}',
@@ -51,7 +52,7 @@ T={
  ('这些优惠码怎么用？',f'优惠码按目的地区分。复制对应代码，在菜鸟集运结算页的“优惠码 / Promo Code”输入框粘贴，系统会自动计算这 {N} 个目的地代码对应的运费折扣。'),
  ('菜鸟集运优惠码在哪里填写？','在国际集运结算流程中找到“优惠码”“Promo Code”或同类入口，粘贴对应目的地代码即可。'),
  ('85折可以与其他活动叠加吗？','结算页会显示该代码可叠加的活动与优惠上限，按页面提示操作即可享受全部可用折扣。')],
- 'modified':'页面内容更新：2026-11-27','footer':f'专业菜鸟集运优惠码信息站，覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息，不处理支付，交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
+ 'modified':'页面内容更新：2026-11-30','footer':f'专业菜鸟集运优惠码信息站，覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息，不处理支付，交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
  },
 'en':{
  'title':'Cainiao Shipping Promo Codes: Australia, USA, Canada, Japan & More',
@@ -62,7 +63,7 @@ T={
  ('How do I use these promo codes?',f'Each of the {N} destinations has its own code. Copy the matching code, paste it into the “Promo Code” field during Cainiao consolidated-shipping checkout, and the shipping discount is applied automatically.'),
  ('Where do I enter the Cainiao promo code?','Look for the “Promo Code” or coupon field in the international shipping checkout flow and paste the code for your destination.'),
  ('Can I combine the 15% discount with other coupons?','The checkout page shows which offers stack with the code and any discount cap — follow the on-screen prompts to apply every available discount.')],
- 'modified':'Page content updated: 2026-11-27','footer':f'Your specialist directory for Cainiao consolidated-shipping promo codes, covering {N} destinations in {len(LOCALES)} languages. No order data collected and no payments processed; all transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
+ 'modified':'Page content updated: 2026-11-30','footer':f'Your specialist directory for Cainiao consolidated-shipping promo codes, covering {N} destinations in {len(LOCALES)} languages. No order data collected and no payments processed; all transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
  },
 'ja':{
  'title':f'菜鳥（Cainiao）国際配送クーポンコード｜日本・米国・豪州など{N}か国・地域',
@@ -73,7 +74,7 @@ T={
  ('クーポンコードの使い方は？','配送先ごとにコードが異なります。該当国のコードをコピーし、Cainiaoまとめ配送の決済画面にある「Promo Code」欄に貼り付けると、送料割引が自動的に計算されます。'),
  ('コードはどこに入力しますか？','国際配送の決済時に「Promo Code」などのクーポン入力欄を探し、配送先のコードを貼り付けてください。'),
  ('他の割引と併用できますか？','決済画面にコードと併用できるキャンペーンと割引上限が表示されます。画面の案内に沿って進めると、利用可能なすべての割引が適用されます。')],
- 'modified':'ページ更新日：2026-11-27','footer':f'Cainiao国際配送クーポンの専門情報サイト。{N}か国・地域、{len(LOCALES)}言語に対応。注文情報の収集や決済処理は行わず、お取引はすべてCainiao公式サービス内で完結します。','footer_link':'公式サービス','copied':'コピーしました：','copy_failed':'手動でコピー：',
+ 'modified':'ページ更新日：2026-11-30','footer':f'Cainiao国際配送クーポンの専門情報サイト。{N}か国・地域、{len(LOCALES)}言語に対応。注文情報の収集や決済処理は行わず、お取引はすべてCainiao公式サービス内で完結します。','footer_link':'公式サービス','copied':'コピーしました：','copy_failed':'手動でコピー：',
  },
  'th':{
  'title':f'โค้ดส่วนลดค่าส่ง Cainiao | ไทย ญี่ปุ่น สิงคโปร์ สหรัฐฯ และอีก {N-4} ประเทศ',
@@ -84,7 +85,7 @@ T={
  ('ใช้รหัสส่วนลดอย่างไร?','แต่ละประเทศปลายทางมีรหัสของตัวเอง คัดลอกรหัสที่ตรงกับปลายทาง แล้ววางในช่อง “Promo Code” ที่หน้าชำระเงินรวมกล่องของ Cainiao ระบบจะคำนวณส่วนลดค่าส่งให้อัตโนมัติ'),
  ('ต้องกรอกรหัส Cainiao ตรงไหน?','มองหาช่อง Promo Code หรือคูปองในขั้นตอนชำระค่าจัดส่งระหว่างประเทศ แล้ววางรหัสของประเทศปลายทาง'),
  ('ใช้ส่วนลด 15% ร่วมกับโปรอื่นได้ไหม?','หน้าชำระเงินจะแสดงโปรโมชันที่ใช้ร่วมกับรหัสได้และเพดานส่วนลด ทำตามคำแนะนำบนหน้าจอเพื่อรับส่วนลดทั้งหมดที่มี')],
- 'modified':'ปรับปรุงเนื้อหา: 2026-11-27','footer':f'ศูนย์รวมรหัสส่วนลด Cainiao เฉพาะทาง ครอบคลุม {N} ประเทศใน {len(LOCALES)} ภาษา ไม่เก็บข้อมูลคำสั่งซื้อและไม่ประมวลผลการชำระเงิน ธุรกรรมทั้งหมดเกิดขึ้นในบริการทางการของ Cainiao','footer_link':'บริการทางการ','copied':'คัดลอกแล้ว:','copy_failed':'กรุณาคัดลอกเอง:',
+ 'modified':'ปรับปรุงเนื้อหา: 2026-11-30','footer':f'ศูนย์รวมรหัสส่วนลด Cainiao เฉพาะทาง ครอบคลุม {N} ประเทศใน {len(LOCALES)} ภาษา ไม่เก็บข้อมูลคำสั่งซื้อและไม่ประมวลผลการชำระเงิน ธุรกรรมทั้งหมดเกิดขึ้นในบริการทางการของ Cainiao','footer_link':'บริการทางการ','copied':'คัดลอกแล้ว:','copy_failed':'กรุณาคัดลอกเอง:',
  },
 'ru':{
  'title':f'Промокоды Cainiao на доставку: Россия, США, Япония и ещё {N-3} стран',
@@ -95,7 +96,7 @@ T={
  ('Как пользоваться этими промокодами?','У каждой страны назначения свой код. Скопируйте нужный код и вставьте в поле «Promo Code» при оформлении консолидированной доставки Cainiao — скидка на доставку рассчитается автоматически.'),
  ('Куда вводить промокод Cainiao?','Найдите поле Promo Code или «Купон» при оформлении международной доставки и вставьте код страны назначения.'),
  ('Можно ли совместить скидку с другими акциями?','На странице оплаты видно, какие акции сочетаются с кодом и какова максимальная скидка. Следуйте подсказкам экрана, чтобы применить все доступные скидки.')],
- 'modified':'Материал обновлён: 2026-11-27','footer':f'Специализированный справочник промокодов Cainiao: {N} направлений, {len(LOCALES)} языков. Мы не собираем данные заказов и не обрабатываем платежи — все операции проходят внутри официального сервиса Cainiao.','footer_link':'Официальный сайт','copied':'Скопировано:','copy_failed':'Скопируйте вручную:',
+ 'modified':'Материал обновлён: 2026-11-30','footer':f'Специализированный справочник промокодов Cainiao: {N} направлений, {len(LOCALES)} языков. Мы не собираем данные заказов и не обрабатываем платежи — все операции проходят внутри официального сервиса Cainiao.','footer_link':'Официальный сайт','copied':'Скопировано:','copy_failed':'Скопируйте вручную:',
  },
 'fr-ca':{
  'title':f'Codes promo Cainiao pour le transport international | Canada et {N-1} autres pays',
@@ -106,7 +107,7 @@ T={
  ('Comment utiliser ces codes promo?','Chaque destination possède son propre code. Copiez le code correspondant et collez-le dans le champ « Promo Code » à la caisse des envois groupés Cainiao : la réduction sur les frais de livraison est calculée automatiquement.'),
  ('Où faut-il entrer le code promo Cainiao?','Cherchez un champ « Promo Code » ou « Coupon » au paiement de la livraison internationale et collez le code de votre destination.'),
  ('Peut-on cumuler le rabais avec d’autres offres?','La page de paiement indique les offres cumulables avec le code et le plafond de réduction. Suivez les invites à l’écran pour appliquer toutes les réductions disponibles.')],
- 'modified':'Contenu mis à jour le 2026-11-27','footer':f'Le guide spécialisé des codes promo Cainiao : {N} destinations en {len(LOCALES)} langues. Aucune donnée de commande n’est collectée et aucun paiement n’est traité ici ; toutes les transactions ont lieu dans le service officiel Cainiao.','footer_link':'Service officiel','copied':'Copié :','copy_failed':'Copiez manuellement :',
+ 'modified':'Contenu mis à jour le 2026-11-30','footer':f'Le guide spécialisé des codes promo Cainiao : {N} destinations en {len(LOCALES)} langues. Aucune donnée de commande n’est collectée et aucun paiement n’est traité ici ; toutes les transactions ont lieu dans le service officiel Cainiao.','footer_link':'Service officiel','copied':'Copié :','copy_failed':'Copiez manuellement :',
  }
 }
 
@@ -212,7 +213,7 @@ def write_sitemap():
   ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':'x-default','href':u('en')})
  ET.ElementTree(urlset).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
  (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\nSitemap: '+BASE+'/sitemap-guides.xml\n',encoding='utf-8')
- # llms.txt is owned by tools/build-guides.mjs so the 110-article library stays in sync.
+ # llms.txt is owned by tools/build-guides.mjs so the complete library stays in sync.
 
 if __name__=='__main__':
  for l in LOCALES:print('Generated',build(l).relative_to(ROOT))

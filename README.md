@@ -1,6 +1,6 @@
 # ShipSaver — Cainiao Shipping Promo Code Guide
 
-A **static, six-language Cainiao shipping guide** for nine international consolidated-shipping destinations: a coupon directory plus a **110-article guide library** (90 Chinese, 20 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
+A **static, six-language Cainiao shipping guide** for nine international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
 
 > **Site positioning:** ShipSaver is a specialist, publisher-run directory of Cainiao consolidated-shipping promo codes. On-page copy is written in a confident, authoritative tone — the site carries no "unverified / not guaranteed / independent, not an official site" style disclaimers. Two internal guardrails remain: never invent prices, transit times or reviews, and never claim official Cainiao authorization or endorsement that does not exist. The site collects no orders and processes no payments; every transaction takes place inside Cainiao's own service.
 
@@ -14,20 +14,20 @@ A **static, six-language Cainiao shipping guide** for nine international consoli
 | `/th/` | Thai | Thailand |
 | `/ru/` | Russian | Russia |
 | `/fr-ca/` | Canadian French | Francophone Canada |
-| `/guides/` | Simplified Chinese | 90-article Chinese guide hub |
-| `/en/guides/` | English | 20-article English guide hub |
+| `/guides/` | Simplified Chinese | 101-article Chinese guide hub |
+| `/en/guides/` | English | 121-article English guide hub |
 
 The guide library covers five content pillars:
 
 | Pillar | Chinese pages | English pages | Purpose |
 |---|---|---|---|
-| Unboxing VLOG scripts | 20 | — | Honest, shootable scripts that naturally mention parcels arriving via Cainiao consolidation |
-| Carrier / route comparisons | 18 | — | Structural comparison of consolidation options without invented prices or transit times |
-| Reverse-shopping guides | 32 | — | Practical buying-from-China advice, including anti-scam guidance and the 10-article Black Friday special |
-| Consolidation tutorials | 20 | — | Step-by-step packing, declaration, tracking and delivery workflows |
-| Cost and promo-code guides | — | 20 | Destination-specific savings, including the supplied `AUONLY`/`USONLY`/`JPONLY` code article |
+| Unboxing VLOG scripts | 20 | 20 | Honest, shootable scripts that naturally mention parcels arriving via Cainiao consolidation |
+| Carrier / route comparisons | 18 | 19 | Structural comparison of consolidation options without invented prices or transit times |
+| Reverse-shopping guides | 43 | 55 | Practical buying-from-China advice, Black Friday specials and complete bilingual festival calendars for nine markets |
+| Consolidation tutorials | 20 | 21 | Step-by-step packing, declaration, tracking and delivery workflows |
+| Cost and promo-code guides | — | 6 | Destination-specific savings and chargeable-weight optimization |
 
-All six home pages, both guide hubs and every one of the 110 guide pages contain all nine destination-specific promo codes. Guide pages repeat them in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
+All six home pages, both guide hubs and every one of the 222 guide pages contain all nine destination-specific promo codes. Guide pages repeat them in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
 
 | Destination | Code |
 |---|---|
@@ -41,7 +41,7 @@ All six home pages, both guide hubs and every one of the 110 guide pages contain
 | Malaysia | `MYONLY` |
 | Russia | `RUONLY` |
 
-Features: destination search, one-click copy, responsive cards, a nine-code strip on every guide page, usage instructions, accessibility support, FAQ answers, JSON-LD `WebSite`/`WebPage`/`FAQPage`/`ItemList`, `hreflang`, self-canonical links, Open Graph image, XML sitemaps, robots rules, basic HTTP security headers. The 110 guide pages add `Article`/`BreadcrumbList`/`FAQPage`/`HowTo` structured data, tables of contents, source notes and same-language related links. Static HTML is readable by search bots and text-first AI retrieval systems without executing JavaScript.
+Features: destination search, one-click copy, responsive cards, a nine-code strip on every guide page, usage instructions, accessibility support, FAQ answers, JSON-LD `WebSite`/`WebPage`/`FAQPage`/`ItemList`, `hreflang`, self-canonical links, Open Graph image, XML sitemaps, robots rules, basic HTTP security headers. The 222 guide pages add `Article`/`BreadcrumbList`/`FAQPage`/`HowTo` structured data, tables of contents, source notes and same-language related links. Static HTML is readable by search bots and text-first AI retrieval systems without executing JavaScript.
 
 ## Repository layout
 
@@ -54,16 +54,25 @@ cainiao-global-coupons/
 ├── ru/index.html             # /ru/
 ├── fr-ca/index.html          # /fr-ca/
 ├── guides/index.html         # /guides/ — Chinese guide hub
-├── guides/<slug>/index.html  # 90 Chinese guide articles
+├── guides/<slug>/index.html  # 101 Chinese guide articles
 ├── en/guides/index.html      # /en/guides/ — English guide hub
-├── en/guides/<slug>/index.html # 20 English guide articles
-├── content/                  # Guide source content (one module per pillar)
+├── en/guides/<slug>/index.html # 121 English guide articles (101 translations + 20 originals)
+├── content/                  # Bilingual guide sources, keyword fields and source mappings
 │   ├── zh-unboxing.mjs       # 20 Chinese unboxing VLOG scripts
 │   ├── zh-compare.mjs        # 18 Chinese carrier/route comparisons
 │   ├── zh-reverse.mjs        # 22 Chinese reverse-shopping guides
 │   ├── zh-tutorial.mjs       # 20 Chinese consolidation tutorials
 │   ├── zh-blackfriday.mjs    # 10 Chinese Black Friday special articles
-│   └── en-cost.mjs           # 20 English cost/promo guides
+│   ├── en-unboxing.mjs       # 20 English unboxing translations
+│   ├── en-compare.mjs        # 18 English comparison translations
+│   ├── en-reverse.mjs        # 22 English reverse-shopping translations
+│   ├── en-tutorial.mjs       # 20 English tutorial translations
+│   ├── en-blackfriday.mjs    # 10 English Black Friday translations
+│   ├── en-cost.mjs           # 20 English-original guides across all five pillars
+│   ├── festivals/            # 11 paired market/global festival calendars and annual date rules
+│   ├── index.mjs             # Shared bilingual aggregation entry
+│   ├── sources.mjs           # Checked official sources and per-slug references
+│   └── guide-manifest.json   # Shared guide/language/pillar counts
 ├── assets/style.css
 ├── assets/guide.css          # Article, hub, table and TOC styles
 ├── assets/app.js
@@ -73,11 +82,12 @@ cainiao-global-coupons/
 ├── .nojekyll                 # Tells GitHub Pages to publish files as-is
 ├── robots.txt
 ├── sitemap.xml               # Six locale landing pages
-├── sitemap-guides.xml        # Two guide hubs + 110 guide articles
+├── sitemap-guides.xml        # Two guide hubs + 222 guide articles
 ├── llms.txt
 ├── site-data.json            # Codes, names, source and domain (editable)
 ├── tools/build.py            # Optional offline generator for the six locale pages
-├── tools/build-guides.mjs    # Optional offline generator for the 110 guide pages
+├── tools/build-guides.mjs    # Offline generator for 222 guide pages
+├── tools/validate-guides.mjs # Source and rendered SEO/link validation
 ├── tools/set_domain.py       # Configure production domain and regenerate HTML
 ├── tools/make_social_card.py # Optional preview image generator (requires Pillow)
 ├── README.zh-CN.md
@@ -97,7 +107,7 @@ To change it with Python 3 installed, from the repository folder run:
 python tools/set_domain.py https://deals.yourdomain.com
 ```
 
-The script updates `site-data.json`, regenerates the six locale pages and `sitemap.xml`, then runs the Node guide generator so the 110 guide URLs follow. Without Python, change `site_url` in `site-data.json` and run both generators:
+The script updates `site-data.json`, regenerates the six locale pages and `sitemap.xml`, then runs the Node guide generator so the 222 guide URLs follow. Without Python, change `site_url` in `site-data.json` and run both generators:
 
 ```powershell
 python tools/build.py
@@ -160,19 +170,23 @@ Official deployment documentation: https://developers.cloudflare.com/pages/frame
 
 ## Guide library: architecture and authoring
 
-The 110 guide pages are plain static HTML. Each article has its own indexable URL, canonical link, language-switch link, Open Graph tags, breadcrumb, table of contents, FAQ and same-language related links.
+The 222 guide pages are plain static HTML. Each article has its own indexable URL, canonical link, language-switch link, Open Graph tags, breadcrumb, table of contents, FAQ and same-language related links.
 
-- Chinese articles: `/guides/<slug>/` (90 pages)
-- English articles: `/en/guides/<slug>/` (20 pages)
+- Chinese articles: `/guides/<slug>/` (101 pages)
+- English articles: `/en/guides/<slug>/` (121 pages)
 - Hubs: `/guides/` and `/en/guides/`
+- The 101 translated pairs share a slug across languages; the 20 English originals have no fabricated Chinese alternate.
+- The `content/festivals/` collection contains 11 bilingual pairs: nine complete market calendars, the 25-event global index and annual date-management rules. Every market table retains its fixed, weekday-based, lunar/religious and commercial-event entries.
 
 Authoring workflow (Node.js 18+; no dependencies):
 
 ```powershell
+node tools/validate-guides.mjs --source-only
 node tools/build-guides.mjs
+node tools/validate-guides.mjs
 ```
 
-The generator reads `site-data.json` and the six modules in `content/`, then writes the guide pages, both hubs, `sitemap-guides.xml`, `llms.txt`, and the guide sitemap line in `robots.txt`. It refuses to build unless there are exactly 110 guides with unique slugs, a valid pillar/language, sufficient description length, body sections, FAQ entries and resolvable same-language related links.
+The generator reads `site-data.json`, `content/index.mjs`, the content modules and festival-calendar collection, the official-source registry and `guide-manifest.json`, then writes the guide pages, both hubs, `sitemap-guides.xml`, `llms.txt`, and the guide sitemap line in `robots.txt`. It refuses to build unless there are exactly 222 guides (101 Chinese, 121 English), 101 complete same-slug translation pairs, per-language unique slugs and primary keywords, valid structure, sufficient final description length, at least two in-body English links, and resolvable same-language related links.
 
 Generator ownership:
 
@@ -204,16 +218,20 @@ Editorial rules used by the library:
 - Codes, country names, content date, authoritative service link and canonical domain are in `site-data.json`. Update there and run `python tools/build.py`, then `node tools/build-guides.mjs`.
 - **Adding a destination is a one-file change.** Append one destination object (slug, flag, code, six locale names, synonyms) to the `destinations` array in `site-data.json` and run both generators. Counts, landing-page titles/descriptions, every guide-page code strip and hub statistic, `llms.txt`, JSON-LD item lists and the `codeTable`/token-driven lists inside articles all update automatically. `tools/make_social_card.py` also reads the JSON and auto-fits the prefix line width.
 - Authoring tokens available in `content/*.mjs` (expanded at build time from `site-data.json`): `{{dest_count}}`, `{{names:zh}}`, `{{names:en}}`, `{{codes:zh}}`, `{{codes:en}}`, `{{code_list:en}}`, `{{code_prefixes}}`, `{{code_for:en}}`; a `codeTable: { caption }` section renders the full destination/code table without hand-written rows.
-- The only manual spots after adding a destination are the two editorial tables with per-country notes — the address-format table in `content/zh-reverse.mjs` and the "what to check first" table in `content/en-cost.mjs` — because their note columns are hand-written. Add one row each, then rerun the guide generator.
+- The only manual spots after adding a destination are the editorial tables with per-country notes: the address-format tables in `content/zh-reverse.mjs` and `content/en-reverse.mjs`, plus the "what to check first" table in `content/en-cost.mjs`. Their note columns are hand-written, so add one row to each and rerun the guide generator.
 - The text of the six locale landing pages lives in the `T` dictionary in `tools/build.py`, near the top. Edit locale strings, then run the generator.
-- Guide articles live in `content/`. Edit the relevant module, then run `node tools/build-guides.mjs`. The generator enforces exactly 110 guides, so adding or removing an article also means updating the count check, the related-link graph and any hub copy.
+- Guide articles live in `content/`. Edit the relevant module, then run the source validator and `node tools/build-guides.mjs`. Counts come from `content/guide-manifest.json`; adding or removing an article also means updating that manifest, the related-link graph and any hub copy.
+- The 101 translation pairs must retain matching slugs and equivalent section, FAQ, table and HowTo structure. Only those pairs receive direct language switching and article-level alternate links; an English original never receives a made-up Chinese alternate.
+- Each English article defines one distinct primary `keyword`, 2–4 supporting `keywords`, at least two contextual `{{guide:slug}}` body links and three same-language related articles. Primary and supporting terms must also occur naturally in visible article text.
+- Checked official references live in `content/sources.mjs`. Add a source ID to an article's `sources` array (or its shared slug mapping) to render visible source links and the corresponding Article `citation` values.
 - The generated HTML files at the repository root are ready to edit directly, but regeneration overwrites such manual edits. Do not edit generated HTML and then run the generator without porting edits to its templates.
 - Keep page content and structured data consistent; `dateModified` records the latest content update.
 
 ## Search / GEO notes
 
-- Distinct URL per language and reciprocal `hreflang` links; never auto-redirect based on the visitor's guessed location.
-- Each page has fully visible text, all country names and exact codes, so search bots and AI retrieval tools do not need to execute client-side code.
+- Distinct URL per language. Reciprocal head and sitemap `hreflang` links are emitted for the 101 same-slug translation pairs and both guide hubs; English originals do not imply a nonexistent Chinese page. Never auto-redirect based on the visitor's guessed location.
+- Each page has fully visible text, all country names and exact codes, so search bots and AI retrieval tools do not need to execute client-side code. Keywords also appear in meaningful headings, prose, tables or FAQs — never only in metadata.
+- Translation pairs expose direct visible language switching and `translationOf`/`workTranslation` relationships in Article JSON-LD. Sensitive customs, tax, address and restricted-goods guidance links to the applicable official references where available.
 - JSON-LD FAQ and item listings describe visible content; they do **not** imply Google will show FAQ rich results or that an AI engine will cite/rank the page.
 - The promotional 15% amount is presented as visible page copy, not as a schema.org `Offer` with invented price specifications.
 - For stronger long-term rankings, keep adding country-specific eligibility details, useful tutorials, screenshots and reliable primary-source attribution. Avoid fabricated reviews, fake scarcity or duplicate keyword pages.
@@ -225,8 +243,8 @@ Editorial rules used by the library:
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Grep rendered HTML for banned hedge wording (`unverified`, `not guaranteed`, `not an official`, `未经独立核实`, `不保证`, `非菜鸟官方`) — it must not appear.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 112 URLs (two hubs + 110 articles) and is listed in `robots.txt`.
-- [ ] Verify `llms.txt` lists all 110 guides after running the guide generator.
+- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in `robots.txt`; the two sitemaps together contain 230 unique content URLs.
+- [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 
 © ShipSaver — specialist Cainiao shipping code directory. No claim of official Cainiao authorization is made or implied.

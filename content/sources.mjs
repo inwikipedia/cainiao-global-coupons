@@ -1,0 +1,285 @@
+// Official first-party references for factual guide topics.
+// Each slug mapping applies to both language versions of that guide.
+export const SOURCES = {
+  'cainiao-consolidation': {
+    url: 'https://shipping.conso.cainiao.com/',
+    publisher: '菜鸟',
+    title: { zh: '菜鸟集运官方服务入口', en: 'Cainiao Consolidation — Official Service Portal' },
+    checked: '2026-11-30'
+  },
+  'upu-addressing-solutions': {
+    url: 'https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions',
+    publisher: 'Universal Postal Union (UPU)',
+    title: { zh: '国际邮政地址解决方案与各国地址格式', en: 'Addressing Solutions and International Address Formats' },
+    checked: '2026-11-30'
+  },
+  'iata-batteries': {
+    url: 'https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/',
+    publisher: 'International Air Transport Association (IATA)',
+    title: { zh: '航空运输电池与危险品规则', en: 'Batteries and Dangerous Goods Rules for Air Transport' },
+    checked: '2026-11-30'
+  },
+  'us-cbp-internet-purchases': {
+    url: 'https://www.cbp.gov/trade/basic-import-export/internet-purchases',
+    publisher: 'U.S. Customs and Border Protection (CBP)',
+    title: { zh: '跨境网购商品的进口、申报与税费', en: 'Internet Purchases: Import Requirements, Declarations and Duties' },
+    checked: '2026-11-30'
+  },
+  'us-cbp-ecommerce': {
+    url: 'https://www.cbp.gov/trade/basic-import-export/e-commerce',
+    publisher: 'U.S. Customs and Border Protection (CBP)',
+    title: { zh: '电子商务进口与低价值货物规则', en: 'E-Commerce Imports and Low-Value Shipment Rules' },
+    checked: '2026-11-30'
+  },
+  'us-fda-personal-importation': {
+    url: 'https://www.fda.gov/industry/import-basics/personal-importation',
+    publisher: 'U.S. Food and Drug Administration (FDA)',
+    title: { zh: '个人自用产品的进口规定', en: 'Personal Importation of FDA-Regulated Products' },
+    checked: '2026-11-30'
+  },
+  'us-fda-food-imports': {
+    url: 'https://www.fda.gov/food/food-imports-exports/importing-food-products-united-states',
+    publisher: 'U.S. Food and Drug Administration (FDA)',
+    title: { zh: '向美国进口食品的要求与流程', en: 'Importing Food Products into the United States' },
+    checked: '2026-11-30'
+  },
+  'au-abf-importing': {
+    url: 'https://www.abf.gov.au/importing-exporting-and-manufacturing/importing',
+    publisher: 'Australian Border Force (ABF)',
+    title: { zh: '澳大利亚进口货物官方指南', en: 'Importing Goods into Australia' },
+    checked: '2026-11-30'
+  },
+  'ca-cbsa-importing-by-mail': {
+    url: 'https://www.cbsa-asfc.gc.ca/import/personal-personnel/postal-postale-eng.html',
+    publisher: 'Canada Border Services Agency (CBSA)',
+    title: { zh: '通过邮政渠道进口个人物品', en: 'Importing Personal Goods by Mail' },
+    checked: '2026-11-30'
+  },
+  'ca-cbsa-mail-courier-duty': {
+    url: 'https://www.cbsa-asfc.gc.ca/import/courier/menu-eng.html',
+    publisher: 'Canada Border Services Agency (CBSA)',
+    title: { zh: '邮政与快递进口的关税和税费', en: 'Importing by Mail or Courier: Determining Duty and Taxes Owed' },
+    checked: '2026-11-30'
+  },
+  'ca-cbsa-restricted-goods': {
+    url: 'https://www.cbsa-asfc.gc.ca/travel-voyage/rpg-mrp-eng.html',
+    publisher: 'Canada Border Services Agency (CBSA)',
+    title: { zh: '加拿大限制与禁止进口物品', en: 'Restricted and Prohibited Goods' },
+    checked: '2026-11-30'
+  },
+  'ca-cfia-food-imports': {
+    url: 'https://inspection.canada.ca/en/importing-food-plants-animals/food-imports',
+    publisher: 'Canadian Food Inspection Agency (CFIA)',
+    title: { zh: '加拿大食品进口要求', en: 'Import Food into Canada' },
+    checked: '2026-11-30'
+  },
+  'jp-customs-low-value-imports': {
+    url: 'https://www.customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm',
+    publisher: 'Japan Customs',
+    title: { zh: '低价值进口货物的关税与消费税免税说明', en: 'Duty and Consumption Tax Exemption for Low-Value Imports' },
+    checked: '2026-11-30'
+  },
+  'jp-customs-prohibited-goods': {
+    url: 'https://www.customs.go.jp/english/summary/prohibit.htm',
+    publisher: 'Japan Customs',
+    title: { zh: '日本禁止、管制与限制进口物品', en: 'Goods with Prohibitions, Controls and Restrictions' },
+    checked: '2026-11-30'
+  },
+  'jp-mhlw-imported-food': {
+    url: 'https://www.mhlw.go.jp/english/topics/importedfoods/index.html',
+    publisher: 'Ministry of Health, Labour and Welfare, Japan (MHLW)',
+    title: { zh: '日本进口食品安全与检验制度', en: 'Imported Food Safety in Japan' },
+    checked: '2026-11-30'
+  },
+  'jp-maff-animal-products': {
+    url: 'https://www.maff.go.jp/aqs/english/product/import.html',
+    publisher: 'Animal Quarantine Service, Ministry of Agriculture, Forestry and Fisheries, Japan',
+    title: { zh: '通过行李或国际邮包携带动物产品进入日本', en: 'Bringing Animal Products into Japan by Baggage or International Parcels' },
+    checked: '2026-11-30'
+  },
+  'sg-customs-import-overview': {
+    url: 'https://www.customs.gov.sg/businesses/importing-goods/overview/',
+    publisher: 'Singapore Customs',
+    title: { zh: '新加坡进口操作与清关流程', en: 'Import Operations Overview' },
+    checked: '2026-11-30'
+  },
+  'sg-customs-controlled-prohibited': {
+    url: 'https://www.customs.gov.sg/businesses/importing-goods/controlled-and-prohibited-goods-for-import/',
+    publisher: 'Singapore Customs',
+    title: { zh: '新加坡进口管制与禁止物品', en: 'Controlled and Prohibited Goods for Imports' },
+    checked: '2026-11-30'
+  },
+  'sg-customs-dutiable-goods': {
+    url: 'https://www.customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/',
+    publisher: 'Singapore Customs',
+    title: { zh: '新加坡关税与应税商品概览', en: 'Duties and Dutiable Goods Overview' },
+    checked: '2026-11-30'
+  },
+  'sg-sfa-food-import-requirements': {
+    url: 'https://www.sfa.gov.sg/food-import-export/commercial-food-imports',
+    publisher: 'Singapore Food Agency (SFA)',
+    title: { zh: '新加坡食品与食品相关产品进口要求', en: 'Import Requirements for Food and Food Products' },
+    checked: '2026-11-30'
+  },
+  'sg-sfa-private-food': {
+    url: 'https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/general-rule-to-bring-food-into-singapore-non-commercial',
+    publisher: 'Singapore Food Agency (SFA)',
+    title: { zh: '从境外携带食品供私人食用的一般规则', en: 'General Rule to Bring Food into Singapore for Private Consumption' },
+    checked: '2026-11-30'
+  },
+  'sg-hsa-cosmetic-products': {
+    url: 'https://www.hsa.gov.sg/cosmetic-products/',
+    publisher: 'Health Sciences Authority, Singapore (HSA)',
+    title: { zh: '新加坡化妆品监管、分类与产品通报', en: 'Cosmetic Product Controls, Classification and Notification' },
+    checked: '2026-11-30'
+  },
+  'th-customs-postal-import': {
+    url: 'https://www.customs.go.th/list_strc_simple_neted.php?ini_content=individual_160503_03_160922_01&lang=en&left_menu=menu_individual_submenu_01_160421_02',
+    publisher: 'Thai Customs Department',
+    title: { zh: '泰国邮政进口与包裹清关流程', en: 'Postal Import Procedure' },
+    checked: '2026-11-30'
+  },
+  'th-customs-restricted-prohibited': {
+    url: 'https://www.customs.go.th/cont_strc_simple.php?ini_content=individual_160426_01&lang=en&left_menu=menu_individual_submenu_03_01',
+    publisher: 'Thai Customs Department',
+    title: { zh: '泰国限制与禁止进出口物品', en: 'Restricted and Prohibited Items' },
+    checked: '2026-11-30'
+  },
+  'tw-customs-consignee-authentication': {
+    url: 'https://web.customs.gov.tw/multiplehtml/3150',
+    publisher: '财政部关务署 / Customs Administration, Ministry of Finance, Taiwan',
+    title: { zh: '快递收货人实名认证', en: 'Real-Name Authentication for Express Consignees' },
+    checked: '2026-11-30'
+  },
+  'my-customs-portal': {
+    url: 'https://www.customs.gov.my/en/home',
+    publisher: 'Royal Malaysian Customs Department',
+    title: { zh: '马来西亚皇家海关官方门户', en: 'Royal Malaysian Customs Department Official Portal' },
+    checked: '2026-11-30'
+  }
+};
+
+export const GUIDE_SOURCES = {
+  'what-is-consolidated-shipping': ['cainiao-consolidation'],
+  'first-consolidation-step-by-step': ['cainiao-consolidation'],
+  'get-warehouse-address': ['cainiao-consolidation'],
+  'customs-documents': [
+    'us-cbp-internet-purchases',
+    'ca-cbsa-mail-courier-duty',
+    'jp-customs-low-value-imports',
+    'tw-customs-consignee-authentication'
+  ],
+  'split-shipment-strategy': ['iata-batteries', 'jp-customs-low-value-imports'],
+  'declare-sensitive-goods': [
+    'iata-batteries',
+    'us-fda-personal-importation',
+    'sg-customs-controlled-prohibited',
+    'sg-hsa-cosmetic-products'
+  ],
+  'shipping-address-format': ['upu-addressing-solutions'],
+  'us-customs-and-duties': [
+    'us-cbp-internet-purchases',
+    'us-cbp-ecommerce',
+    'us-fda-personal-importation'
+  ],
+  'australia-customs-and-duties': ['au-abf-importing'],
+  'canada-customs-and-duties': [
+    'ca-cbsa-importing-by-mail',
+    'ca-cbsa-mail-courier-duty',
+    'ca-cbsa-restricted-goods'
+  ],
+  'japan-customs-and-duties': [
+    'jp-customs-low-value-imports',
+    'jp-customs-prohibited-goods',
+    'jp-mhlw-imported-food',
+    'jp-maff-animal-products'
+  ],
+  'prohibited-items-list': [
+    'iata-batteries',
+    'us-cbp-internet-purchases',
+    'ca-cbsa-restricted-goods',
+    'jp-customs-prohibited-goods',
+    'sg-customs-controlled-prohibited',
+    'th-customs-restricted-prohibited'
+  ],
+  'official-consolidation-vs-forwarder': ['cainiao-consolidation'],
+  'sensitive-goods-channels': [
+    'iata-batteries',
+    'us-fda-personal-importation',
+    'jp-customs-prohibited-goods',
+    'sg-customs-controlled-prohibited',
+    'sg-sfa-private-food',
+    'sg-hsa-cosmetic-products'
+  ],
+  'food-shipping-options': [
+    'us-fda-food-imports',
+    'ca-cfia-food-imports',
+    'jp-mhlw-imported-food',
+    'jp-maff-animal-products',
+    'sg-sfa-food-import-requirements',
+    'sg-sfa-private-food'
+  ],
+  'cosmetics-shipping-options': ['iata-batteries', 'sg-hsa-cosmetic-products'],
+  'us-route-comparison': ['us-cbp-internet-purchases', 'us-cbp-ecommerce'],
+  'australia-route-comparison': ['au-abf-importing'],
+  'canada-route-comparison': ['ca-cbsa-importing-by-mail', 'ca-cbsa-mail-courier-duty'],
+  'japan-route-comparison': [
+    'jp-customs-low-value-imports',
+    'jp-mhlw-imported-food',
+    'upu-addressing-solutions'
+  ],
+  'singapore-route-comparison': [
+    'sg-customs-import-overview',
+    'sg-customs-dutiable-goods',
+    'sg-customs-controlled-prohibited',
+    'sg-sfa-private-food'
+  ],
+  'thailand-route-comparison': ['th-customs-postal-import', 'th-customs-restricted-prohibited'],
+  'china-consolidation-shipping-guide': ['cainiao-consolidation'],
+  'taobao-shipping-to-us': [
+    'us-cbp-internet-purchases',
+    'us-cbp-ecommerce',
+    'upu-addressing-solutions'
+  ],
+  'taobao-shipping-to-australia': ['au-abf-importing', 'upu-addressing-solutions'],
+  'taobao-shipping-to-canada': [
+    'ca-cbsa-importing-by-mail',
+    'ca-cbsa-mail-courier-duty',
+    'upu-addressing-solutions'
+  ],
+  'taobao-shipping-to-japan': [
+    'jp-customs-low-value-imports',
+    'jp-mhlw-imported-food',
+    'jp-maff-animal-products',
+    'upu-addressing-solutions'
+  ],
+  'taobao-shipping-to-singapore': [
+    'sg-customs-import-overview',
+    'sg-customs-dutiable-goods',
+    'sg-customs-controlled-prohibited',
+    'sg-sfa-food-import-requirements',
+    'sg-sfa-private-food'
+  ],
+  'taobao-shipping-to-thailand': ['th-customs-postal-import', 'th-customs-restricted-prohibited'],
+  'taobao-shipping-to-russia': ['cainiao-consolidation', 'upu-addressing-solutions'],
+  'customs-duties-basics': [
+    'us-cbp-internet-purchases',
+    'au-abf-importing',
+    'ca-cbsa-mail-courier-duty',
+    'jp-customs-low-value-imports',
+    'sg-customs-import-overview',
+    'th-customs-postal-import',
+    'tw-customs-consignee-authentication',
+    'my-customs-portal'
+  ],
+  'prohibited-items-china-shipping': [
+    'iata-batteries',
+    'us-cbp-internet-purchases',
+    'ca-cbsa-restricted-goods',
+    'jp-customs-prohibited-goods',
+    'sg-customs-controlled-prohibited',
+    'th-customs-restricted-prohibited'
+  ],
+  'taobao-direct-vs-consolidation': ['cainiao-consolidation'],
+  'consolidation-vs-direct-shipping': ['cainiao-consolidation']
+};

@@ -1,0 +1,24 @@
+{
+  "total": 222,
+  "languages": {
+    "zh": 101,
+    "en": 121
+  },
+  "translatedPairs": 101,
+  "englishOriginals": 20,
+  "pillars": {
+    "zh": {
+      "unboxing": 20,
+      "compare": 18,
+      "reverse": 43,
+      "tutorial": 20
+    },
+    "en": {
+      "unboxing": 20,
+      "compare": 19,
+      "reverse": 55,
+      "tutorial": 21,
+      "cost": 6
+    }
+  }
+}

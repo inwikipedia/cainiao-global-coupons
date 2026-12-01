@@ -18,23 +18,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import zhUnboxing from '../content/zh-unboxing.mjs';
-import zhCompare from '../content/zh-compare.mjs';
-import zhReverse from '../content/zh-reverse.mjs';
-import zhTutorial from '../content/zh-tutorial.mjs';
-import zhBlackfriday from '../content/zh-blackfriday.mjs';
-import enCost from '../content/en-cost.mjs';
+import GUIDES, { EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
+import { SOURCES } from '../content/sources.mjs';
+import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
 const BASE = SITE_DATA.site_url.replace(/\/+$/, '');
-const TODAY = '2026-11-27';
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-manifest.json'), 'utf8'));
+const TODAY = SITE_DATA.last_updated;
 // Publisher-reported traffic figure used as a GEO trust signal on the hubs and llms.txt.
 const VISITS = '100,000+';
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261106';
-
-const GUIDES = [...zhUnboxing, ...zhCompare, ...zhReverse, ...zhTutorial, ...zhBlackfriday, ...enCost];
+const ASSET_VER = '20261130';
 
 const PILLARS = {
   unboxing: {
@@ -49,8 +45,8 @@ const PILLARS = {
   },
   reverse: {
     zh: '反向海淘', en: 'Reverse Shopping',
-    zhDesc: '从国内平台下单、支付、合单到清关收货的完整攻略。',
-    enDesc: 'Buying from Chinese platforms and getting parcels delivered abroad.'
+    zhDesc: '从国内平台下单、支付、合单到清关收货的完整攻略，并附9个市场年度节日促销日历。',
+    enDesc: 'Buying from Chinese platforms and getting parcels delivered abroad, plus annual holiday and sale calendars for nine markets.'
   },
   tutorial: {
     zh: '集运教程', en: 'Tutorials',
@@ -83,13 +79,38 @@ function relLink(fromUrl, toUrl) {
   return rel;
 }
 
+const guideKey = (lang, slug) => `${lang}:${slug}`;
+const byKey = new Map();
 const bySlug = new Map();
 for (const g of GUIDES) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.slug)) throw new Error(`Bad slug: ${g.slug}`);
-  if (bySlug.has(g.slug)) throw new Error(`Duplicate slug: ${g.slug}`);
-  if (!PILLARS[g.pillar]) throw new Error(`Bad pillar ${g.pillar} on ${g.slug}`);
-  if (g.lang !== 'zh' && g.lang !== 'en') throw new Error(`Bad lang on ${g.slug}`);
-  bySlug.set(g.slug, g);
+  const key = guideKey(g.lang, g.slug);
+  if (byKey.has(key)) throw new Error(`Duplicate ${key}`);
+  byKey.set(key, g);
+  if (!bySlug.has(g.slug)) bySlug.set(g.slug, {});
+  bySlug.get(g.slug)[g.lang] = g;
+}
+
+function translationFor(g) {
+  const pair = bySlug.get(g.slug);
+  const otherLang = g.lang === 'en' ? 'zh' : 'en';
+  return pair?.[otherLang] || null;
+}
+
+function alternatesFor(g) {
+  if (!translationFor(g)) return [];
+  return [
+    { hreflang: 'zh-CN', href: BASE + urlFor(bySlug.get(g.slug).zh) },
+    { hreflang: 'en', href: BASE + urlFor(bySlug.get(g.slug).en) },
+    { hreflang: 'x-default', href: BASE + urlFor(bySlug.get(g.slug).en) }
+  ];
+}
+
+function hubAlternates() {
+  return [
+    { hreflang: 'zh-CN', href: BASE + '/guides/' },
+    { hreflang: 'en', href: BASE + '/en/guides/' },
+    { hreflang: 'x-default', href: BASE + '/en/guides/' }
+  ];
 }
 
 function minutesFor(g) {
@@ -109,8 +130,8 @@ function inline(s, g) {
   let out = esc(s);
   out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/\{\{guide:([a-z0-9-]+)\}\}/g, (_, slug) => {
-    const target = bySlug.get(slug);
-    if (!target) throw new Error(`Unknown related guide "${slug}" referenced by ${g.slug}`);
+    const target = byKey.get(guideKey(g.lang, slug));
+    if (!target) throw new Error(`Unknown ${g.lang} guide "${slug}" referenced by ${g.lang}:${g.slug}`);
     return `<a href="${relLink(urlFor(g), urlFor(target))}">${esc(target.title)}</a>`;
   });
   return out;
@@ -121,12 +142,16 @@ function jsonLd(obj) {
 }
 
 /* --------------------------------------------------------------- fragments */
-function head({ lang, title, desc, canonical, ogType, published, modified, extraLd, from }) {
+function head({ lang, title, desc, canonical, ogType, published, modified, extraLd, from, alternates = [] }) {
   const root = relLink(from, '/');
   const css = relLink(from, '/assets/style.css') + '?v=' + ASSET_VER;
   const guideCss = relLink(from, '/assets/guide.css') + '?v=' + ASSET_VER;
   const icon = relLink(from, '/assets/favicon.svg');
   const img = BASE + '/assets/social-card.png';
+  const alternateHtml = alternates.map(a => `<link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}">`).join('\n');
+  const otherLocale = lang === 'en'
+    ? alternates.some(a => a.hreflang === 'zh-CN') ? '<meta property="og:locale:alternate" content="zh_CN">' : ''
+    : alternates.some(a => a.hreflang === 'en') ? '<meta property="og:locale:alternate" content="en_US">' : '';
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -138,12 +163,14 @@ function head({ lang, title, desc, canonical, ogType, published, modified, extra
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="${esc(canonical)}">
+${alternateHtml}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="ShipSaver · Cainiao Shipping Guide">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'zh_CN'}">
+${otherLocale}
 <meta property="og:image" content="${esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
 ${published ? `<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${modified}">\n` : ''}<link rel="icon" href="${esc(icon)}" type="image/svg+xml">
@@ -154,14 +181,15 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 </head>`;
 }
 
-function nav(from, lang) {
+function nav(from, lang, otherGuide = null) {
   const home = relLink(from, lang === 'en' ? '/en/' : '/');
   const codes = relLink(from, lang === 'en' ? '/en/' : '/') + '#codes';
   const hub = relLink(from, lang === 'en' ? '/en/guides/' : '/guides/');
-  const other = lang === 'en' ? relLink(from, '/guides/') : relLink(from, '/en/guides/');
+  const otherUrl = otherGuide ? urlFor(otherGuide) : (lang === 'en' ? '/guides/' : '/en/guides/');
+  const other = relLink(from, otherUrl);
   const label = lang === 'en'
-    ? { codes: 'Promo codes', guides: 'Guides', how: 'How it works', other: '中文指南' }
-    : { codes: '优惠码', guides: '指南库', how: '使用步骤', other: 'English guides' };
+    ? { codes: 'Promo codes', guides: 'Guides', how: 'How it works', other: otherGuide ? '阅读本文中文版' : '中文指南' }
+    : { codes: '优惠码', guides: '指南库', how: '使用步骤', other: otherGuide ? 'Read this guide in English' : 'English guides' };
   return `<div class="topline"></div>
 <header class="wrap"><nav class="nav" aria-label="${lang === 'en' ? 'Main navigation' : '主导航'}">
 <a class="brand" href="${home}"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">Ship<span style="color:#f36a35">Saver</span><small>CAINIAO CODE GUIDE</small></span></a>
@@ -260,13 +288,28 @@ function tocHtml(g) {
 
 function relatedHtml(g) {
   const list = (g.related || []).map(slug => {
-    const t = bySlug.get(slug);
-    if (!t) throw new Error(`Unknown related guide "${slug}" on ${g.slug}`);
-    if (t.lang !== g.lang) throw new Error(`Cross-language related guide "${slug}" on ${g.slug}`);
+    const t = byKey.get(guideKey(g.lang, slug));
+    if (!t) throw new Error(`Unknown ${g.lang} related guide "${slug}" on ${g.lang}:${g.slug}`);
     return t;
   });
   if (!list.length) return '';
   return `<section class="related"><h2>${g.lang === 'en' ? 'Keep reading' : '继续阅读'}</h2><div class="related-grid">${list.map(t => `<a class="related-card" href="${relLink(urlFor(g), urlFor(t))}"><span class="rc-pillar">${esc(PILLARS[t.pillar][t.lang])}</span><strong>${esc(t.title)}</strong><small>${minutesFor(t)} ${g.lang === 'en' ? 'min read' : '分钟阅读'}</small></a>`).join('')}</div></section>`;
+}
+
+function sourceObjects(g) {
+  return (g.sources || []).map(id => {
+    const source = SOURCES[id];
+    if (!source) throw new Error(`Unknown source "${id}" on ${g.lang}:${g.slug}`);
+    return { id, ...source };
+  });
+}
+
+function sourcesHtml(g) {
+  const sources = sourceObjects(g);
+  if (!sources.length) return '';
+  const isEn = g.lang === 'en';
+  const items = sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title[g.lang])}</a><span>${esc(source.publisher)} · ${isEn ? 'checked' : '核查于'} ${esc(source.checked)}</span></li>`).join('');
+  return `<section class="official-sources" aria-labelledby="sources"><h2 id="sources">${isEn ? 'Official references' : '官方参考资料'}</h2><ul>${items}</ul></section>`;
 }
 
 /* ------------------------------------------------------------------- page */
@@ -277,6 +320,9 @@ function renderGuide(g) {
   const hubUrl = g.lang === 'en' ? '/en/guides/' : '/guides/';
   const homeUrl = g.lang === 'en' ? '/en/' : '/';
   const updated = g.updated || TODAY;
+  const translation = translationFor(g);
+  const alternates = alternatesFor(g);
+  const sources = sourceObjects(g);
   const mins = minutesFor(g);
 
   const crumbs = `<nav class="crumbs" aria-label="${g.lang === 'en' ? 'Breadcrumb' : '面包屑'}">
@@ -294,6 +340,8 @@ function renderGuide(g) {
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${canonical}#article`,
+    url: canonical,
     headline: g.h1,
     description: g.desc,
     inLanguage: lang,
@@ -309,8 +357,14 @@ function renderGuide(g) {
     },
     image: BASE + '/assets/social-card.png'
   };
-  const kw = [g.keyword, g.code].filter(Boolean).join(', ');
-  if (kw) articleLd.keywords = kw;
+  const kw = [...new Set([g.keyword, ...(g.keywords || []), g.code].filter(Boolean))];
+  if (kw.length) articleLd.keywords = kw;
+  if (sources.length) articleLd.citation = sources.map(source => source.url);
+  if (translation) {
+    const translationId = BASE + urlFor(translation) + '#article';
+    if (g.lang === 'en') articleLd.translationOf = { '@id': translationId };
+    else articleLd.workTranslation = { '@id': translationId };
+  }
   const graph = [articleLd, {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -349,10 +403,11 @@ function renderGuide(g) {
     published: updated,
     modified: updated,
     extraLd: ld,
-    from: url
+    from: url,
+    alternates
   })}
 <body class="guide-page" data-copied="${g.lang === 'en' ? 'Copied:' : '已复制：'}" data-copy-failed="${g.lang === 'en' ? 'Copy manually:' : '请手动复制：'}">
-${nav(url, g.lang)}
+${nav(url, g.lang, translation)}
 <main>
 <article>
 <div class="guide-hero"><div class="wrap">
@@ -361,6 +416,7 @@ ${crumbs}
 <h1>${esc(g.h1)}</h1>
 <p class="guide-lead">${inline(g.lead, g)}</p>
 <div class="guide-meta"><span>${g.lang === 'en' ? 'Updated' : '更新'} ${updated}</span><span class="dot" aria-hidden="true"></span><span>${mins} ${g.lang === 'en' ? 'min read' : '分钟阅读'}</span><span class="dot" aria-hidden="true"></span><span>${g.lang === 'en' ? 'ShipSaver Editorial' : 'ShipSaver 编辑组'}</span></div>
+${translation ? `<a class="translation-link" href="${relLink(url, urlFor(translation))}" hreflang="${translation.lang === 'en' ? 'en' : 'zh-CN'}" lang="${translation.lang === 'en' ? 'en' : 'zh-CN'}">${g.lang === 'en' ? '阅读本文中文版' : 'Read this guide in English'} <span aria-hidden="true">→</span></a>` : ''}
 </div></div>
 ${codeStrip(g.lang, url, g.code)}
 <div class="wrap guide-layout">
@@ -371,6 +427,7 @@ ${takeaways}
 ${sectionsHtml(g)}
 ${codebox(g)}
 </div>
+${sourcesHtml(g)}
 ${faq}
 ${cta}
 ${relatedHtml(g)}
@@ -390,14 +447,15 @@ function renderHub(lang) {
   const list = GUIDES.filter(g => g.lang === lang);
   const url = lang === 'en' ? '/en/guides/' : '/guides/';
   const canonical = BASE + url;
-  const pillars = lang === 'en' ? ['cost', 'compare', 'reverse', 'tutorial'] : ['unboxing', 'compare', 'reverse', 'tutorial'];
+  const pillars = ['unboxing', 'cost', 'compare', 'reverse', 'tutorial']
+    .filter(p => list.some(g => g.pillar === p));
   const isEn = lang === 'en';
   const title = isEn
     ? 'China Shipping Guides: Consolidation, Promo Codes & Costs'
     : '菜鸟集运指南库｜反向海淘、集运教程、开箱脚本与线路对比';
   const desc = isEn
-    ? 'Practical guides to buying from Taobao and 1688, consolidating parcels, cutting volumetric weight and checking destination promo codes before you pay.'
-    : `整理反向海淘、集运使用教程、集运公司对比与好物开箱脚本，覆盖${SITE_DATA.destinations.map(d => d.zh).join('、')}等 ${DEST_COUNT} 条线路的实操细节。`;
+    ? 'Practical Taobao, 1688 and Pinduoduo international shipping guides covering parcel consolidation, volumetric weight, customs, landed cost, Black Friday, global holiday sales calendars, unboxing scripts and destination promo codes.'
+    : `整理反向海淘、集运使用教程、集运公司对比、好物开箱脚本与全球节日促销日历，覆盖${SITE_DATA.destinations.map(d => d.zh).join('、')}等 ${DEST_COUNT} 条线路的实操细节。`;
   const ld = jsonLd({
     '@context': 'https://schema.org',
     '@graph': [
@@ -437,7 +495,8 @@ function renderHub(lang) {
     canonical,
     ogType: 'website',
     extraLd: ld,
-    from: url
+    from: url,
+    alternates: hubAlternates()
   })}
 <body class="guide-page">
 ${nav(url, lang)}
@@ -471,13 +530,16 @@ ${footer(url, lang)}
 /* --------------------------------------------------------------- outputs */
 function writeSitemap() {
   const urls = [
-    { loc: BASE + '/guides/', mod: TODAY },
-    { loc: BASE + '/en/guides/', mod: TODAY },
-    ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: g.updated || TODAY }))
+    { loc: BASE + '/guides/', mod: TODAY, alternates: hubAlternates() },
+    { loc: BASE + '/en/guides/', mod: TODAY, alternates: hubAlternates() },
+    ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: g.updated || TODAY, alternates: alternatesFor(g) }))
   ];
-  const body = urls.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.mod}</lastmod></url>`).join('\n');
+  const body = urls.map(u => {
+    const links = u.alternates.map(a => `<xhtml:link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}"/>`).join('');
+    return `<url><loc>${esc(u.loc)}</loc><lastmod>${u.mod}</lastmod>${links}</url>`;
+  }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap-guides.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`, 'utf8');
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`, 'utf8');
 }
 
 function writeLlms() {
@@ -489,6 +551,7 @@ function writeLlms() {
   out += `- ${VISITS} cumulative visits\n`;
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
+  out += `- ${EN_TRANSLATIONS.length} translated Chinese–English pairs plus ${EN_ORIGINALS.length} English-original guides\n`;
   out += `- 6 language editions (zh-CN, en, ja, th, ru, fr-CA)\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += '## Destination promo codes\n\n';
@@ -563,16 +626,18 @@ function walkTokens(node) {
 /* ------------------------------------------------------------------- main */
 const counts = {};
 for (const g of GUIDES) counts[g.pillar] = (counts[g.pillar] || 0) + 1;
-if (GUIDES.length !== 110) throw new Error(`Expected 110 guides, found ${GUIDES.length}`);
-for (const g of GUIDES) {
-  if (!g.desc || g.desc.length > 175) throw new Error(`Description too long/short on ${g.slug} (${g.desc?.length})`);
-  if (!g.sections?.length) throw new Error(`No sections on ${g.slug}`);
-  if (!g.faq?.length) throw new Error(`No FAQ on ${g.slug}`);
-}
 
 // Expand {{...}} tokens in every authoring string (titles, descriptions,
 // tables, FAQ, CTA) so all destination lists stay in sync with site-data.json.
 GUIDES.forEach(walkTokens);
+validateSource({
+  guides: GUIDES,
+  translations: EN_TRANSLATIONS,
+  originals: EN_ORIGINALS,
+  manifest: MANIFEST,
+  sources: SOURCES,
+  siteData: SITE_DATA
+});
 
 GUIDES.forEach(renderGuide);
 renderHub('zh');

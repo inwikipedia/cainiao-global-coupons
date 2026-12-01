@@ -1324,7 +1324,7 @@ export default [
       { q: '税费怎么估？', a: '查目的国海关规则，按商品类别和价值估算。不确定时预留上限，避免到货后超预算。' },
       { q: '为什么到手价和商品页差这么多？', a: '因为商品页通常不含国际运费、税费、加固和保价。把这些加上，才是真实成本。' }
     ],
-    related: ['volumetric-weight-calculation', 'shipping-budget-worksheet', 'avoid-fake-discounts']
+    related: ['volumetric-weight-calculation', 'small-parcel-vs-bulk-shipping', 'avoid-fake-discounts']
   },
   {
     slug: 'small-parcel-vs-bulk-shipping',

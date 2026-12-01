@@ -8,6 +8,8 @@ export default [
     title: 'How I Reduced My China Shipping Cost Without Changing My Shopping Habits',
     h1: 'How I reduced my China shipping cost without changing my shopping habits',
     desc: 'A practical look at destination-specific forwarding promo codes such as AUONLY, USONLY and JPONLY, and how to apply them correctly at checkout.',
+    keyword: 'China shipping cost',
+    keywords: ['destination-specific forwarding promo codes', 'international shipping cost', 'destination-specific promo codes'],
     lead: 'I kept buying the same things from Taobao and 1688. The only thing I changed was how I handled the shipping step — and that turned out to be where the money was hiding.',
     takeaways: [
       'The product price was rarely the problem; the international shipping step was.',
@@ -26,7 +28,7 @@ export default [
       {
         h: 'What changed: I started comparing the shipping step',
         p: [
-          'Recently I started comparing different shipping options instead of accepting the first quote. That is when I noticed something easy to miss: some forwarding services occasionally have regional promo codes.',
+          'Recently I started comparing different shipping options instead of accepting the first quote. The framework in {{guide:consolidation-vs-direct-shipping}} keeps that comparison focused on the whole route rather than the coupon alone. That is when I noticed something easy to miss: some forwarding services occasionally have regional promo codes.',
           'They are not always obvious. Sometimes they only work for specific destination countries, and sometimes the code field is buried near the end of checkout. For shipments to {{names:en}}, destination-specific codes are available for every route.'
         ]
       },
@@ -60,14 +62,14 @@ export default [
         p: [
           'I kept forgetting which code belonged to which country, so I made a small reference page for myself. It lists the {{dest_count}} destinations and the code for each one, with a copy button and the exact steps to apply each code at checkout.',
           'I am sharing it here in case anyone else is also importing random stuff from China: https://cainiao-coupons.biggemedtech.com/',
-          'It now covers every destination I ship to, with one-click copy for each code and a 110-article guide library behind it.'
+          'It now covers every destination I ship to, with one-click copy for each code and a 200-article guide library behind it.'
         ]
       },
       {
         h: 'What is actually worth the shipping cost',
         p: [
           'The code helps, but it does not rescue a bad shipping decision. The items that survive the math for me are usually light, hard to buy locally, and not fragile: stationery, small organisers, phone accessories, clothing basics, craft supplies.',
-          'Heavy or bulky items can still make sense, but only after comparing volumetric weight and the local price. A discount on an expensive shipping method is still an expensive shipping method.'
+          'Heavy or bulky items can still make sense, but only after using {{guide:volumetric-weight-calculation}} to compare the likely billing weight and the local price. A discount on an expensive shipping method is still an expensive shipping method.'
         ]
       },
       {
@@ -92,7 +94,9 @@ export default [
     pillar: 'cost',
     title: 'Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More',
     h1: 'Cainiao promo codes explained, destination by destination',
-    desc: 'What destination-specific Cainiao shipping codes like {{code_list:en}} mean, and how to apply them correctly at checkout.',
+    desc: 'Destination-specific Cainiao shipping codes like {{code_list:en}}, with steps to apply them correctly at checkout.',
+    keyword: 'Cainiao promo codes explained',
+    keywords: ['AUONLY, USONLY, CAONLY', 'destination-specific Cainiao shipping codes', 'apply them correctly at checkout'],
     lead: 'These codes are not universal coupons. Each one is tied to a destination, and matching the destination is the first step to applying it correctly.',
     takeaways: [
       'The suffix usually signals the destination: {{code_prefixes}}.',
@@ -104,7 +108,7 @@ export default [
         h: 'What the codes have in common',
         p: [
           'The {{dest_count}} codes in this guide follow a simple pattern: a destination prefix plus a short suffix. {{code_for:en}}.',
-          'That pattern is useful for remembering which code belongs where. Promotions run in cycles and may be capped or limited to certain shipping routes, so always apply the current code at checkout.'
+          'That pattern is useful for remembering which code belongs where. When a matching code still fails, {{guide:verify-destination-promo-code}} walks through route, account and spending checks. Promotions run in cycles and may be capped or limited to certain shipping routes, so always apply the current code at checkout.'
         ]
       },
       {
@@ -143,7 +147,7 @@ export default [
       {
         h: 'What the codes do not cover',
         p: [
-          'A promo code discounts the shipping fee, not the product price, duties, taxes or optional services. It also does not make a prohibited item legal to import.',
+          'A promo code discounts the shipping fee, not the product price, duties, taxes or optional services. Use {{guide:customs-duties-basics}} to review those separate clearance charges. The code also does not make a prohibited item legal to import.',
           'If the shipping method is expensive because of volumetric weight, a percentage discount may still leave a high total. Fix the weight first, then apply the code.'
         ]
       }
@@ -163,6 +167,8 @@ export default [
     title: 'How to Apply a Destination Promo Code Correctly Before You Pay',
     h1: 'A five-minute checklist for applying a shipping promo code',
     desc: 'A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.',
+    keyword: 'a repeatable checklist for destination-specific shipping promo codes',
+    keywords: ['promo code not working', 'route, minimum spend, account eligibility', 'discount appears in the total'],
     lead: 'Most “promo code not working” problems are not technical. They are a mismatch between the code and the shipment. This checklist lines everything up before you pay.',
     takeaways: [
       'Match the code to the destination and the selected route.',
@@ -173,13 +179,13 @@ export default [
       {
         h: 'Before you start',
         p: [
-          'Have the shipment built: parcels selected, route chosen, packing options added. A code tested on an incomplete order can behave differently from one tested on the final order.',
+          'Have the shipment built: parcels selected, route chosen, packing options added. If you are still deciding which parcels belong together, resolve that first with {{guide:combine-parcels}}. A code tested on an incomplete order can behave differently from one tested on the final order.',
           'Take a screenshot of the total before applying anything. You will need it for comparison.'
         ]
       },
       {
         h: 'The checklist',
-        p: ['Work through these in order. Stop at the first mismatch.'],
+        p: ['Work through these in order and stop at the first mismatch. {{guide:use-promo-code-at-checkout}} covers the basic checkout action; this checklist verifies why the resulting discount does or does not apply.'],
         ol: [
           '**Destination:** does the code match the delivery country? AUONLY for Australia, USONLY for the US, and so on.',
           '**Route:** is the selected shipping method included in the promotion? Some codes exclude express, sea freight or sensitive-goods routes.',
@@ -226,7 +232,9 @@ export default [
     pillar: 'tutorial',
     title: 'China Consolidation Shipping: A Beginner’s Guide',
     h1: 'Consolidation shipping from China, step by step',
-    desc: 'How consolidation shipping works: warehouse address, parcel pre-registration, combining parcels, billing weight, customs and delivery, with a first-order checklist.',
+    desc: 'China consolidation shipping planning: warehouse address, parcel pre-registration, combining parcels, billing weight, customs and delivery, with a first-order checklist.',
+    keyword: 'China consolidation shipping planning',
+    keywords: ['planning the whole shipment', 'choose which parcels to combine', 'control the weight you pay for'],
     lead: 'Consolidation is not a cheaper courier. It is a way to turn several small parcels into one international shipment — and to control the weight you pay for.',
     takeaways: [
       'Ship parcels to a warehouse first, then combine them into one international shipment.',
@@ -237,13 +245,13 @@ export default [
       {
         h: 'What consolidation actually does',
         p: [
-          'You buy from one or more Chinese platforms. Instead of asking every seller to ship internationally, you send everything to a warehouse. The warehouse receives, weighs and stores each parcel. You then choose which parcels to combine and which route to use.',
+          'You buy from one or more Chinese platforms. Instead of asking every seller to ship internationally, you send everything to a warehouse. The warehouse receives, weighs and stores each parcel. You then choose which parcels to combine and which route to use. For the basic definition, see {{guide:what-is-consolidated-shipping}}; this guide focuses on planning the whole shipment and controlling its cost.',
           'The benefit is not magic. It is fewer repeat “first weight” charges, fewer separate customs events, and the option to remove packaging before the international leg.'
         ]
       },
       {
         h: 'The six steps',
-        p: ['This is the sequence that matters. Doing it out of order causes most first-timer problems.'],
+        p: ['This is the sequence that matters. Doing it out of order causes most first-timer problems. When you are ready to operate the warehouse dashboard, use {{guide:first-consolidation-step-by-step}} alongside this planning overview.'],
         ol: [
           '**Register and check routes.** Confirm your destination, available shipping methods and prohibited items before buying anything.',
           '**Get the warehouse address.** It includes a member or parcel code. Save it as an address in the shopping platform.',
@@ -256,7 +264,7 @@ export default [
       {
         h: 'Billing weight in one paragraph',
         p: [
-          'Carriers compare actual weight with volumetric weight (length × width × height ÷ a divisor). The larger number is billed. Soft, bulky items are usually charged by volume, which is why removing shoe boxes and compressing textiles can save more than hunting for a coupon.',
+          'Carriers compare actual weight with volumetric weight (length × width × height ÷ a divisor). The larger number is billed. Use {{guide:volumetric-weight-calculation}} to apply your route’s divisor to the packed dimensions. Soft, bulky items are usually charged by volume, which is why removing shoe boxes and compressing textiles can save more than hunting for a coupon.',
           'The divisor and rounding rules vary by route. Use the number on your route page, not a formula from another carrier.'
         ]
       },
@@ -290,6 +298,8 @@ export default [
     title: 'Volumetric Weight Explained: Why Light Parcels Cost More',
     h1: 'Volumetric weight: the number that decides your shipping bill',
     desc: 'How volumetric weight works, how to measure a box, why divisors differ by route, and five ways to lower billing weight without damaging your goods.',
+    keyword: 'volumetric weight explained',
+    keywords: ['volumetric weight works', 'billing weight is the greater of actual and volumetric weight', 'light and bulky'],
     lead: 'A 3 kg pillow can be billed as 9 kg. Not because the scale is wrong, but because the box takes up space that could carry denser cargo.',
     takeaways: [
       'Volumetric weight = length × width × height ÷ the carrier’s divisor.',
@@ -300,7 +310,7 @@ export default [
       {
         h: 'The formula',
         p: [
-          'Measure the outer box in centimetres, including tape and reinforcement. Multiply length × width × height, then divide by the carrier’s divisor. The result is volumetric weight in kilograms.',
+          'Measure the outer box in centimetres, including tape and reinforcement. Multiply length × width × height, then divide by the carrier’s divisor. The result is volumetric weight in kilograms. For the detailed arithmetic and rounding workflow, follow {{guide:volumetric-weight-calculation}} with your own packed dimensions.',
           'Common divisors are 5000, 6000 and 8000, but the exact number depends on the route. Air freight usually uses a smaller divisor because space is expensive; sea freight may use a larger one or bill by cubic metre.'
         ]
       },
@@ -308,7 +318,7 @@ export default [
         h: 'Why the divisor matters so much',
         p: [
           'A smaller divisor produces a larger volumetric weight. The same box can be billed very differently on two routes, even if the per-kilo rate looks similar.',
-          'This is why comparing “price per kg” across routes is misleading. Compare the all-in total for the same box and the same service level.'
+          'This is why comparing “price per kg” across routes is misleading. The wider rules in {{guide:weight-and-billing-rules}} show where rounding and minimum charges enter the quote. Compare the all-in total for the same box and the same service level.'
         ]
       },
       {
@@ -337,7 +347,14 @@ export default [
         h: 'When not to compress',
         p: [
           'Fragile, precision or high-value items need buffer space. Saving a few dollars on volumetric weight is a bad trade if it increases breakage.',
-          'For valuable goods, pay for insurance and keep the packaging evidence. For a deeper cost model, see the landed-cost guide.'
+          'For valuable goods, pay for insurance and keep the packaging evidence. Build the deeper cost model with {{guide:landed-cost-calculation}} so freight savings are weighed against damage and returns risk.'
+        ]
+      },
+      {
+        h: 'Keep a measurement record',
+        p: [
+          'Before approving payment, save the outer dimensions, scale weight, route divisor, resulting billing weight and packing photo in one record. If the warehouse repacks the parcel, request a new measurement rather than reusing the seller’s product dimensions. This gives you a direct before-and-after comparison for the same route.',
+          'When your estimate differs from checkout, check the measurement units, divisor, rounding rule and any minimum billing weight before disputing the amount. Ask which dimension or service caused the change. A clear record lets support answer a specific measurement question instead of reconstructing the shipment from screenshots.'
         ]
       }
     ],
@@ -355,6 +372,8 @@ export default [
     title: 'Taobao Shipping to the US: Direct, Consolidation and Customs',
     h1: 'Shipping Taobao orders to the United States',
     desc: 'A practical guide to getting Taobao orders to the US: direct shipping vs consolidation, address format, billing weight, customs checks and delivery.',
+    keyword: 'Taobao shipping to the US',
+    keywords: ['direct shipping vs consolidation', 'shipping Taobao orders to the United States', 'customs checks and delivery'],
     lead: 'The US is a large, address-sensitive market with customs rules that change. The shipping method matters, but so does the way you fill in the address.',
     takeaways: [
       'Use direct shipping for a single item; consolidate multiple sellers.',
@@ -365,14 +384,14 @@ export default [
       {
         h: 'Direct or consolidated?',
         p: [
-          'If you are buying one small item from a seller that supports international delivery, direct shipping is simpler. If you are buying from several sellers, consolidation usually reduces repeated first-weight charges.',
+          'If you are buying one small item from a seller that supports international delivery, direct shipping is simpler. If you are buying from several sellers, consolidation usually reduces repeated first-weight charges. Use {{guide:consolidation-vs-direct-shipping}} to compare those options on the same all-in basis.',
           'Consolidation also lets you remove packaging and choose a route based on volumetric weight. That can matter more than the per-kilo price.'
         ]
       },
       {
         h: 'Address format',
         p: [
-          'US addresses need the street number, street name, apartment or unit, city, state abbreviation and ZIP code. Include a phone number that can receive calls.',
+          'US addresses need the street number, street name, apartment or unit, city, state abbreviation and ZIP code. The field-by-field examples in {{guide:shipping-address-format}} help keep warehouse and final-delivery addresses distinct. Include a phone number that can receive calls.',
           'Do not translate the address into Chinese and do not omit the unit number. A missing apartment number is one of the most common delivery failures.'
         ]
       },
@@ -387,7 +406,7 @@ export default [
         h: 'Customs',
         p: [
           'US low-value import rules have changed repeatedly in recent years, and different channels are treated differently. Do not rely on an old “de minimis” number you read online.',
-          'Check the CBP website or ask the carrier for the current clearance and duty process for your route. Declare the real value and keep receipts.'
+          'Check the CBP website or ask the carrier for the current clearance and duty process for your route. The destination-specific checklist in {{guide:us-customs-and-duties}} helps organise that review. Declare the real value and keep receipts.'
         ],
         note: { type: 'warn', text: 'This guide does not state a fixed duty-free amount. Rules change; verify with CBP and your carrier before shipping.' }
       },
@@ -396,6 +415,13 @@ export default [
         p: [
           'Final delivery may be handled by USPS, UPS, FedEx or a regional carrier. Keep the tracking number and monitor the handoff. If you are away, use a pickup point rather than authorising drop-off for high-value parcels.',
           'Inspect the outer box before signing. Photograph damage immediately.'
+        ]
+      },
+      {
+        h: 'A pre-dispatch document check',
+        p: [
+          'Save the product listing, order receipt, payment record and warehouse packing summary before releasing the shipment. Keep item descriptions and paid values consistent across those records. If the carrier requests more information, reply through its official portal and attach the request reference so the response stays connected to the correct parcel.',
+          'For a mixed order, decide whether fragile or restricted items should travel separately before all parcels are combined. Check the recipient name, unit number, ZIP code and phone number against the final delivery address, then confirm that the warehouse identifier appears only where the warehouse requires it. These checks prevent an avoidable address or documentation problem from becoming an international return.'
         ]
       }
     ],
@@ -414,6 +440,8 @@ export default [
     title: 'Taobao Shipping to Australia: Quarantine, GST and Delivery',
     h1: 'Shipping Taobao orders to Australia',
     desc: 'How to ship Taobao orders to Australia: consolidation, GST handling, biosecurity quarantine, address format and remote-area delivery.',
+    keyword: 'Taobao shipping to Australia',
+    keywords: ['biosecurity quarantine', 'biosecurity rules', 'low-value imports may still involve GST'],
     lead: 'Australia is not just a long shipping lane. Biosecurity rules can stop a parcel that looks completely ordinary, especially food, wood and plant-based goods.',
     takeaways: [
       'Check biosecurity rules before buying food, wood, bamboo or seed products.',
@@ -425,13 +453,13 @@ export default [
         h: 'Route options',
         p: [
           'Air freight and express routes suit small, urgent or high-value parcels. Sea freight suits furniture, bulky equipment and larger orders, but the total includes port, pallet and delivery costs.',
-          'Consolidation helps when you buy from several sellers. Remove unnecessary packaging before measuring volumetric weight.'
+          'Consolidation helps when you buy from several sellers. Compare the available approaches with {{guide:australia-route-comparison}}, then remove unnecessary packaging before measuring volumetric weight.'
         ]
       },
       {
         h: 'Biosecurity is the real gate',
         p: [
-          'Food, tea, wood, bamboo, seeds, soil and animal products may be inspected, treated or destroyed. Declare the material and purpose accurately. “Craft” or “household goods” is not a useful description.',
+          'Food, tea, wood, bamboo, seeds, soil and animal products may be inspected, treated or destroyed. Screen the category with {{guide:prohibited-items-list}} before purchase, then declare the material and purpose accurately. “Craft” or “household goods” is not a useful description.',
           'If quarantine asks for documents, respond through the official channel. Do not pay a random person who claims to “clear” the parcel.'
         ]
       },
@@ -439,7 +467,7 @@ export default [
         h: 'GST and duties',
         p: [
           'Australia applies GST to many imported goods, including some low-value items, and the collection method depends on the platform or carrier. Duty depends on the product and value.',
-          'This guide does not state fixed thresholds. Check the ATO and ABF, or ask the carrier how GST and duty are handled on your route.'
+          'This guide does not state fixed thresholds. Check the ATO and ABF, use {{guide:australia-customs-and-duties}} to review the destination process, and ask the carrier how GST and duty are handled on your route.'
         ]
       },
       {
@@ -454,6 +482,14 @@ export default [
         p: [
           'Clothing, stationery, small home goods and tools usually travel well. Food, wooden furniture and anything containing seeds need extra checks.',
           'For high-value goods, insure the parcel and keep the packaging until you have inspected everything.'
+        ]
+      },
+      {
+        h: 'A quarantine-first buying workflow',
+        p: [
+          'Before ordering, record the product’s ingredients or materials, intended use and a link showing exactly what is included. Pay particular attention to wooden components, plant material, food ingredients and items that may have contacted soil. Use that information when checking the current import conditions and asking the carrier whether the selected route accepts the item.',
+          'When several orders arrive at the warehouse, identify anything needing a biosecurity review before combining it with ordinary clothing or household goods. Keep ingredient labels, invoices and product photos available. Describe each item by its actual material and contents so a quarantine question can be answered without opening every record again.',
+          'Before paying for the international leg, ask how inspection notices, document requests and any available treatment or return options would be communicated. Save the official notice and respond through the named channel. If the item’s conditions remain unclear, leave it out of the shipment rather than allowing one uncertain product to hold up the rest of the order.'
         ]
       }
     ],
@@ -472,6 +508,8 @@ export default [
     title: 'Taobao Shipping to Canada: Postal vs Courier Clearance',
     h1: 'Shipping Taobao orders to Canada',
     desc: 'Taobao to Canada shipping guide: consolidation, postal vs courier customs clearance, duties and GST/HST, address format and delivery.',
+    keyword: 'Taobao shipping to Canada',
+    keywords: ['send multiple Taobao orders to one warehouse', 'postal vs courier customs clearance', 'duties and GST/HST'],
     lead: 'In Canada, the clearance channel can change the final price. Postal and courier shipments are not handled the same way, and the difference often shows up as a service fee.',
     takeaways: [
       'Ask which clearance channel the route uses before comparing prices.',
@@ -483,14 +521,14 @@ export default [
         h: 'Consolidation basics',
         p: [
           'Send multiple Taobao orders to one warehouse, then combine them into a single international shipment. This reduces repeated first-weight charges and lets you remove excess packaging.',
-          'Check the packed dimensions before paying. Canadian routes can be sensitive to volumetric weight, especially for bulky, light goods.'
+          'Check the packed dimensions before paying and run them through {{guide:volumetric-weight-calculation}}. Canadian routes can be sensitive to volumetric weight, especially for bulky, light goods.'
         ]
       },
       {
         h: 'Postal vs courier',
         p: [
           'Postal routes are often handled by Canada Post and the customs process is more passive. Courier routes usually have a dedicated clearance team, more proactive communication and potentially a brokerage or advancement fee.',
-          'A cheaper freight quote can become the more expensive option once the clearance fee is added. Ask for the all-in estimate.'
+          'A cheaper freight quote can become the more expensive option once the clearance fee is added. Compare the available choices in {{guide:canada-route-comparison}} and ask for the all-in estimate.'
         ],
         table: {
           caption: 'Typical differences (confirm with your carrier)',
@@ -508,7 +546,7 @@ export default [
         h: 'Duties and taxes',
         p: [
           'A parcel may attract duty, GST/HST and a clearance service fee. Whether it does depends on the goods, value, origin and channel.',
-          'This guide does not give a fixed exemption amount. Check CBSA and the carrier’s written policy for your route.'
+          'This guide does not give a fixed exemption amount. Check CBSA and the carrier’s written policy for your route, using {{guide:canada-customs-and-duties}} to organise the declaration and fee review.'
         ]
       },
       {
@@ -523,6 +561,14 @@ export default [
         p: [
           'For ordinary personal parcels, a postal route can be simpler. For urgent or high-value goods, a courier route with tracking and insurance may be worth the fee.',
           'Keep receipts and inspect the box before signing.'
+        ]
+      },
+      {
+        h: 'Compare clearance quotes line by line',
+        p: [
+          'For each route, write down international freight, warehouse charges, brokerage or advancement fees, duty, tax and final delivery. Mark whether each item is included, collected later or still unknown. This prevents a courier quote with clearance included from being compared directly with a postal quote that leaves charges outside the headline freight amount.',
+          'Ask who will contact you if customs needs information and which documents the carrier expects. Keep the order record, payment evidence and warehouse declaration consistent so a request for clarification does not produce conflicting values. For a consolidated parcel, retain the item-level list rather than relying on one general description for the whole box.',
+          'If the final quote changes after packing, identify whether the cause is billing weight, an optional warehouse service or a clearance-related fee. Recalculate both route choices using the same parcel details before switching. The useful comparison is the complete amount and handling process, not the channel label alone.'
         ]
       }
     ],
@@ -541,6 +587,8 @@ export default [
     title: 'Taobao Shipping to Japan: Address, Customs and Food Rules',
     h1: 'Shipping Taobao orders to Japan',
     desc: 'Taobao to Japan shipping guide: consolidation, precise address format, customs and consumption tax, food/cosmetics restrictions and delivery.',
+    keyword: 'Taobao shipping to Japan',
+    keywords: ['consolidation and route choice', 'precise address format', 'food, medicines and cosmetics have separate import rules'],
     lead: 'Japan rewards accuracy. A complete address and an honest declaration will do more for your delivery time than a faster route.',
     takeaways: [
       'Include the building name and room number, not just the street number.',
@@ -552,13 +600,13 @@ export default [
         h: 'Consolidation and route choice',
         p: [
           'Air routes suit clothing, small electronics, anime goods and other light parcels. Sea freight suits furniture and bulky items but takes longer.',
-          'Combine parcels from multiple sellers, then check the packed dimensions. Japanese homes are often compact, so measure doorways before buying large furniture.'
+          'Combine parcels from multiple sellers, then check the packed dimensions against the choices in {{guide:japan-route-comparison}}. Japanese homes are often compact, so measure doorways before buying large furniture.'
         ]
       },
       {
         h: 'Address format',
         p: [
-          'Write the postcode, prefecture, city/ward, block number, building name and room number. The building name and room number are not optional.',
+          'Write the postcode, prefecture, city/ward, block number, building name and room number. Use {{guide:shipping-address-format}} to distinguish these recipient details from the warehouse’s member code. The building name and room number are not optional.',
           'Use a phone number that can receive calls. Some carriers schedule delivery in advance.'
         ]
       },
@@ -566,7 +614,7 @@ export default [
         h: 'Customs and tax',
         p: [
           'Personal imports may involve customs duty and consumption tax, depending on the goods, value and quantity. Food, medicines and cosmetics have additional rules.',
-          'Repeated quantities of the same item can be treated as commercial imports. Keep receipts and be ready to explain personal use.'
+          'Repeated quantities of the same item can be treated as commercial imports. Review the destination-specific questions in {{guide:japan-customs-and-duties}}, keep receipts and be ready to explain personal use.'
         ]
       },
       {
@@ -581,6 +629,14 @@ export default [
         p: [
           'Final delivery is usually handled by a local carrier such as Sagawa, Yamato or Japan Post. Keep the local tracking number.',
           'If you are not home, use a delivery locker or reschedule rather than authorising unattended drop-off for valuable parcels.'
+        ]
+      },
+      {
+        h: 'Prepare a Japan-specific parcel file',
+        p: [
+          'For each item, save a clear product name, material or ingredient list, quantity, actual paid value and purchase receipt. Add a short note explaining personal use where quantities could raise a commercial-import question. Group repeated identical products in your own inventory so you can confirm the total quantity with the carrier before consolidation.',
+          'Review the final address separately from the warehouse address. Copy the postcode, prefecture, city or ward, block, building and room details without dropping the recipient’s unit information, and keep the warehouse member code out of fields intended for final delivery. Confirm which phone number the local carrier should use for delivery communication.',
+          'For food, cosmetics and supplements, photograph the package label and ingredient panel while the information is still easy to read. Check the product against the relevant current rules before purchase, not after it reaches the warehouse. If a customs or health authority notice arrives, match its reference to your tracking number and provide the requested records through the stated official channel. Leave unresolved restricted items out of a mixed shipment so they do not delay ordinary goods.'
         ]
       }
     ],
@@ -599,6 +655,8 @@ export default [
     title: 'Taobao Shipping to Singapore: Fast Routes, GST and Addresses',
     h1: 'Shipping Taobao orders to Singapore',
     desc: 'Taobao to Singapore shipping guide: air vs sea freight, GST handling, 6-digit postcodes, restricted goods and delivery options.',
+    keyword: 'Taobao shipping to Singapore',
+    keywords: ['air vs sea freight', 'GST handling', 'postcode is six digits'],
     lead: 'Singapore is close, compact and well connected. The main risks are GST handling, restricted categories and an incomplete address.',
     takeaways: [
       'Air freight is usually the practical choice for small parcels.',
@@ -609,8 +667,8 @@ export default [
       {
         h: 'Air or sea',
         p: [
-          'Air freight suits clothing, accessories, small electronics and most personal orders. Sea freight can suit furniture and bulk goods, but the savings depend on volume and handling fees.',
-          'Consolidation reduces repeated first-weight charges. Remove packaging before measuring volumetric weight.'
+          'Air freight suits clothing, accessories, small electronics and most personal orders. Sea freight can suit furniture and bulk goods, but the savings depend on volume and handling fees. The general trade-off is mapped in {{guide:air-vs-sea-freight}} before you request a route quote.',
+          'Consolidation reduces repeated first-weight charges. Check {{guide:singapore-route-comparison}} for the destination-specific choice, then remove packaging before measuring volumetric weight.'
         ]
       },
       {
@@ -624,7 +682,7 @@ export default [
         h: 'Restricted goods',
         p: [
           'Chewing gum, tobacco, certain food products, medicines and controlled items have restrictions. Branded counterfeit goods are high risk.',
-          'Check the Singapore Customs prohibited and controlled goods lists before buying.'
+          'Check the Singapore Customs prohibited and controlled goods lists before buying; {{guide:prohibited-items-list}} provides the forwarding category check to make alongside that official review.'
         ]
       },
       {
@@ -639,6 +697,20 @@ export default [
         p: [
           'Compare freight, GST, handling and delivery together. For small parcels, the fixed fees can dominate the per-kilo rate.',
           'Apply the destination code SG5BSE at checkout to bring the shipping total down on your route.'
+        ]
+      },
+      {
+        h: 'Reconcile GST before releasing the parcel',
+        p: [
+          'Keep the seller invoice, platform tax line and shipping quote together. Ask the carrier to identify who collects GST on the selected route and how an amount already collected by the seller or platform will be reflected in clearance. If any part of the quote remains separate, record it as a later charge instead of treating the freight total as the final amount. Save the resulting payment confirmation with the order records.'
+        ]
+      },
+      {
+        h: 'A checkout and receiving checklist',
+        p: [
+          'Before consolidation, check every item for batteries, liquids, food, medical claims or brand-authenticity concerns. Save labels and specifications for anything that needs closer review, and keep restricted products separate from ordinary goods until the route accepts them. This lets a delayed product question be resolved without holding an entire shipment of clothing or accessories.',
+          'For the delivery address, verify the block, street, unit number, six-digit postcode and phone number as one complete set. Add concierge or collection instructions only through the carrier’s supported process. Do not copy the consolidation warehouse’s member code into the recipient address.',
+          'After dispatch, follow the handoff from the international carrier to the local delivery provider. Keep both tracking references where they are supplied. On arrival, inspect the carton before discarding packaging and photograph any visible damage. For a discrepancy, connect the delivery photos, warehouse packing record and item list before contacting support so the issue can be traced to a specific shipment stage.'
         ]
       }
     ],
@@ -657,6 +729,8 @@ export default [
     title: 'Taobao Shipping to Thailand: Tax, Routes and Delivery',
     h1: 'Shipping Taobao orders to Thailand',
     desc: 'Taobao to Thailand shipping guide: air and sea routes, import tax and VAT, restricted goods, address format and remote delivery.',
+    keyword: 'Taobao shipping to Thailand',
+    keywords: ['air and sea routes', 'import tax and VAT', 'address format and remote delivery'],
     lead: 'Thailand has competitive shipping options, but the cheapest quote is not always the lowest total. Tax, clearance and remote delivery can change the math.',
     takeaways: [
       'Air freight for small parcels, sea freight for bulky goods.',
@@ -668,21 +742,21 @@ export default [
         h: 'Route options',
         p: [
           'Air and express routes are practical for clothing, cosmetics, small appliances and accessories. Sea freight is better for furniture and bulk orders.',
-          'Consolidation helps with multiple sellers. Check the packed dimensions before paying.'
+          'Consolidation helps with multiple sellers. Check the packed dimensions before paying and weigh the available choices with {{guide:thailand-route-comparison}}.'
         ]
       },
       {
         h: 'Tax and clearance',
         p: [
           'Imports may attract customs duty, VAT and a clearance service fee. The rate depends on the product category and value.',
-          'Declare the real value. Under-declaring can lead to reassessment, fines or return. Keep the order and payment records.'
+          'Declare the real value. Under-declaring can lead to reassessment, fines or return. Keep the order and payment records, using {{guide:customs-documents}} to prepare the supporting clearance file.'
         ]
       },
       {
         h: 'Restricted goods',
         p: [
           'Food, medicines, cosmetics, electronics and branded goods may need permits or meet labelling rules. Some categories are prohibited outright.',
-          'Check Thai Customs and the relevant regulator before buying.'
+          'Check Thai Customs and the relevant regulator before buying, and screen the parcel contents against {{guide:prohibited-items-list}} before choosing a route.'
         ]
       },
       {
@@ -697,6 +771,20 @@ export default [
         p: [
           'Compare the landed cost with the local price, including tax and delivery. Small, light, hard-to-find items usually work; heavy commodities often do not.',
           'Use THONLY only if it applies to your destination and route.'
+        ]
+      },
+      {
+        h: 'Build a route-ready order file',
+        p: [
+          'For each product, save the listing, invoice, payment record, quantity and a specific description of its material or ingredients. Add model and battery specifications for electronics, and label information for cosmetics or food. Ask the carrier which permits, labels or supporting records apply before these items are combined with ordinary goods.',
+          'Create one comparison row for each available route. Include the billing-weight basis, warehouse services, clearance charges, tax handling and final delivery or pickup terms. Compare the same parcel set across routes so that a minimum charge or excluded delivery service is visible before you choose.'
+        ]
+      },
+      {
+        h: 'Decide the shipment boundaries before consolidation',
+        p: [
+          'Group ordinary items that can use the same route and delivery arrangement. Keep sensitive, oversized or urgent products in separate batches when their requirements differ. If one seller has not dispatched, check the warehouse storage position before waiting; releasing a ready batch can be clearer than allowing the whole order to depend on that parcel.',
+          'Check the complete address with the carrier, including sub-district, district, province, postcode and a reachable phone number. Where pickup is offered, confirm the collection location and identification requirements rather than assuming home delivery. On receipt, photograph external damage and compare the contents with the consolidated item list before submitting a question or claim.'
         ]
       }
     ],
@@ -715,6 +803,8 @@ export default [
     title: 'Taobao Shipping to Russia: Routes, Payment and Compliance',
     h1: 'Shipping Taobao orders to Russia',
     desc: 'Taobao to Russia shipping guide: rail and road routes, payment constraints, customs, address format and the need to confirm current availability.',
+    keyword: 'Taobao shipping to Russia',
+    keywords: ['rail and road routes', 'confirm current availability', 'cross-border payment may be restricted'],
     lead: 'Routes, payment channels and clearance for Russia can change quickly. Confirm what is available today before you commit to a large order.',
     takeaways: [
       'Rail and road are common for bulky goods; air is for small urgent parcels.',
@@ -726,7 +816,7 @@ export default [
         h: 'Check availability first',
         p: [
           'International sanctions and banking restrictions can affect carriers, payment methods and routes. A route that worked last year may be suspended now.',
-          'Ask the carrier for current availability in writing before buying. Do not rely on a static price list.'
+          'Ask the carrier for current availability in writing before buying. Do not rely on a static price list; use {{guide:russia-route-comparison}} as a comparison framework and confirm the live route directly.'
         ]
       },
       {
@@ -740,13 +830,13 @@ export default [
         h: 'Customs and compliance',
         p: [
           'Russian imports require declaration, and some categories need certification or permits. Branded goods, electronics and food carry higher risk.',
-          'Check Russian customs rules and the carrier’s requirements. Declare the real value and keep receipts.'
+          'Check Russian customs rules and the carrier’s requirements. Prepare the supporting file with {{guide:customs-documents}}, declare the real value and keep receipts.'
         ]
       },
       {
         h: 'Payment',
         p: [
-          'Cross-border payment may be restricted by banks or sanctions. Confirm the payment method, refund path and exchange rate before ordering.',
+          'Cross-border payment may be restricted by banks or sanctions. Review {{guide:overseas-payment-methods}} for the general payment checks, then confirm the available method, refund path and exchange rate before ordering.',
           'Never pay a personal account outside the platform’s official flow.'
         ]
       },
@@ -755,6 +845,20 @@ export default [
         p: [
           'Include the federal subject, city, street, house number, apartment number and six-digit postcode. The recipient name should match the identification document.',
           'Remote delivery may switch to pickup. Confirm the collection window.'
+        ]
+      },
+      {
+        h: 'Use a written go/no-go check',
+        p: [
+          'Before placing the shopping order, obtain written confirmation that the route currently accepts the product category and destination postcode. Confirm the available payment method, refund path and recipient documents in the same request. Save the response with its date and order reference; an old route screenshot does not answer a current availability question.',
+          'At payment, reconcile the recipient, currency, amount and order reference inside the official checkout flow. If the stated method changes unexpectedly, pause and contact support through the existing order rather than moving to a personal account. Keep the payment confirmation and any refund correspondence with the shipping record.'
+        ]
+      },
+      {
+        h: 'Recheck the plan before international release',
+        p: [
+          'Compare route options using the packed shipment, including billing weight, warehouse handling, clearance requirements and final delivery or pickup. For mixed goods, separate categories that need different documentation instead of treating one route quote as approval for every item. Confirm any revised charge before authorising the shipment.',
+          'Prepare the declaration, invoices, payment evidence and product descriptions as one consistent file. Check that the recipient name and address match the identification and delivery details already supplied. If route availability changes while parcels are at the warehouse, ask for the documented alternatives and refund process, then make a fresh decision rather than releasing the order under outdated assumptions.'
         ]
       }
     ],
@@ -773,6 +877,8 @@ export default [
     title: '1688 Sourcing for Small Businesses: Samples, MOQs and Shipping',
     h1: 'Sourcing from 1688 without over-ordering',
     desc: 'A small-business guide to 1688: sample orders, minimum order quantities, mixed batches, quality checks, payment and consolidation shipping.',
+    keyword: '1688 sourcing for small businesses',
+    keywords: ['sample orders', 'minimum order quantities', 'shipping and landed cost'],
     lead: '1688 is a wholesale marketplace, not a retail store. The low prices come with MOQs, longer lead times and weaker buyer protection.',
     takeaways: [
       'Buy a sample before a bulk order, and a small batch before a container.',
@@ -783,7 +889,7 @@ export default [
       {
         h: 'How 1688 differs from Taobao',
         p: [
-          'Taobao is retail-oriented: richer product pages, stronger buyer protection, smaller quantities. 1688 is wholesale-oriented: lower prices, minimum order quantities and terms that assume a business buyer.',
+          'Taobao is retail-oriented: richer product pages, stronger buyer protection, smaller quantities. 1688 is wholesale-oriented: lower prices, minimum order quantities and terms that assume a business buyer. For the general marketplace flow, start with {{guide:1688-wholesale-shopping}}; this article focuses on controlling small-business order risk.',
           'Individuals can often order, but you should expect sample fees, MOQs and limited returns.'
         ]
       },
@@ -809,14 +915,22 @@ export default [
         h: 'Quality evidence',
         p: [
           'Photograph and measure the sample. Set an acceptance standard in writing. Before bulk dispatch, ask for photos or video of the production batch.',
-          'A warehouse arrival photo only shows the outer carton. It is not a quality inspection. For high-risk goods, use a third-party inspection or a warehouse inspection service.'
+          'A warehouse arrival photo only shows the outer carton. It is not a quality inspection. Use {{guide:parcel-arrival-notice}} to check the inbound record, and for high-risk goods, arrange a third-party inspection or a warehouse inspection service.'
         ]
       },
       {
         h: 'Shipping and landed cost',
         p: [
           'Cartons, pallets and filler all affect volumetric weight. Ask the supplier to reduce packaging where safe, and compare air, rail and sea options.',
-          'Build a landed-cost model that includes freight, duty, tax, handling, defects and returns. A low unit price can disappear after shipping.'
+          'Build a landed-cost model with {{guide:landed-cost-calculation}} that includes freight, duty, tax, handling, defects and returns. A low unit price can disappear after shipping.'
+        ]
+      },
+      {
+        h: 'Use the same supplier brief for every quote',
+        p: [
+          'Send each supplier the same written brief covering SKU, material, dimensions, colour or size variants, sample quantity, proposed batch quantity and packaging requirements. Ask whether MOQ applies to the whole order or each variant, how mixed batches are handled, what lead time assumes and how confirmed defects will be resolved. Comparable answers make the quotes easier to assess than a product-page price alone.',
+          'Turn the approved sample into a reference record with labelled photos, measurements and the variations you accepted. Link the later batch order to that record and require confirmation before materials or packaging change. This gives both sides a concrete reference when the production batch differs from the sample.',
+          'At the warehouse, reconcile quantities by SKU and keep defect photos connected to the relevant order. Resolve supplier disputes before combining disputed goods into an international shipment. Where part of the batch is acceptable, document which units are released and which remain held so an international movement does not complicate the remaining after-sales discussion.'
         ]
       }
     ],
@@ -833,7 +947,9 @@ export default [
     pillar: 'compare',
     title: 'Consolidation vs Direct Shipping: Which Is Cheaper?',
     h1: 'Consolidation or direct shipping? Compare the total, not the rate',
-    desc: 'A side-by-side comparison of consolidation and direct shipping from China: first-weight charges, volumetric weight, handling, customs and after-sales.',
+    desc: 'International consolidation vs direct shipping cost comparison: first-weight charges, volumetric weight, handling, customs and after-sales.',
+    keyword: 'international consolidation vs direct shipping cost',
+    keywords: ['direct shipping prices each order separately', 'hidden costs of consolidation', 'compare the two all-in totals'],
     lead: 'Direct shipping wins on simplicity. Consolidation wins on flexibility. Which one is cheaper depends on how many parcels you have and how much space they waste.',
     takeaways: [
       'One small parcel: direct is often simpler and competitive.',
@@ -844,7 +960,7 @@ export default [
       {
         h: 'How the costs differ',
         p: [
-          'Direct shipping prices each order separately, so the first-weight charge repeats. Consolidation pays the first weight once but adds warehouse handling, possible storage and repacking.',
+          'Direct shipping prices each order separately, so the first-weight charge repeats. Consolidation pays the first weight once but adds warehouse handling, possible storage and repacking. For the platform-specific Taobao path, see {{guide:taobao-direct-vs-consolidation}}; the comparison here applies to the wider forwarding cost decision.',
           'Consolidation also lets you remove packaging and compress goods, which can reduce volumetric weight. That is often the bigger saving.'
         ],
         table: {
@@ -862,7 +978,7 @@ export default [
       {
         h: 'The hidden costs of consolidation',
         p: [
-          'Warehouse handling, repacking, reinforcement, storage after the free period and insurance all add up. A consolidation quote that looks cheaper per kilo can lose after these fees.',
+          'Warehouse handling, repacking, reinforcement, storage after the free period and insurance all add up. Use {{guide:warehouse-storage-overdue}} to check the storage clock before slow parcels turn into an extra fee. A consolidation quote that looks cheaper per kilo can lose after these fees.',
           'Ask for the all-in total for your exact parcel set, not a headline rate.'
         ]
       },
@@ -877,7 +993,7 @@ export default [
         h: 'A simple decision rule',
         p: [
           'If the total packed volume is small and you have one or two parcels, compare direct first. If you have several sellers, fragile items that need reinforcement, or goods that can be compressed, price a consolidation.',
-          'Then compare the two all-in totals at the same service level.'
+          'Then compare the two all-in totals at the same service level, recording both scenarios in {{guide:shipping-budget-worksheet}} before paying.'
         ]
       },
       {
@@ -885,6 +1001,14 @@ export default [
         p: [
           'Direct shipping keeps the responsibility chain shorter. Consolidation involves the seller, warehouse and international carrier, so evidence matters more.',
           'Photograph the outer box and open the parcel on video for high-value goods.'
+        ]
+      },
+      {
+        h: 'Run a same-scope comparison',
+        p: [
+          'Use the same product list, delivery address, route level and insurance assumption for both options. For direct shipping, record each seller parcel separately. For consolidation, request the expected combined dimensions and list handling, repacking, storage and optional services individually. Until the warehouse confirms the final carton, treat the consolidated size as an assumption rather than an achieved saving.',
+          'Test the operational difference as well as the price. If one seller dispatches late, a direct shipment for another item can remain independent, while a consolidated batch may wait or need to be split. If one product needs reinforcement, identify which option can actually provide it before assigning a value to that service.',
+          'Recalculate when arrival weights or dimensions differ from the estimate. Choose direct shipping when consolidation’s added work does not produce a worthwhile total saving, and choose consolidation when its packing and parcel-control benefits survive every added fee. Save the assumptions so the next comparison starts with evidence from your own order rather than a generic rule.'
         ]
       }
     ],
@@ -901,7 +1025,9 @@ export default [
     pillar: 'cost',
     title: 'How to Calculate Landed Cost for China Purchases',
     h1: 'Landed cost: the only number that tells you if it was worth it',
-    desc: 'A landed-cost template for China purchases: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.',
+    desc: 'China import landed cost template: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.',
+    keyword: 'China import landed cost',
+    keywords: ['product price, domestic freight, international shipping', 'duty, tax and returns risk', 'landed-cost worksheet'],
     lead: 'The product page shows the cheapest number in the whole transaction. Landed cost shows the real one.',
     takeaways: [
       'Landed cost = product + domestic freight + international freight + duty/tax + services + risk.',
@@ -911,7 +1037,7 @@ export default [
     sections: [
       {
         h: 'The seven-line model',
-        p: ['A spreadsheet with these rows is enough for most personal and small-business purchases.'],
+        p: ['A spreadsheet with these rows is enough for most personal and small-business purchases. Use {{guide:shipping-budget-worksheet}} for pre-purchase budgeting, then return here for the complete landed-cost comparison.'],
         table: {
           caption: 'Landed-cost worksheet',
           head: ['Line', 'How to estimate', 'Watch out for'],
@@ -937,7 +1063,7 @@ export default [
       {
         h: 'Use billing weight, not the scale weight',
         p: [
-          'Measure the packed box and calculate volumetric weight. Use the larger of actual and volumetric weight. A box that is 30% smaller can change the freight line dramatically.',
+          'Measure the packed box and calculate volumetric weight with {{guide:volumetric-weight-calculation}}. Use the larger of actual and volumetric weight. A box that is 30% smaller can change the freight line dramatically.',
           'For bulky goods, ask the warehouse for packed dimensions before payment.'
         ]
       },
@@ -945,7 +1071,7 @@ export default [
         h: 'Add the risk line',
         p: [
           'Not every purchase goes wrong, but the expected cost of the ones that do belongs in the model. Fragile, poor-fit, counterfeit-prone and warranty-dependent goods carry a higher risk.',
-          'For high-value goods, add insurance and confirm what it covers.'
+          'For high-value goods, add insurance and confirm what it covers; {{guide:insurance-and-claims}} explains the evidence and claim process that sits behind that risk line.'
         ]
       },
       {
@@ -953,6 +1079,13 @@ export default [
         p: [
           'If landed cost is within 10–15% of the local price, the case for importing is weak unless the item is unavailable locally. If the item is fragile, bulky or has no local warranty, the threshold should be even higher.',
           'A discount code changes the freight line. It does not change the product, duty or risk lines.'
+        ]
+      },
+      {
+        h: 'Reconcile the estimate after shipping',
+        p: [
+          'Once the parcel is packed, replace estimated freight with the actual billing weight, route charge, optional services and applied discount. After delivery, enter the tax and clearance amounts actually paid. Keep the original estimate in a separate column so you can see which assumption changed rather than rewriting the budget to match the result.',
+          'Use that variance on the next purchase. Repeated packing differences call for a better dimension assumption; unexpected service charges call for a more complete quote. If a return or damage cost occurs, record it against the item instead of hiding it in a general shopping budget.'
         ]
       }
     ],
@@ -970,6 +1103,8 @@ export default [
     title: 'Customs and Duties for China Parcels: What to Check',
     h1: 'Customs and duties: what to check before your parcel lands',
     desc: 'A practical customs checklist for parcels from China: declaration value, receipts, duty and tax, clearance documents and avoiding scams.',
+    keyword: 'customs and duties for China parcels',
+    keywords: ['declaration value', 'clearance documents', 'only pay fees through official channels'],
     lead: 'Customs is not a single rule you can memorise. It is a set of questions about the goods, the value, the channel and the destination.',
     takeaways: [
       'Declare the real value and keep the receipt.',
@@ -997,7 +1132,7 @@ export default [
       {
         h: 'Documents you may need',
         p: [
-          'Identification, a tax number, an invoice or order screenshot, a payment record, a product link and a description of use. Requirements vary by country and channel.',
+          'Identification, a tax number, an invoice or order screenshot, a payment record, a product link and a description of use. Requirements vary by country and channel. Use {{guide:customs-documents}} to organise the file before the carrier requests it.',
           'If a carrier asks for authorisation to clear on your behalf, use its official template and portal.'
         ]
       },
@@ -1005,7 +1140,7 @@ export default [
         h: 'Duty and tax',
         p: [
           'Duty depends on the product classification and origin. Tax depends on the destination’s rules. Some routes include tax, some collect on delivery, and some leave it to the recipient.',
-          'Ask the carrier three questions: is tax included, what happens if it is not, and who pays the clearance fee?'
+          'Ask the carrier three questions: is tax included, what happens if it is not, and who pays the clearance fee? For destination-level application, compare {{guide:us-customs-and-duties}} with {{guide:australia-customs-and-duties}} rather than transferring one country’s threshold to another.'
         ],
         note: { type: 'warn', text: 'This guide does not state fixed exemption amounts for any country. Rules change; check the official customs site for your destination.' }
       },
@@ -1014,6 +1149,14 @@ export default [
         p: [
           'A message asking you to pay a “clearance fee” to a personal account, a request for your SMS code, or a link to a non-official payment page. Stop and verify through the carrier’s official app or website.',
           'Legitimate clearance may require payment, but it goes through an official channel and produces a receipt.'
+        ]
+      },
+      {
+        h: 'Respond to a clearance notice methodically',
+        p: [
+          'Open the carrier’s official app or website yourself and confirm that the notice matches your tracking number and recipient details. Record the request reference, the documents requested and any response date shown in the notice. Use the upload or payment route identified there rather than a link forwarded through an unrelated conversation.',
+          'Create a small document index covering item descriptions, order records, payment evidence, identification and authorisation where requested. Check that names, quantities and paid values agree across the file. Submit clear copies of the requested records and keep a confirmation of what was sent, so a follow-up question does not lead to inconsistent replacements.',
+          'If customs reassesses the shipment or a carrier adds a clearance charge, ask for the itemised basis and retain the official receipt. When a requested document is unavailable, ask the carrier which clarification, return or other documented process applies. Do not invent an invoice or change a product description simply to close the notice.'
         ]
       }
     ],
@@ -1031,6 +1174,8 @@ export default [
     title: 'Prohibited and Restricted Items When Shipping from China',
     h1: 'What you cannot ship from China (and what needs a special route)',
     desc: 'A practical list of prohibited and restricted items for China forwarding: batteries, liquids, food, medicines, branded goods and controlled items.',
+    keyword: 'prohibited and restricted items when shipping from China',
+    keywords: ['prohibited and restricted items', 'batteries, liquids, food, medicines', 'route and destination risk decisions'],
     lead: 'The list is not universal. The same item can be allowed on one route and refused on another, and destination rules can change.',
     takeaways: [
       'Check both the route and the destination country.',
@@ -1041,7 +1186,7 @@ export default [
     sections: [
       {
         h: 'High-risk categories',
-        p: ['These are the categories most likely to need a special route or be refused.'],
+        p: ['These are the categories most likely to need a special route or be refused. Use {{guide:prohibited-items-list}} for the item-by-item checklist; the sections below focus on route and destination risk decisions.'],
         table: {
           caption: 'Common restrictions',
           head: ['Category', 'Why it is restricted', 'What to do'],
@@ -1060,13 +1205,13 @@ export default [
         h: 'Why the list changes',
         p: [
           'Airline dangerous-goods rules, destination customs policy and carrier certifications all change. A route that accepted an item last year may refuse it now.',
-          'Check the route page at the time of shipping, not a saved list.'
+          'Check the route page at the time of shipping, not a saved list, and compare eligible options through {{guide:sensitive-goods-channels}} when a standard route refuses the item.'
         ]
       },
       {
         h: 'How to ask the right question',
         p: [
-          'Do not ask “can you ship cosmetics?” Ask with the product link, ingredients, volume, battery type and destination. A specific question gets a specific answer.',
+          'Do not ask “can you ship cosmetics?” Ask with the product link, ingredients, volume, battery type and destination. A specific question gets a specific answer, and {{guide:declare-sensitive-goods}} shows how to carry those details into the declaration.',
           'Keep the written reply. If two support agents disagree, the route’s written rules should win.'
         ]
       },
@@ -1082,6 +1227,14 @@ export default [
         p: [
           'Use a route certified for that category, buy locally, or skip the item. Misdeclaration is not an alternative.',
           'For destination-specific rules, check the customs guide for your country.'
+        ]
+      },
+      {
+        h: 'Make a parcel-level acceptance matrix',
+        p: [
+          'List every product in the proposed shipment, then record its route status, destination check, required documents and unresolved questions. Attach the product link, ingredient or battery specifications and package photos to each row. Mark acceptance only when the carrier has answered for that specific item and route; a general statement about cosmetics or electronics does not settle every product in the category.',
+          'For a mixed order, compare a battery-powered device, cosmetics and ordinary clothing as separate rows before combining them. If one item needs a special channel or further review, keep it in a separate shipment so its requirements do not become hidden inside the ordinary parcel. The matrix also shows which products can remain together without sharing the same restrictions.',
+          'If the warehouse refuses an item after arrival, ask which documented return, alternate-route or other handling options are available for that order. Confirm the associated process before authorising a movement. Do not solve a refusal by changing the item name or removing relevant specifications from the declaration.'
         ]
       }
     ],
@@ -1099,6 +1252,8 @@ export default [
     title: 'Packing Hacks That Actually Lower Volumetric Weight',
     h1: 'Packing changes that lower the shipping bill',
     desc: 'Practical packing techniques to reduce volumetric weight: right-sizing boxes, compressing textiles, removing shoe boxes and flat-packing furniture.',
+    keyword: 'packing techniques to reduce volumetric weight',
+    keywords: ['right-sizing boxes', 'compressing textiles', 'how to brief the warehouse'],
     lead: 'Most shipping savings come from the box, not the coupon. These are the changes that reliably move the billing weight.',
     takeaways: [
       'Right-size the box before adding filler.',
@@ -1129,21 +1284,30 @@ export default [
         h: 'What not to compress',
         p: [
           'Glass, ceramics, instruments, precision equipment and anything with a fragile finish need buffer space. A slightly higher freight bill is cheaper than a broken item and a claim.',
-          'For high-value goods, keep the original packaging and pay for insurance.'
+          'For high-value goods, keep the original packaging and pay for insurance. Where extra protection is necessary, specify it with {{guide:reinforced-packaging}} instead of sacrificing the buffer space.'
         ]
       },
       {
         h: 'How to brief the warehouse',
         p: [
-          'Be specific: “remove shoe boxes”, “vacuum-compress clothing”, “keep the gift box”, “add corner protection”, “do not fold the poster”. Vague instructions produce vague results.',
+          'Be specific: “remove shoe boxes”, “vacuum-compress clothing”, “keep the gift box”, “add corner protection”, “do not fold the poster”. Vague instructions produce vague results. The examples in {{guide:remove-shoe-boxes-and-extra-weight}} help turn those requests into an explicit warehouse note.',
           'Ask for a photo of the packed box and the final dimensions before payment.'
         ]
       },
       {
         h: 'Measure the saving',
         p: [
-          'Calculate volumetric weight before and after the change using the route divisor. If the box size did not change, the saving is probably zero.',
+          'Calculate volumetric weight before and after the change using the route divisor and the steps in {{guide:volumetric-weight-calculation}}. If the box size did not change, the saving is probably zero.',
           'A smaller box usually beats a discount code because it reduces the billable quantity itself.'
+        ]
+      },
+      {
+        h: 'Approve a packing test before the whole batch',
+        p: [
+          'Choose a representative group of soft goods and any items needing protection. Ask the warehouse to state the proposed carton dimensions, packing method and optional charges before final packing. Photos of the open carton and closed carton make it possible to check both the protection and the space being billed.',
+          'For compression, separate washable or crease-tolerant textiles from items whose shape or finish must be preserved. Keep vacuum bags sealed and supported inside a carton that closes without force. If the only way to reduce the dimensions is to bend a product or remove its protective buffer, reject that packing proposal.',
+          'When splitting one oversized carton into two, compare the combined dimensions of both cartons and the additional handling or first-weight charges. The smallest carton is not automatically the cheapest shipment. Approve the option only after recording its final dimensions, scale weight, service charges and packing photos.',
+          'Save the approved instructions with the order. If the delivered result differs, compare the packing photos, final measurements and item condition before requesting a correction or starting a claim. This connects a billing question to the exact warehouse action that caused it.'
         ]
       }
     ],
@@ -1161,6 +1325,8 @@ export default [
     title: 'What Is Actually Worth Buying from China and Shipping Abroad',
     h1: 'What is actually worth the shipping cost',
     desc: 'A category-by-category guide to what is worth importing from China: price gap, weight, fragility, compliance and local availability.',
+    keyword: 'what is actually worth buying from China',
+    keywords: ['category-by-category guide', 'price gap, weight, fragility, compliance', 'compliance is part of the price'],
     lead: 'The best imports are not the cheapest items. They are the items where the price gap survives shipping, customs and the risk of not being able to return them.',
     takeaways: [
       'Look for a large price gap, low weight and low compliance risk.',
@@ -1172,7 +1338,7 @@ export default [
         h: 'The selection formula',
         p: [
           'Worth importing ≈ price gap × usage frequency ÷ (weight + volumetric weight + compliance risk + return risk).',
-          'A high price gap can still lose if the item is bulky, fragile or hard to return. A small gap can win if the item is light, useful and unavailable locally.'
+          'A high price gap can still lose if the item is bulky, fragile or hard to return. A small gap can win if the item is light, useful and unavailable locally. Turn the formula into actual line items with {{guide:landed-cost-calculation}} before comparing the local alternative.'
         ]
       },
       {
@@ -1196,14 +1362,14 @@ export default [
         h: 'Categories that often fail',
         p: [
           'Large furniture, mattresses, heavy appliances, fragile ceramics, prescription medicines, food with strict quarantine rules and anything that depends on a local warranty.',
-          'They can still be worth it, but only with a full landed-cost calculation and a clear plan for returns.'
+          'They can still be worth it, but only with a full landed-cost calculation and a clear plan for returns. For bulky home purchases, {{guide:large-furniture-shipping}} adds the route and packing considerations to that decision.'
         ]
       },
       {
         h: 'Compliance is part of the price',
         p: [
           'Electrical voltage, plug type, labelling, safety certification and import permits can turn a bargain into a problem.',
-          'Check the destination rules before buying, not after the parcel arrives.'
+          'Check the destination rules before buying, not after the parcel arrives, and screen the category against {{guide:prohibited-items-list}} before paying the seller.'
         ]
       },
       {
@@ -1211,6 +1377,14 @@ export default [
         p: [
           'Write down the local price, the landed cost and the return cost. If the saving is less than the cost of one failure, the purchase is a gamble rather than a saving.',
           'Then decide whether you are comfortable with that gamble.'
+        ]
+      },
+      {
+        h: 'Score one candidate before building a shopping list',
+        p: [
+          'Choose one product and identify a genuinely comparable local alternative, including specifications, warranty and return terms. Save the China purchase price, expected package information, route constraints and intended use. Comparing different sizes, materials or service levels creates a misleading price gap before shipping is even considered.',
+          'Use missing information as a decision signal. Unavailable packed dimensions, unclear electrical compatibility, unknown ingredients or an unresolved battery question all prevent a reliable comparison. Research those points first; for a business purchase, use the sampling process rather than treating a large order as the test. A local option can also be the better choice when a warranty or easy return is central to the purchase.',
+          'After delivery, record the actual total, item condition and whether the product performs the intended task. Compare that outcome with the local alternative you originally saved. Over several orders, this record reveals which categories work for your destination and habits, providing a better selection rule than sales rankings or a generic list of popular products.'
         ]
       }
     ],
@@ -1228,6 +1402,8 @@ export default [
     title: 'China Shopping Sale Calendar: 11.11, 618 and Spring Festival',
     h1: 'The China sale calendar, and how to ship around it',
     desc: 'A practical calendar of Chinese shopping events — 11.11, 618, Spring Festival — plus shipping cut-offs, warehouse congestion and pre-order timing.',
+    keyword: 'China shopping sale calendar',
+    keywords: ['11.11, 618 and Spring Festival', 'shipping cut-offs, warehouse congestion', 'why shipping timing matters'],
     lead: 'Sale prices are only half the story. The other half is whether the parcel can leave China before the logistics network gets congested.',
     takeaways: [
       'Order early enough to clear the warehouse before peak congestion.',
@@ -1238,8 +1414,8 @@ export default [
       {
         h: 'The main events',
         p: [
-          '11.11 (Singles’ Day) in November is the largest promotion. 618 in June is the mid-year event. Spring Festival, usually in January or February, is not a shopping festival but a logistics disruption: factories and couriers slow down or stop.',
-          'There are also smaller events around New Year, Women’s Day, May Day and Back-to-School. Discounts vary by category.'
+          '11.11 (Singles’ Day) in November is the largest promotion, with event-level buying tactics covered by {{guide:double-11-shopping-guide}}. 618 in June is the mid-year event. Spring Festival, usually in January or February, is not a shopping festival but a logistics disruption: factories and couriers slow down or stop.',
+          'There are also smaller events around New Year, Women’s Day, May Day and Back-to-School. Discounts vary by category. Use {{guide:618-shopping-guide}} for the mid-year event detail while keeping this calendar for cross-event shipping timing.'
         ]
       },
       {
@@ -1253,7 +1429,7 @@ export default [
         h: 'Pre-sale traps',
         p: [
           'Pre-sale items often require a deposit and ship later than in-stock items. If you consolidate everything, one pre-sale parcel can hold up the rest.',
-          'Ship in-stock items first and consolidate the pre-sale items separately.'
+          'Ship in-stock items first and consolidate the pre-sale items separately, using {{guide:split-shipment-strategy}} to decide where each batch should be divided.'
         ]
       },
       {
@@ -1268,6 +1444,14 @@ export default [
         p: [
           'Make a list before the sale. Set a budget that includes shipping, tax and services. Buy in-stock essentials early, use the sale for planned items, and avoid promising delivery dates you cannot control.',
           'Apply the destination code at checkout to lower the shipping total — while keeping the overall shipping decision sensible.'
+        ]
+      },
+      {
+        h: 'Build a backwards schedule for each order',
+        p: [
+          'Create columns for seller processing, pre-sale dispatch, domestic delivery, warehouse receiving, consolidation, international handover, customs and final delivery. Enter dates only when the current listing or carrier supplies them, and flag unknown stages instead of filling the sheet with assumptions. The resulting sequence shows which early action protects the delivery target.',
+          'Group orders by deadline rather than by promotion alone. Keep essential in-stock goods separate from open-ended pre-sales, and check the warehouse storage position before waiting for a delayed item. Confirm peak-season cut-offs directly with the carrier because a general event calendar cannot establish the cut-off for a particular route.',
+          'Prepare an exception plan before checkout. If a pre-sale misses the intended consolidation window, release the ready parcels or ask which alternative route is available. If a warehouse queue changes the plan, update the recipient and revise the delivery expectation rather than promising the original date. Recheck the destination code only after the final route and shipment contents are settled.'
         ]
       }
     ],
