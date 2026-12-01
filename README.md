@@ -27,7 +27,7 @@ The guide library covers five content pillars:
 | Consolidation tutorials | 20 | 21 | Step-by-step packing, declaration, tracking and delivery workflows |
 | Cost and promo-code guides | — | 6 | Destination-specific savings and chargeable-weight optimization |
 
-All six home pages, both guide hubs and every one of the 222 guide pages contain all nine destination-specific promo codes. Guide pages repeat them in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
+All six home pages, both guide hubs and every one of the 222 guide pages contain all nine destination-specific promo codes and six visible language tabs (简体中文, English, 日本語, ไทย, Русский and Français (CA)). Guide pages repeat the codes in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
 
 | Destination | Code |
 |---|---|
@@ -170,7 +170,7 @@ Official deployment documentation: https://developers.cloudflare.com/pages/frame
 
 ## Guide library: architecture and authoring
 
-The 222 guide pages are plain static HTML. Each article has its own indexable URL, canonical link, language-switch link, Open Graph tags, breadcrumb, table of contents, FAQ and same-language related links.
+The 222 guide pages are plain static HTML. Each article has its own indexable URL, canonical link, six-language tab navigation, Open Graph tags, breadcrumb, table of contents, FAQ and same-language related links. Translated articles also retain a direct in-body translation link; English originals link their Chinese tab to the Chinese guide hub rather than a nonexistent translation.
 
 - Chinese articles: `/guides/<slug>/` (101 pages)
 - English articles: `/en/guides/<slug>/` (121 pages)

@@ -30,7 +30,16 @@ const TODAY = SITE_DATA.last_updated;
 // Publisher-reported traffic figure used as a GEO trust signal on the hubs and llms.txt.
 const VISITS = '100,000+';
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261130';
+const ASSET_VER = '20261201';
+
+const LOCALES = [
+  { key: 'zh', path: '/', hreflang: 'zh-CN', label: '简体中文' },
+  { key: 'en', path: '/en/', hreflang: 'en', label: 'English' },
+  { key: 'ja', path: '/ja/', hreflang: 'ja', label: '日本語' },
+  { key: 'th', path: '/th/', hreflang: 'th', label: 'ไทย' },
+  { key: 'ru', path: '/ru/', hreflang: 'ru', label: 'Русский' },
+  { key: 'fr-ca', path: '/fr-ca/', hreflang: 'fr-CA', label: 'Français (CA)' }
+];
 
 const PILLARS = {
   unboxing: {
@@ -181,19 +190,33 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 </head>`;
 }
 
+function languageTabs(from, lang, peerUrl = null) {
+  const items = LOCALES.map(locale => {
+    let target = locale.path;
+    if (locale.key === lang) target = from;
+    else if (peerUrl && ['zh', 'en'].includes(locale.key)) target = peerUrl;
+    else if (['zh', 'en'].includes(locale.key)) target = locale.key === 'en' ? '/en/guides/' : '/guides/';
+    const current = locale.key === lang ? ' aria-current="page"' : '';
+    return `<a class="language-tab" href="${relLink(from, target)}" hreflang="${locale.hreflang}" lang="${locale.hreflang}"${current}>${esc(locale.label)}</a>`;
+  }).join('');
+  return `<nav class="language-tabs" aria-label="Language / 语言">${items}</nav>`;
+}
+
 function nav(from, lang, otherGuide = null) {
   const home = relLink(from, lang === 'en' ? '/en/' : '/');
   const codes = relLink(from, lang === 'en' ? '/en/' : '/') + '#codes';
   const hub = relLink(from, lang === 'en' ? '/en/guides/' : '/guides/');
-  const otherUrl = otherGuide ? urlFor(otherGuide) : (lang === 'en' ? '/guides/' : '/en/guides/');
-  const other = relLink(from, otherUrl);
+  const peerUrl = otherGuide
+    ? urlFor(otherGuide)
+    : from === '/guides/' ? '/en/guides/' : from === '/en/guides/' ? '/guides/' : null;
   const label = lang === 'en'
-    ? { codes: 'Promo codes', guides: 'Guides', how: 'How it works', other: otherGuide ? '阅读本文中文版' : '中文指南' }
-    : { codes: '优惠码', guides: '指南库', how: '使用步骤', other: otherGuide ? 'Read this guide in English' : 'English guides' };
+    ? { codes: 'Promo codes', guides: 'Guides', how: 'How it works' }
+    : { codes: '优惠码', guides: '指南库', how: '使用步骤' };
   return `<div class="topline"></div>
 <header class="wrap"><nav class="nav" aria-label="${lang === 'en' ? 'Main navigation' : '主导航'}">
 <a class="brand" href="${home}"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">Ship<span style="color:#f36a35">Saver</span><small>CAINIAO CODE GUIDE</small></span></a>
-<div class="nav-right"><a class="nav-link" href="${codes}">${label.codes}</a><a class="nav-link is-active" href="${hub}">${label.guides}</a><a class="nav-link" href="${home}#how">${label.how}</a><a class="nav-link" href="${other}" hreflang="${lang === 'en' ? 'zh-CN' : 'en'}">${label.other}</a></div></nav></header>`;
+<div class="nav-right"><a class="nav-link" href="${codes}">${label.codes}</a><a class="nav-link is-active" href="${hub}">${label.guides}</a><a class="nav-link" href="${home}#how">${label.how}</a></div></nav>
+${languageTabs(from, lang, peerUrl)}</header>`;
 }
 
 function footer(from, lang) {
