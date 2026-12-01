@@ -35,7 +35,7 @@ VISITS={'zh':'100,000+','en':'100,000+','ja':'100,000+','th':'100,000+','ru':'10
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261130'
+ASSET_VER='20261201'
 T={
 'zh':{
  'title':f'菜鸟集运85折优惠码｜{zh_names}',
@@ -124,7 +124,7 @@ def build(locale):
  def rel(l):return home if l=='zh' else P+PATHS[l].lstrip('/')
  guides='./guides/' if locale=='zh' else P+'en/guides/'
  alt='\n'.join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{h(u(l))}">' for l in LOCALES)+'\n<link rel="alternate" hreflang="x-default" href="'+h(u('en'))+'">'
- opts=''.join(f'<option value="{h(rel(l))}" {"selected" if l==locale else ""}>{h(LABEL[l])}</option>' for l in LOCALES)
+ tabs=''.join(f'<a class="language-tab" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>' for l in LOCALES)
  cards='\n'.join(f'''<article class="country-card" id="{h(c['slug'])}" data-search="{h(c['synonyms'])}">
  <div class="card-top"><div><span class="flag" aria-hidden="true">{c['flag']}</span><h3 class="dest">{h(c[locale])}</h3></div><span class="tag">{h(t['discount_tag'])}</span></div>
  <div class="code-label">{h(t['code_label'])}</div><div class="code-row"><code class="code">{h(c['code'])}</code><button type="button" class="copy" data-copy="{h(c['code'])}" aria-label="{h(t['copy']+' '+c['code'])}"><span class="copy-text">{h(t['copy'])}</span></button></div>
@@ -171,8 +171,8 @@ def build(locale):
 <div class="topline"></div>
 <header class="wrap"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="{home}"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">Ship<span style="color:#f36a35">Saver</span><small>CAINIAO CODE GUIDE</small></span></a>
-<div class="nav-right"><a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a>
-<label for="lang-switch" class="sr-only">Language</label><select class="language" id="lang-switch" aria-label="Language">{opts}</select></div></nav></header>
+<div class="nav-right"><a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
+<nav class="language-tabs" aria-label="Language / 语言">{tabs}</nav></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
 <div class="eyebrow">{h(t['overline'])}</div><h1>{h(t['hero_a'])}<span>{h(t['hero_b'])}</span><br>{h(t['hero_c'])}</h1>

@@ -17,6 +17,14 @@ const fileFor = url => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 const BANNED_WORDING = /未经(?:独立)?核实|不保证|非官方|\bunverified\b|\bnot guaranteed\b|\bnot an official\b/i;
+const LOCALES = [
+  { key: 'zh', path: '/', hreflang: 'zh-CN', label: '简体中文' },
+  { key: 'en', path: '/en/', hreflang: 'en', label: 'English' },
+  { key: 'ja', path: '/ja/', hreflang: 'ja', label: '日本語' },
+  { key: 'th', path: '/th/', hreflang: 'th', label: 'ไทย' },
+  { key: 'ru', path: '/ru/', hreflang: 'ru', label: 'Русский' },
+  { key: 'fr-ca', path: '/fr-ca/', hreflang: 'fr-CA', label: 'Français (CA)' }
+];
 
 const joinAnd = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0];
 const joinOr = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items[0];
@@ -290,6 +298,48 @@ function validateLinks(pages, errors) {
   }
 }
 
+function validateLanguageTabs(pages, bySlug, errors) {
+  const guideByUrl = new Map(GUIDES.map(g => [urlFor(g), g]));
+  const hubPeers = { '/guides/': '/en/guides/', '/en/guides/': '/guides/' };
+  for (const page of pages) {
+    if (page.html.includes('id="lang-switch"')) errors.push(`Legacy language dropdown remains on ${page.url}`);
+    const navigation = page.html.match(/<nav class="language-tabs"[^>]*>([\s\S]*?)<\/nav>/);
+    if (!navigation) {
+      errors.push(`Missing six-language tabs on ${page.url}`);
+      continue;
+    }
+    const tabs = [...navigation[1].matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)" lang="([^"]+)"([^>]*)>([^<]+)<\/a>/g)];
+    if (tabs.length !== LOCALES.length) errors.push(`Expected ${LOCALES.length} language tabs on ${page.url}, found ${tabs.length}`);
+
+    const guide = guideByUrl.get(page.url);
+    const homeLocale = LOCALES.find(locale => locale.path === page.url);
+    const currentKey = guide?.lang || (page.url === '/guides/' ? 'zh' : page.url === '/en/guides/' ? 'en' : homeLocale?.key);
+    const expectedTargets = new Map(LOCALES.map(locale => [locale.key, locale.path]));
+    if (guide) {
+      expectedTargets.set(guide.lang, page.url);
+      const otherKey = guide.lang === 'en' ? 'zh' : 'en';
+      const other = bySlug.get(guide.slug)?.[otherKey];
+      expectedTargets.set(otherKey, other ? urlFor(other) : otherKey === 'en' ? '/en/guides/' : '/guides/');
+    } else if (hubPeers[page.url]) {
+      expectedTargets.set(currentKey, page.url);
+      expectedTargets.set(currentKey === 'en' ? 'zh' : 'en', hubPeers[page.url]);
+    }
+
+    tabs.forEach((tab, index) => {
+      const locale = LOCALES[index];
+      if (!locale) return;
+      const [, href, hreflang, lang, attributes, label] = tab;
+      if (hreflang !== locale.hreflang || lang !== locale.hreflang || decodeHtml(label) !== locale.label) {
+        errors.push(`Wrong ${locale.key} language tab metadata on ${page.url}`);
+      }
+      const target = new URL(decodeHtml(href), 'https://local.invalid' + page.url).pathname;
+      if (target !== expectedTargets.get(locale.key)) errors.push(`Wrong ${locale.key} language tab target on ${page.url}: ${target}`);
+      const isCurrent = attributes.includes('aria-current="page"');
+      if (isCurrent !== (locale.key === currentKey)) errors.push(`Wrong current language state for ${locale.key} on ${page.url}`);
+    });
+  }
+}
+
 export function validateRendered() {
   const errors = [];
   const bySlug = new Map();
@@ -434,6 +484,7 @@ export function validateRendered() {
     if (!llms.includes(`](${BASE + urlFor(g)})`)) errors.push(`llms.txt missing ${urlFor(g)}`);
   }
 
+  validateLanguageTabs(pages, bySlug, errors);
   validateLinks(pages, errors);
   const banned = BANNED_WORDING;
   for (const page of pages) {
