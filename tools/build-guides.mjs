@@ -32,6 +32,20 @@ const VISITS = '100,000+';
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
 const ASSET_VER = '20261201';
 
+// Write only when rendered content actually changes, so routine rebuilds keep
+// the git diff and merge-conflict surface limited to genuinely changed files.
+const writeStats = { written: 0, unchanged: 0 };
+function writeFileIfChanged(file, content) {
+  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) {
+    writeStats.unchanged += 1;
+    return false;
+  }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content, 'utf8');
+  writeStats.written += 1;
+  return true;
+}
+
 const LOCALES = [
   { key: 'zh', path: '/', hreflang: 'zh-CN', label: '简体中文' },
   { key: 'en', path: '/en/', hreflang: 'en', label: 'English' },
@@ -460,8 +474,7 @@ ${relatedHtml(g)}
 ${footer(url, g.lang)}
 </body></html>
 `;
-  fs.mkdirSync(path.dirname(fileFor(g)), { recursive: true });
-  fs.writeFileSync(fileFor(g), html, 'utf8');
+  writeFileIfChanged(fileFor(g), html);
   return fileFor(g);
 }
 
@@ -545,8 +558,7 @@ ${footer(url, lang)}
 </body></html>
 `;
   const target = path.join(ROOT, url.replace(/^\//, ''), 'index.html');
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, html, 'utf8');
+  writeFileIfChanged(target, html);
   return target;
 }
 
@@ -561,8 +573,8 @@ function writeSitemap() {
     const links = u.alternates.map(a => `<xhtml:link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}"/>`).join('');
     return `<url><loc>${esc(u.loc)}</loc><lastmod>${u.mod}</lastmod>${links}</url>`;
   }).join('\n');
-  fs.writeFileSync(path.join(ROOT, 'sitemap-guides.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`, 'utf8');
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
+  writeFileIfChanged(path.join(ROOT, 'sitemap-guides.xml'), sitemap);
 }
 
 function writeLlms() {
@@ -595,7 +607,7 @@ function writeLlms() {
   out += `- Official Cainiao consolidated shipping information: ${SITE_DATA.official_info_url}\n`;
   out += `- Guide content updated: ${TODAY}\n`;
   out += '- No purchases, payments or shipping orders are processed on this site.\n';
-  fs.writeFileSync(path.join(ROOT, 'llms.txt'), out, 'utf8');
+  writeFileIfChanged(path.join(ROOT, 'llms.txt'), out);
   void zh; void en;
 }
 
@@ -605,7 +617,7 @@ function updateRobots() {
   if (!/Sitemap:.*sitemap\.xml/.test(txt)) txt += `\nSitemap: ${BASE}/sitemap.xml\n`;
   if (!txt.includes('sitemap-guides.xml')) txt += `Sitemap: ${BASE}/sitemap-guides.xml\n`;
   txt = txt.replace(/\n{3,}/g, '\n\n');
-  fs.writeFileSync(p, txt, 'utf8');
+  writeFileIfChanged(p, txt);
 }
 
 /* ------------------------------------------------- data-driven authoring
@@ -671,4 +683,5 @@ updateRobots();
 
 console.log(`Built ${GUIDES.length} guide pages`);
 console.log(counts);
+console.log(`Files written: ${writeStats.written}, unchanged: ${writeStats.unchanged}`);
 console.log('Built guides/index.html, en/guides/index.html, sitemap-guides.xml, llms.txt, robots.txt');
