@@ -159,7 +159,7 @@ def build(locale):
 {alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cainiao Shipping Promo Guide">
 <meta property="og:title" content="{h(t['title'])}"><meta property="og:description" content="{h(t['description'])}">
-<meta property="og:url" content="{h(pageurl)}"><meta property="og:locale" content="{h(LANG[locale].replace('-','_'))}">
+<meta property="og:url" content="{h(pageurl)}"><meta property="og:locale" content="{h(LANG[locale].replace('-','_'))}"><meta property="og:url" content="https://quaily.com/cainiao-coupons/sitemap_index.xml">
 <meta property="og:image" content="{h(BASE+'/assets/social-card.png')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{P}assets/favicon.svg" type="image/svg+xml">
