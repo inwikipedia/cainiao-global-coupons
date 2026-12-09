@@ -113,6 +113,21 @@ T={
 
 def h(s):return html.escape(str(s),quote=True)
 def u(locale):return BASE+PATHS[locale]
+# Write only when rendered content actually changes, so routine rebuilds keep
+# the git diff and merge-conflict surface limited to genuinely changed files.
+# read_text/write_text use universal newlines, so CRLF-on-disk vs LF output is
+# normalized before comparison on Windows.
+WRITE_STATS={'written':0,'unchanged':0}
+def write_if_changed(target,text):
+ target.parent.mkdir(parents=True,exist_ok=True)
+ if target.exists() and target.read_text(encoding='utf-8')==text:
+  WRITE_STATS['unchanged']+=1;return False
+ target.write_text(text,encoding='utf-8');WRITE_STATS['written']+=1;return True
+def write_bytes_if_changed(target,data):
+ target.parent.mkdir(parents=True,exist_ok=True)
+ if target.exists() and target.read_bytes()==data:
+  WRITE_STATS['unchanged']+=1;return False
+ target.write_bytes(data);WRITE_STATS['written']+=1;return True
 def svg_search():return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b95a4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
 
 def build(locale):
@@ -194,8 +209,7 @@ def build(locale):
 </body></html>
 '''
  target=OUT/PATHS[locale].lstrip('/')/'index.html' if locale!='zh' else OUT/'index.html'
- target.parent.mkdir(parents=True,exist_ok=True)
- target.write_text(markup,encoding='utf-8')
+ write_if_changed(target,markup)
  return target
 
 def write_sitemap():
@@ -211,11 +225,13 @@ def write_sitemap():
   for other in LOCALES:
    ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':LANG[other],'href':u(other)})
   ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':'x-default','href':u('en')})
- ET.ElementTree(urlset).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
- (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\nSitemap: '+BASE+'/sitemap-guides.xml\n',encoding='utf-8')
+ sitemap_bytes=ET.tostring(urlset,encoding='utf-8',xml_declaration=True)
+ write_bytes_if_changed(OUT/'sitemap.xml',sitemap_bytes)
+ write_if_changed(OUT/'robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\nSitemap: '+BASE+'/sitemap-guides.xml\n')
  # llms.txt is owned by tools/build-guides.mjs so the complete library stays in sync.
 
 if __name__=='__main__':
- for l in LOCALES:print('Generated',build(l).relative_to(ROOT))
+ for l in LOCALES:build(l)
  write_sitemap()
- print('Generated sitemap.xml and robots.txt (run node tools/build-guides.mjs for llms.txt and guide pages)')
+ print(f"Landing pages, sitemap.xml and robots.txt up to date ({WRITE_STATS['written']} written, {WRITE_STATS['unchanged']} unchanged)")
+ print('Run node tools/build-guides.mjs for llms.txt and guide pages')

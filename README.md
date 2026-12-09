@@ -86,11 +86,13 @@ cainiao-global-coupons/
 ├── sitemap-guides.xml        # Two guide hubs + 222 guide articles
 ├── llms.txt
 ├── site-data.json            # Codes, names, source and domain (editable)
+├── tools/build-all.mjs       # One-command build: locates Python and runs all generators
 ├── tools/build.py            # Optional offline generator for the six locale pages
 ├── tools/build-guides.mjs    # Offline generator for 222 guide pages
 ├── tools/validate-guides.mjs # Source and rendered SEO/link validation
 ├── tools/set_domain.py       # Configure production domain and regenerate HTML
 ├── tools/make_social_card.py # Optional preview image generator (requires Pillow)
+├── package.json              # npm run build / check shortcuts (Node 18+, no dependencies)
 ├── README.zh-CN.md
 ├── .gitignore
 └── README.md
@@ -182,10 +184,12 @@ The 222 guide pages are plain static HTML. Each article has its own indexable UR
 Authoring workflow (Node.js 18+; no dependencies):
 
 ```powershell
-node tools/validate-guides.mjs --source-only
-node tools/build-guides.mjs
-node tools/validate-guides.mjs
+npm run check:source   # validate content sources
+npm run build          # run every generator (a working Python is located automatically)
+npm run check          # validate the rendered site
 ```
+
+The raw generator commands remain available (`node tools/build-guides.mjs`, `python tools/build.py`; set the `PYTHON` environment variable if your interpreter is not on the PATH). Every generator skips files whose rendered content is unchanged, so a routine rebuild only rewrites the files that actually differ and keeps the diff reviewable.
 
 The generator reads `site-data.json`, `content/index.mjs`, the content modules and festival-calendar collection, the official-source registry and `guide-manifest.json`, then writes the guide pages, both hubs, `sitemap-guides.xml`, `llms.txt`, and the guide sitemap line in `robots.txt`. It refuses to build unless there are exactly 222 guides (101 Chinese, 121 English), 101 complete same-slug translation pairs, per-language unique slugs and primary keywords, valid structure, sufficient final description length, at least two in-body English links, and resolvable same-language related links.
 
@@ -196,12 +200,13 @@ Generator ownership:
 | Six locale landing pages, `sitemap.xml`, `robots.txt` | `tools/build.py` |
 | Guide pages, guide hubs, `sitemap-guides.xml`, `llms.txt`, guide sitemap line in `robots.txt` | `tools/build-guides.mjs` |
 
-If you change `site-data.json`, run both generators, in this order:
+If you change `site-data.json`, regenerate everything in one step:
 
 ```powershell
-python tools/build.py
-node tools/build-guides.mjs
+npm run build
 ```
+
+This runs `python tools/build.py`, `node tools/build-guides.mjs` and `python tools/make_social_card.py` in order; `npm run build:pages` skips the optional preview image.
 
 `build.py` no longer writes `llms.txt`, so running it alone will not erase the guide index. The committed HTML is already up to date; neither command is needed to deploy.
 

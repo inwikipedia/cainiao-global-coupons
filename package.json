@@ -1,0 +1,16 @@
+{
+  "name": "shipsaver-cainiao-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static six-language Cainiao shipping promo code guide and bilingual guide library",
+  "scripts": {
+    "build": "node tools/build-all.mjs",
+    "build:pages": "node tools/build-all.mjs --no-card",
+    "check": "node tools/validate-guides.mjs",
+    "check:source": "node tools/validate-guides.mjs --source-only"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

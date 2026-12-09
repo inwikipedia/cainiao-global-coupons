@@ -47,7 +47,7 @@ git push -u origin master
 
 ## 修改优惠码与内容
 
-- 统一维护优惠码、国家名称、更新日期、官方服务链接和域名：编辑 `site-data.json`，依次执行 `python tools/build.py` 和 `node tools/build-guides.mjs`。
+- 统一维护优惠码、国家名称、更新日期、官方服务链接和域名：编辑 `site-data.json`，执行 `npm run build` 一键重新生成（自动探测可用 Python，等价于依次运行 `python tools/build.py`、`node tools/build-guides.mjs` 和 `python tools/make_social_card.py`；`npm run build:pages` 跳过可选的社交分享图）。
 - **新增目的地的主要数据只改一处**：在 `site-data.json` 的 `destinations` 中追加一个对象（slug、旗帜、代码、六语种名称、搜索词），再运行两个生成器。首页、文章优惠码色条、指南中心统计、`llms.txt`、结构化数据，以及令牌或 `codeTable` 生成的清单都会自动更新。
 - 可用构建令牌：`{{dest_count}}`、`{{names:zh}}`、`{{names:en}}`、`{{codes:zh}}`、`{{codes:en}}`、`{{code_list:en}}`、`{{code_prefixes}}`、`{{code_for:en}}`；`codeTable: { caption }` 会自动渲染完整目的地/代码表格。
 - 三张带手工点评的国家表格仍需分别补行：`content/zh-reverse.mjs` 与 `content/en-reverse.mjs` 的地址格式表，以及 `content/en-cost.mjs` 的 "what to check first" 表。
@@ -96,10 +96,12 @@ llms.txt                    # AI 可读的站点摘要和完整指南索引
 _headers                    # 静态 HTTP 响应头
 .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
 site-data.json              # 网站信息与优惠码
+tools/build-all.mjs         # 一键构建：自动定位 Python 并串联全部生成器
 tools/build.py              # 生成六个语言首页
 tools/build-guides.mjs      # 生成 222 篇指南及配套索引
 tools/validate-guides.mjs   # 源数据与生成物 SEO/链接验证
 tools/set_domain.py         # 修改部署域名并重新生成
+package.json                # npm run build / check 快捷脚本（Node 18+，无依赖）
 ```
 
 ## 双语指南架构与编辑规则
@@ -121,12 +123,13 @@ tools/set_domain.py         # 修改部署域名并重新生成
 Node.js 18+，无第三方依赖：
 
 ```powershell
-node tools/validate-guides.mjs --source-only
-python tools/build.py
-node tools/build-guides.mjs
-node tools/validate-guides.mjs
+npm run check:source   # 源数据校验
+npm run build          # 一键跑全部生成器（自动探测 Python）
+npm run check          # 生成物全站校验
 git diff --check
 ```
+
+也可直接调用原始命令（`node tools/build-guides.mjs`、`python tools/build.py`；PATH 上没有可用 Python 时用 `PYTHON` 环境变量指定完整路径）。所有生成器都会跳过内容未变化的文件，常规重建只会重写真正有差异的文件，diff 保持精简。
 
 源数据检查覆盖 222/101/121/101/20 数量、各分类数量、同语言 slug 唯一、101 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
