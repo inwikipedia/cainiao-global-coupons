@@ -484,7 +484,7 @@ export default [
         h: 'Which charge does a promo code reduce?',
         p: [
           'A destination shipping promo code reduces international freight. Paste it into the promo-code field on the consolidation checkout page, not into the shopping platform’s product order page. Each destination has its own code; with many Black Friday orders, copy the code for your destination in advance.',
-          'See {{guide:black-friday-promo-code-checkout}} for the complete codes across nine destinations and the checkout steps. After applying a code, check the change in the total and use the payable amount shown at checkout.'
+          'See {{guide:black-friday-promo-code-checkout}} for the complete codes across ten destinations and the checkout steps. After applying a code, check the change in the total and use the payable amount shown at checkout.'
         ]
       },
       {
@@ -501,7 +501,7 @@ export default [
       { q: 'How much should I reserve for taxes?', a: 'There is no universal amount. It depends on the destination’s current rules and the product category. Review customs-authority or carrier information, make a conservative allowance, and declare the actual product value accurately.' }
     ],
     related: ['shipping-budget-worksheet', 'volumetric-weight-calculation', 'black-friday-promo-code-checkout'],
-    updated: '2026-11-30'
+    updated: '2026-12-09'
   },
   {
     slug: 'black-friday-category-picks',
@@ -582,11 +582,11 @@ export default [
     keywords: ['destination shipping promo codes', 'international-freight checkout', 'freight promotion'],
     title: 'Black Friday Shipping Promo Codes: Destination Codes and Checkout Guide',
     h1: 'Black Friday Shipping Promo Codes: Save on Freight After the Product Discount',
-    desc: 'Apply Black Friday shipping promo codes for nine destinations with a five-step checkout process, five troubleshooting checks, and peak-season batch advice.',
+    desc: 'Apply Black Friday shipping promo codes for ten destinations with a five-step checkout process, five troubleshooting checks, and peak-season batch advice.',
     lead: 'Product discounts capture most Black Friday attention, and many shoppers miss the freight saving at the final step. Black Friday shipping promo codes are destination-specific and belong in the promo-code field on the consolidation checkout page.',
     takeaways: [
       'Product threshold discounts and shipping promo codes are separate savings, applied on the shopping platform’s order page and the consolidation checkout page respectively.',
-      'Nine destinations each have a dedicated code. Copy the code for the destination country; codes cannot be interchanged.',
+      'Ten destinations each have a dedicated code. Copy the code for the destination country; codes cannot be interchanged.',
       'After applying a code, confirm that the total changes. An “entered” message alone does not establish that the discount has been applied.'
     ],
     sections: [
@@ -598,7 +598,7 @@ export default [
         ]
       },
       {
-        h: 'Codes for nine destinations',
+        h: 'Codes for ten destinations',
         p: ['Coverage currently spans {{dest_count}} destinations, each with one dedicated code. Select according to the receiving country for the order:'],
         codeTable: {
           caption: 'Quick reference for destination shipping promo codes'
@@ -638,11 +638,11 @@ export default [
     ],
     faq: [
       { q: 'Where do I enter a shipping promo code?', a: 'Enter it on the consolidation service’s international-freight checkout page, not on the shopping platform’s product order page. After consolidation, open the payment flow and paste the code into the “Promo Code” field.' },
-      { q: 'Can one code be used for every country?', a: 'No. Each of the nine destinations has its own code, which must match the receiving country or it cannot be applied.' },
+      { q: 'Can one code be used for every country?', a: 'No. Each of the ten destinations has its own code, which must match the receiving country or it cannot be applied.' },
       { q: 'Can a shipping code be combined with a product spending-threshold discount?', a: 'Yes. They are settled at different stages: the product discount on the platform order page and the shipping code at consolidation checkout. Whether the code can also stack with another freight promotion depends on the checkout-page terms.' }
     ],
     related: ['use-promo-code-at-checkout', 'pay-shipping-fee', 'black-friday-shipping-budget'],
-    updated: '2026-11-30'
+    updated: '2026-12-09'
   },
   {
     slug: 'black-friday-cyber-monday-calendar',

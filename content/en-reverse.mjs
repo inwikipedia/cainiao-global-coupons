@@ -442,7 +442,8 @@ export default [
             ['Thailand', 'Province, district, subdistrict and five-digit postcode', 'Reversing the address sequence'],
             ['Taiwan', 'County/city, district, road/section/lane/alley/number and 3+2 postal code', 'Missing lane, alley or floor; wrong postcode length'],
             ['Malaysia', 'State, five-digit postcode, street number and floor', 'Missing state or incorrect postcode length'],
-            ['Russia', 'Federal subject, city, street and six-digit postcode', 'Missing apartment number or federal subject']
+            ['Russia', 'Federal subject, city, street and six-digit postcode', 'Missing apartment number or federal subject'],
+            ['United Kingdom', 'Post town, alphanumeric postcode, house and flat number', 'Incomplete postcode or missing post town']
           ]
         }
       },
