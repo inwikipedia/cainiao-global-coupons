@@ -94,7 +94,7 @@ export default [
     pillar: 'cost',
     title: 'Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More',
     h1: 'Cainiao promo codes explained, destination by destination',
-    desc: 'Destination-specific Cainiao shipping codes like {{code_list:en}}, with steps to apply them correctly at checkout.',
+    desc: 'Destination-specific Cainiao shipping codes: {{code_list:en}}. Apply them correctly at checkout.',
     keyword: 'Cainiao promo codes explained',
     keywords: ['AUONLY, USONLY, CAONLY', 'destination-specific Cainiao shipping codes', 'apply them correctly at checkout'],
     lead: 'These codes are not universal coupons. Each one is tied to a destination, and matching the destination is the first step to applying it correctly.',
@@ -126,7 +126,8 @@ export default [
             ['Thailand', 'THONLY', 'Import tax, restricted categories'],
             ['Taiwan', 'TW8LLQ', 'Address format, import duty threshold'],
             ['Malaysia', 'MYONLY', 'SST threshold, restricted categories'],
-            ['Russia', 'RUONLY', 'Current route availability, payment']
+            ['Russia', 'RUONLY', 'Current route availability, payment'],
+            ['United Kingdom', 'GBWX4G', 'VAT handling, customs declaration, restricted items']
           ]
         }
       },

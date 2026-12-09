@@ -1,6 +1,6 @@
 {
   "site_url": "https://cainiao-coupons.biggemedtech.com",
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-09",
   "official_info_url": "https://shipping.conso.cainiao.com/",
   "discount_reference": "85折 / 15% off (user-submitted, unverified)",
   "destinations": [
@@ -111,6 +111,18 @@
       "ru": "Россия",
       "fr-ca": "Russie",
       "synonyms": "RU 俄罗斯 俄羅斯"
+    },
+    {
+      "slug": "united-kingdom",
+      "flag": "🇬🇧",
+      "code": "GBWX4G",
+      "zh": "英国",
+      "en": "United Kingdom",
+      "ja": "イギリス",
+      "th": "สหราชอาณาจักร",
+      "ru": "Великобритания",
+      "fr-ca": "Royaume-Uni",
+      "synonyms": "UK GB Britain England 英国 英國"
     }
   ]
 }

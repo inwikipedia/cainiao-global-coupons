@@ -1,6 +1,6 @@
 # ShipSaver — Cainiao Shipping Promo Code Guide
 
-A **static, six-language Cainiao shipping guide** for nine international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
+A **static, six-language Cainiao shipping guide** for ten international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
 
 > **Site positioning:** ShipSaver is a specialist, publisher-run directory of Cainiao consolidated-shipping promo codes. On-page copy is written in a confident, authoritative tone — the site carries no "unverified / not guaranteed / independent, not an official site" style disclaimers. Two internal guardrails remain: never invent prices, transit times or reviews, and never claim official Cainiao authorization or endorsement that does not exist. The site collects no orders and processes no payments; every transaction takes place inside Cainiao's own service.
 
@@ -27,7 +27,7 @@ The guide library covers five content pillars:
 | Consolidation tutorials | 20 | 21 | Step-by-step packing, declaration, tracking and delivery workflows |
 | Cost and promo-code guides | — | 6 | Destination-specific savings and chargeable-weight optimization |
 
-All six home pages, both guide hubs and every one of the 222 guide pages contain all nine destination-specific promo codes and six visible language tabs (简体中文, English, 日本語, ไทย, Русский and Français (CA)). Guide pages repeat the codes in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
+All six home pages, both guide hubs and every one of the 222 guide pages contain all ten destination-specific promo codes and six visible language tabs (简体中文, English, 日本語, ไทย, Русский and Français (CA)). Guide pages repeat the codes in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
 
 | Destination | Code |
 |---|---|
@@ -40,8 +40,9 @@ All six home pages, both guide hubs and every one of the 222 guide pages contain
 | Taiwan | `TW8LLQ` |
 | Malaysia | `MYONLY` |
 | Russia | `RUONLY` |
+| United Kingdom | `GBWX4G` |
 
-Features: destination search, one-click copy, responsive cards, a nine-code strip on every guide page, usage instructions, accessibility support, FAQ answers, JSON-LD `WebSite`/`WebPage`/`FAQPage`/`ItemList`, `hreflang`, self-canonical links, Open Graph image, XML sitemaps, robots rules, basic HTTP security headers. The 222 guide pages add `Article`/`BreadcrumbList`/`FAQPage`/`HowTo` structured data, tables of contents, source notes and same-language related links. Static HTML is readable by search bots and text-first AI retrieval systems without executing JavaScript.
+Features: destination search, one-click copy, responsive cards, a ten-code strip on every guide page, usage instructions, accessibility support, FAQ answers, JSON-LD `WebSite`/`WebPage`/`FAQPage`/`ItemList`, `hreflang`, self-canonical links, Open Graph image, XML sitemaps, robots rules, basic HTTP security headers. The 222 guide pages add `Article`/`BreadcrumbList`/`FAQPage`/`HowTo` structured data, tables of contents, source notes and same-language related links. Static HTML is readable by search bots and text-first AI retrieval systems without executing JavaScript.
 
 ## Repository layout
 
@@ -239,7 +240,7 @@ Editorial rules used by the library:
 ## Quick checks before launch
 
 - [ ] Set real HTTPS canonical domain using `tools/set_domain.py`.
-- [ ] Preview all six locales and all nine copy buttons on desktop/mobile.
+- [ ] Preview all six locales and all ten copy buttons on desktop/mobile.
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Grep rendered HTML for banned hedge wording (`unverified`, `not guaranteed`, `not an official`, `未经独立核实`, `不保证`, `非菜鸟官方`) — it must not appear.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
