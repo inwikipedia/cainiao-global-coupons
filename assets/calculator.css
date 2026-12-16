@@ -11,7 +11,7 @@
 .my-calculator :is(button,select) { cursor:pointer; }
 .my-calculator button { padding-inline:18px; font-weight:600; }
 .my-calculator button[type=submit] { background:#174e85; color:white; border-color:#174e85; }
-.my-calculator :is(input,select,button):focus-visible { outline:3px solid #ac4014; outline-offset:2px; }
+.my-calculator :is(input,select,button):focus-visible { outline:3px solid var(--brand-deep); outline-offset:2px; }
 .my-calculator output:not(:empty) { display:block; margin-top:14px; padding:12px; background:#edf6ff; color:#124582; font-weight:700; border-radius:8px; }
 .my-calculator [data-detail]:empty { display:none; }
 .my-calculator [data-detail] { font-variant-numeric:tabular-nums; margin-bottom:0; }

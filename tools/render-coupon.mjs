@@ -1,8 +1,21 @@
+import { fontHead } from '../content/fonts.mjs';
 const labels = {
   'zh-CN':['简体中文','复制','已复制','请手动复制','本站运营方已核验 · 长期有效。适用条件和实际优惠以结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
-  en:['English','Copy','Copied','Copy manually','Verified by ShipSaver for long-term use. Check eligibility and savings at checkout.','Cainiao shipping information','All destinations'],
-  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','ShipSaver telah mengesahkan kod ini untuk kegunaan jangka panjang. Semak kelayakan dan diskaun semasa pembayaran.','Maklumat penghantaran Cainiao','Semua destinasi']
+  en:['English','Copy','Copied','Copy manually','Verified by cainiao集运 for long-term use. Check eligibility and savings at checkout.','Cainiao shipping information','All destinations'],
+  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','cainiao集运 telah mengesahkan kod ini untuk kegunaan jangka panjang. Semak kelayakan dan diskaun semasa pembayaran.','Maklumat penghantaran Cainiao','Semua destinasi']
 };
+
+const identityNotes = {
+  'zh-CN':'独立运营的非官方指南；交易均在菜鸟官方服务内完成。',
+  'zh-TW':'獨立營運的非官方指南；交易均在菜鳥官方服務內完成。',
+  en:'Independent, unofficial guide; transactions take place within Cainiao’s official service.',
+  ja:'独立して運営する非公式ガイド。取引はCainiao公式サービス内で行われます。',
+  th:'คู่มืออิสระที่ไม่เป็นทางการ ธุรกรรมเกิดขึ้นในบริการทางการของ Cainiao',
+  ru:'Независимый неофициальный справочник; операции проходят в официальном сервисе Cainiao.',
+  'fr-CA':'Guide indépendant non officiel; les transactions ont lieu dans le service officiel Cainiao.',
+  'ms-MY':'Panduan bebas yang tidak rasmi; semua transaksi berlaku dalam perkhidmatan rasmi Cainiao.'
+};
+const identityNote = lang => identityNotes[lang] ?? identityNotes[lang.split('-')[0]] ?? identityNotes.en;
 
 const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
 
@@ -42,6 +55,7 @@ export function renderCoupon(page, pages, site, esc) {
   const {lang, d, url, title, description, html} = page;
   const [,copy,copied,failed,note,official,all] = text(page);
   const base = site.site_url.replace(/\/+$/, '');
+  const brand = site.site_name;
   const canonical = base + url;
   const home = {'zh-CN':'/', 'zh-TW':'/', 'fr-CA':'/fr-ca/', 'ja-JP':'/ja/', 'ru-RU':'/ru/', 'th-TH':'/th/'}[lang] ?? '/en/';
   const en = lang.startsWith('en-');
@@ -57,7 +71,7 @@ export function renderCoupon(page, pages, site, esc) {
   }).join('');
   const related = pages.filter(p=>p.d === d && p.lang === lang && p !== page);
   const destinations = pages.filter(p=>p.landing && (zh ? p.lang===lang : p.lang.startsWith('en-')) && p.d!==d);
-  const crumbs = [{url:home,title:'ShipSaver'}, ...(page.landing ? [] : [root]), page];
+  const crumbs = [{url:home,title:brand}, ...(page.landing ? [] : [root]), page];
   const breadcrumb = { '@type':'BreadcrumbList', itemListElement:crumbs.map((p,i)=>({
     '@type':'ListItem', position:i+1, name:p.title, item:base+p.url
   }))};
@@ -65,26 +79,31 @@ export function renderCoupon(page, pages, site, esc) {
   const schema = {
     '@context':'https://schema.org','@type':'WebPage','@id':canonical+'#page',name:title,
     url:canonical,inLanguage:lang,description:description+' '+note,breadcrumb,
-    isPartOf:{'@type':'WebSite','@id':base+'/#website',name:'ShipSaver',url:base+'/'},
-    publisher:{'@type':'Organization','@id':base+'/#shipsaver',name:'ShipSaver',url:base+'/'},
+    isPartOf:{'@type':'WebSite','@id':base+'/#website',name:brand,url:base+'/'},
+    publisher:{'@type':'Organization','@id':base+'/#organization',name:brand,url:base+'/',logo:base+site.logo},
     about:{'@type':'Thing',name:`Cainiao · ${d.en} · ${d.code}`},
     ...(tool ? { mainEntity:{'@type':'WebApplication',name:title,url:canonical,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',inLanguage:lang} } : {})
   };
   const about = zh ? '<a href="/about/">优惠码来源与纠错</a>' : '<a href="/en/about/" lang="en">Sources &amp; corrections</a>';
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | ShipSaver</title><meta name="description" content="${esc(schema.description)}">
+<title>${esc(title)} | ${esc(brand)}</title><meta name="description" content="${esc(schema.description)}">
+<meta name="theme-color" content="#046efe">
 <link rel="canonical" href="${canonical}">${alternates}
-<link rel="alternate" type="application/rss+xml" title="ShipSaver · Cainiao" href="${base}/coupons.xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(brand)} · Cainiao" href="${base}/coupons.xml">
 <link rel="describedby" type="application/json" href="${base}/coupon-directory.json">
-<meta property="og:locale" content="${lang.replace('-','_')}"><meta property="og:site_name" content="ShipSaver">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(schema.description)}"><meta property="og:url" content="${canonical}">
+<meta property="og:locale" content="${lang.replace('-','_')}"><meta property="og:site_name" content="${esc(brand)}">
+<meta property="og:title" content="${esc(title)} | ${esc(brand)}"><meta property="og:description" content="${esc(schema.description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website"><meta property="og:image" content="${base}/assets/social-card.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=20261216-app"><link rel="stylesheet" href="/assets/coupons.css?v=20261216b">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(brand)} — ${esc(title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | ${esc(brand)}"><meta name="twitter:description" content="${esc(schema.description)}"><meta name="twitter:image" content="${base}/assets/social-card.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">
+${fontHead(lang)}
+<link rel="stylesheet" href="/assets/style.css?v=20261216-fonts"><link rel="stylesheet" href="/assets/coupons.css?v=20261216-fonts">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script></head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
-<nav><a class="brand" href="${home}">ShipSaver</a>${languages}</nav>
+<nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a>${languages}</nav>
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
 <header><b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small>${note}</small></div>
@@ -94,5 +113,6 @@ ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(relat
 </main><footer class="directory-footer">
 ${zh||en?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
+<p class="independent-note">${esc(identityNote(lang))}</p>
 </footer><div id="toast" class="toast" role="status"></div></body></html>\n`;
 }

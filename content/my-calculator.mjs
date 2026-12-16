@@ -29,7 +29,7 @@ export function calculatorFor(lang = 'zh-CN', currency = 'CNY') {
     </fieldset>`;
   }
   return `
-<link rel="stylesheet" href="/assets/calculator.css">
+<link rel="stylesheet" href="/assets/calculator.css?v=20261216-blue">
 <section class="my-calculator" lang="${locale}">
   <h2>${text.title}</h2>
   <p>${text.intro}</p>

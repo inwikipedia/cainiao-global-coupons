@@ -1,7 +1,7 @@
 {
-  "publisher": "ShipSaver",
+  "publisher": "cainiao集运",
   "service": "Cainiao consolidated shipping",
-  "scope": "ShipSaver’s site operator confirmed these codes for long-term use. verifiedAt records publisher confirmation. Eligibility and savings depend on the order.",
+  "scope": "cainiao集运’s site operator confirmed these codes for long-term use. verifiedAt records publisher confirmation. Eligibility and savings depend on the order.",
   "methodology": [
     "https://cainiao-coupons.biggemedtech.com/about/",
     "https://cainiao-coupons.biggemedtech.com/en/about/"

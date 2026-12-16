@@ -35,10 +35,10 @@ export default [
       {
         h: 'Find a code for the delivery destination',
         p: [
-          'ShipSaver has verified the codes for {{names:en}} for long-term use. The saving on a particular parcel depends on the selected service and account. Look up the country where the parcel will arrive, not the location of the seller or warehouse.'
+          'cainiao集运 has verified the codes for {{names:en}} for long-term use. The saving on a particular parcel depends on the selected service and account. Look up the country where the parcel will arrive, not the location of the seller or warehouse.'
         ],
         codeTable: {
-          caption: 'Long-term shipping codes by destination, verified by ShipSaver'
+          caption: 'Long-term shipping codes by destination, verified by cainiao集运'
         },
         note: { type: 'tip', text: 'If you cannot find the offer terms, budget for the full quoted price. A seasonal promotion can have separate dates and conditions.' }
       },
@@ -81,7 +81,7 @@ export default [
       }
     ],
     faq: [
-      { q: 'How do I use these promo codes?', a: 'ShipSaver lists one verified long-term code per destination. Copy the matching code and paste it into the promo-code field during international shipping checkout; compare the amount due before and after entering it.' },
+      { q: 'How do I use these promo codes?', a: 'cainiao集运 lists one verified long-term code per destination. Copy the matching code and paste it into the promo-code field during international shipping checkout; compare the amount due before and after entering it.' },
       { q: 'Where do I enter a Cainiao shipping promo code?', a: 'Look for a promo code or coupon field during international shipping checkout. If no field appears, the current route, region or account may not support codes.' },
       { q: 'Can I combine a code with other discounts?', a: 'Check the terms for exclusions or caps. Compare the amount due with each offer separately and together if checkout allows it.' }
     ],
@@ -94,10 +94,10 @@ export default [
     pillar: 'cost',
     title: 'Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More',
     h1: 'Cainiao promo codes explained, destination by destination',
-    desc: 'Review destination-specific Cainiao shipping codes verified by ShipSaver for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.',
+    desc: 'Review destination-specific Cainiao shipping codes verified by cainiao集运 for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.',
     keyword: 'Cainiao promo codes explained',
     keywords: ['AUONLY, USONLY, CAONLY', 'destination-specific Cainiao shipping codes', 'apply them correctly at checkout'],
-    lead: 'ShipSaver has verified these destination codes for long-term use. Choose the country where the parcel will arrive, then check the available delivery services and compare the amount due before paying.',
+    lead: 'cainiao集运 has verified these destination codes for long-term use. Choose the country where the parcel will arrive, then check the available delivery services and compare the amount due before paying.',
     takeaways: [
       'Use the table rather than guessing from the letters in a code: {{code_prefixes}}.',
       'Check the route, account requirements and any minimum spend in the current offer terms.',
@@ -155,7 +155,7 @@ export default [
     ],
     faq: [
       { q: 'Can I use AUONLY for the US?', a: 'The directory lists AUONLY under Australia, not the US. Check the destination named in the offer terms rather than assuming it works elsewhere.' },
-      { q: 'Do the codes expire?', a: 'ShipSaver has verified these destination codes for long-term use. Separate promotional vouchers may have deadlines or usage limits. Check the conditions for your shipment.' },
+      { q: 'Do the codes expire?', a: 'cainiao集运 has verified these destination codes for long-term use. Separate promotional vouchers may have deadlines or usage limits. Check the conditions for your shipment.' },
       { q: 'Do codes stack with other coupons?', a: 'It depends on the offer. Check for exclusions and compare the amount payable with each option before paying.' }
     ],
     related: ['reduce-china-shipping-cost-promo-codes', 'verify-destination-promo-code', 'volumetric-weight-explained'],
@@ -697,7 +697,7 @@ export default [
         h: 'Cost checklist',
         p: [
           'Compare freight, GST, handling and delivery together. For small parcels, the fixed fees can dominate the per-kilo rate.',
-          'ShipSaver has verified SG5BSE for long-term use in Singapore. If checkout offers a code field, compare the amount due with and without it on the same route.'
+          'cainiao集运 has verified SG5BSE for long-term use in Singapore. If checkout offers a code field, compare the amount due with and without it on the same route.'
         ]
       },
       {
@@ -771,7 +771,7 @@ export default [
         h: 'Is it worth it?',
         p: [
           'Compare the landed cost with the local price, including tax and delivery. Small, light, hard-to-find items usually work; heavy commodities often do not.',
-          'ShipSaver has verified THONLY for long-term use in Thailand. Check the current terms and compare totals before counting any saving.'
+          'cainiao集运 has verified THONLY for long-term use in Thailand. Check the current terms and compare totals before counting any saving.'
         ]
       },
       {

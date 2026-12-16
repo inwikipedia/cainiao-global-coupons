@@ -14,6 +14,7 @@
  *   llms.txt  (regenerated with the full guide library)
  *   sitemap-coupons.xml (destination pages, calculators and editorial policy)
  */
+import { fontHead } from '../content/fonts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +38,7 @@ if (verification.source !== 'site_operator' || verification.status !== 'verified
 const about = aboutPages(SITE_DATA);
 const coupons = couponPages(SITE_DATA);
 const BASE = SITE_DATA.site_url.replace(/\/+$/, '');
+const SITE_NAME = SITE_DATA.site_name;
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-manifest.json'), 'utf8'));
 const TODAY = SITE_DATA.last_updated;
 const history = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-dates.json'), 'utf8'));
@@ -48,7 +50,7 @@ function articleDates(g) {
   return {published, updated};
 }
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261216-verified';
+const ASSET_VER = '20261216-fonts';
 
 // Write only when rendered content actually changes, so routine rebuilds keep
 // the git diff and merge-conflict surface limited to genuinely changed files.
@@ -187,7 +189,8 @@ function head({ lang, title, desc, canonical, ogType, published, modified, extra
   const root = relLink(from, '/');
   const css = relLink(from, '/assets/style.css') + '?v=' + ASSET_VER;
   const guideCss = relLink(from, '/assets/guide.css') + '?v=' + ASSET_VER;
-  const icon = relLink(from, '/assets/favicon.svg');
+  const icon = relLink(from, SITE_DATA.icon);
+  const logo = relLink(from, SITE_DATA.logo);
   const img = BASE + '/assets/social-card.png';
   const alternateHtml = alternates.map(a => `<link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}">`).join('\n');
   const otherLocale = lang === 'en'
@@ -199,22 +202,28 @@ function head({ lang, title, desc, canonical, ogType, published, modified, extra
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fff7f1">
-<title>${esc(title)}</title>
+<meta name="theme-color" content="#046efe">
+<title>${esc(title)} | ${esc(SITE_NAME)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="${esc(canonical)}">
 ${alternateHtml}
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="ShipSaver · Cainiao Shipping Guide">
-<meta property="og:title" content="${esc(title)}">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:title" content="${esc(title)} | ${esc(SITE_NAME)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'zh_CN'}">
 ${otherLocale}
 <meta property="og:image" content="${esc(img)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(SITE_NAME)} — ${esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
-${published ? `<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${modified}">\n` : ''}<link rel="icon" href="${esc(icon)}" type="image/svg+xml">
+<meta name="twitter:title" content="${esc(title)} | ${esc(SITE_NAME)}">
+<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(img)}">
+${published ? `<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${modified}">\n` : ''}<link rel="icon" href="${esc(icon)}" type="image/x-icon" sizes="32x32">
+<link rel="apple-touch-icon" href="${esc(logo)}">
+${fontHead(lang)}
 <link rel="stylesheet" href="${esc(css)}">
 <link rel="stylesheet" href="${esc(guideCss)}">
 <script type="application/ld+json">${extraLd}</script>
@@ -246,7 +255,7 @@ function nav(from, lang, otherGuide = null) {
     : { codes: '优惠码', guides: '指南库', how: '使用步骤' };
   return `<div class="topline"></div>
 <header class="wrap"><nav class="nav" aria-label="${lang === 'en' ? 'Main navigation' : '主导航'}">
-<a class="brand" href="${home}"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">Ship<span style="color:#f36a35">Saver</span><small>CAINIAO CODE GUIDE</small></span></a>
+<a class="brand" href="${home}"><img class="brand-logo" src="${esc(relLink(from, SITE_DATA.logo))}" width="38" height="38" alt=""><span class="brand-name">${esc(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
 <div class="nav-right"><a class="nav-link" href="${codes}">${label.codes}</a><a class="nav-link is-active" href="${hub}">${label.guides}</a><a class="nav-link" href="${home}#how">${label.how}</a></div></nav>
 ${languageTabs(from, lang, peerUrl)}</header>`;
 }
@@ -254,12 +263,12 @@ ${languageTabs(from, lang, peerUrl)}</header>`;
 function footer(from, lang) {
   const official = SITE_DATA.official_info_url;
   const text = lang === 'en'
-    ? 'Your specialist Cainiao shipping guide. No orders or payments are processed here — all transactions take place within Cainiao’s own service.'
-    : '专业菜鸟集运指南。本站不处理订单与支付，所有交易均在菜鸟官方服务内完成。';
+    ? 'Independent, unofficial guide. No orders or payments are processed here; transactions take place within Cainiao’s official service.'
+    : '独立运营的非官方指南。本站不处理订单与支付，交易均在菜鸟官方服务内完成。';
   const link = lang === 'en' ? 'Official Cainiao service' : '菜鸟官方服务';
   const hub = relLink(from, lang === 'en' ? '/en/guides/' : '/guides/');
   const hubLabel = lang === 'en' ? 'All guides' : '全部指南';
-  return `<footer class="footer"><div class="wrap"><div><strong>ShipSaver · Cainiao Shipping Guide</strong><p>${esc(text)}</p></div><div class="footer-links"><a href="${lang==='en'?'/en/about/':'/about/'}">${lang==='en'?'Sources &amp; corrections':'来源与纠错'}</a><a href="${esc(hub)}">${esc(hubLabel)} →</a><a href="${esc(official)}" target="_blank" rel="noopener noreferrer">${esc(link)} ↗</a></div></div></footer>
+  return `<footer class="footer"><div class="wrap"><div><strong>${esc(SITE_NAME)} · Cainiao Shipping Guide</strong><p>${esc(text)}</p></div><div class="footer-links"><a href="${lang==='en'?'/en/about/':'/about/'}">${lang==='en'?'Sources &amp; corrections':'来源与纠错'}</a><a href="${esc(hub)}">${esc(hubLabel)} →</a><a href="${esc(official)}" target="_blank" rel="noopener noreferrer">${esc(link)} ↗</a></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
@@ -270,7 +279,7 @@ function codebox(g) {
   const lang = g.lang;
   const label = lang === 'en' ? 'Destination code' : '目的地优惠码';
   const note = lang === 'en'
-    ? 'Verified by ShipSaver for long-term use. Check the amount due before paying.'
+    ? 'Verified by cainiao集运 for long-term use. Check the amount due before paying.'
     : '本站运营方已核验 · 长期有效。请在付款前核对适用条件及实付金额。';
   const copy = lang === 'en' ? 'Copy' : '复制';
   return `<aside class="codebox">
@@ -283,7 +292,7 @@ function codeStrip(lang, from, featuredCode) {
   const isEn = lang === 'en';
   const title = isEn ? `${DEST_COUNT} destination promo codes` : `${DEST_COUNT} 个目的地优惠码`;
   const note = isEn
-    ? 'ShipSaver has verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.'
+    ? 'cainiao集运 has verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.'
     : '全部优惠码均由本站运营方核验，长期有效。点击目的地查看使用方法，具体优惠以结算页为准。';
   const copy = isEn ? 'Copy' : '复制';
   const items = SITE_DATA.destinations.map(d => {
@@ -405,11 +414,11 @@ function renderGuide(g) {
     dateModified: updated,
     articleSection: PILLARS[g.pillar][g.lang],
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-    author: { '@type': 'Organization', name: 'ShipSaver Editorial', url: BASE + (g.lang === 'en' ? '/en/about/' : '/about/') },
+    author: { '@type': 'Organization', name: 'cainiao集运 Editorial', url: BASE + (g.lang === 'en' ? '/en/about/' : '/about/') },
     publisher: {
       '@type': 'Organization',
-      name: 'ShipSaver', '@id': BASE + '/#shipsaver', url: BASE + '/',
-      logo: { '@type': 'ImageObject', url: BASE + '/assets/favicon.svg' }
+      name: 'cainiao集运', '@id': BASE + '/#organization', url: BASE + '/',
+      logo: { '@type': 'ImageObject', url: BASE + SITE_DATA.logo }
     },
     image: BASE + '/assets/social-card.png'
   };
@@ -471,13 +480,13 @@ ${crumbs}
 <span class="pillar-badge">${esc(PILLARS[g.pillar][g.lang])}</span>
 <h1>${esc(g.h1)}</h1>
 <p class="guide-lead">${inline(g.lead, g)}</p>
-<div class="guide-meta"><span>${g.lang === 'en' ? 'Updated' : '更新'} ${updated}</span><span class="dot" aria-hidden="true"></span><span>${mins} ${g.lang === 'en' ? 'min read' : '分钟阅读'}</span><span class="dot" aria-hidden="true"></span><span>${g.lang === 'en' ? 'ShipSaver Editorial' : 'ShipSaver 编辑组'}</span></div>
+<div class="guide-meta"><span>${g.lang === 'en' ? 'Updated' : '更新'} ${updated}</span><span class="dot" aria-hidden="true"></span><span>${mins} ${g.lang === 'en' ? 'min read' : '分钟阅读'}</span><span class="dot" aria-hidden="true"></span><span>${g.lang === 'en' ? 'cainiao集运 Editorial' : 'cainiao集运 编辑组'}</span></div>
 ${translation ? `<a class="translation-link" href="${relLink(url, urlFor(translation))}" hreflang="${translation.lang === 'en' ? 'en' : 'zh-CN'}" lang="${translation.lang === 'en' ? 'en' : 'zh-CN'}">${g.lang === 'en' ? '阅读本文中文版' : 'Read this guide in English'} <span aria-hidden="true">→</span></a>` : ''}
 </div></div>
 <div class="wrap guide-layout">
 ${tocHtml(g)}
 <div class="guide-body">
-${g.pillar === 'unboxing' ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by ShipSaver.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
+${g.pillar === 'unboxing' ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by cainiao集运.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
 ${takeaways}
 <div class="prose">
 ${sectionsHtml(g)}
@@ -517,7 +526,7 @@ function renderHub(lang) {
     '@graph': [
       {
         '@type': 'CollectionPage', name: title, description: desc, url: canonical, inLanguage: isEn ? 'en' : 'zh-CN',
-        isPartOf: { '@type': 'WebSite', name: 'ShipSaver', url: BASE + '/' }
+        isPartOf: { '@type': 'WebSite', name: 'cainiao集运', url: BASE + '/' }
       },
       {
         '@type': 'ItemList', name: title,
@@ -571,7 +580,7 @@ ${sections}
 <div class="hub-note"><strong>${isEn ? 'How to use this library.' : '怎么用这个指南库。'}</strong> ${isEn
     ? 'Start with the cost or comparison section if you are choosing a shipping method, then use the tutorial section while you set up your first consolidation. Try the matching code at shipping checkout and compare the total before paying.'
     : '如果你还在选运输方式，先看“集运对比”和“运费优化”；第一次寄件，按“集运教程”的顺序操作。结算时可尝试目的地优惠码，付款前核对优惠明细与实付金额。'}</div>
-<p class="guide-footer-note">${isEn ? `Updated ${TODAY} · ShipSaver Editorial` : `更新于 ${TODAY} · ShipSaver 编辑组`}</p>
+<p class="guide-footer-note">${isEn ? `Updated ${TODAY} · cainiao集运 Editorial` : `更新于 ${TODAY} · cainiao集运 编辑组`}</p>
 </div>
 </main>
 ${footer(url, lang)}
@@ -602,7 +611,7 @@ function writeCoupons() {
     writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderCoupon(page, coupons, SITE_DATA, esc));
   }
   for (const page of about) {
-    writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderAbout(page, about, BASE, esc));
+    writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderAbout(page, about, SITE_DATA, BASE, esc));
   }
   const urls = [...coupons,...about].map(p => {
     const alternates = p.d ? localizedLinks(p,coupons) : about;
@@ -630,9 +639,9 @@ function writeFeed() {
   writeFileIfChanged(path.join(ROOT,'coupons.xml'),`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>ShipSaver · Cainiao shipping codes / 菜鸟集运优惠码</title>
+  <title>cainiao集运 · Cainiao shipping codes / 菜鸟集运优惠码</title>
   <link>${esc(BASE)}/</link>
-  <description>Verified by ShipSaver for long-term use. 本站运营方已核验全部优惠码，长期有效。具体优惠以结算页为准。</description>
+  <description>Verified by cainiao集运 for long-term use. 本站运营方已核验全部优惠码，长期有效。具体优惠以结算页为准。</description>
   <atom:link href="${esc(BASE)}/coupons.xml" rel="self" type="application/rss+xml"/>
 ${items.join('\n')}
 </channel></rss>
@@ -652,8 +661,8 @@ function writeDirectory() {
     };
   });
   const directory = {
-    publisher:'ShipSaver', service:'Cainiao consolidated shipping',
-    scope:'ShipSaver’s site operator confirmed these codes for long-term use. verifiedAt records publisher confirmation. Eligibility and savings depend on the order.',
+    publisher:'cainiao集运', service:'Cainiao consolidated shipping',
+    scope:'cainiao集运’s site operator confirmed these codes for long-term use. verifiedAt records publisher confirmation. Eligibility and savings depend on the order.',
     methodology:about.map(p=>BASE+p.url), entries
   };
   writeFileIfChanged(path.join(ROOT,'coupon-directory.json'),JSON.stringify(directory,null,2)+'\n');
@@ -662,8 +671,8 @@ function writeDirectory() {
 function writeLlms() {
   const zh = GUIDES.filter(g => g.lang === 'zh');
   const en = GUIDES.filter(g => g.lang === 'en');
-  let out = '# ShipSaver — Cainiao Shipping & Reverse-Shopping Guide\n\n';
-  out += '> Specialist Cainiao shipping code directory and guide library. ShipSaver’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.\n\n';
+  let out = '# cainiao集运 — Cainiao Shipping & Reverse-Shopping Guide\n\n';
+  out += '> Specialist Cainiao shipping code directory and guide library. cainiao集运’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.\n\n';
   out += '## Site facts\n\n';
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
@@ -674,9 +683,9 @@ function writeLlms() {
   out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
   out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, verification status, localized pages and calculators.\n`;
   for (const d of SITE_DATA.destinations) {
-    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.\n`;
+    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.\n`;
   }
-  out += '\n## Coupon pages (long-term codes verified by ShipSaver; check order eligibility at checkout)\n\n';
+  out += '\n## Coupon pages (long-term codes verified by cainiao集运; check order eligibility at checkout)\n\n';
   for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
   out += '\n## Language editions\n\n';
   out += `- 简体中文: ${BASE}/\n- English: ${BASE}/en/\n- 日本語: ${BASE}/ja/\n- ไทย: ${BASE}/th/\n- Русский: ${BASE}/ru/\n- Français (CA): ${BASE}/fr-ca/\n`;

@@ -49,7 +49,7 @@ export function englishLanding(d) {
 
 export function frenchCanada(d) {
   return {d, landing:true, lang:'fr-CA', url:'/fr-ca/coupons/canada/',
-    labels:['Français (CA)','Copier','Copié','Copiez manuellement','ShipSaver a vérifié ce code et confirmé sa validité à long terme. Vérifiez les conditions et le rabais à la caisse.','Livraison avec Cainiao','Toutes les destinations'],
+    labels:['Français (CA)','Copier','Copié','Copiez manuellement','cainiao集运 a vérifié ce code et confirmé sa validité à long terme. Vérifiez les conditions et le rabais à la caisse.','Livraison avec Cainiao','Toutes les destinations'],
     title:`Code promo Cainiao Canada : ${d.code}`,
     description:`Essayez ${d.code} au moment de payer les frais d’expédition de vos colis regroupés vers le Canada. Comparez le total avant et après le rabais.`,
     html:`<h2>Où entrer le code?</h2><ol><li>Sélectionnez les colis à regrouper et vérifiez la province et le code postal du destinataire.</li><li>Notez le total avec les rabais déjà appliqués. Si un champ de code promo apparaît au paiement du transport international, entrez ${d.code}.</li><li>Vérifiez le montant à payer. Si le nouveau code remplace un rabais plus avantageux, rétablissez l’offre initiale.</li></ol>

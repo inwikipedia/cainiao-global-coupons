@@ -1,6 +1,6 @@
-# ShipSaver — Cainiao Shipping & Reverse-Shopping Guide
+# cainiao集运 — Cainiao Shipping & Reverse-Shopping Guide
 
-> Specialist Cainiao shipping code directory and guide library. ShipSaver’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.
+> Specialist Cainiao shipping code directory and guide library. cainiao集运’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.
 
 ## Site facts
 
@@ -14,21 +14,21 @@
 
 - [Multilingual RSS directory](https://cainiao-coupons.biggemedtech.com/coupons.xml): one entry for each localized destination page.
 - [Machine-readable code directory](https://cainiao-coupons.biggemedtech.com/coupon-directory.json): source, verification status, localized pages and calculators.
-- 澳大利亚 / Australia: AUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/australia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/australia/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 美国 / United States: USONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-states/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 加拿大 / Canada: CAONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/canada/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/canada/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 日本 / Japan: JPONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/japan/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/japan/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 新加坡 / Singapore: SG5BSE · [中文](https://cainiao-coupons.biggemedtech.com/coupons/singapore/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 泰国 / Thailand: THONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/thailand/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 台湾 / Taiwan: TW8LLQ · [中文](https://cainiao-coupons.biggemedtech.com/coupons/taiwan/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 马来西亚 / Malaysia: MYONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 俄罗斯 / Russia: RUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/russia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/russia/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
-- 英国 / United Kingdom: GBWX4G · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.
+- 澳大利亚 / Australia: AUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/australia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/australia/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 美国 / United States: USONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-states/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 加拿大 / Canada: CAONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/canada/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/canada/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 日本 / Japan: JPONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/japan/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/japan/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 新加坡 / Singapore: SG5BSE · [中文](https://cainiao-coupons.biggemedtech.com/coupons/singapore/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 泰国 / Thailand: THONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/thailand/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 台湾 / Taiwan: TW8LLQ · [中文](https://cainiao-coupons.biggemedtech.com/coupons/taiwan/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 马来西亚 / Malaysia: MYONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 俄罗斯 / Russia: RUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/russia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/russia/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
+- 英国 / United Kingdom: GBWX4G · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/) · 本站运营方已核验，长期有效 / Verified by cainiao集运 for long-term use.
 
-## Coupon pages (long-term codes verified by ShipSaver; check order eligibility at checkout)
+## Coupon pages (long-term codes verified by cainiao集运; check order eligibility at checkout)
 
-- [关于 ShipSaver：优惠码来源、核验与纠错](https://cainiao-coupons.biggemedtech.com/about/): 了解本站长期有效优惠码的核验来源，如何在菜鸟集运结算时核对实付金额，以及如何提交纠错。
-- [About ShipSaver: code sources, verification and corrections](https://cainiao-coupons.biggemedtech.com/en/about/): How ShipSaver reports the validity of long-term codes, compares shipping totals and handles corrections.
+- [关于 cainiao集运：优惠码来源、核验与纠错](https://cainiao-coupons.biggemedtech.com/about/): 了解本站长期有效优惠码的核验来源，如何在菜鸟集运结算时核对实付金额，以及如何提交纠错。
+- [About cainiao集运: code sources, verification and corrections](https://cainiao-coupons.biggemedtech.com/en/about/): How cainiao集运 verifies long-term codes, compares shipping totals and handles corrections.
 - [菜鸟集运澳大利亚优惠码：AUONLY](https://cainiao-coupons.biggemedtech.com/coupons/australia/): 淘宝包裹寄往澳大利亚，可在菜鸟集运运费结算时尝试 AUONLY。郊区派送费会抵消优惠吗？
 - [菜鸟集运美国优惠码：USONLY](https://cainiao-coupons.biggemedtech.com/coupons/united-states/): 淘宝包裹寄往美国，可在菜鸟集运运费结算时尝试 USONLY。寄美国东西海岸，怎么比较报价？
 - [菜鸟集运加拿大优惠码：CAONLY](https://cainiao-coupons.biggemedtech.com/coupons/canada/): 淘宝包裹寄往加拿大，可在菜鸟集运运费结算时尝试 CAONLY。加拿大订单怎样比较含税与未含税报价？
@@ -351,7 +351,7 @@
 ### Shipping Costs
 
 - [How to Compare China Shipping Costs With and Without Promo Codes](https://cainiao-coupons.biggemedtech.com/en/guides/reduce-china-shipping-cost-promo-codes/): Compare delivery options and check publisher-verified destination-specific forwarding promo codes against the same shipment at checkout.
-- [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Review destination-specific Cainiao shipping codes verified by ShipSaver for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.
+- [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Review destination-specific Cainiao shipping codes verified by cainiao集运 for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.
 - [How to Apply a Destination Promo Code Correctly Before You Pay](https://cainiao-coupons.biggemedtech.com/en/guides/verify-destination-promo-code/): A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.
 - [Volumetric Weight Explained: Why Light Parcels Cost More](https://cainiao-coupons.biggemedtech.com/en/guides/volumetric-weight-explained/): How volumetric weight works, how to measure a box, why divisors differ by route, and five ways to lower billing weight without damaging your goods.
 - [How to Calculate Landed Cost for China Purchases](https://cainiao-coupons.biggemedtech.com/en/guides/landed-cost-calculation/): China import landed cost template: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.

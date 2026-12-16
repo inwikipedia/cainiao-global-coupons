@@ -1,4 +1,4 @@
-# ShipSaver — Cainiao Shipping Promo Code Guide
+# cainiao集运 — Cainiao Shipping Promo Code Guide
 
 A **static, six-language Cainiao shipping guide** for ten international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
 
@@ -79,8 +79,9 @@ cainiao-global-coupons/
 ├── assets/style.css
 ├── assets/guide.css          # Article, hub, table and TOC styles
 ├── assets/app.js
-├── assets/favicon.svg
-├── assets/social-card.png
+├── cainiao.jpg               # Site logo and Apple touch icon
+├── cainiao.ico               # Browser favicon
+├── assets/social-card.png    # Unified 1200×630 sharing image
 ├── _headers                  # Static HTTP response headers
 ├── .nojekyll                 # Tells GitHub Pages to publish files as-is
 ├── robots.txt
@@ -255,4 +256,4 @@ Editorial rules used by the library:
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 
-© ShipSaver — specialist Cainiao shipping code directory. No claim of official Cainiao authorization is made or implied.
+© cainiao集运 — independent, unofficial Cainiao shipping code guide.

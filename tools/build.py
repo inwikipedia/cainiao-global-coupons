@@ -12,6 +12,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT
 D=json.loads((ROOT/'site-data.json').read_text(encoding='utf-8'))
 BASE=D['site_url'].rstrip('/')
+SITE_NAME=D['site_name']
+LOGO=D['logo']
+ICON=D['icon']
 LOCALES=['zh','en','ja','th','ru','fr-ca']
 PATHS={'zh':'/','en':'/en/','ja':'/ja/','th':'/th/','ru':'/ru/','fr-ca':'/fr-ca/'}
 LANG={'zh':'zh-CN','en':'en','ja':'ja','th':'th','ru':'ru','fr-ca':'fr-CA'}
@@ -25,7 +28,16 @@ if (confirmation['source'],confirmation['status'],confirmation['validity']) != (
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261216-verified'
+ASSET_VER='20261216-fonts'
+FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))
+
+def font_head(lang):
+ family, maximum = FONTS.get(lang) or FONTS[lang.split('-')[0]]
+ query = family.replace(' ', '+') + f':wght@400..{maximum}'
+ return f"""<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={query}&amp;display=swap" media="print" onload="this.media='all'">
+<style>:root{{--page-font:"{family}"}}</style>"""
+
 T={
 'zh':{
  'status':'已核验 · 长期有效','title':'菜鸟集运优惠码',
@@ -38,73 +50,73 @@ T={
  'kicker_how':'使用指南','how_title':'如何使用优惠码','how_desc':'按以下四步在菜鸟集运结算流程中使用目的地优惠码。',
  'steps':[('打开菜鸟官方集运服务','访问菜鸟官方集运信息页面或在正规应用商店打开菜鸟 App。'),('选择收货目的地','确认目的国家、包裹合单及可用运输线路。'),('填写匹配的优惠码','如果结算页提供“优惠码 / Promo Code”输入框，粘贴对应代码并应用。'),('付款前核对优惠','确认系统是否接受代码，并检查运费折扣、附加费用和最终应付金额。')],
  'official_title':'菜鸟官方服务信息','official_note':'外部链接将打开菜鸟官方服务域名。','official_cta':'查看官方集运页面 ↗',
- 'kicker_faq':'常见问题','faq_title':'使用前你可能想知道','faq_status':('这些优惠码由谁核验？有效期如何？','核验由本站运营方完成，不代表菜鸟官方保证。请以结算页显示的订单适用条件和实际金额为准。'),'faq':[
+ 'kicker_faq':'常见问题','faq_title':'使用前你可能想知道','faq_status':('这些优惠码由谁核验？有效期如何？','具体订单的适用账户、线路、门槛、叠加规则和实际金额以菜鸟结算页为准。'),'faq':[
  ('这些优惠码怎么用？','复制收货目的地对应的代码，在菜鸟结算页粘贴并应用。付款前请核对优惠明细和最终应付金额。'),
  ('菜鸟集运优惠码在哪里填写？','如果结算页有“优惠码”或“Promo Code”输入框，可在此粘贴对应代码。'),
- ('优惠码可以与其他活动叠加吗？','不一定。请查看活动条款，并在付款前核对结算页列出的优惠和上限。')],
- 'modified':'页面内容更新：'+D['last_updated'],'footer':f'专业菜鸟集运优惠码信息站，覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息，不处理支付，交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
+ ('优惠码可以与其他活动叠加吗？','优惠叠加按该订单的活动规则执行。付款前可在结算页核对可用优惠、叠加上限和最终金额。')],
+ 'modified':'页面内容更新：'+D['last_updated'],'footer':f'独立运营的非官方指南，覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息或处理支付；交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
  },
 'en':{
  'status':'Verified · Valid for the long term','title':'Cainiao Shipping Promo Codes',
- 'description':f'ShipSaver, the site operator, has verified all {N} Cainiao shipping codes. Order eligibility, savings and the final total are determined at Cainiao checkout.',
+ 'description':f'cainiao集运, the site operator, has verified all {N} Cainiao shipping codes. Order eligibility, savings and the final total are determined at Cainiao checkout.',
  'nav_codes':'Promo codes','nav_guides':'Guides','nav_how':'How to use','overline':f'{N} destinations · Shipping code directory','hero_a':'Cainiao ','hero_b':'shipping','hero_c':'promo codes','benefit1':f'{N} destinations','benefit2':'One-click copy','benefit3':'No sign-up',
  'trust_aria':'Site facts','stat_pairs':'bilingual guide pairs','stat_dest':'destinations','stat_guides':'in-depth guides','stat_langs':'languages','cta_codes':'Browse promo codes','cta_how':'How it works','ticket_code_label':'Example','kicker_codes':'Destinations / codes','codes_title':'Choose your shipping destination','codes_desc':'Each destination has a different code. Copy the code as shown. We never ask for payment or account credentials.','search':'Search country or code','code_label':'Shipping promo code','copy':'Copy','card_note':'Destination-specific code · one-click copy','nothing':'No matching destinations or codes.','kicker_how':'Quick guide','how_title':'How to use a promo code','how_desc':'Follow these four steps to apply the code for your destination in the Cainiao consolidated-shipping checkout.','steps':[('Open the Cainiao service','Visit Cainiao’s official consolidated shipping information site or open its app from an official app store.'),('Choose your destination','Select the delivery country and available international consolidation/shipping option.'),('Enter the matching code','If the “Promo Code” or coupon field appears during shipping checkout, paste the destination’s code.'),('Check the total','Review any shipping discount, other fees, and the final payable amount before completing payment.')],
- 'official_title':'Official Cainiao service information','official_note':'This link opens a Cainiao-owned service domain.','official_cta':'Visit official shipping site ↗','kicker_faq':'Frequently asked questions','faq_title':'What to know before using a code','faq_status':('Who verified these codes, and how long are they valid?','ShipSaver verified the codes. This is not a guarantee from Cainiao. Check the conditions and amounts for your order at checkout.'),'faq':[
+ 'official_title':'Official Cainiao service information','official_note':'This link opens a Cainiao-owned service domain.','official_cta':'Visit official shipping site ↗','kicker_faq':'Frequently asked questions','faq_title':'What to know before using a code','faq_status':('Who verified these codes, and how long are they valid?','Order eligibility, routes, minimum spend, stacking rules and the final amount are shown at Cainiao checkout.'),'faq':[
  ('How do I use these promo codes?','Copy the code for your destination and apply it at Cainiao checkout. Review the shipping discount and total before paying.'),
  ('Where do I enter the Cainiao promo code?','Look for the “Promo Code” or coupon field in the international shipping checkout flow and paste the code for your destination.'),
- ('Can I combine a code with other offers?','It depends on the offer terms. Check for exclusions and limits, then review the total at checkout.')],
- 'modified':'Page content updated: '+D['last_updated'],'footer':f'Your specialist directory for Cainiao consolidated-shipping promo codes, covering {N} destinations in {len(LOCALES)} languages. No order data collected and no payments processed; all transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
+ ('Can I combine a code with other offers?','Offer stacking follows the terms for your order. Review available discounts, stacking limits and the final total at checkout before paying.')],
+ 'modified':'Page content updated: '+D['last_updated'],'footer':f'Independent, unofficial guide covering {N} destinations in {len(LOCALES)} languages. No order data is collected or payments processed; transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
  },
 'ja':{
  'status':'確認済み · 長期有効','title':'Cainiao国際配送クーポンコード',
  'description':f'当サイトの運営者がCainiaoの配送クーポンコード全{N}件を確認しました。注文ごとの適用条件、割引額、お支払い金額は決済画面の表示が優先されます。',
  'nav_codes':'コード一覧','nav_guides':'英語ガイド','nav_how':'使い方','overline':f'配送先{N}か国 · コード一覧','hero_a':'Cainiaoの','hero_b':'国際配送','hero_c':'クーポンコード一覧','benefit1':f'{N}か国対応','benefit2':'ワンクリックコピー','benefit3':'登録不要',
  'trust_aria':'サイトデータ','stat_pairs':'中英対訳ガイド','stat_dest':'国・地域','stat_guides':'ガイド記事','stat_langs':'言語版','cta_codes':'コードを見る','cta_how':'利用方法','ticket_code_label':'コード例','kicker_codes':'配送先 / コード','codes_title':'配送先を選択','codes_desc':'コードは配送先ごとに異なります。表示どおりコピーしてください。注文情報やログイン情報は取得しません。','search':'国名またはコードを検索','code_label':'送料クーポンコード','copy':'コピー','card_note':'配送先専用コード · ワンクリックコピー','nothing':'一致する国やコードがありません。','kicker_how':'ご利用ガイド','how_title':'クーポンコードの使い方','how_desc':'Cainiaoの決済画面でコードを適用する手順です。','steps':[('Cainiao公式サービスへ','Cainiaoの公式集運案内ページ、または正規ストアから入手したアプリを開きます。'),('配送先を選ぶ','対象国と利用できる国際まとめ配送サービスを確認します。'),('コードを入力','決済画面に入力欄があれば、該当国のコードを貼り付けます。'),('割引を確認','割引の有無、送料、追加費用、最終支払額を確認します。')],
- 'official_title':'Cainiao公式サービス情報','official_note':'リンク先はCainiaoの公式サービスドメインです。','official_cta':'公式案内サイトを見る ↗','kicker_faq':'よくある質問','faq_title':'利用前の確認事項','faq_status':('誰がコードを確認しましたか？有効期間は？','当サイトの運営者による確認であり、Cainiao公式の保証ではありません。各注文の適用条件と金額は決済画面でご確認ください。'),'faq':[
+ 'official_title':'Cainiao公式サービス情報','official_note':'リンク先はCainiaoの公式サービスドメインです。','official_cta':'公式案内サイトを見る ↗','kicker_faq':'よくある質問','faq_title':'利用前の確認事項','faq_status':('誰がコードを確認しましたか？有効期間は？','注文ごとの適用対象、配送ルート、最低利用額、併用条件と最終金額はCainiaoの決済画面に表示されます。'),'faq':[
  ('クーポンコードの使い方は？','配送先に合うコードをコピーし、決済画面に貼り付けて適用します。お支払い前に割引額と合計額をご確認ください。'),
  ('コードはどこに入力しますか？','国際配送の決済時に「Promo Code」などのクーポン入力欄を探し、配送先のコードを貼り付けてください。'),
- ('他の割引と併用できますか？','キャンペーンによって異なります。併用条件や割引上限を確認し、決済画面で合計額をご確認ください。')],
- 'modified':'ページ更新日：'+D['last_updated'],'footer':f'Cainiao国際配送クーポンの専門情報サイト。{N}か国・地域、{len(LOCALES)}言語に対応。注文情報の収集や決済処理は行わず、お取引はすべてCainiao公式サービス内で完結します。','footer_link':'公式サービス','copied':'コピーしました：','copy_failed':'手動でコピー：',
+ ('他の割引と併用できますか？','割引の併用は注文ごとのキャンペーン条件に従います。お支払い前に、決済画面で利用可能な割引、併用上限、最終合計額をご確認ください。')],
+ 'modified':'ページ更新日：'+D['last_updated'],'footer':f'独立して運営する非公式ガイド。{N}か国・地域、{len(LOCALES)}言語に対応。注文情報の収集や決済処理は行わず、取引はCainiao公式サービス内で完結します。','footer_link':'公式サービス','copied':'コピーしました：','copy_failed':'手動でコピー：',
  },
  'th':{
  'status':'ตรวจสอบแล้ว · ใช้ได้ระยะยาว','title':'รหัสส่วนลดค่าส่ง Cainiao',
  'description':f'ผู้ดูแลเว็บไซต์นี้ตรวจสอบรหัสส่วนลดค่าส่ง Cainiao ทั้ง {N} รหัสแล้ว เงื่อนไขการใช้ ส่วนลด และยอดชำระของแต่ละคำสั่งซื้อให้ยึดตามหน้าชำระเงินของ Cainiao',
  'nav_codes':'รหัสส่วนลด','nav_guides':'คู่มือ (EN)','nav_how':'วิธีใช้','overline':f'{N} ประเทศปลายทาง · รวมรหัสส่วนลด','hero_a':'รหัสส่วนลด ','hero_b':'Cainiao','hero_c':'แยกตามปลายทาง','benefit1':f'{N} ประเทศ','benefit2':'คัดลอกในคลิกเดียว','benefit3':'ไม่ต้องสมัคร',
  'trust_aria':'ข้อมูลเว็บไซต์','stat_pairs':'คู่มือสองภาษา','stat_dest':'ประเทศปลายทาง','stat_guides':'บทความแนะนำ','stat_langs':'ภาษา','cta_codes':'ดูรหัสส่วนลด','cta_how':'วิธีใช้งาน','ticket_code_label':'ตัวอย่าง','kicker_codes':'ปลายทาง / รหัส','codes_title':'เลือกประเทศปลายทาง','codes_desc':'แต่ละประเทศใช้รหัสต่างกัน คัดลอกตามที่แสดง เว็บไซต์นี้ไม่ขอข้อมูลการชำระเงินหรือบัญชี','search':'ค้นหาประเทศหรือรหัส','code_label':'รหัสส่วนลดค่าส่ง','copy':'คัดลอก','card_note':'รหัสเฉพาะปลายทาง · คัดลอกในคลิกเดียว','nothing':'ไม่พบประเทศหรือรหัสที่ค้นหา','kicker_how':'วิธีใช้งาน','how_title':'วิธีใช้รหัสส่วนลด','how_desc':'ทำตาม 4 ขั้นตอนนี้เพื่อใส่รหัสส่วนลดของประเทศปลายทางในหน้าชำระค่าขนส่งแบบรวมกล่องของ Cainiao','steps':[('เปิดบริการ Cainiao','ไปยังเว็บไซต์ข้อมูลบริการรวมพัสดุอย่างเป็นทางการของ Cainiao หรือใช้แอปจากร้านแอปที่เชื่อถือได้'),('เลือกปลายทาง','เลือกประเทศที่รับพัสดุและตรวจสอบบริการขนส่งที่รองรับ'),('ใส่รหัสที่ตรงกัน','หากมีช่อง Promo Code ให้วางรหัสของประเทศปลายทางที่หน้าชำระเงิน'),('ตรวจสอบยอดรวม','ตรวจสอบส่วนลดค่าส่ง ค่าธรรมเนียม และยอดชำระทั้งหมดก่อนจ่าย')],
- 'official_title':'ข้อมูลบริการ Cainiao อย่างเป็นทางการ','official_note':'ลิงก์นี้ไปยังโดเมนบริการทางการของ Cainiao','official_cta':'ไปยังเว็บไซต์ทางการ ↗','kicker_faq':'คำถามที่พบบ่อย','faq_title':'สิ่งที่ควรรู้ก่อนใช้','faq_status':('ใครเป็นผู้ตรวจสอบรหัส และรหัสใช้ได้นานแค่ไหน?','ผู้ดูแลเว็บไซต์นี้เป็นผู้ตรวจสอบ ไม่ใช่การรับประกันจาก Cainiao โปรดดูเงื่อนไขและยอดเงินของแต่ละคำสั่งซื้อที่หน้าชำระเงิน'),'faq':[
+ 'official_title':'ข้อมูลบริการ Cainiao อย่างเป็นทางการ','official_note':'ลิงก์นี้ไปยังโดเมนบริการทางการของ Cainiao','official_cta':'ไปยังเว็บไซต์ทางการ ↗','kicker_faq':'คำถามที่พบบ่อย','faq_title':'สิ่งที่ควรรู้ก่อนใช้','faq_status':('ใครเป็นผู้ตรวจสอบรหัส และรหัสใช้ได้นานแค่ไหน?','สิทธิ์การใช้งาน เส้นทาง ยอดขั้นต่ำ กฎการใช้รหัสร่วมกับข้อเสนออื่น และยอดชำระสุดท้ายของแต่ละคำสั่งซื้อจะแสดงที่หน้าชำระเงินของ Cainiao'),'faq':[
  ('ใช้รหัสส่วนลดอย่างไร?','คัดลอกรหัสของประเทศปลายทางแล้ววางในช่องรหัสส่วนลดที่หน้าชำระเงินของ Cainiao ตรวจสอบส่วนลดและยอดรวมก่อนจ่ายเงิน'),
  ('ต้องกรอกรหัส Cainiao ตรงไหน?','มองหาช่อง Promo Code หรือคูปองในขั้นตอนชำระค่าจัดส่งระหว่างประเทศ แล้ววางรหัสของประเทศปลายทาง'),
- ('ใช้รหัสร่วมกับโปรอื่นได้ไหม?','ขึ้นอยู่กับเงื่อนไขของแต่ละโปร โปรดตรวจสอบข้อจำกัดและยอดรวมที่หน้าชำระเงินก่อนจ่าย')],
- 'modified':'ปรับปรุงเนื้อหา: '+D['last_updated'],'footer':f'ศูนย์รวมรหัสส่วนลด Cainiao เฉพาะทาง ครอบคลุม {N} ประเทศใน {len(LOCALES)} ภาษา ไม่เก็บข้อมูลคำสั่งซื้อและไม่ประมวลผลการชำระเงิน ธุรกรรมทั้งหมดเกิดขึ้นในบริการทางการของ Cainiao','footer_link':'บริการทางการ','copied':'คัดลอกแล้ว:','copy_failed':'กรุณาคัดลอกเอง:',
+ ('ใช้รหัสร่วมกับโปรอื่นได้ไหม?','การใช้ส่วนลดร่วมกันเป็นไปตามเงื่อนไขของคำสั่งซื้อนั้น ก่อนชำระเงิน โปรดตรวจสอบส่วนลดที่ใช้ได้ ขีดจำกัดการใช้ร่วมกัน และยอดรวมสุดท้ายที่หน้าชำระเงิน')],
+ 'modified':'ปรับปรุงเนื้อหา: '+D['last_updated'],'footer':f'คู่มืออิสระที่ไม่เป็นทางการ ครอบคลุม {N} ประเทศใน {len(LOCALES)} ภาษา ไม่เก็บข้อมูลคำสั่งซื้อหรือประมวลผลการชำระเงิน ธุรกรรมทั้งหมดเกิดขึ้นในบริการทางการของ Cainiao','footer_link':'บริการทางการ','copied':'คัดลอกแล้ว:','copy_failed':'กรุณาคัดลอกเอง:',
  },
 'ru':{
  'status':'Проверены · Длительный срок действия','title':'Промокоды Cainiao на доставку',
  'description':f'Администрация сайта проверила все {N} промокодов Cainiao на доставку. Условия применения, скидка и итоговая сумма для каждого заказа определяются при оформлении в Cainiao.',
  'nav_codes':'Промокоды','nav_guides':'Гайды (EN)','nav_how':'Как использовать','overline':f'{N} стран назначения · Список промокодов','hero_a':'Промокоды ','hero_b':'Cainiao','hero_c':'по странам','benefit1':f'{N} стран','benefit2':'Копирование в 1 клик','benefit3':'Без регистрации',
  'trust_aria':'О сайте в цифрах','stat_pairs':'двуязычных пар статей','stat_dest':'направлений','stat_guides':'подробных гайдов','stat_langs':'языков','cta_codes':'Посмотреть коды','cta_how':'Инструкция','ticket_code_label':'Пример','kicker_codes':'Страны / промокоды','codes_title':'Выберите страну доставки','codes_desc':'Для каждой страны свой код. Копируйте без изменений. Мы не запрашиваем данные заказа или платежей.','search':'Поиск страны или кода','code_label':'Промокод на доставку','copy':'Копировать','card_note':'Код для этой страны · копирование в 1 клик','nothing':'Ничего не найдено.','kicker_how':'Инструкция','how_title':'Как применить промокод','how_desc':'Четыре шага для применения промокода страны назначения при оформлении консолидированной доставки Cainiao.','steps':[('Откройте Cainiao','Перейдите на официальный информационный сайт доставки Cainiao или откройте приложение из проверенного магазина.'),('Укажите страну','Выберите адрес доставки и доступную услугу объединения посылок.'),('Введите код','Если есть поле Promo Code, вставьте в него код страны доставки.'),('Проверьте сумму','Проверьте, применена ли скидка, и сверьте сборы и итоговую сумму до оплаты.')],
- 'official_title':'Официальная информация Cainiao','official_note':'Ссылка ведёт на официальный сервисный домен Cainiao.','official_cta':'Открыть сайт Cainiao ↗','kicker_faq':'Вопросы и ответы','faq_title':'Перед использованием промокода','faq_status':('Кто проверил промокоды и как долго они действуют?','Проверку провела администрация сайта. Это не официальная гарантия Cainiao. Условия и суммы для вашего заказа смотрите на странице оплаты.'),'faq':[
+ 'official_title':'Официальная информация Cainiao','official_note':'Ссылка ведёт на официальный сервисный домен Cainiao.','official_cta':'Открыть сайт Cainiao ↗','kicker_faq':'Вопросы и ответы','faq_title':'Перед использованием промокода','faq_status':('Кто проверил промокоды и как долго они действуют?','Право на применение, маршрут, минимальная сумма, правила сочетания с другими предложениями и итоговая сумма указываются при оформлении в Cainiao.'),'faq':[
  ('Как пользоваться этими промокодами?','Скопируйте код для страны доставки и примените его при оформлении заказа в Cainiao. Перед оплатой проверьте скидку и итоговую сумму.'),
  ('Куда вводить промокод Cainiao?','Найдите поле Promo Code или «Купон» при оформлении международной доставки и вставьте код страны назначения.'),
- ('Можно ли совместить код с другими акциями?','Это зависит от условий акции. Проверьте ограничения и итоговую сумму перед оплатой.')],
- 'modified':'Материал обновлён: '+D['last_updated'],'footer':f'Специализированный справочник промокодов Cainiao: {N} направлений, {len(LOCALES)} языков. Мы не собираем данные заказов и не обрабатываем платежи — все операции проходят внутри официального сервиса Cainiao.','footer_link':'Официальный сайт','copied':'Скопировано:','copy_failed':'Скопируйте вручную:',
+ ('Можно ли совместить код с другими акциями?','Совмещение скидок определяется условиями конкретного заказа. Перед оплатой проверьте доступные предложения, лимиты на совмещение и итоговую сумму на странице оплаты.')],
+ 'modified':'Материал обновлён: '+D['last_updated'],'footer':f'Независимый неофициальный справочник: {N} направлений, {len(LOCALES)} языков. Мы не собираем данные заказов и не обрабатываем платежи; все операции проходят в официальном сервисе Cainiao.','footer_link':'Официальный сайт','copied':'Скопировано:','copy_failed':'Скопируйте вручную:',
  },
 'fr-ca':{
  'status':'Vérifiés · Valides à long terme','title':'Codes promo de livraison Cainiao',
- 'description':f'L’équipe de ShipSaver, qui exploite ce site, a vérifié les {N} codes promo de livraison Cainiao. Les conditions, le rabais et le total affichés à la caisse font foi pour chaque commande.',
+ 'description':f'L’équipe de cainiao集运, qui exploite ce site, a vérifié les {N} codes promo de livraison Cainiao. Les conditions, le rabais et le total affichés à la caisse font foi pour chaque commande.',
  'nav_codes':'Codes promo','nav_guides':'Guides (EN)','nav_how':'Mode d’emploi','overline':f'{N} destinations · Codes de livraison','hero_a':'Codes promo ','hero_b':'Cainiao','hero_c':'par destination','benefit1':f'{N} destinations','benefit2':'Copie en un clic','benefit3':'Sans inscription',
  'trust_aria':'Le site en chiffres','stat_pairs':'paires de guides bilingues','stat_dest':'destinations','stat_guides':'guides détaillés','stat_langs':'langues','cta_codes':'Voir les codes promo','cta_how':'Mode d’emploi','ticket_code_label':'Exemple','kicker_codes':'Destinations / codes','codes_title':'Choisissez votre destination','codes_desc':'Chaque pays possède un code distinct. Copiez-le tel quel. Aucun renseignement de paiement ni identifiant n’est demandé.','search':'Rechercher un pays ou un code','code_label':'Code promo de livraison','copy':'Copier','card_note':'Code propre à la destination · copie en un clic','nothing':'Aucun pays ou code correspondant.','kicker_how':'Guide pratique','how_title':'Comment utiliser un code promo','how_desc':'Suivez ces quatre étapes pour appliquer le code promo de votre destination à la caisse des envois groupés Cainiao.','steps':[('Ouvrir Cainiao','Consultez le site d’information officiel du service d’expédition Cainiao ou son application provenant d’une boutique officielle.'),('Choisir la destination','Sélectionnez le pays de livraison et le service de consolidation proposé.'),('Saisir le bon code','Si le champ « Promo Code » apparaît, collez-y le code de votre destination.'),('Vérifier le total','Vérifiez si un rabais est indiqué, puis consultez les frais et le total avant de payer.')],
- 'official_title':'Information officielle de Cainiao','official_note':'Ce lien mène à un domaine de service officiel de Cainiao.','official_cta':'Consulter le site officiel ↗','kicker_faq':'Questions fréquentes','faq_title':'À savoir avant d’utiliser un code','faq_status':('Qui a vérifié les codes et combien de temps sont-ils valides?','L’équipe de ShipSaver a vérifié les codes. Il ne s’agit pas d’une garantie officielle de Cainiao. Les conditions et les montants affichés à la caisse font foi pour votre commande.'),'faq':[
+ 'official_title':'Information officielle de Cainiao','official_note':'Ce lien mène à un domaine de service officiel de Cainiao.','official_cta':'Consulter le site officiel ↗','kicker_faq':'Questions fréquentes','faq_title':'À savoir avant d’utiliser un code','faq_status':('Qui a vérifié les codes et combien de temps sont-ils valides?','L’admissibilité du compte, l’itinéraire, le seuil d’achat, les règles de jumelage et le montant final de chaque commande sont indiqués à la caisse de Cainiao.'),'faq':[
  ('Comment utiliser ces codes promo?','Copiez le code de votre destination et appliquez-le à la caisse de Cainiao. Vérifiez le rabais et le total avant de payer.'),
  ('Où faut-il entrer le code promo Cainiao?','Cherchez un champ « Promo Code » ou « Coupon » au paiement de la livraison internationale et collez le code de votre destination.'),
- ('Peut-on combiner un code avec d’autres offres?','Cela dépend des conditions de chaque offre. Vérifiez les limites et le montant total à la caisse.')],
- 'modified':'Contenu mis à jour le '+D['last_updated'],'footer':f'Le guide spécialisé des codes promo Cainiao : {N} destinations en {len(LOCALES)} langues. Aucune donnée de commande n’est collectée et aucun paiement n’est traité ici ; toutes les transactions ont lieu dans le service officiel Cainiao.','footer_link':'Service officiel','copied':'Copié :','copy_failed':'Copiez manuellement :',
+ ('Peut-on combiner un code avec d’autres offres?','Le jumelage des rabais suit les conditions applicables à votre commande. Avant de payer, vérifiez les offres disponibles, les limites de jumelage et le montant total à la caisse.')],
+ 'modified':'Contenu mis à jour le '+D['last_updated'],'footer':f'Guide indépendant non officiel : {N} destinations en {len(LOCALES)} langues. Aucune donnée de commande n’est collectée et aucun paiement n’est traité ici ; les transactions ont lieu dans le service officiel Cainiao.','footer_link':'Service officiel','copied':'Copié :','copy_failed':'Copiez manuellement :',
  }
 }
 
 # The site operator confirmed the listed codes. Keep every status surface in sync.
 for language,copy in T.items():
  status=copy['status']
- copy['title']+=' | '+status
+ copy['title']+=' | '+status+' | '+SITE_NAME
  if language!='zh': copy['description']=status+' — '+copy['description']
  question,answer=copy['faq_status']
  copy['faq'].insert(0,(question,status+' — '+answer))
@@ -136,7 +148,7 @@ def build(locale):
  home='./' if locale=='zh' else '../'
  def rel(l):return home if l=='zh' else P+PATHS[l].lstrip('/')
  guides='./guides/' if locale=='zh' else P+'en/guides/'
- about={'zh':'<a href="/about/">关于本站</a>', 'en':'<a href="/en/about/">About ShipSaver</a>'}.get(locale,'')
+ about={'zh':'<a href="/about/">关于本站</a>', 'en':'<a href="/en/about/">About cainiao集运</a>'}.get(locale,'')
  store=D['app_store']
  store_region={'ja':'jp','th':'th','ru':'ru','fr-ca':'ca'}.get(locale,'us')
  app_url=store['url'].replace('/us/app/',f'/{store_region}/app/')
@@ -170,7 +182,7 @@ def build(locale):
  </div></section>'''
  faq='\n'.join(f'<details><summary>{h(q)}</summary><p>{h(a)}</p></details>' for q,a in t['faq'])
  structured={"@context":"https://schema.org","@graph":[
-  {"@type":"WebSite","@id":BASE+"/#website","name":"ShipSaver","publisher":{"@type":"Organization","@id":BASE+"/#shipsaver","name":"ShipSaver","url":BASE+"/"},
+  {"@type":"WebSite","@id":BASE+"/#website","name":SITE_NAME,"publisher":{"@type":"Organization","@id":BASE+"/#organization","name":SITE_NAME,"url":BASE+"/","logo":BASE+LOGO},
    "url":BASE+"/","inLanguage":[LANG[l] for l in LOCALES]},
   {"@type":"CollectionPage","@id":pageurl+"#page","url":pageurl,"name":t['title'],
    "description":t['description'],"inLanguage":LANG[locale],"dateModified":D['last_updated'],
@@ -187,20 +199,26 @@ def build(locale):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fff7f1">
+<meta name="theme-color" content="#046efe">
 <title>{h(t['title'])}</title>
 <meta name="description" content="{h(t['description'])}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="alternate" type="application/rss+xml" title="ShipSaver · Cainiao" href="{h(BASE)}/coupons.xml">
+<link rel="alternate" type="application/rss+xml" title="{h(SITE_NAME)} · Cainiao" href="{h(BASE)}/coupons.xml">
 <link rel="describedby" type="application/json" href="/coupon-directory.json">
 <link rel="canonical" href="{h(pageurl)}">
 {alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="ShipSaver · Cainiao Code Guide">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{h(SITE_NAME)}">
 <meta property="og:title" content="{h(t['title'])}"><meta property="og:description" content="{h(t['description'])}">
 <meta property="og:url" content="{h(pageurl)}"><meta property="og:locale" content="{h(LANG[locale].replace('-','_'))}">
 <meta property="og:image" content="{h(BASE+'/assets/social-card.png')}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{h(SITE_NAME)} — {h(t['codes_title'])}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{P}assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:title" content="{h(t['title'])}"><meta name="twitter:description" content="{h(t['description'])}">
+<meta name="twitter:image" content="{h(BASE+'/assets/social-card.png')}">
+<link rel="icon" href="{P}{h(ICON.lstrip('/'))}" type="image/x-icon" sizes="32x32">
+<link rel="apple-touch-icon" href="{P}{h(LOGO.lstrip('/'))}">
+{font_head(LANG[locale])}
 <link rel="stylesheet" href="{P}assets/style.css?v={ASSET_VER}">
 <script type="application/ld+json">{data}</script>
 <script src="{P}assets/app.js?v=20261216" defer></script>
@@ -208,7 +226,7 @@ def build(locale):
 <body data-copied="{h(t['copied'])}" data-copy-failed="{h(t['copy_failed'])}">
 <div class="topline"></div>
 <header class="wrap"><nav class="nav" aria-label="Main navigation">
-<a class="brand" href="{home}"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">Ship<span style="color:#f36a35">Saver</span><small>CAINIAO CODE GUIDE</small></span></a>
+<a class="brand" href="{home}"><img class="brand-logo" src="{P}{h(LOGO.lstrip('/'))}" width="38" height="38" alt=""><span class="brand-name">{h(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
 <div class="nav-right"><a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
 <nav class="language-tabs" aria-label="Language / 语言">{tabs}</nav></header>
 <main>
@@ -228,7 +246,7 @@ def build(locale):
 <div class="source-panel"><div><strong>{h(t['official_title'])}</strong><p>{h(t['official_note'])}</p></div><a href="{h(D['official_info_url'])}" target="_blank" rel="noopener noreferrer">{h(t['official_cta'])}</a></div></div></section>
 <section class="section section-alt" id="faq"><div class="wrap"><div style="text-align:center"><div class="kicker">{h(t['kicker_faq'])}</div><h2>{h(t['faq_title'])}</h2></div><div class="faq-list">{faq}</div><p class="last-updated">{h(t['modified'])}</p></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div><strong>ShipSaver · Cainiao Code Guide</strong><p>{h(t['footer'])}</p></div><div class="footer-links">{about}<a href="{guides}">{h(t['nav_guides'])} →</a><a href="{h(D['official_info_url'])}" target="_blank" rel="noopener noreferrer">{h(t['footer_link'])} ↗</a></div></div></footer>
+<footer class="footer"><div class="wrap"><div><strong>{h(SITE_NAME)} · Cainiao Shipping Guide</strong><p>{h(t['footer'])}</p></div><div class="footer-links">{about}<a href="{guides}">{h(t['nav_guides'])} →</a><a href="{h(D['official_info_url'])}" target="_blank" rel="noopener noreferrer">{h(t['footer_link'])} ↗</a></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
 '''

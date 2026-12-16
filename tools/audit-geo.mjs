@@ -25,7 +25,7 @@ for (const map of sitemaps) {
     paths.add(u.pathname);
   }
 }
-const staleStatus = /未核验|未核实代码|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|reader[ -]submi|not confirmed offers|用户投稿/i;
+const staleStatus = /未核验|未核实代码|尚未核实|未经独立确认|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|not independently verified|reader[ -]submi|user[ -]submi|not confirmed offers|用户投稿|not a guarantee from Cainiao|garantie officielle de Cainiao|Cainiao公式の保証|การรับประกันจาก Cainiao|официальная гарантия Cainiao/i;
 for(const file of ['llms.txt','coupons.xml','coupon-directory.json']) assert(!staleStatus.test(read(file)),`Old code status in ${file}`);
 const titles = new Map(), descriptions = new Map(), edges = new Map(), languages = new Map();
 const assets = new Set();
@@ -46,6 +46,9 @@ for (const url of paths) {
     } else assert(values[0]===base+url,`${url}: ${kind} mismatch`);
   }
   assert((html.match(/<h1[ >]/g)||[]).length===1,`H1 count: ${url}`);
+  assert(new RegExp(`<title>[^<]*${site.site_name}[^<]*</title>`).test(html),`Missing brand in title: ${url}`);
+  assert(html.includes(`<meta property="og:site_name" content="${site.site_name}"`),`Missing Open Graph brand: ${url}`);
+  assert(!html.includes('ShipSaver'),`Old brand remains: ${url}`);
   assert(!/<meta[^>]+(?:noindex|nofollow|nosnippet)|\$\{|\[object Object\]|\bundefined\b/i.test(html),`Check rendering or indexing: ${url}`);
   if (!url.endsWith('/about/')) {
     const buttons = [...html.matchAll(/<a class="app-download" href="([^"]+)"([^>]*)>/g)];
@@ -74,7 +77,7 @@ for (const url of paths) {
   edges.set(url,links);
   for (const m of html.matchAll(/<(?:link|img|script|meta property="og:image")[^>]*?(?:src|href|content)="([^"]+)"/g)) {
     const u = new URL(m[1], base+url);
-    if(u.origin===base && u.pathname.startsWith('/assets/')) assets.add(u.pathname);
+    if(u.origin===base && (u.pathname.startsWith('/assets/') || [site.logo,site.icon].includes(u.pathname))) assets.add(u.pathname);
   }
 }
 for (const [url, alt] of languages) {
@@ -114,7 +117,7 @@ for (const d of site.destinations) {
       assert(alternate?.get('x-default')===english && alternate?.get('en')===english,`Missing international fallback: ${path}`);
       const html=read(path+'index.html');
       const main=html.split('<main>')[1]?.split('</main>')[0]||'';
-      assert(html.includes(`type="application/rss+xml" title="ShipSaver · Cainiao" href="${base+rssPath}"`),`Missing RSS link: ${path}`);
+      assert(html.includes(`type="application/rss+xml" title="cainiao集运 · Cainiao" href="${base+rssPath}"`),`Missing RSS link: ${path}`);
       assert(main.includes(`<code>${d.code}</code>`) && !site.destinations.some(other=>other!==d&&main.includes(other.code)),`Ambiguous code: ${path}`);
     }
     assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);

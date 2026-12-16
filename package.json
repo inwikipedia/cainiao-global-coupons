@@ -1,9 +1,9 @@
 {
-  "name": "shipsaver-cainiao-guide",
+  "name": "cainiao-consolidation-guide",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Static six-language Cainiao shipping promo code guide and bilingual guide library",
+  "description": "cainiao集运 static six-language shipping promo code guide and bilingual guide library",
   "scripts": {
     "build": "node tools/build-all.mjs",
     "build:pages": "node tools/build-all.mjs --no-card",

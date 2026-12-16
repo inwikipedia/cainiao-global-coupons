@@ -1,5 +1,8 @@
 {
   "site_url": "https://cainiao-coupons.biggemedtech.com",
+  "site_name": "cainiao集运",
+  "logo": "/cainiao.jpg",
+  "icon": "/cainiao.ico",
   "last_updated": "2026-12-16",
   "official_info_url": "https://shipping.conso.cainiao.com/",
   "app_store": {
