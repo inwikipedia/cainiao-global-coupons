@@ -12,7 +12,7 @@
  *   en/guides/index.html
  *   sitemap-guides.xml
  *   llms.txt  (regenerated with the full guide library)
- *   robots.txt (adds the guides sitemap line once)
+ *   sitemap-coupons.xml (destination pages, calculators and editorial policy)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -639,16 +639,6 @@ function writeLlms() {
   void zh; void en;
 }
 
-function updateRobots() {
-  const p = path.join(ROOT, 'robots.txt');
-  let txt = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : 'User-agent: *\nAllow: /\n';
-  if (!/Sitemap:.*sitemap\.xml/.test(txt)) txt += `\nSitemap: ${BASE}/sitemap.xml\n`;
-  if (!txt.includes('sitemap-guides.xml')) txt += `Sitemap: ${BASE}/sitemap-guides.xml\n`;
-  if (!txt.includes('sitemap-coupons.xml')) txt += `Sitemap: ${BASE}/sitemap-coupons.xml\n`;
-  txt = txt.replace(/\n{3,}/g, '\n\n');
-  writeFileIfChanged(p, txt);
-}
-
 /* ------------------------------------------------- data-driven authoring
  * Tokens let content modules stay in sync with site-data.json automatically.
  * Adding a destination only requires a new object there; every token below
@@ -709,9 +699,8 @@ renderHub('en');
 writeCoupons();
 writeSitemap();
 writeLlms();
-updateRobots();
 
 console.log(`Built ${GUIDES.length} guide pages`);
 console.log(counts);
 console.log(`Files written: ${writeStats.written}, unchanged: ${writeStats.unchanged}`);
-console.log('Built guides/index.html, en/guides/index.html, sitemap-guides.xml, llms.txt, robots.txt');
+console.log('Built guides/index.html, en/guides/index.html, sitemap-guides.xml, sitemap-coupons.xml, llms.txt');

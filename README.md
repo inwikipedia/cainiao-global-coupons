@@ -4,7 +4,7 @@ A **static, six-language Cainiao shipping guide** for ten international consolid
 
 > **Scope:** Independent directory of reader-submitted codes, not proof of a discount. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
-The six home pages and 224 guide URLs are joined by 70 coupon resources (including 20 bilingual calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
+The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml` and `sitemap-coupons.xml`. The six home pages and 224 guide URLs are joined by 70 coupon resources (including 20 bilingual calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
 
 ## What is included
 
@@ -193,14 +193,14 @@ npm run check          # validate the rendered site
 
 The raw generator commands remain available (`node tools/build-guides.mjs`, `python tools/build.py`; set the `PYTHON` environment variable if your interpreter is not on the PATH). Every generator skips files whose rendered content is unchanged, so a routine rebuild only rewrites the files that actually differ and keeps the diff reviewable.
 
-The generator reads `site-data.json`, `content/index.mjs`, the content modules and festival-calendar collection, the official-source registry and `guide-manifest.json`, then writes the guide pages, both hubs, `sitemap-guides.xml`, `llms.txt`, and the guide sitemap line in `robots.txt`. It refuses to build unless there are exactly 222 guides (101 Chinese, 121 English), 101 complete same-slug translation pairs, per-language unique slugs and primary keywords, valid structure, sufficient final description length, at least two in-body English links, and resolvable same-language related links.
+The generator reads `site-data.json`, `content/index.mjs`, the content modules and festival-calendar collection, the official-source registry and `guide-manifest.json`, then writes the guide pages, both hubs, `sitemap-guides.xml`, `llms.txt`, and the `sitemap-coupons.xml`. It refuses to build unless there are exactly 222 guides (101 Chinese, 121 English), 101 complete same-slug translation pairs, per-language unique slugs and primary keywords, valid structure, sufficient final description length, at least two in-body English links, and resolvable same-language related links.
 
 Generator ownership:
 
 | Output | Owner |
 |---|---|
 | Six locale landing pages, `sitemap.xml`, `robots.txt` | `tools/build.py` |
-| Guide pages, guide hubs, `sitemap-guides.xml`, `llms.txt`, guide sitemap line in `robots.txt` | `tools/build-guides.mjs` |
+| Guide pages, guide hubs, `sitemap-guides.xml`, `llms.txt`, `sitemap-coupons.xml` | `tools/build-guides.mjs` |
 
 If you change `site-data.json`, regenerate everything in one step:
 
@@ -251,7 +251,7 @@ Editorial rules used by the library:
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Verify the redemption instructions distinguish a submission from a confirmed saving.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in `robots.txt`; the three sitemaps together contain 302 unique content URLs.
+- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the three sitemaps together contain 302 unique content URLs.
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 

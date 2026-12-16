@@ -4,7 +4,7 @@
 
 **站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，优惠码来自读者投稿，折扣、有效期和账户适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
-`sitemap-coupons.xml` 包含 70 个优惠专题（含 20 个中英文计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
+主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml` 和 `sitemap-coupons.xml`。其中 `sitemap-coupons.xml` 包含 70 个优惠专题（含 20 个中英文计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
 
 ## 最快上线（GitHub Pages 直接发布）
 
@@ -41,7 +41,7 @@ git push -u origin master
 4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
 5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
 6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 和 `/sitemap-coupons.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交三个站点地图，也可以提交到 Bing Webmaster Tools。
+7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 和 `/sitemap-coupons.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
 
 以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 

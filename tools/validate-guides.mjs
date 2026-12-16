@@ -445,7 +445,7 @@ export function validateRendered() {
   const coupons = couponPages(SITE_DATA);
   const about = aboutPages(SITE_DATA);
   const sitemapUrls = [];
-  for (const file of ['sitemap.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml']) {
+  for (const file of ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml']) {
     const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeHtml(match[1]));
     if (new Set(locations).size !== locations.length) errors.push(`Duplicate sitemap URL in ${file}`);

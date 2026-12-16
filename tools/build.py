@@ -227,8 +227,13 @@ def write_sitemap():
    ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':LANG[other],'href':u(other)})
   ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':'x-default','href':u('en')})
  sitemap_bytes=ET.tostring(urlset,encoding='utf-8',xml_declaration=True)
- write_bytes_if_changed(OUT/'sitemap.xml',sitemap_bytes)
- write_if_changed(OUT/'robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\nSitemap: '+BASE+'/sitemap-guides.xml\nSitemap: '+BASE+'/sitemap-coupons.xml\n')
+ write_bytes_if_changed(OUT/'sitemap-home.xml',sitemap_bytes)
+ index=ET.Element('{%s}sitemapindex'%NS)
+ for name in ('home','guides','coupons'):
+  item=ET.SubElement(index,'{%s}sitemap'%NS)
+  ET.SubElement(item,'{%s}loc'%NS).text=f'{BASE}/sitemap-{name}.xml'
+ write_bytes_if_changed(OUT/'sitemap.xml',ET.tostring(index,encoding='utf-8',xml_declaration=True))
+ write_if_changed(OUT/'robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n')
  # llms.txt is owned by tools/build-guides.mjs so the complete library stays in sync.
 
 if __name__=='__main__':

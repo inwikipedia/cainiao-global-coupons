@@ -12,7 +12,10 @@ const assert = (condition, message) => { if (!condition) errors.push(message); }
 const robots = read('robots.txt');
 assert(new URL(base).hostname === read('CNAME').trim(), 'CNAME and canonical domain differ');
 assert(/User-agent: \*\s+Allow: \//i.test(robots) && !/^Disallow:\s*\//im.test(robots),'Review crawler access');
-const sitemaps = [...robots.matchAll(/^Sitemap: (\S+)/gm)].map(m=>new URL(m[1]));
+const rootMap = '/sitemap.xml';
+assert(robots.includes(`Sitemap: ${base+rootMap}`),'Missing root sitemap index');
+const sitemaps = [...read(rootMap).matchAll(/<sitemap><loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
+assert(sitemaps.length === 3, 'Expected three children in sitemap index');
 const paths = new Set();
 for (const map of sitemaps) {
   assert(map.origin===base,`Foreign sitemap: ${map}`);
@@ -83,8 +86,15 @@ if (errors.length) throw Error(`${errors.length} checks failed:\n`+errors.slice(
 
 // Optional post-deployment check. Compare public bytes, not just HTTP 200 responses.
 if (process.argv.includes('--live')) {
-  const files = ['/robots.txt','/llms.txt', ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
+  const files = ['/robots.txt','/llms.txt', rootMap, ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
   const version = process.env.RELEASE_ID;
+  // Cloudflare Search for Agents adds four head tags to public HTML. Strip only
+  // these tags, never scripts, crawler directives, titles or canonical links.
+  function normalize(buffer,file) {
+    const text = buffer.toString().replaceAll('\r\n','\n');
+    if (!file.endsWith('/')) return text;
+    return text.replace(/<meta name="agent:(?:instructions|endpoint|method|documentation)" content="[^"]*">/g,'');
+  }
   async function check(file) {
     const plain = base+file;
     const publicUrl = version ? plain+'?release='+encodeURIComponent(version) : plain;
@@ -93,7 +103,7 @@ if (process.argv.includes('--live')) {
     if (/noindex|nosnippet|nofollow/i.test(r.headers.get('x-robots-tag')||'')) throw Error('X-Robots-Tag');
     const remote = Buffer.from(await r.arrayBuffer());
     const local = fs.readFileSync(path.join(root,file,file.endsWith('/')?'index.html':''));
-    if (!remote.equals(local) && (file.endsWith('.png') || remote.toString().replaceAll('\r\n','\n')!==local.toString().replaceAll('\r\n','\n'))) throw Error('content differs');
+    if (!remote.equals(local) && (file.endsWith('.png') || normalize(remote,file)!==normalize(local,file))) throw Error('content differs');
   }
   let index=0;
   async function worker() {
