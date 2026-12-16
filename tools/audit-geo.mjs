@@ -70,6 +70,18 @@ for (const [url, alt] of languages) {
   }
 }
 for (const asset of assets) assert(fs.existsSync(path.join(root,asset)),`Missing ${asset}`);
+const feed = '/coupon-directory.json';
+const directory = JSON.parse(read(feed));
+assert(directory.entries.length===site.destinations.length && read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
+for (const d of site.destinations) {
+  const entry = directory.entries.find(x=>x.destination===d.slug);
+  assert(entry?.code===d.code && entry.status==='unverified' && entry.discountPercent===null && entry.verifiedAt===null && entry.expiresAt===null, `Review code evidence: ${d.slug}`);
+  for (const [lang,url] of Object.entries(entry.pages)) {
+    const page=new URL(url).pathname;
+    assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);
+  }
+  for (const [lang,url] of Object.entries(entry.calculators)) assert(url===entry.pages[lang]+'shipping-calculator/',`Unexpected calculator URL: ${url}`);
+}
 const depth = new Map([['/',0]]);
 for (const [url,level] of depth) {
   for (const next of edges.get(url)||[]) if (!depth.has(next)) depth.set(next,level+1);
@@ -86,7 +98,7 @@ if (errors.length) throw Error(`${errors.length} checks failed:\n`+errors.slice(
 
 // Optional post-deployment check. Compare public bytes, not just HTTP 200 responses.
 if (process.argv.includes('--live')) {
-  const files = ['/robots.txt','/llms.txt', rootMap, ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
+  const files = ['/robots.txt','/llms.txt', feed, rootMap, ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
   const version = process.env.RELEASE_ID;
   // Cloudflare Search for Agents adds four head tags to public HTML. Strip only
   // these tags, never scripts, crawler directives, titles or canonical links.

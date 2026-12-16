@@ -604,6 +604,26 @@ ${urls}
 `);
 }
 
+// Publish the same code-to-page mapping that users see. Unknown amounts and
+// expiry dates must stay null: a listing date is not a redemption test.
+function writeDirectory() {
+  const entries = SITE_DATA.destinations.map(d => {
+    const urls = filter => Object.fromEntries(coupons.filter(p => p.d === d && filter(p)).map(p => [p.lang, BASE+p.url]));
+    return {
+      destination:d.slug, names:{zh:d.zh, en:d.en}, code:d.code,
+      source:'reader_submission', status:'unverified', discountPercent:null,
+      verifiedAt:null, expiresAt:null, pages:urls(p=>p.landing),
+      calculators:urls(p=>p.slug==='shipping-calculator')
+    };
+  });
+  const directory = {
+    publisher:'ShipSaver', service:'Cainiao consolidated shipping',
+    scope:'Reader submissions for international shipping from China. Confirm the amount and conditions at checkout.',
+    methodology:about.map(p=>BASE+p.url), entries
+  };
+  writeFileIfChanged(path.join(ROOT,'coupon-directory.json'),JSON.stringify(directory,null,2)+'\n');
+}
+
 function writeLlms() {
   const zh = GUIDES.filter(g => g.lang === 'zh');
   const en = GUIDES.filter(g => g.lang === 'en');
@@ -613,10 +633,13 @@ function writeLlms() {
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
   out += `- ${EN_TRANSLATIONS.length} translated Chinese–English pairs plus ${EN_ORIGINALS.length} English-original guides\n`;
-  out += `- 6 language editions (zh-CN, en, ja, th, ru, fr-CA)\n`;
+  out += `- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += '## Destination promo codes\n\n';
-  for (const d of SITE_DATA.destinations) out += `- ${d.en}: \`${d.code}\`\n`;
+  out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, verification status, localized pages and calculators.\n`;
+  for (const d of SITE_DATA.destinations) {
+    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 用户投稿，尚未核验 / reader submission, not verified.\n`;
+  }
   out += '\n## Coupon pages (reader submissions; check eligibility at checkout)\n\n';
   for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
   out += '\n## Language editions\n\n';
@@ -697,6 +720,7 @@ GUIDES.forEach(renderGuide);
 renderHub('zh');
 renderHub('en');
 writeCoupons();
+writeDirectory();
 writeSitemap();
 writeLlms();
 

@@ -282,6 +282,7 @@ function validateLinks(pages, errors) {
         continue;
       }
       if (target.origin !== 'https://local.invalid') continue;
+      if (target.pathname === '/coupon-directory.json' && fs.existsSync(path.join(ROOT, 'coupon-directory.json'))) continue;
       if (!target.pathname.endsWith('/')) {
         errors.push(`Non-directory internal link ${href} on ${page.url}`);
         continue;

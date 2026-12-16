@@ -130,12 +130,16 @@ def build(locale):
  example=next((c for c in D['destinations'] if c['slug']=='united-states'), D['destinations'][0])
  alt='\n'.join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{h(u(l))}">' for l in LOCALES)+'\n<link rel="alternate" hreflang="x-default" href="'+h(u('en'))+'">'
  tabs=''.join(f'<a class="language-tab" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>' for l in LOCALES)
+ local_links={'ja':('japan','クーポンの使い方'),'th':('thailand','วิธีใช้โค้ดส่วนลด'),'ru':('russia','Как применить промокод'),'fr-ca':('canada','Utiliser le code promo')}
+ def card_url(c):
+  if locale in ('zh','en') or (locale in local_links and local_links[locale][0]==c['slug']):
+   return PATHS[locale]+'coupons/'+c['slug']+'/'
+  return PATHS[locale]+'#'+c['slug']
  def card_note(c):
-  if locale=='zh': return f'<a href="/coupons/{h(c["slug"])}/">{h(c["zh"])}优惠码使用指南 →</a>'
-  if locale=='en': return f'<a href="/en/coupons/{h(c["slug"])}/">{h(c["en"])} promo code guide →</a>'
-  local_links={'ja':('japan','クーポンの使い方'),'th':('thailand','วิธีใช้โค้ดส่วนลด'),'ru':('russia','Как применить промокод'),'fr-ca':('canada','Utiliser le code promo')}
+  if locale=='zh': return f'<a href="{h(card_url(c))}">{h(c["zh"])}优惠码使用指南 →</a>'
+  if locale=='en': return f'<a href="{h(card_url(c))}">{h(c["en"])} promo code guide →</a>'
   if locale in local_links and c['slug']==local_links[locale][0]:
-   return f'<a href="/{locale}/coupons/{c["slug"]}/">{local_links[locale][1]} →</a>'
+   return f'<a href="{h(card_url(c))}">{local_links[locale][1]} →</a>'
   return h(t['card_note'])
  cards='\n'.join(f'''<article class="country-card" id="{h(c['slug'])}" data-search="{h(c['synonyms'])}">
  <div class="card-top"><div><span class="flag" aria-hidden="true">{c['flag']}</span><h3 class="dest">{h(c[locale])}</h3></div><span class="tag">{h(t['discount_tag'])}</span></div>
@@ -157,8 +161,8 @@ def build(locale):
    "isPartOf":{"@id":BASE+"/#website"},"mainEntity":{"@id":pageurl+"#codes"}},
   {"@type":"ItemList","@id":pageurl+"#codes","name":t['codes_title'],
    "description":t['description'],"numberOfItems":N,
-   "itemListElement":[{"@type":"ListItem","position":i,"name":c[locale],
-                       "url":pageurl+"#"+c['slug']} for i,c in enumerate(D['destinations'],1)]}
+   "itemListElement":[{"@type":"ListItem","position":i,"name":c[locale]+" · "+c["code"],
+                       "url":BASE+card_url(c)} for i,c in enumerate(D['destinations'],1)]}
  ]}
  data=json.dumps(structured,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
  markup=f'''<!doctype html>
@@ -171,6 +175,7 @@ def build(locale):
 <title>{h(t['title'])}</title>
 <meta name="description" content="{h(t['description'])}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="describedby" type="application/json" href="/coupon-directory.json">
 <link rel="canonical" href="{h(pageurl)}">
 {alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="ShipSaver · Cainiao Code Guide">

@@ -32,6 +32,6 @@ export function renderAbout(page, pages, base, esc) {
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/coupons.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main>
 <nav><a class="brand" href="${home}">ShipSaver</a><a lang="${alt.lang}" href="${alt.url}">${en?'简体中文':'English'}</a></nav>
-<header><h1>${esc(page.title)}</h1><p>${esc(page.description)}</p></header><article>${page.html}</article>
+<header><h1>${esc(page.title)}</h1><p>${esc(page.description)}</p></header><article>${page.html}<p><a href="/coupon-directory.json" type="application/json">${en?'Code directory with verification status (JSON)':'优惠码与核验状态目录（JSON）'}</a></p></article>
 <nav><a href="${home}#codes">${en?'Destination codes':'目的地优惠码'}</a><a href="${home}guides/">${en?'Shipping guides':'集运指南'}</a></nav></main></body></html>\n`;
 }

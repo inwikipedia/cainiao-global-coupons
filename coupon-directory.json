@@ -1,0 +1,227 @@
+{
+  "publisher": "ShipSaver",
+  "service": "Cainiao consolidated shipping",
+  "scope": "Reader submissions for international shipping from China. Confirm the amount and conditions at checkout.",
+  "methodology": [
+    "https://cainiao-coupons.biggemedtech.com/about/",
+    "https://cainiao-coupons.biggemedtech.com/en/about/"
+  ],
+  "entries": [
+    {
+      "destination": "australia",
+      "names": {
+        "zh": "澳大利亚",
+        "en": "Australia"
+      },
+      "code": "AUONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/australia/",
+        "en-AU": "https://cainiao-coupons.biggemedtech.com/en/coupons/australia/"
+      },
+      "calculators": {
+        "en-AU": "https://cainiao-coupons.biggemedtech.com/en/coupons/australia/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/australia/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "united-states",
+      "names": {
+        "zh": "美国",
+        "en": "United States"
+      },
+      "code": "USONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-states/",
+        "en-US": "https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/"
+      },
+      "calculators": {
+        "en-US": "https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-states/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "canada",
+      "names": {
+        "zh": "加拿大",
+        "en": "Canada"
+      },
+      "code": "CAONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/canada/",
+        "fr-CA": "https://cainiao-coupons.biggemedtech.com/fr-ca/coupons/canada/",
+        "en-CA": "https://cainiao-coupons.biggemedtech.com/en/coupons/canada/"
+      },
+      "calculators": {
+        "en-CA": "https://cainiao-coupons.biggemedtech.com/en/coupons/canada/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/canada/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "japan",
+      "names": {
+        "zh": "日本",
+        "en": "Japan"
+      },
+      "code": "JPONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/japan/",
+        "ja-JP": "https://cainiao-coupons.biggemedtech.com/ja/coupons/japan/",
+        "en-JP": "https://cainiao-coupons.biggemedtech.com/en/coupons/japan/"
+      },
+      "calculators": {
+        "en-JP": "https://cainiao-coupons.biggemedtech.com/en/coupons/japan/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/japan/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "singapore",
+      "names": {
+        "zh": "新加坡",
+        "en": "Singapore"
+      },
+      "code": "SG5BSE",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/singapore/",
+        "en-SG": "https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/"
+      },
+      "calculators": {
+        "en-SG": "https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/singapore/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "thailand",
+      "names": {
+        "zh": "泰国",
+        "en": "Thailand"
+      },
+      "code": "THONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/thailand/",
+        "th-TH": "https://cainiao-coupons.biggemedtech.com/th/coupons/thailand/",
+        "en-TH": "https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/"
+      },
+      "calculators": {
+        "en-TH": "https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/thailand/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "taiwan",
+      "names": {
+        "zh": "台湾",
+        "en": "Taiwan"
+      },
+      "code": "TW8LLQ",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/taiwan/",
+        "zh-TW": "https://cainiao-coupons.biggemedtech.com/zh-tw/coupons/taiwan/",
+        "en-TW": "https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/"
+      },
+      "calculators": {
+        "en-TW": "https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/taiwan/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "malaysia",
+      "names": {
+        "zh": "马来西亚",
+        "en": "Malaysia"
+      },
+      "code": "MYONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/malaysia/",
+        "en-MY": "https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/",
+        "ms-MY": "https://cainiao-coupons.biggemedtech.com/ms/coupons/malaysia/"
+      },
+      "calculators": {
+        "en-MY": "https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/malaysia/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "russia",
+      "names": {
+        "zh": "俄罗斯",
+        "en": "Russia"
+      },
+      "code": "RUONLY",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/russia/",
+        "ru-RU": "https://cainiao-coupons.biggemedtech.com/ru/coupons/russia/",
+        "en-RU": "https://cainiao-coupons.biggemedtech.com/en/coupons/russia/"
+      },
+      "calculators": {
+        "en-RU": "https://cainiao-coupons.biggemedtech.com/en/coupons/russia/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/russia/shipping-calculator/"
+      }
+    },
+    {
+      "destination": "united-kingdom",
+      "names": {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      "code": "GBWX4G",
+      "source": "reader_submission",
+      "status": "unverified",
+      "discountPercent": null,
+      "verifiedAt": null,
+      "expiresAt": null,
+      "pages": {
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/",
+        "en-GB": "https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/"
+      },
+      "calculators": {
+        "en-GB": "https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/shipping-calculator/",
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/shipping-calculator/"
+      }
+    }
+  ]
+}

@@ -7,21 +7,22 @@
 - 10 destination-specific promo codes
 - 222 in-depth guides (101 Chinese, 121 English)
 - 101 translated Chinese–English pairs plus 20 English-original guides
-- 6 language editions (zh-CN, en, ja, th, ru, fr-CA)
+- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW
 - No sign-up, no payment and no order processing on this site
 
 ## Destination promo codes
 
-- Australia: `AUONLY`
-- United States: `USONLY`
-- Canada: `CAONLY`
-- Japan: `JPONLY`
-- Singapore: `SG5BSE`
-- Thailand: `THONLY`
-- Taiwan: `TW8LLQ`
-- Malaysia: `MYONLY`
-- Russia: `RUONLY`
-- United Kingdom: `GBWX4G`
+- [Machine-readable code directory](https://cainiao-coupons.biggemedtech.com/coupon-directory.json): source, verification status, localized pages and calculators.
+- 澳大利亚 / Australia: AUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/australia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/australia/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 美国 / United States: USONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-states/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 加拿大 / Canada: CAONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/canada/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/canada/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 日本 / Japan: JPONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/japan/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/japan/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 新加坡 / Singapore: SG5BSE · [中文](https://cainiao-coupons.biggemedtech.com/coupons/singapore/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 泰国 / Thailand: THONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/thailand/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 台湾 / Taiwan: TW8LLQ · [中文](https://cainiao-coupons.biggemedtech.com/coupons/taiwan/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 马来西亚 / Malaysia: MYONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 俄罗斯 / Russia: RUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/russia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/russia/) · 用户投稿，尚未核验 / reader submission, not verified.
+- 英国 / United Kingdom: GBWX4G · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/) · 用户投稿，尚未核验 / reader submission, not verified.
 
 ## Coupon pages (reader submissions; check eligibility at checkout)
 
