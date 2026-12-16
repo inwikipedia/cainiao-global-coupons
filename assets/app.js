@@ -3,7 +3,40 @@
   var input=document.getElementById('country-search');
   var cards=Array.from(document.querySelectorAll('.country-card'));
   var empty=document.getElementById('no-results');
-  if(input){input.addEventListener('input',function(){var q=input.value.trim().toLocaleLowerCase();var seen=0;cards.forEach(function(card){var match=card.textContent.toLocaleLowerCase().includes(q)||card.getAttribute('data-search').toLocaleLowerCase().includes(q);card.hidden=!match;if(match)seen++;});if(empty)empty.style.display=seen?'none':'block';});}
+  if (input) {
+    // Match a full destination inside a question, or a partial code as the user types.
+    // Keep short country aliases separate: “US” should not match “Australia”.
+    const normalize = text => text.normalize('NFKC').toLowerCase()
+      .replace(/[\s.,?!，。？！/·-]+/g, ' ').trim();
+    const entries = cards.map(card => ({
+      card,
+      names: card.dataset.search.split('|').map(normalize),
+      code: normalize(card.querySelector('code').textContent)
+    }));
+    const update = () => {
+      const raw = input.value.normalize('NFKC').trim();
+      const q = normalize(raw);
+      const exact = entries.filter(({code,names}) => code === q || names.includes(q));
+      const codes = entries.filter(({code}) => q.includes(code));
+      const matches = codes.length ? codes : exact.length ? exact : entries.filter(({names}) =>
+        names.some(name => {
+          if (name.includes(q)) return true;
+          if (/^[a-z]{2}$/.test(name)) {
+            const parts = raw.split(/[^a-zA-Z]+/);
+            return name === 'my' || name === 'us'
+              ? parts.includes(name.toUpperCase()) || q.includes('cainiao '+name+' ')
+              : parts.some(part => part.toLowerCase() === name);
+          }
+          if (/^[a-z ]+$/.test(name)) return ` ${q} `.includes(` ${name} `);
+          return q.includes(name);
+        })
+      );
+      for (const entry of entries) entry.card.hidden = !matches.includes(entry);
+      if (empty) empty.style.display = matches.length ? 'none' : 'block';
+    };
+    input.addEventListener('input',update);
+    update();
+  }
   var toast=document.getElementById('toast');
   var timeout;
   function notify(s){if(!toast)return;toast.textContent=s;toast.classList.add('show');clearTimeout(timeout);timeout=setTimeout(function(){toast.classList.remove('show');},1900);}

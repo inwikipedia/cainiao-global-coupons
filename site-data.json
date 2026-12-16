@@ -14,7 +14,7 @@
       "th": "ออสเตรเลีย",
       "ru": "Австралия",
       "fr-ca": "Australie",
-      "synonyms": "AU Aussie 澳大利亚 澳洲",
+      "synonyms": "AU Aussie 澳大利亚 澳洲 澳洲集运 澳大利亞",
       "currency": "AUD"
     },
     {
@@ -27,7 +27,7 @@
       "th": "สหรัฐอเมริกา",
       "ru": "США",
       "fr-ca": "États-Unis",
-      "synonyms": "US USA America 美国 美國",
+      "synonyms": "US USA America 美国 美國 アメリカ合衆国",
       "currency": "USD"
     },
     {
@@ -53,7 +53,7 @@
       "th": "ญี่ปุ่น",
       "ru": "Япония",
       "fr-ca": "Japon",
-      "synonyms": "JP 日本",
+      "synonyms": "JP 日本 日本国",
       "currency": "JPY"
     },
     {
@@ -66,7 +66,7 @@
       "th": "สิงคโปร์",
       "ru": "Сингапур",
       "fr-ca": "Singapour",
-      "synonyms": "SG 新加坡",
+      "synonyms": "SG 新加坡 狮城 星加坡",
       "currency": "SGD"
     },
     {
@@ -79,7 +79,7 @@
       "th": "ประเทศไทย",
       "ru": "Таиланд",
       "fr-ca": "Thaïlande",
-      "synonyms": "TH 泰国 泰國",
+      "synonyms": "TH 泰国 泰國 ไทย",
       "currency": "THB"
     },
     {
@@ -105,7 +105,7 @@
       "th": "มาเลเซีย",
       "ru": "Малайзия",
       "fr-ca": "Malaisie",
-      "synonyms": "MY 马来西亚 馬來西亞",
+      "synonyms": "MY 马来西亚 馬來西亞 大马 大馬 西马 东马 西馬 東馬",
       "currency": "MYR"
     },
     {
@@ -118,7 +118,7 @@
       "th": "รัสเซีย",
       "ru": "Россия",
       "fr-ca": "Russie",
-      "synonyms": "RU 俄罗斯 俄羅斯",
+      "synonyms": "RU 俄罗斯 俄羅斯 俄国 俄國 Россию",
       "currency": "RUB"
     },
     {

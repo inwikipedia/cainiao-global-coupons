@@ -141,7 +141,10 @@ def build(locale):
   if locale in local_links and c['slug']==local_links[locale][0]:
    return f'<a href="{h(card_url(c))}">{local_links[locale][1]} →</a>'
   return h(t['card_note'])
- cards='\n'.join(f'''<article class="country-card" id="{h(c['slug'])}" data-search="{h(c['synonyms'])}">
+ def search_terms(c):
+  names=[c[l] for l in LOCALES]+c['synonyms'].split()+[c['currency'], c['code']]
+  return '|'.join(dict.fromkeys(names))
+ cards='\n'.join(f'''<article class="country-card" id="{h(c['slug'])}" data-search="{h(search_terms(c))}">
  <div class="card-top"><div><span class="flag" aria-hidden="true">{c['flag']}</span><h3 class="dest">{h(c[locale])}</h3></div><span class="tag">{h(t['discount_tag'])}</span></div>
  <div class="code-label">{h(t['code_label'])}</div><div class="code-row"><code class="code">{h(c['code'])}</code><button type="button" class="copy" data-copy="{h(c['code'])}" aria-label="{h(t['copy']+' '+c['code'])}"><span class="copy-text">{h(t['copy'])}</span></button></div>
  <div class="card-line"></div><div class="card-foot">{card_note(c)}</div></article>''' for c in D['destinations'])
@@ -186,7 +189,7 @@ def build(locale):
 <link rel="icon" href="{P}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{P}assets/style.css?v={ASSET_VER}">
 <script type="application/ld+json">{data}</script>
-<script src="{P}assets/app.js" defer></script>
+<script src="{P}assets/app.js?v=20261216" defer></script>
 </head>
 <body data-copied="{h(t['copied'])}" data-copy-failed="{h(t['copy_failed'])}">
 <div class="topline"></div>

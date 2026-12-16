@@ -4,7 +4,7 @@ A **static, six-language Cainiao shipping guide** for ten international consolid
 
 > **Scope:** Independent directory of reader-submitted codes, not proof of a discount. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
-The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml` and `sitemap-coupons.xml`. The six home pages and 224 guide URLs are joined by 70 coupon resources (including 20 bilingual calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
+The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml` and `sitemap-coupons.xml`. The six home pages and 224 guide URLs are joined by 76 coupon resources (including 26 localized calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
 
 ## What is included
 
@@ -251,7 +251,7 @@ Editorial rules used by the library:
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Verify the redemption instructions distinguish a submission from a confirmed saving.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the three sitemaps together contain 302 unique content URLs.
+- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the three sitemaps together contain 308 unique content URLs.
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 

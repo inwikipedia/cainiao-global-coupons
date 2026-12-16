@@ -23,7 +23,8 @@ test('localized markup, currency options and native validation', () => {
 });
 
 // Exercise the actual deferred script with a minimal form, without building pages.
-function fixture(lang = 'en', legacy = false) {
+function fixture(lang = 'en', legacy = false, currency = 'CNY') {
+  const html = calculatorFor(lang, currency);
   const fields = {};
   const handlers = {};
   const output = {};
@@ -31,13 +32,13 @@ function fixture(lang = 'en', legacy = false) {
   const units = [];
   const listen = (event, fn) => { handlers[event] = fn; };
   if (!legacy) fields.currency = { value: 'CNY', addEventListener: listen };
-  for (const [, name, step] of calculator.matchAll(/<input name="(\w+)"[^>]*step="([\d.]+)"/g)) {
+  for (const [, name, step] of html.matchAll(/<input name="(\w+)"[^>]*step="([\d.]+)"/g)) {
     const control = fields[name] = { value: '' };
     if (!legacy && step === '0.01') units.push({ closest: () => ({ control }) });
   }
   const form = {
     dataset: {}, elements: { namedItem: name => fields[name] }, addEventListener: listen,
-    closest: () => ({ lang }), querySelector: () => output,
+    closest: () => ({ lang: legacy ? '' : html.match(/lang="([^"]+)"/)[1] }), querySelector: () => output,
     querySelectorAll: selector => selector === '[data-detail]' ? details : units,
   };
   runInNewContext(script, { document: { querySelectorAll: () => [form] } });
@@ -99,3 +100,43 @@ test('previous Chinese forms still work without a currency selector', () => {
   submit();
   assert.match(output.textContent, /两条线路同价，均为 CNY 0.30/);
 });
+
+const translations = [
+  ['ja-JP', 'JPY', '課金重量', '為替換算は行いません', '送料を比較', 'どちらのルートも', 'クーポンなし', '最低額まであと', '割引額', 'お支払い見込額', 'ルート B の方が'],
+  ['th-TH', 'THB', 'น้ำหนักที่ใช้คิดค่าขนส่ง', 'ไม่มีการแปลงสกุลเงิน', 'เปรียบเทียบค่าขนส่ง', 'ทั้งสองเส้นทาง', 'ไม่ใช้คูปอง', 'ขาดอีก', 'ส่วนลด', 'ยอดชำระโดยประมาณ', 'เส้นทาง B ถูกกว่า'],
+  ['ru-RU', 'RUB', 'Расчётный вес', 'Конвертации валют нет', 'Сравнить стоимость', 'Оба маршрута', 'Без купона', 'не хватает', 'Скидка', 'Итого к оплате', 'Маршрут B дешевле'],
+  ['zh-TW', 'TWD', '計費重量', '不提供匯率換算', '比較運費', '兩條路線同價', '未使用優惠券', '距離使用門檻還差', '可折抵', '預估應付', '路線 B 較便宜'],
+  ['ms-MY', 'MYR', 'Berat yang dicaj', 'Tiada penukaran mata wang', 'Bandingkan kos', 'Kos kedua-dua laluan sama', 'Tanpa kupon', 'Perlu', 'Diskaun', 'Anggaran jumlah bayaran', 'Laluan B lebih murah'],
+  ['fr-CA', 'CAD', 'Poids facturable', 'Aucune conversion de devise', 'Comparer les coûts', 'Les deux trajets coûtent', 'Sans coupon', 'Il manque', 'Rabais', 'Total estimé', 'Le trajet B coûte'],
+];
+
+for (const [lang, currency, weight, warning, compare, tie, none, short, saved, total, cheaper] of translations) {
+  test(`${lang}: form, tie, coupon minimum, discount and ${currency} comparison`, () => {
+    const html = calculatorFor(lang, currency);
+    for (const value of [`lang="${lang}"`, `value="${currency}"`, weight, warning, compare]) {
+      assert.ok(html.includes(value), value);
+    }
+    assert.doesNotMatch(html, /undefined|Billable weight|计费重量|Compare costs/);
+    assert.equal(html.match(/<input /g).length, 16);
+    const { fill, submit, output, details, fields, handlers } = fixture(lang, false, currency);
+    submit();
+    assert.ok(output.textContent.includes(tie));
+    assert.ok(output.textContent.includes('CNY'));
+    assert.ok(details[0].textContent.includes(none));
+    fields.currency.value = currency;
+    handlers.change();
+    fill('A', { limit: '0.31', discount: '0.10', fees: '1' });
+    fill('B', { limit: '0.30', discount: '0.10', fees: '1' });
+    submit();
+    const amount = value => ['ru-RU', 'fr-CA'].includes(lang)
+      ? `${value.replace('.', ',')}\u00a0${currency}` : `${currency} ${value}`;
+    for (const [el, expected] of [
+      [details[0], [short, amount('0.01'), total, amount('1.30')]],
+      [details[1], [saved, amount('0.10'), total, amount('1.20')]],
+      [output, [cheaper, amount('0.10'), amount('1.30'), amount('1.20')]],
+    ]) {
+      for (const value of expected) assert.ok(el.textContent.includes(value), el.textContent);
+      assert.doesNotMatch(el.textContent, /undefined|CNY|预计实付|Estimated total/);
+    }
+  });
+}

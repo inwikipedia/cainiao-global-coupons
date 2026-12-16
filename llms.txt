@@ -98,6 +98,12 @@
 - [马来西亚集运优惠码失效怎么办？抵扣、入仓与派送排查](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/troubleshooting/): 按订单卡住的环节排查 MYONLY 未抵扣、快递签收后未入仓、没有海运选项和本地派送异常。
 - [马来西亚菜鸟集运12月优惠｜2026 年 12 月核价指南](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/december-2026/): 双十二之后才入库，MYONLY 还能用吗？按入库、合包和支付三个时间点检查优惠条件。
 - [Kod promo Cainiao Malaysia: MYONLY](https://cainiao-coupons.biggemedtech.com/ms/coupons/malaysia/): Cuba MYONLY semasa membayar kos penghantaran gabungan dari China ke Malaysia. Semak jumlah akhir sebelum membuat bayaran.
+- [Calculateur de frais de livraison de Taobao au Canada](https://cainiao-coupons.biggemedtech.com/fr-ca/coupons/canada/shipping-calculator/): Comparez deux devis pour un colis livré à Québec. Distinguez le poids facturable, les frais de livraison résidentielle et les sommes à prévoir à la réception.
+- [タオバオから日本への送料計算｜重量の刻みが違う2便を比較](https://cainiao-coupons.biggemedtech.com/ja/coupons/japan/shipping-calculator/): 大阪の自宅に本と収納用品をまとめて送る例で、追加料金の計算方法と再梱包で送料が下がる条件を確認します。
+- [เครื่องคำนวณค่าส่งจากเถาเป่ามาไทย เปรียบเทียบส่งถึงคอนโดกับรับเอง](https://cainiao-coupons.biggemedtech.com/th/coupons/thailand/shipping-calculator/): เทียบค่าส่งโต๊ะพับเข้ากรุงเทพฯ แยกค่าพัสดุเกินขนาดจากค่าเดินทาง แล้วดูว่าส่วนต่างคุ้มกับการไปรับเองหรือไม่
+- [淘寶寄台灣運費計算機｜比較整批宅配與分箱超取](https://cainiao-coupons.biggemedtech.com/zh-tw/coupons/taiwan/shipping-calculator/): 以畫冊和海報筒寄到新北為例，分兩輪試算宅配與超商取貨，算清楚分箱多付的首重、包材費及實際折抵。
+- [Калькулятор доставки с Taobao в Россию: до двери или до пункта выдачи](https://cainiao-coupons.biggemedtech.com/ru/coupons/russia/shipping-calculator/): Сравните два тарифа для посылки с зимней одеждой в Новосибирск. Проверьте шаг тарификации, стоимость упаковки и доплату за доставку до двери.
+- [Kalkulator kos penghantaran Taobao ke Malaysia](https://cainiao-coupons.biggemedtech.com/ms/coupons/malaysia/shipping-calculator/): Bandingkan dua sebut harga ke Kuching untuk kotak yang sama. Semak caj penghantaran ke rumah, caj berat tambahan dan jumlah selepas diskaun.
 
 ## Language editions
 

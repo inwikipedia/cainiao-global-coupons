@@ -1,3 +1,4 @@
+import { calculatorGuide } from './calculator-guides.mjs';
 import { malaysiaGuides } from './my-guides.mjs';
 import { englishLanding, frenchCanada } from './international.mjs';
 import { regional } from './regional.mjs';
@@ -72,7 +73,15 @@ export function couponPages({ destinations }) {
     {slug:'december-2026',title:'马来西亚菜鸟集运12月优惠｜2026 年 12 月核价指南',description:`双十二之后才入库，${my.code} 还能用吗？按入库、合包和支付三个时间点检查优惠条件。`,html:`<h2>双十二下单，月底合包怎么算？</h2><p>例如 12 月 12 日在淘宝下单、16 日入库、20 日支付国际运费，这三个日期对应不同操作。先看活动条款写的是哪一步，再核对截止时间和时区。商品订单已享折扣，并不能证明国际运费也有优惠。</p><h2>等最后一件，还是先发？</h2><p>假设现在发一箱折后 RM 28，剩余一件单寄 RM 14；等齐后合寄 RM 38，即使合寄时用不了码，仍少付 RM 4。如果等待会产生超过 RM 4 的仓储费，结果就反过来。这是演算示例，并非活动报价。</p><h2>付款前核对</h2><p>查看账户内活动说明的适用地区、线路、门槛及叠加限制，再尝试 ${my.code}。本站尚未确认 2026 年 12 月专属折扣或该码的到期日。</p>`},
 
   ];
-  return [...pages,...extensions,...local.map(p=>({...p,d:my,lang:'zh-CN',url:`/coupons/malaysia/${p.slug}/`})),
+  const result = [...pages,...extensions,...local.map(p=>({...p,d:my,lang:'zh-CN',url:`/coupons/malaysia/${p.slug}/`})),
     {d:my,landing:true,url:'/ms/coupons/malaysia/',lang:'ms-MY',title:`Kod promo Cainiao Malaysia: ${my.code}`,description:`Cuba ${my.code} semasa membayar kos penghantaran gabungan dari China ke Malaysia. Semak jumlah akhir sebelum membuat bayaran.`,html:`<h2>Di mana saya perlu masukkan kod?</h2><ol><li>Pilih bungkusan yang ingin dihantar bersama. Semak alamat dan poskod penerima di Malaysia.</li><li>Pilih kaedah penghantaran. Cari ruangan kod promo semasa membayar kos penghantaran antarabangsa, bukan ketika membeli barang di Taobao.</li><li>Masukkan ${my.code} dan bandingkan jumlah sebelum dan selepas menggunakan kod. Jika baucar asal lebih menjimatkan, gunakan baucar tersebut.</li></ol><h2>Bolehkah kod ini digunakan di Sabah dan Sarawak?</h2><p>Semak pilihan untuk poskod penerima. Kadar bagi Kuala Lumpur mungkin berbeza daripada kadar bagi Malaysia Timur. Jika kod ditolak, semak syarat penghantaran, perbelanjaan minimum dan tarikh luput dalam akaun anda.</p>`}
   ];
+  for (const landing of result.filter(p=>p.landing && p.lang !== 'zh-CN' && !p.lang.startsWith('en-'))) {
+    const {lang,d,labels} = landing;
+    const {title,description,heading,before,after} = calculatorGuide(lang,d);
+    landing.heading = heading;
+    result.push({d,lang,labels,heading,title,description,slug:'shipping-calculator',
+      url:landing.url+'shipping-calculator/', html:before+calculatorFor(lang,d.currency)+after});
+  }
+  return result;
 }

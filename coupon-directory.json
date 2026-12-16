@@ -68,7 +68,8 @@
       },
       "calculators": {
         "en-CA": "https://cainiao-coupons.biggemedtech.com/en/coupons/canada/shipping-calculator/",
-        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/canada/shipping-calculator/"
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/canada/shipping-calculator/",
+        "fr-CA": "https://cainiao-coupons.biggemedtech.com/fr-ca/coupons/canada/shipping-calculator/"
       }
     },
     {
@@ -90,7 +91,8 @@
       },
       "calculators": {
         "en-JP": "https://cainiao-coupons.biggemedtech.com/en/coupons/japan/shipping-calculator/",
-        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/japan/shipping-calculator/"
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/japan/shipping-calculator/",
+        "ja-JP": "https://cainiao-coupons.biggemedtech.com/ja/coupons/japan/shipping-calculator/"
       }
     },
     {
@@ -133,7 +135,8 @@
       },
       "calculators": {
         "en-TH": "https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/shipping-calculator/",
-        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/thailand/shipping-calculator/"
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/thailand/shipping-calculator/",
+        "th-TH": "https://cainiao-coupons.biggemedtech.com/th/coupons/thailand/shipping-calculator/"
       }
     },
     {
@@ -155,7 +158,8 @@
       },
       "calculators": {
         "en-TW": "https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/shipping-calculator/",
-        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/taiwan/shipping-calculator/"
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/taiwan/shipping-calculator/",
+        "zh-TW": "https://cainiao-coupons.biggemedtech.com/zh-tw/coupons/taiwan/shipping-calculator/"
       }
     },
     {
@@ -177,7 +181,8 @@
       },
       "calculators": {
         "en-MY": "https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/shipping-calculator/",
-        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/malaysia/shipping-calculator/"
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/malaysia/shipping-calculator/",
+        "ms-MY": "https://cainiao-coupons.biggemedtech.com/ms/coupons/malaysia/shipping-calculator/"
       }
     },
     {
@@ -199,7 +204,8 @@
       },
       "calculators": {
         "en-RU": "https://cainiao-coupons.biggemedtech.com/en/coupons/russia/shipping-calculator/",
-        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/russia/shipping-calculator/"
+        "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/russia/shipping-calculator/",
+        "ru-RU": "https://cainiao-coupons.biggemedtech.com/ru/coupons/russia/shipping-calculator/"
       }
     },
     {

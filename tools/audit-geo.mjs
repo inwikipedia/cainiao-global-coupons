@@ -80,7 +80,13 @@ for (const d of site.destinations) {
     const page=new URL(url).pathname;
     assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);
   }
-  for (const [lang,url] of Object.entries(entry.calculators)) assert(url===entry.pages[lang]+'shipping-calculator/',`Unexpected calculator URL: ${url}`);
+  for (const [lang,url] of Object.entries(entry.pages)) {
+    const calc = entry.calculators[lang];
+    const tool = new URL(url).pathname+'shipping-calculator/';
+    assert(calc===base+tool && paths.has(tool) && languages.get(tool)?.get(lang)===tool, `Missing localized calculator: ${url}`);
+    assert(edges.get(new URL(url).pathname)?.has(tool), `Missing localized link to ${tool}`);
+    assert(read(tool+'index.html').includes(`value="${d.currency}"`),`Missing local currency: ${tool}`);
+  }
 }
 const depth = new Map([['/',0]]);
 for (const [url,level] of depth) {

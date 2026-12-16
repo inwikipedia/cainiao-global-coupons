@@ -26,6 +26,7 @@ export function renderCoupon(page, pages, site, esc) {
   const breadcrumb = { '@type':'BreadcrumbList', itemListElement:crumbs.map((p,i)=>({
     '@type':'ListItem', position:i+1, name:p.title, item:base+p.url
   }))};
+  const sectionName = page.heading ?? (en ? `Shipping to ${d.en}` : `${d.zh}集运专题`);
   const schema = {
     '@context':'https://schema.org','@type':'WebPage','@id':canonical+'#page',name:title,
     url:canonical,inLanguage:lang,description:description+' '+note,breadcrumb,
@@ -50,7 +51,7 @@ export function renderCoupon(page, pages, site, esc) {
 <header><b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small>${note}</small></div></header>
 <article>${html}</article>
-${related.length ? `<h2>${en ? `Shipping to ${esc(d.en)}` : `${esc(d.zh)}集运专题`}</h2><div class="links">${links(related)}</div>`:''}
+${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
 ${zh||en?`<h2>${all}</h2><div class="links">${links(destinations)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
 </main><div id="toast" class="toast" role="status"></div></body></html>\n`;
