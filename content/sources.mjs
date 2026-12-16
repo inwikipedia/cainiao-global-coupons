@@ -7,6 +7,18 @@ export const SOURCES = {
     title: { zh: '菜鸟集运官方服务入口', en: 'Cainiao Consolidation — Official Service Portal' },
     checked: '2026-11-30'
   },
+  'cainiao-tracking': {
+    url: 'https://global.cainiao.com/',
+    publisher: '菜鸟',
+    title: { zh: '菜鸟全球物流查询', en: 'Cainiao Global Express Tracking' },
+    checked: '2026-12-16'
+  },
+  'dhl-volumetric-weight': {
+    url: 'https://dct.dhl.com/help',
+    publisher: 'DHL Express',
+    title: { zh: '体积重计算与实重比较（以 DHL Express 为例）', en: 'Volumetric vs. Actual Weight: DHL Express Calculation Example' },
+    checked: '2026-12-16'
+  },
   'upu-addressing-solutions': {
     url: 'https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions',
     publisher: 'Universal Postal Union (UPU)',
@@ -14,10 +26,10 @@ export const SOURCES = {
     checked: '2026-11-30'
   },
   'iata-batteries': {
-    url: 'https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/',
+    url: 'https://www.iata.org/en/programs/cargo/dangerous-goods/lithium-batteries/',
     publisher: 'International Air Transport Association (IATA)',
     title: { zh: '航空运输电池与危险品规则', en: 'Batteries and Dangerous Goods Rules for Air Transport' },
-    checked: '2026-11-30'
+    checked: '2026-12-16'
   },
   'us-cbp-internet-purchases': {
     url: 'https://www.cbp.gov/trade/basic-import-export/internet-purchases',
@@ -68,10 +80,10 @@ export const SOURCES = {
     checked: '2026-11-30'
   },
   'ca-cfia-food-imports': {
-    url: 'https://inspection.canada.ca/en/importing-food-plants-animals/food-imports',
+    url: 'https://inspection.canada.ca/en/making-trading-food/food-imports',
     publisher: 'Canadian Food Inspection Agency (CFIA)',
-    title: { zh: '加拿大食品进口要求', en: 'Import Food into Canada' },
-    checked: '2026-11-30'
+    title: { zh: '加拿大食品进口要求（企业适用）', en: 'Import Food into Canada: Requirements for Businesses' },
+    checked: '2026-12-16'
   },
   'jp-customs-low-value-imports': {
     url: 'https://www.customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm',
@@ -86,10 +98,10 @@ export const SOURCES = {
     checked: '2026-11-30'
   },
   'jp-mhlw-imported-food': {
-    url: 'https://www.mhlw.go.jp/english/topics/importedfoods/index.html',
+    url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/yunyu_kanshi/index_00017.html',
     publisher: 'Ministry of Health, Labour and Welfare, Japan (MHLW)',
     title: { zh: '日本进口食品安全与检验制度', en: 'Imported Food Safety in Japan' },
-    checked: '2026-11-30'
+    checked: '2026-12-16'
   },
   'jp-maff-animal-products': {
     url: 'https://www.maff.go.jp/aqs/english/product/import.html',
@@ -98,28 +110,28 @@ export const SOURCES = {
     checked: '2026-11-30'
   },
   'sg-customs-import-overview': {
-    url: 'https://www.customs.gov.sg/businesses/importing-goods/overview/',
+    url: 'https://www.customs.gov.sg/doing-business/import-operations/import-operations-overview/',
     publisher: 'Singapore Customs',
     title: { zh: '新加坡进口操作与清关流程', en: 'Import Operations Overview' },
-    checked: '2026-11-30'
+    checked: '2026-12-16'
   },
   'sg-customs-controlled-prohibited': {
-    url: 'https://www.customs.gov.sg/businesses/importing-goods/controlled-and-prohibited-goods-for-import/',
+    url: 'https://www.customs.gov.sg/doing-business/import-operations/import-procedures/controlled-and-prohibited-goods-for-imports/',
     publisher: 'Singapore Customs',
     title: { zh: '新加坡进口管制与禁止物品', en: 'Controlled and Prohibited Goods for Imports' },
-    checked: '2026-11-30'
+    checked: '2026-12-16'
   },
   'sg-customs-dutiable-goods': {
-    url: 'https://www.customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/',
+    url: 'https://www.customs.gov.sg/doing-business/valuation-duties-and-fees/duties-and-dutiable-goods/duties-and-dutiable-goods-overview/',
     publisher: 'Singapore Customs',
     title: { zh: '新加坡关税与应税商品概览', en: 'Duties and Dutiable Goods Overview' },
-    checked: '2026-11-30'
+    checked: '2026-12-16'
   },
   'sg-sfa-food-import-requirements': {
-    url: 'https://www.sfa.gov.sg/food-import-export/commercial-food-imports',
+    url: 'https://www.sfa.gov.sg/food-import-export/commercial-imports/import-requirements-for-food-food-products',
     publisher: 'Singapore Food Agency (SFA)',
-    title: { zh: '新加坡食品与食品相关产品进口要求', en: 'Import Requirements for Food and Food Products' },
-    checked: '2026-11-30'
+    title: { zh: '新加坡食品与食品相关产品商业进口要求', en: 'Commercial Import Requirements for Food and Food Products' },
+    checked: '2026-12-16'
   },
   'sg-sfa-private-food': {
     url: 'https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/general-rule-to-bring-food-into-singapore-non-commercial',
@@ -140,10 +152,10 @@ export const SOURCES = {
     checked: '2026-11-30'
   },
   'th-customs-restricted-prohibited': {
-    url: 'https://www.customs.go.th/cont_strc_simple.php?ini_content=individual_160426_01&lang=en&left_menu=menu_individual_submenu_03_01',
+    url: 'https://www.customs.go.th/en/restricted-prohibited-items',
     publisher: 'Thai Customs Department',
     title: { zh: '泰国限制与禁止进出口物品', en: 'Restricted and Prohibited Items' },
-    checked: '2026-11-30'
+    checked: '2026-12-16'
   },
   'tw-customs-consignee-authentication': {
     url: 'https://web.customs.gov.tw/multiplehtml/3150',
@@ -160,6 +172,16 @@ export const SOURCES = {
 };
 
 export const GUIDE_SOURCES = {
+  'track-international-parcel': ['cainiao-tracking'],
+  'weight-and-billing-rules': ['dhl-volumetric-weight'],
+  'volumetric-weight-calculation': ['dhl-volumetric-weight'],
+  'volumetric-weight-explained': ['dhl-volumetric-weight'],
+  'russia-route-comparison': ['upu-addressing-solutions'],
+  'taobao-order-to-overseas': ['upu-addressing-solutions'],
+  'cycling-gear-unboxing-vlog': ['iata-batteries'],
+  'phone-accessories-unboxing-vlog': ['iata-batteries'],
+  'gaming-gear-unboxing-vlog': ['iata-batteries'],
+  'black-friday-category-picks': ['iata-batteries'],
   'what-is-consolidated-shipping': ['cainiao-consolidation'],
   'first-consolidation-step-by-step': ['cainiao-consolidation'],
   'get-warehouse-address': ['cainiao-consolidation'],

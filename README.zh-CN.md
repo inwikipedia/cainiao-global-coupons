@@ -1,14 +1,16 @@
 # ShipSaver — 菜鸟集运优惠码与指南库（静态版）
 
-已经生成可部署的完整网站：**中文、英语、日语、泰语、俄语、加拿大法语**六个语言首页，以及 **222 篇独立 GEO/SEO 指南**（中文 101 篇、英文 121 篇）。其中 101 组中英文文章逐篇对应并共享 slug，另外保留 20 篇英文原创。六个首页、两个指南中心和全部文章顶部均提供完整的六语言 Tab，不再使用下拉框；当前语言高亮，手机端自动换行。每个语言首页、两个指南中心和全部 222 篇文章都展示美国、澳大利亚、加拿大、日本、新加坡、泰国、台湾、马来西亚、俄罗斯、英国十个优惠码；文章页在标题下方用高对比色条重复展示代码，并自动高亮本文目的地，均可一键复制。手机端适配，支持目的地搜索；无需服务器、数据库或运行时构建。
+已经生成可部署的完整网站：**中文、英语、日语、泰语、俄语、加拿大法语**六个语言首页，以及 **222 篇独立 GEO/SEO 指南**（中文 101 篇、英文 121 篇）。其中 101 组中英文文章逐篇对应并共享 slug，另外保留 20 篇英文原创。六个首页、两个指南中心和全部文章顶部均提供完整的六语言 Tab，不再使用下拉框；当前语言高亮，手机端自动换行。每个语言首页、两个指南中心和全部 222 篇文章都展示美国、澳大利亚、加拿大、日本、新加坡、泰国、台湾、马来西亚、俄罗斯、英国十个优惠码；文章页在正文之后用高对比色条重复展示代码，并自动高亮本文目的地，均可一键复制。手机端适配，支持目的地搜索；无需服务器、数据库或运行时构建。
 
-**站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，页面采用确定、权威的语气。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
+**站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，优惠码来自读者投稿，折扣、有效期和账户适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
+
+`sitemap-coupons.xml` 包含 70 个优惠专题（含 20 个中英文计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
 
 ## 最快上线（GitHub Pages 直接发布）
 
 ### 1. 配置域名
 
-当前仓库已在 `site-data.json` 中配置为 `https://cainiao-coupons.biggemedtech.com`，`canonical`、`hreflang`、分享链接、两个站点地图和 `llms.txt` 都使用该域名。如需更换，在项目文件夹打开 PowerShell 执行（需要 Python 3）：
+当前仓库已在 `site-data.json` 中配置为 `https://cainiao-coupons.biggemedtech.com`，`canonical`、`hreflang`、分享链接、三个站点地图和 `llms.txt` 都使用该域名。如需更换，在项目文件夹打开 PowerShell 执行（需要 Python 3）：
 
 ```powershell
 python tools/set_domain.py https://deals.example.com
@@ -39,7 +41,7 @@ git push -u origin master
 4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
 5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
 6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 和 `/sitemap-guides.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交两个站点地图，也可以提交到 Bing Webmaster Tools。
+7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 和 `/sitemap-coupons.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交三个站点地图，也可以提交到 Bing Webmaster Tools。
 
 以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 
@@ -48,7 +50,7 @@ git push -u origin master
 ## 修改优惠码与内容
 
 - 统一维护优惠码、国家名称、更新日期、官方服务链接和域名：编辑 `site-data.json`，执行 `npm run build` 一键重新生成（自动探测可用 Python，等价于依次运行 `python tools/build.py`、`node tools/build-guides.mjs` 和 `python tools/make_social_card.py`；`npm run build:pages` 跳过可选的社交分享图）。
-- **新增目的地的主要数据只改一处**：在 `site-data.json` 的 `destinations` 中追加一个对象（slug、旗帜、代码、六语种名称、搜索词），再运行两个生成器。首页、文章优惠码色条、指南中心统计、`llms.txt`、结构化数据，以及令牌或 `codeTable` 生成的清单都会自动更新。
+- 新增目的地时在 `site-data.json` 填写币种等信息，再在 `content/coupons.mjs` 和对应市场模块中补齐路线建议和语言版本。新文章分别维护 `published` 与 `updated`，历史文章用 `content/guide-dates.json` 记录首次进入 Git 的日期和后续内容修订日期。
 - 可用构建令牌：`{{dest_count}}`、`{{names:zh}}`、`{{names:en}}`、`{{codes:zh}}`、`{{codes:en}}`、`{{code_list:en}}`、`{{code_prefixes}}`、`{{code_for:en}}`；`codeTable: { caption }` 会自动渲染完整目的地/代码表格。
 - 三张带手工点评的国家表格仍需分别补行：`content/zh-reverse.mjs` 与 `content/en-reverse.mjs` 的地址格式表，以及 `content/en-cost.mjs` 的 "what to check first" 表。
 - 修改六种语言的首页文案：编辑 `tools/build.py` 中的 `T` 字典。
@@ -133,7 +135,7 @@ git diff --check
 
 源数据检查覆盖 222/101/121/101/20 数量、各分类数量、同语言 slug 唯一、101 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，两个站点地图合计 **230 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
+生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，三个站点地图合计 **302 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
 
 ## GEO / SEO 的边界
 

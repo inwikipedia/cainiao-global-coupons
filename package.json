@@ -7,8 +7,9 @@
   "scripts": {
     "build": "node tools/build-all.mjs",
     "build:pages": "node tools/build-all.mjs --no-card",
-    "check": "node tools/validate-guides.mjs",
-    "check:source": "node tools/validate-guides.mjs --source-only"
+    "check": "node tools/validate-guides.mjs && node tools/audit-geo.mjs && node --test tools/test-calculator.mjs",
+    "check:source": "node tools/validate-guides.mjs --source-only",
+    "check:live": "node tools/audit-geo.mjs --live"
   },
   "engines": {
     "node": ">=18"

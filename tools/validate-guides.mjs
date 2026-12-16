@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
+import { couponPages } from '../content/coupons.mjs';
+import { aboutPages } from '../content/about.mjs';
 import { SOURCES } from '../content/sources.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,7 +18,7 @@ const urlFor = g => g.lang === 'en' ? `/en/guides/${g.slug}/` : `/guides/${g.slu
 const fileFor = url => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
-const BANNED_WORDING = /未经(?:独立)?核实|不保证|非官方|\bunverified\b|\bnot guaranteed\b|\bnot an official\b/i;
+const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
 const LOCALES = [
   { key: 'zh', path: '/', hreflang: 'zh-CN', label: '简体中文' },
   { key: 'en', path: '/en/', hreflang: 'en', label: 'English' },
@@ -415,21 +417,17 @@ export function validateRendered() {
     if (!html.includes(`<meta property="og:url" content="${BASE + url}">`)) errors.push(`Wrong OG URL on ${url}`);
     expectAlternates(html, hubAlternate, url, errors);
     if (!html.includes(`<strong>${expectedCount}</strong>`)) errors.push(`Wrong guide count on ${url}`);
-    if (!html.includes('100,000+')) errors.push(`Missing visits figure on ${url}`);
     for (const g of GUIDES.filter(item => item.lang === language)) {
       if (!html.includes(BASE + urlFor(g)) && !jsonLdIn(html, url, errors).some(document => JSON.stringify(document).includes(BASE + urlFor(g)))) errors.push(`Hub ItemList missing ${urlFor(g)}`);
     }
   }
 
-  const homePages = [
-    ['/', '100,000+'], ['/en/', '100,000+'], ['/ja/', '100,000+'],
-    ['/th/', '100,000+'], ['/ru/', '100 000+'], ['/fr-ca/', '100 000+']
-  ];
-  for (const [url, visits] of homePages) {
+  const homePages = LOCALES.map(locale => locale.path);
+  for (const url of homePages) {
     const html = read(url);
     pages.push({ url, html });
     if (!html.includes(`<strong>${MANIFEST.total}</strong>`)) errors.push(`Home guide count is not ${MANIFEST.total} on ${url}`);
-    if (!html.includes(visits)) errors.push(`Home visits figure changed on ${url}`);
+    if (!html.includes(`<strong>${MANIFEST.translatedPairs}</strong>`)) errors.push(`Incorrect guide pairs on ${url}`);
     for (const destination of SITE_DATA.destinations) {
       if (!html.includes(`data-copy="${destination.code}"`)) errors.push(`Home code missing ${destination.code} on ${url}`);
     }
@@ -444,8 +442,10 @@ export function validateRendered() {
     }
   }
 
+  const coupons = couponPages(SITE_DATA);
+  const about = aboutPages(SITE_DATA);
   const sitemapUrls = [];
-  for (const file of ['sitemap.xml', 'sitemap-guides.xml']) {
+  for (const file of ['sitemap.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml']) {
     const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeHtml(match[1]));
     if (new Set(locations).size !== locations.length) errors.push(`Duplicate sitemap URL in ${file}`);
@@ -471,9 +471,9 @@ export function validateRendered() {
       }
     }
   }
-  const expectedContentUrls = GUIDES.length + 2 + homePages.length;
+  const expectedContentUrls = GUIDES.length + 2 + homePages.length + coupons.length + about.length;
   if (new Set(sitemapUrls).size !== expectedContentUrls || sitemapUrls.length !== expectedContentUrls) errors.push(`Expected ${expectedContentUrls} unique sitewide URLs, found ${new Set(sitemapUrls).size}`);
-  for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(([url]) => BASE + url)]) {
+  for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url)]) {
     if (!sitemapUrls.includes(expected)) errors.push(`Sitemap missing ${expected}`);
   }
 
@@ -485,6 +485,22 @@ export function validateRendered() {
   }
 
   validateLanguageTabs(pages, bySlug, errors);
+  for (const {url} of about) {
+    pages.push({url, html:read(url)});
+    if (!sitemapUrls.includes(BASE + url) || !llms.includes(`](${BASE+url})`)) errors.push(`Missing about page ${url}`);
+  }
+  for (const {url, lang, d, landing} of coupons) {
+    const html = read(url);
+    pages.push({url, html});
+    if (!sitemapUrls.includes(BASE + url) || !llms.includes(`](${BASE+url})`)) errors.push(`Missing coupon index entry ${url}`);
+    for (const tag of [`<html lang="${lang}">`, `rel="canonical" href="${BASE+url}"`, `data-copy="${d.code}"`]) {
+      if (!html.includes(tag)) errors.push(`Missing ${tag} on ${url}`);
+    }
+    if (!jsonLdIn(html, url, errors).some(item=>item.url === BASE+url)) errors.push(`Missing WebPage URL on ${url}`);
+    if (landing) for (const peer of coupons.filter(p=>p.landing && p.d===d && p.url!==url)) {
+      if (!html.includes(`rel="alternate" hreflang="${peer.lang}" href="${BASE+peer.url}"`)) errors.push(`Missing alternate ${peer.url} on ${url}`);
+    }
+  }
   validateLinks(pages, errors);
   const banned = BANNED_WORDING;
   for (const page of pages) {
@@ -495,7 +511,7 @@ export function validateRendered() {
     const remainder = errors.length > 100 ? `\n…and ${errors.length - 100} more` : '';
     throw new Error(`Rendered validation failed with ${errors.length} error(s):\n- ${errors.slice(0, 100).join('\n- ')}${remainder}`);
   }
-  return { articles: GUIDES.length, guideUrls: GUIDES.length + 2, contentUrls: GUIDES.length + 2 + homePages.length, pagesChecked: pages.length };
+  return { articles: GUIDES.length, guideUrls: GUIDES.length + 2, contentUrls: expectedContentUrls, pagesChecked: pages.length };
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

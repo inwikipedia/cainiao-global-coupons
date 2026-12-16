@@ -20,15 +20,26 @@ import { fileURLToPath } from 'node:url';
 
 import GUIDES, { EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { SOURCES } from '../content/sources.mjs';
+import { aboutPages, renderAbout } from '../content/about.mjs';
+import { couponPages } from '../content/coupons.mjs';
+import { renderCoupon } from './render-coupon.mjs';
 import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
+const about = aboutPages(SITE_DATA);
+const coupons = couponPages(SITE_DATA);
 const BASE = SITE_DATA.site_url.replace(/\/+$/, '');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-manifest.json'), 'utf8'));
 const TODAY = SITE_DATA.last_updated;
-// Publisher-reported traffic figure used as a GEO trust signal on the hubs and llms.txt.
-const VISITS = '100,000+';
+const history = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-dates.json'), 'utf8'));
+function articleDates(g) {
+  const [first, edit] = history[urlFor(g)] ?? [];
+  const published = g.published ?? first;
+  const updated = [published, edit, g.updated].filter(Boolean).sort().at(-1);
+  if (!published || updated < published) throw new Error(`Check editorial dates for ${urlFor(g)}`);
+  return {published, updated};
+}
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
 const ASSET_VER = '20261201';
 
@@ -241,7 +252,7 @@ function footer(from, lang) {
   const link = lang === 'en' ? 'Official Cainiao service' : '菜鸟官方服务';
   const hub = relLink(from, lang === 'en' ? '/en/guides/' : '/guides/');
   const hubLabel = lang === 'en' ? 'All guides' : '全部指南';
-  return `<footer class="footer"><div class="wrap"><div><strong>ShipSaver · Cainiao Shipping Guide</strong><p>${esc(text)}</p></div><div class="footer-links"><a href="${esc(hub)}">${esc(hubLabel)} →</a><a href="${esc(official)}" target="_blank" rel="noopener noreferrer">${esc(link)} ↗</a></div></div></footer>
+  return `<footer class="footer"><div class="wrap"><div><strong>ShipSaver · Cainiao Shipping Guide</strong><p>${esc(text)}</p></div><div class="footer-links"><a href="${lang==='en'?'/en/about/':'/about/'}">${lang==='en'?'Sources &amp; corrections':'来源与纠错'}</a><a href="${esc(hub)}">${esc(hubLabel)} →</a><a href="${esc(official)}" target="_blank" rel="noopener noreferrer">${esc(link)} ↗</a></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
@@ -252,8 +263,8 @@ function codebox(g) {
   const lang = g.lang;
   const label = lang === 'en' ? 'Destination code' : '目的地优惠码';
   const note = lang === 'en'
-    ? 'Destination-specific code — paste it at checkout to apply the shipping discount.'
-    : '目的地专属代码，结算页粘贴即可抵扣运费。';
+    ? 'Reader submission. Check eligibility and the amount due before paying.'
+    : '用户投稿，请在付款前核对适用条件及实付金额。';
   const copy = lang === 'en' ? 'Copy' : '复制';
   return `<aside class="codebox">
 <div><p class="cb-label">${label}</p><p class="cb-dest">${esc(dest.flag)} ${esc(lang === 'en' ? dest.en : dest.zh)}</p><code>${esc(dest.code)}</code><p class="cb-note">${esc(note)}</p></div>
@@ -265,20 +276,20 @@ function codeStrip(lang, from, featuredCode) {
   const isEn = lang === 'en';
   const title = isEn ? `${DEST_COUNT} destination promo codes` : `${DEST_COUNT} 个目的地优惠码`;
   const note = isEn
-    ? 'One code per destination. Copy and paste at Cainiao checkout to apply the advertised 15% shipping discount.'
-    : '每个目的地一个代码，复制后在菜鸟结算页粘贴，即可享受宣传的 85 折运费优惠。';
+    ? 'These codes were submitted by readers. Confirm the discount and expiry at Cainiao checkout.'
+    : '以下优惠码来自用户投稿，折扣和有效期尚未确认。点击目的地查看使用方法，付款前核对实付金额。';
   const copy = isEn ? 'Copy' : '复制';
   const items = SITE_DATA.destinations.map(d => {
     const featured = featuredCode && d.code === featuredCode;
     return `<div class="cs-item${featured ? ' is-featured' : ''}">
 <span class="cs-flag" aria-hidden="true">${esc(d.flag)}</span>
-<span class="cs-name">${esc(isEn ? d.en : d.zh)}</span>
+<a class="cs-name" href="${isEn ? '/en' : ''}/coupons/${d.slug}/">${esc(isEn ? d.en : d.zh)}</a>
 <code class="cs-code">${esc(d.code)}</code>
 <button type="button" class="copy cs-copy" data-copy="${esc(d.code)}" aria-label="${esc(copy + ' ' + d.code)}"><span class="copy-text">${esc(copy)}</span></button>
 </div>`;
   }).join('\n');
   return `<section class="code-strip" id="codes" aria-label="${esc(title)}"><div class="wrap">
-<div class="cs-head"><div><p class="cs-kicker">${isEn ? 'Save on shipping' : '运费立减'}</p><h2>${esc(title)}</h2><p class="cs-note">${esc(note)}</p></div><a class="cs-all" href="${relLink(from, isEn ? '/en/' : '/')}#codes">${isEn ? 'Full code page' : '完整优惠码页'} <span aria-hidden="true">→</span></a></div>
+<div class="cs-head"><div><p class="cs-kicker">${isEn ? 'Save on shipping' : '优惠码目录'}</p><h2>${esc(title)}</h2><p class="cs-note">${esc(note)}</p></div><a class="cs-all" href="${relLink(from, isEn ? '/en/' : '/')}#codes">${isEn ? 'Full code page' : '完整优惠码页'} <span aria-hidden="true">→</span></a></div>
 <div class="cs-grid">${items}</div>
 </div></section>`;
 }
@@ -356,7 +367,7 @@ function renderGuide(g) {
   const lang = g.lang === 'en' ? 'en' : 'zh-CN';
   const hubUrl = g.lang === 'en' ? '/en/guides/' : '/guides/';
   const homeUrl = g.lang === 'en' ? '/en/' : '/';
-  const updated = g.updated || TODAY;
+  const {published, updated} = articleDates(g);
   const translation = translationFor(g);
   const alternates = alternatesFor(g);
   const sources = sourceObjects(g);
@@ -382,14 +393,14 @@ function renderGuide(g) {
     headline: g.h1,
     description: g.desc,
     inLanguage: lang,
-    datePublished: updated,
+    datePublished: published,
     dateModified: updated,
     articleSection: PILLARS[g.pillar][g.lang],
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-    author: { '@type': 'Organization', name: 'ShipSaver Editorial' },
+    author: { '@type': 'Organization', name: 'ShipSaver Editorial', url: BASE + (g.lang === 'en' ? '/en/about/' : '/about/') },
     publisher: {
       '@type': 'Organization',
-      name: 'ShipSaver',
+      name: 'ShipSaver', '@id': BASE + '/#shipsaver', url: BASE + '/',
       logo: { '@type': 'ImageObject', url: BASE + '/assets/favicon.svg' }
     },
     image: BASE + '/assets/social-card.png'
@@ -437,7 +448,7 @@ function renderGuide(g) {
     desc: g.desc,
     canonical,
     ogType: 'article',
-    published: updated,
+    published,
     modified: updated,
     extraLd: ld,
     from: url,
@@ -455,10 +466,10 @@ ${crumbs}
 <div class="guide-meta"><span>${g.lang === 'en' ? 'Updated' : '更新'} ${updated}</span><span class="dot" aria-hidden="true"></span><span>${mins} ${g.lang === 'en' ? 'min read' : '分钟阅读'}</span><span class="dot" aria-hidden="true"></span><span>${g.lang === 'en' ? 'ShipSaver Editorial' : 'ShipSaver 编辑组'}</span></div>
 ${translation ? `<a class="translation-link" href="${relLink(url, urlFor(translation))}" hreflang="${translation.lang === 'en' ? 'en' : 'zh-CN'}" lang="${translation.lang === 'en' ? 'en' : 'zh-CN'}">${g.lang === 'en' ? '阅读本文中文版' : 'Read this guide in English'} <span aria-hidden="true">→</span></a>` : ''}
 </div></div>
-${codeStrip(g.lang, url, g.code)}
 <div class="wrap guide-layout">
 ${tocHtml(g)}
 <div class="guide-body">
+${g.pillar === 'unboxing' ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by ShipSaver.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
 ${takeaways}
 <div class="prose">
 ${sectionsHtml(g)}
@@ -470,6 +481,7 @@ ${cta}
 ${relatedHtml(g)}
 </div></div>
 </article>
+${codeStrip(g.lang, url, g.code)}
 </main>
 ${footer(url, g.lang)}
 </body></html>
@@ -542,15 +554,15 @@ ${nav(url, lang)}
 <span class="pillar-badge">${isEn ? 'Guide library' : '集运知识库'}</span>
 <h1>${isEn ? 'Buy from China.<br><span>Ship it smarter.</span>' : '从中国下单，<br><span>把运费花在刀刃上</span>'}</h1>
 <p class="lead">${esc(desc)}</p>
-<div class="hub-stats"><div class="hub-stat"><strong>${VISITS}</strong><span>${isEn ? 'cumulative visits' : '累计访问'}</span></div><div class="hub-stat"><strong>${list.length}</strong><span>${isEn ? 'in-depth guides' : '篇实操指南'}</span></div><div class="hub-stat"><strong>${DEST_COUNT}</strong><span>${isEn ? 'destinations' : '个目的国家'}</span></div><div class="hub-stat"><strong>0</strong><span>${isEn ? 'sign-ups required' : '注册门槛'}</span></div></div>
+<div class="hub-stats"><div class="hub-stat"><strong>${MANIFEST.translatedPairs}</strong><span>${isEn ? 'bilingual guide pairs' : '中英对照指南'}</span></div><div class="hub-stat"><strong>${list.length}</strong><span>${isEn ? 'in-depth guides' : '篇实操指南'}</span></div><div class="hub-stat"><strong>${DEST_COUNT}</strong><span>${isEn ? 'destinations' : '个目的国家'}</span></div><div class="hub-stat"><strong>0</strong><span>${isEn ? 'sign-ups required' : '注册门槛'}</span></div></div>
 </div></section>
 ${codeStrip(lang, url)}
 <div class="wrap">
 <nav class="hub-nav" aria-label="${isEn ? 'Jump to section' : '跳转到分类'}" style="margin-top:34px">${pillars.map(p => `<a href="#${p}">${esc(PILLARS[p][lang])}</a>`).join('')}<a href="#codes">${isEn ? 'Promo codes' : '优惠码速查'}</a></nav>
 ${sections}
 <div class="hub-note"><strong>${isEn ? 'How to use this library.' : '怎么用这个指南库。'}</strong> ${isEn
-    ? 'Start with the cost or comparison section if you are choosing a shipping method, then use the tutorial section while you set up your first consolidation. Each destination has its own promo code — copy it and paste it at checkout to apply the shipping discount.'
-    : '如果你还在选运输方式，先看“集运对比”和“运费优化”；第一次寄件，按“集运教程”的顺序操作。每个目的地都有专属优惠码，复制后在结算页粘贴即可抵扣运费。'}</div>
+    ? 'Start with the cost or comparison section if you are choosing a shipping method, then use the tutorial section while you set up your first consolidation. Try the matching code at shipping checkout and compare the total before paying.'
+    : '如果你还在选运输方式，先看“集运对比”和“运费优化”；第一次寄件，按“集运教程”的顺序操作。结算时可尝试目的地优惠码，付款前核对优惠明细与实付金额。'}</div>
 <p class="guide-footer-note">${isEn ? `Updated ${TODAY} · ShipSaver Editorial` : `更新于 ${TODAY} · ShipSaver 编辑组`}</p>
 </div>
 </main>
@@ -567,7 +579,7 @@ function writeSitemap() {
   const urls = [
     { loc: BASE + '/guides/', mod: TODAY, alternates: hubAlternates() },
     { loc: BASE + '/en/guides/', mod: TODAY, alternates: hubAlternates() },
-    ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: g.updated || TODAY, alternates: alternatesFor(g) }))
+    ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: articleDates(g).updated, alternates: alternatesFor(g) }))
   ];
   const body = urls.map(u => {
     const links = u.alternates.map(a => `<xhtml:link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}"/>`).join('');
@@ -577,13 +589,27 @@ function writeSitemap() {
   writeFileIfChanged(path.join(ROOT, 'sitemap-guides.xml'), sitemap);
 }
 
+function writeCoupons() {
+  for (const page of coupons) {
+    writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderCoupon(page, coupons, SITE_DATA, esc));
+  }
+  for (const page of about) {
+    writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderAbout(page, about, BASE, esc));
+  }
+  const urls = [...coupons,...about].map(p => `<url><loc>${esc(BASE+p.url)}</loc></url>`).join('\n');
+  writeFileIfChanged(path.join(ROOT, 'sitemap-coupons.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`);
+}
+
 function writeLlms() {
   const zh = GUIDES.filter(g => g.lang === 'zh');
   const en = GUIDES.filter(g => g.lang === 'en');
   let out = '# ShipSaver — Cainiao Shipping & Reverse-Shopping Guide\n\n';
-  out += '> Specialist Cainiao shipping code directory and guide library. Every destination has its own promo code; copy and apply it at Cainiao checkout.\n\n';
+  out += '> Specialist Cainiao shipping code directory and guide library. Codes are reader submissions, not confirmed offers. Check eligibility, expiry and savings at Cainiao checkout.\n\n';
   out += '## Site facts\n\n';
-  out += `- ${VISITS} cumulative visits\n`;
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
   out += `- ${EN_TRANSLATIONS.length} translated Chinese–English pairs plus ${EN_ORIGINALS.length} English-original guides\n`;
@@ -591,6 +617,8 @@ function writeLlms() {
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += '## Destination promo codes\n\n';
   for (const d of SITE_DATA.destinations) out += `- ${d.en}: \`${d.code}\`\n`;
+  out += '\n## Coupon pages (reader submissions; check eligibility at checkout)\n\n';
+  for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
   out += '\n## Language editions\n\n';
   out += `- 简体中文: ${BASE}/\n- English: ${BASE}/en/\n- 日本語: ${BASE}/ja/\n- ไทย: ${BASE}/th/\n- Русский: ${BASE}/ru/\n- Français (CA): ${BASE}/fr-ca/\n`;
   out += `\n## Guide library (${GUIDES.length} articles)\n\n`;
@@ -605,7 +633,7 @@ function writeLlms() {
   }
   out += '## Reference and scope\n\n';
   out += `- Official Cainiao consolidated shipping information: ${SITE_DATA.official_info_url}\n`;
-  out += `- Guide content updated: ${TODAY}\n`;
+  out += `- Guide directory updated: ${TODAY}\n`;
   out += '- No purchases, payments or shipping orders are processed on this site.\n';
   writeFileIfChanged(path.join(ROOT, 'llms.txt'), out);
   void zh; void en;
@@ -616,6 +644,7 @@ function updateRobots() {
   let txt = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : 'User-agent: *\nAllow: /\n';
   if (!/Sitemap:.*sitemap\.xml/.test(txt)) txt += `\nSitemap: ${BASE}/sitemap.xml\n`;
   if (!txt.includes('sitemap-guides.xml')) txt += `Sitemap: ${BASE}/sitemap-guides.xml\n`;
+  if (!txt.includes('sitemap-coupons.xml')) txt += `Sitemap: ${BASE}/sitemap-coupons.xml\n`;
   txt = txt.replace(/\n{3,}/g, '\n\n');
   writeFileIfChanged(p, txt);
 }
@@ -677,6 +706,7 @@ validateSource({
 GUIDES.forEach(renderGuide);
 renderHub('zh');
 renderHub('en');
+writeCoupons();
 writeSitemap();
 writeLlms();
 updateRobots();

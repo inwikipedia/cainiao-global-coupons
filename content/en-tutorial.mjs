@@ -77,7 +77,7 @@ export default [
       { q: 'Who is responsible if a consolidated parcel is lost?', a: 'Start with the carrier’s claims terms: whether declared-value protection applies, whether compensation follows declared value, and what deductible or cap applies. Basic compensation is often tied to freight or a lower cap, so arrange separate protection for high-value goods.' }
     ],
     related: ['first-consolidation-step-by-step', 'weight-and-billing-rules', 'official-consolidation-vs-forwarder'],
-    cta: { h: 'Preparing your first shipment? Save your destination code', p: 'Each of the {{dest_count}} destinations has its own promo code. Copy the matching code and paste it at checkout to apply the discount.' }
+    cta: { h: 'Preparing your first shipment? Save your destination code', p: 'Each of the {{dest_count}} destinations has its own promo code. Copy the matching code and try it at checkout to see whether it reduces the total.' }
   },
   {
     slug: 'first-consolidation-step-by-step',
@@ -159,7 +159,7 @@ export default [
       { q: 'How much should I send on my first shipment?', a: 'Start with 2–3 non-urgent, non-sensitive parcels of moderate combined weight. After learning the billing and tracking rhythm, move on to bulky or high-value products.' }
     ],
     related: ['register-and-verify-account', 'get-warehouse-address', 'parcel-arrival-notice'],
-    cta: { h: 'For your first shipment, review the code and rules together', p: 'Copy the code for your destination first, then paste it at checkout to see the shipping discount.' }
+    cta: { h: 'For your first shipment, review the code and rules together', p: 'Copy the code for your destination first, then check whether it applies at shipping checkout.' }
   },
   {
     slug: 'register-and-verify-account',
@@ -1389,7 +1389,7 @@ export default [
         h: 'Codes for {{dest_count}} destinations',
         p: [
           'The destination codes collected on this site are {{codes:en}}.',
-          'Copy the code matching your destination and paste it into the “Promo Code” field at checkout; the system calculates the shipping discount.'
+          'Copy the code matching your destination and paste it into the “Promo Code” field at checkout; check whether the amount due changes.'
         ],
         codeTable: {
           caption: 'Destinations and promo codes'

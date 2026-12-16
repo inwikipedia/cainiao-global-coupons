@@ -41,7 +41,7 @@ F=lambda size,bold=False:ImageFont.truetype(fb if bold else font,size)
 n=len(DATA['destinations'])
 prefixes='  '.join(c['code'][:2] for c in DATA['destinations'])
 d.text((108,109),'SHIPSAVER  /  CAINIAO CODE GUIDE',font=F(22,True),fill='#de6038')
-d.text((108,192),'Shipping promo codes',font=F(55,True),fill='#15263e')
+d.text((108,192),'Shipping promo codes',font=F(46,True),fill='#15263e')
 d.text((108,268),f'for {n} destinations',font=F(48,True),fill='#15263e')
 # Shrink the prefix line until it fits the white card (orange block starts at x=730).
 prefix_size=29
@@ -49,8 +49,8 @@ while prefix_size>14 and d.textbbox((0,0),prefixes,font=F(prefix_size,True))[2]>
  prefix_size-=1
 d.text((108,368),prefixes,font=F(prefix_size,True),fill='#697a91')
 d.text((108,433),'Independent guide  ·  Verify at checkout',font=F(18),fill='#8a96a6')
-d.text((785,186),'15%',font=F(102,True),fill='white')
-d.text((798,313),'OFF*',font=F(47,True),fill='white')
-d.text((782,422),'CHECK AT CHECKOUT',font=F(13,True),fill='white')
+d.text((880,230),'SHIP',font=F(68,True),fill='white',anchor='mm')
+d.text((880,316),'SAVER',font=F(62,True),fill='white',anchor='mm')
+d.text((880,422),'COMPARE ROUTES',font=F(16,True),fill='white',anchor='mm')
 im.save(out,optimize=True)
 print(out)

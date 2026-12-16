@@ -796,7 +796,7 @@ export default [
         h: 'A six-point selection checklist',
         p: [
           'Work through transit, chargeable weight, clearance method, delivery coverage, declared-value protection and total cost. Complete all six before placing the international shipping order, and save the route details used for the calculation.',
-          'For a US-bound route, the USONLY shipping code is entered in the checkout promo-code field to reduce the shipping fee. Review the discounted total before payment. The code belongs to the United States destination; it does not change product restrictions, customs treatment or the selected route’s billing rules.'
+          'For a US-bound route, the USONLY shipping code is entered in the checkout promo-code field. Check whether the total falls before paying. The code belongs to the United States destination; it does not change product restrictions, customs treatment or the selected route’s billing rules.'
         ]
       }
     ],
@@ -856,7 +856,7 @@ export default [
         h: 'How to select the route',
         p: [
           'Use air freight or a specialist route for ordinary clothing, stationery and compact household goods. Consider sea freight for furniture and exercise equipment. For food, establish quarantine eligibility before evaluating freight or packing options.',
-          'For Australia, enter the AUONLY shipping code in the checkout promo-code field to reduce the shipping fee. Review the final total after applying it. Keep the freight discount separate from any GST, quarantine treatment or destination-delivery charges shown for the order.'
+          'For Australia, enter the AUONLY shipping code in the checkout promo-code field. Check whether the total falls before paying. Keep the freight discount separate from any GST, quarantine treatment or destination-delivery charges shown for the order.'
         ]
       }
     ],
@@ -916,7 +916,7 @@ export default [
         h: 'How to select the route',
         p: [
           'Use air freight or a specialist route for ordinary small parcels, sea freight for large items, and a trackable commercial channel with declared-value protection for high-value goods. Include clearance service fees in the comparison before deciding that one channel is cheaper.',
-          'For Canada, enter the CAONLY shipping code in the checkout promo-code field to reduce the shipping fee and review the discounted total. Apply it before payment, then keep the checkout record with the shipment documents. The freight code does not replace duty, GST/HST or any separately stated clearance service fee.'
+          'For Canada, enter the CAONLY shipping code in the checkout promo-code field. Check whether the total falls before paying. Apply it before payment, then keep the checkout record with the shipment documents. The freight code does not replace duty, GST/HST or any separately stated clearance service fee.'
         ]
       }
     ],
@@ -976,7 +976,7 @@ export default [
         h: 'How to select the route',
         p: [
           'Choose air freight for compact urgent parcels and sea freight for large items. Confirm compliance before sending food or medicines, and include any specialist handling requirements in the freight comparison rather than selecting a route solely by its headline rate.',
-          'For Japan, enter the JPONLY shipping code in the checkout promo-code field to reduce the shipping fee. Review the discounted total before paying and retain the checkout record. Address corrections, import charges and optional protection remain separate shipment details to check alongside the freight discount.'
+          'For Japan, enter the JPONLY shipping code in the checkout promo-code field. Check whether the total falls before paying. Address corrections, import charges and optional protection remain separate shipment details to check alongside the freight discount.'
         ]
       }
     ],
@@ -1036,7 +1036,7 @@ export default [
         h: 'How to select the route',
         p: [
           'Use air freight for small parcels and sea freight for large items. Confirm food and medicine compliance before shipping, and compare the all-in total after volumetric weight or minimum-volume charges are applied. Keep tax collection separate from the base freight when reading the quotation.',
-          'For Singapore, enter the SG5BSE shipping code in the checkout promo-code field to reduce the shipping fee. Review the discounted total before payment and save the applied code with the order. Continue to check route eligibility, GST handling and the full delivery address as separate steps.'
+          'For Singapore, enter the SG5BSE shipping code in the checkout promo-code field. Check whether the total falls before paying. Continue to check route eligibility, GST handling and the full delivery address as separate steps.'
         ]
       }
     ],
@@ -1096,7 +1096,7 @@ export default [
         h: 'A final selection checklist',
         p: [
           'Use air freight for small items, sea freight for large cargo, declared-value protection for high-value goods and a confirmed specialist route for sensitive products. Compare the chargeable weight, customs scope and destination service before looking at the final total.',
-          'For Thailand, enter the THONLY shipping code in the checkout promo-code field to reduce the shipping fee. Review the discounted amount before payment and save the checkout details. The freight discount sits alongside, rather than replacing, any applicable duty, VAT, clearance or remote-delivery charges.'
+          'For Thailand, enter the THONLY shipping code in the checkout promo-code field. Check whether the total falls before paying. The freight discount sits alongside, rather than replacing, any applicable duty, VAT, clearance or remote-delivery charges.'
         ]
       }
     ],
@@ -1156,7 +1156,7 @@ export default [
         h: 'Plan for changing conditions',
         p: [
           'Routes, prices, transit and payment can all change with external conditions. Avoid building a heavy inventory commitment around an assumption that a current arrangement will remain unchanged over a long contract period. Recheck availability for each dispatch cycle and keep alternative inventory plans proportionate to that uncertainty.',
-          'For Russia, enter the RUONLY shipping code in the checkout promo-code field to reduce the shipping fee and review the discounted total. Apply it only after confirming the live route, payment method and clearance requirements. Save the current route details and written confirmations with the order record.'
+          'For Russia, enter the RUONLY shipping code in the checkout promo-code field. Check whether the total falls before paying. Apply it only after confirming the live route, payment method and clearance requirements. Save the current route details and written confirmations with the order record.'
         ]
       }
     ],

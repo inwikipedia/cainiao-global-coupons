@@ -1,89 +1,89 @@
 // English guides — 20 articles
-// Editorial rule: no invented prices, transit times or reviews. Codes are written about in a confident, authoritative tone.
+// Editorial rule: no invented prices, transit times or reviews. Treat submitted codes as unverified.
 export default [
   {
     slug: 'reduce-china-shipping-cost-promo-codes',
     lang: 'en',
     pillar: 'cost',
-    title: 'How I Reduced My China Shipping Cost Without Changing My Shopping Habits',
-    h1: 'How I reduced my China shipping cost without changing my shopping habits',
-    desc: 'A practical look at destination-specific forwarding promo codes such as AUONLY, USONLY and JPONLY, and how to apply them correctly at checkout.',
+    title: 'How to Compare China Shipping Costs With and Without Promo Codes',
+    h1: 'How to check whether a promo code lowers your China shipping cost',
+    desc: 'Compare delivery options and test user-submitted destination-specific forwarding promo codes against the same shipment at checkout.',
     keyword: 'China shipping cost',
     keywords: ['destination-specific forwarding promo codes', 'international shipping cost', 'destination-specific promo codes'],
-    lead: 'I kept buying the same things from Taobao and 1688. The only thing I changed was how I handled the shipping step — and that turned out to be where the money was hiding.',
+    lead: 'To see whether a promo code saves money on a Taobao or 1688 order, start with a quote without the code. Keep the parcels, route and packing options fixed while you test it. Then compare the result with the cost of sending the same items another way.',
     takeaways: [
-      'The product price was rarely the problem; the international shipping step was.',
-      'Some forwarding services publish destination-specific promo codes that are easy to miss.',
-      'Confirm the discounted total in checkout before you pay.',
-      'Apply the destination-specific code in the promo-code field to claim the shipping discount.'
+      'Record the international shipping cost separately from domestic delivery, packing and any charges due on arrival.',
+      'Treat destination-specific promo codes as suggestions to check, not savings to include in a budget.',
+      'Compare the amount due before and after entering a code, including any offer it replaces.',
+      'Check whether a different packing option or delivery method costs less even without a promotion.'
     ],
     sections: [
       {
-        h: 'The annoying part was never the product price',
+        h: 'Start with the cost of getting everything to your door',
         p: [
-          'I have been buying things from China for a while — Taobao, 1688, the usual. The product prices were usually reasonable. The annoying part was always the international shipping cost.',
-          'A small order could look like a bargain until the forwarding and shipping fees were added. At that point, some purchases simply did not feel worth it anymore. I did not want to stop buying the things I actually needed; I wanted the shipping step to stop eating the savings.'
+          'Imagine ordering a set of notebooks from one seller and a desk organiser from another. The notebooks are dense, while the organiser might arrive in a carton with a lot of empty space. The product prices tell you little about the cost of shipping the two together.',
+          'Write down what each seller charges to deliver to your address, if direct delivery is available. For a warehouse shipment, list domestic delivery, handling, packing and international freight separately. Mark any unquoted charge as unknown rather than entering zero. That distinction matters when one quote includes home delivery and another ends at a collection point.'
         ]
       },
       {
-        h: 'What changed: I started comparing the shipping step',
+        h: 'Compare delivery options before testing a code',
         p: [
-          'Recently I started comparing different shipping options instead of accepting the first quote. The framework in {{guide:consolidation-vs-direct-shipping}} keeps that comparison focused on the whole route rather than the coupon alone. That is when I noticed something easy to miss: some forwarding services occasionally have regional promo codes.',
-          'They are not always obvious. Sometimes they only work for specific destination countries, and sometimes the code field is buried near the end of checkout. For shipments to {{names:en}}, destination-specific codes are available for every route.'
+          'Use {{guide:consolidation-vs-direct-shipping}} to compare the same basket on both routes. Match the destination, currency and delivery service as closely as possible. If one option includes tracking or protection and the other charges extra, add the cost of the services you actually need.',
+          'For the notebooks and organiser, ask whether the warehouse can pack the notebooks inside the organiser without damaging either item. Request the estimated outer dimensions and any repacking fee. If the combined carton crosses a size limit, two smaller parcels may be worth pricing separately.'
         ]
       },
       {
-        h: 'The codes I found while organising my notes',
+        h: 'Find a code for the delivery destination',
         p: [
-          'A quick reference of the codes I use for each destination, organised in one place.'
+          'The table lists user submissions for {{names:en}}. ShipSaver has not independently verified the codes or any reported discounts. Look up the country where the parcel will arrive, not the location of the seller or warehouse.'
         ],
         codeTable: {
-          caption: 'Destination-specific codes from my notes'
+          caption: 'User-submitted shipping codes by destination (unverified)'
         },
-        note: { type: 'tip', text: 'Promotions run in cycles and the directory is updated as campaigns change. Apply the code at checkout to see the current discount on your route.' }
+        note: { type: 'tip', text: 'If you cannot find the offer terms, budget for the full quoted price. A listing here is not proof that a campaign is active.' }
       },
       {
-        h: 'How I apply a code without wasting an order',
+        h: 'Test one change at a time at checkout',
         p: [
-          'My routine is simple and keeps every discount in view:',
+          'Start with the option you would choose without a coupon. Note any existing promotion so you can tell whether entering another code removes it.',
         ],
         ol: [
-          'Build the shipment first: parcels, route, packing options. Let the checkout calculate the real total.',
-          'Find the promo-code field near the end of checkout and open it before you pay.',
-          'Enter the code that matches the destination country — not a neighbouring country’s code.',
+          'Select the parcels, delivery route and packing services. Record the currency and the total due before entering a code.',
+          'Look for a coupon or promo-code field during international shipping checkout. If none appears, check the conditions for your selected service.',
+          'If the field is available, paste the code listed for your destination and follow the instructions on screen.',
           'Press apply and look at the total. A message saying “entered” is not the same as a discount.',
-          'Screenshot the total before and after so you have a record of the applied discount.',
-          'Then complete payment. Most services will not let you add a code after the order is locked.'
+          'Compare the freight charge, other offers and final amount against your original quote. Save both breakdowns if you need to ask support about a difference.',
+          'If the new total is higher, try removing the code and check whether the previous offer returns before deciding whether to pay.'
         ],
-        note: { type: 'tip', text: 'The code field checks five things: destination, route, minimum spend, account eligibility and mutual exclusivity with another offer. Match all five and the discount applies.' }
+        note: { type: 'tip', text: 'Five things to check in the offer terms: destination, route, minimum spend, account eligibility and mutual exclusivity with another offer. After checking all five, confirm the final amount due.' }
       },
       {
-        h: 'Why I made a reference page',
+        h: 'Read the result, not just the coupon message',
         p: [
-          'I kept forgetting which code belonged to which country, so I made a small reference page for myself. It lists the {{dest_count}} destinations and the code for each one, with a copy button and the exact steps to apply each code at checkout.',
-          'I am sharing it here in case anyone else is also importing random stuff from China: https://cainiao-coupons.biggemedtech.com/',
-          'It now covers every destination I ship to, with one-click copy for each code and a 200-article guide library behind it.'
+          'If the amount due stays the same, record no saving for this comparison. A coupon label can appear alongside an unchanged total when one offer replaces another of equal value.',
+          'If the amount falls, check that the service is still the same. A switch from home delivery to pickup changes what you are buying. Price the original service again before attributing the difference to the code.',
+          'If the page shows a lower freight charge but a higher total, compare the other lines. A new packing charge or a lost bundle offer may explain the difference.'
         ]
       },
       {
-        h: 'What is actually worth the shipping cost',
+        h: 'Decide whether the order still makes sense',
         p: [
-          'The code helps, but it does not rescue a bad shipping decision. The items that survive the math for me are usually light, hard to buy locally, and not fragile: stationery, small organisers, phone accessories, clothing basics, craft supplies.',
-          'Heavy or bulky items can still make sense, but only after using {{guide:volumetric-weight-calculation}} to compare the likely billing weight and the local price. A discount on an expensive shipping method is still an expensive shipping method.'
+          'Compare the delivered cost with a local alternative that meets the same need. For the desk organiser, consider the cost of returning a damaged item. A local seller with an easy exchange policy may be worth a slightly higher price.',
+          'For bulky goods, use {{guide:volumetric-weight-calculation}} with the packed dimensions and the divisor quoted for your route. If the warehouse has not measured the final carton yet, keep the freight figure as an estimate.'
         ]
       },
       {
-        h: 'The habit I did not change',
+        h: 'Keep a useful record for the next order',
         p: [
-          'I still buy the same categories from the same platforms. I just refuse to pay the first shipping quote without checking the destination code, the billing weight and the route restrictions.',
-          'That is the whole trick: not shopping less, but checking the last step more carefully.'
+          'Save the quote date, route, packed weight, dimensions and amount paid. On the next order, those details can help explain why a similar basket costs more to ship.',
+          'Check the current terms again before relying on a previous result. A code that worked on a particular order may no longer be available on the same route.'
         ]
       }
     ],
     faq: [
-      { q: 'How do I use these promo codes?', a: 'Each destination has its own code. Copy the matching code and paste it into the promo-code field during international shipping checkout; the discount is calculated on the spot.' },
+      { q: 'How do I use these promo codes?', a: 'The directory lists one unverified submission per destination. Copy the matching code and paste it into the promo-code field during international shipping checkout; compare the amount due before and after entering it.' },
       { q: 'Where do I enter a Cainiao shipping promo code?', a: 'Look for a promo code or coupon field during international shipping checkout. If no field appears, the current route, region or account may not support codes.' },
-      { q: 'Can I combine a code with other discounts?', a: 'The checkout page shows which offers stack with the code, plus any caps or exclusions. Review the final total before paying.' }
+      { q: 'Can I combine a code with other discounts?', a: 'Check the terms for exclusions or caps. Compare the amount due with each offer separately and together if checkout allows it.' }
     ],
     related: ['cainiao-promo-codes-explained', 'verify-destination-promo-code', 'consolidation-vs-direct-shipping'],
     cta: { h: 'Check the code for your destination', p: '{{dest_count}} destinations, one-click copy, and a step-by-step checklist for applying them at checkout.' }
@@ -94,26 +94,26 @@ export default [
     pillar: 'cost',
     title: 'Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More',
     h1: 'Cainiao promo codes explained, destination by destination',
-    desc: 'Destination-specific Cainiao shipping codes: {{code_list:en}}. Apply them correctly at checkout.',
+    desc: 'Review unverified, destination-specific Cainiao shipping codes and learn how to apply them correctly at checkout. Compare totals before paying.',
     keyword: 'Cainiao promo codes explained',
     keywords: ['AUONLY, USONLY, CAONLY', 'destination-specific Cainiao shipping codes', 'apply them correctly at checkout'],
-    lead: 'These codes are not universal coupons. Each one is tied to a destination, and matching the destination is the first step to applying it correctly.',
+    lead: 'This directory groups user-submitted codes by destination. ShipSaver has not independently verified them. A country label tells you where a reader suggested trying a code, not whether a carrier currently accepts it.',
     takeaways: [
-      'The suffix usually signals the destination: {{code_prefixes}}.',
-      'A destination match is necessary but not sufficient — route, account and minimum spend also matter.',
-      'A successful application shows as a lower total before payment.'
+      'Use the table rather than guessing from the letters in a code: {{code_prefixes}}.',
+      'Check the route, account requirements and any minimum spend in the current offer terms.',
+      'Count a saving only if the same shipment costs less before payment.'
     ],
     sections: [
       {
         h: 'What the codes have in common',
         p: [
-          'The {{dest_count}} codes in this guide follow a simple pattern: a destination prefix plus a short suffix. {{code_for:en}}.',
-          'That pattern is useful for remembering which code belongs where. When a matching code still fails, {{guide:verify-destination-promo-code}} walks through route, account and spending checks. Promotions run in cycles and may be capped or limited to certain shipping routes, so always apply the current code at checkout.'
+          'The directory pairs {{dest_count}} destinations with submitted codes: {{code_for:en}}. Treat these pairings as a starting point rather than evidence of an active campaign.',
+          'A familiar prefix can help you find an entry, but it does not establish eligibility. If checkout rejects a code, {{guide:verify-destination-promo-code}} walks through route, account and spending checks. Look for a current offer notice for the exact shipping service before changing your order.'
         ]
       },
       {
         h: 'The full list',
-        p: ['Copy the code that matches the delivery country, then apply it at checkout.'],
+        p: ['Find the delivery country, then check the route details in the last column. Those checks concern the shipment itself and do not establish that the listed code is valid.'],
         table: {
           caption: 'Destination-specific codes and what to check first',
           head: ['Destination', 'Code', 'What to check first'],
@@ -132,82 +132,82 @@ export default [
         }
       },
       {
-        h: 'Why “invalid code” is usually not a bug',
+        h: 'What to check after an “invalid code” message',
         p: [
-          'The five most common reasons: the destination does not match, the selected route is excluded, the order is below a minimum spend, the account is not eligible, or the promotion has ended.',
-          'There is also a quieter failure: the code is accepted but the discount is zero because another offer already replaced it. Always compare the total, not the status message.'
+          'Possible explanations include a destination mismatch, an excluded route, a minimum spend, an account restriction or an expired promotion. The submitted code may also be incorrect.',
+          'If checkout accepts the text but the amount stays the same, check whether an existing offer has disappeared. Compare both fee breakdowns rather than relying on the status message.'
         ]
       },
       {
         h: 'How to apply the code with confidence',
         p: [
-          'Build the shipment, note the total, apply the code, and compare. If the total does not change, remove the code and check the offer terms. Do not pay first and ask later — most services will not retro-apply a code.',
-          'For a step-by-step version, see the application checklist in this guide.'
+          'Build the shipment, note the total, enter the code if a field is available, and compare. If the total does not change, remove the code and check the offer terms. Do not assume a discount can be added after payment.',
+          'For example, if an offer requires a minimum freight charge, check whether the threshold includes packing fees. Adding an optional service just to reach a threshold could leave you paying more than the original quote.'
         ]
       },
       {
-        h: 'What the codes do not cover',
+        h: 'Which charges could change?',
         p: [
-          'A promo code discounts the shipping fee, not the product price, duties, taxes or optional services. Use {{guide:customs-duties-basics}} to review those separate clearance charges. The code also does not make a prohibited item legal to import.',
-          'If the shipping method is expensive because of volumetric weight, a percentage discount may still leave a high total. Fix the weight first, then apply the code.'
+          'Check which fees the offer covers. Do not deduct a reported freight discount from the product price, duties, taxes or optional services. Use {{guide:customs-duties-basics}} to review separate clearance charges. A coupon does not override import restrictions.',
+          'If the shipping quote is high because of volumetric weight, ask for a second quote with different packing. Compare both versions without a code before testing any offer so that you can tell which change affects the price.'
         ]
       }
     ],
     faq: [
-      { q: 'Can I use AUONLY for the US?', a: 'No. The code is destination-specific. Using a mismatched code usually returns an invalid-code message.' },
-      { q: 'Do the codes expire?', a: 'Promotions run in cycles and the directory is updated as campaigns change. Apply the current code at checkout to see the active discount.' },
-      { q: 'Do codes stack with other coupons?', a: 'The checkout page shows which offers stack and any caps. Review the offer terms and the final total before paying.' }
+      { q: 'Can I use AUONLY for the US?', a: 'The directory lists AUONLY under Australia, not the US. Check the destination named in the offer terms rather than assuming it works elsewhere.' },
+      { q: 'Do the codes expire?', a: 'Offers may have end dates or usage limits. The directory does not confirm whether a submitted code is still active. Check the terms for your shipment.' },
+      { q: 'Do codes stack with other coupons?', a: 'It depends on the offer. Check for exclusions and compare the amount payable with each option before paying.' }
     ],
     related: ['reduce-china-shipping-cost-promo-codes', 'verify-destination-promo-code', 'volumetric-weight-explained'],
-    cta: { h: 'Copy the code for your country', p: 'Then follow the five-step checkout checklist before you pay.' }
+    cta: { h: 'Copy the code for your country', p: 'Then follow the checkout checklist before you pay.' }
   },
   {
     slug: 'verify-destination-promo-code',
     lang: 'en',
     pillar: 'cost',
     title: 'How to Apply a Destination Promo Code Correctly Before You Pay',
-    h1: 'A five-minute checklist for applying a shipping promo code',
+    h1: 'A checkout checklist for testing a shipping promo code',
     desc: 'A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.',
     keyword: 'a repeatable checklist for destination-specific shipping promo codes',
     keywords: ['promo code not working', 'route, minimum spend, account eligibility', 'discount appears in the total'],
-    lead: 'Most “promo code not working” problems are not technical. They are a mismatch between the code and the shipment. This checklist lines everything up before you pay.',
+    lead: 'A “promo code not working” message can have several explanations. The code may be incorrect, expired or unavailable for your shipment. Use the checks below to narrow down the possibilities before paying.',
     takeaways: [
       'Match the code to the destination and the selected route.',
       'Check minimum spend, account eligibility and stacking rules.',
-      'The discount appears in the total, not just in a status message.'
+      'Check whether a discount appears in the total rather than relying on a status message.'
     ],
     sections: [
       {
         h: 'Before you start',
         p: [
           'Have the shipment built: parcels selected, route chosen, packing options added. If you are still deciding which parcels belong together, resolve that first with {{guide:combine-parcels}}. A code tested on an incomplete order can behave differently from one tested on the final order.',
-          'Take a screenshot of the total before applying anything. You will need it for comparison.'
+          'Save the original quote for comparison. Include the currency, delivery method and any offers already selected.'
         ]
       },
       {
         h: 'The checklist',
-        p: ['Work through these in order and stop at the first mismatch. {{guide:use-promo-code-at-checkout}} covers the basic checkout action; this checklist verifies why the resulting discount does or does not apply.'],
+        p: ['Work through these checks in order. {{guide:use-promo-code-at-checkout}} covers the basic checkout action. If you cannot find the terms for a user-submitted code, treat its eligibility as unknown.'],
         ol: [
-          '**Destination:** does the code match the delivery country? AUONLY for Australia, USONLY for the US, and so on.',
+          '**Destination:** does the offer name the delivery country? This directory lists AUONLY for Australia and USONLY for the US as unverified reader submissions.',
           '**Route:** is the selected shipping method included in the promotion? Some codes exclude express, sea freight or sensitive-goods routes.',
-          '**Minimum spend:** does the shipping fee meet the threshold? A code only applies once the minimum is reached.',
+          '**Minimum spend:** if the offer has a threshold, which charges count towards it? Check the eligible subtotal rather than assuming the full invoice qualifies.',
           '**Account:** is the promotion limited to new users, verified accounts or specific regions?',
           '**Stacking:** is another discount already applied? Some offers are mutually exclusive.',
           '**Time and quota:** is the promotion within its active period and usage quota?',
-          '**Total:** did the amount drop? The new total is the confirmation that the code applied.'
+          '**Total:** did the amount drop while the route and services stayed the same? Check which line changed before crediting the code.'
         ]
       },
       {
         h: 'What “applied” should look like',
         p: [
-          'An applied code adds a discount line to the fee breakdown and reduces the amount due. A message that says “code entered” or “coupon selected” is only the first step — the total is the confirmation.',
+          'Look for a change in the freight charge or a separate deduction. A message such as “code entered” may just acknowledge the text. Compare the amount payable for the same shipment, including other offers already selected.',
           'If the total changes by an amount you did not expect, check whether the discount is capped or calculated on the base shipping fee only.'
         ]
       },
       {
         h: 'If the code does not apply',
         p: [
-          'Do not create multiple orders to keep testing. Remove the code, confirm the route and total against the checklist, and try again or switch to another eligible route. The mismatch is usually one of the seven items above.',
+          'Avoid creating duplicate orders to test a code. Remove it and compare the quote again. If the conditions seem to match but the result is unclear, ask official support about the message before changing routes.',
           'Never move to a private chat or an off-platform payment page because someone offers a “better code”. That is a common scam pattern.'
         ],
         note: { type: 'warn', text: 'No legitimate promo code requires your password, SMS code or a payment to a personal account.' }
@@ -215,15 +215,15 @@ export default [
       {
         h: 'Record what worked',
         p: [
-          'Keep a note of the date, destination, route, code and the total before and after. Over a few orders, you will see which routes give you the best all-in price and when each promotion runs.',
+          'Keep a note of the date, destination, route, code and total before and after. A past result can help you compare similar shipments, but it does not predict when an offer might return.',
           'That record turns this checklist into a repeatable routine for every shipment.'
         ]
       }
     ],
     faq: [
       { q: 'Why does a code work for my friend but not me?', a: 'Eligibility can depend on destination, route, account status, region or quota, so run the same checklist against your own shipment.' },
-      { q: 'Can I apply a code after paying?', a: 'Usually no. Most checkouts lock the amount after payment, so apply the code before you complete payment.' },
-      { q: 'Is a screenshot of a discount enough?', a: 'A screenshot only shows someone else’s checkout. Apply the code on your own order — the total on your screen is what matters.' }
+      { q: 'Can I apply a code after paying?', a: 'Check the service terms before paying. Do not rely on being able to add a code after payment.' },
+      { q: 'Is a screenshot of a discount enough?', a: 'A screenshot documents a particular checkout at a particular time. Check your own shipment and compare the amount due with and without the code.' }
     ],
     related: ['cainiao-promo-codes-explained', 'reduce-china-shipping-cost-promo-codes', 'consolidation-vs-direct-shipping']
   },
@@ -239,7 +239,7 @@ export default [
     lead: 'Consolidation is not a cheaper courier. It is a way to turn several small parcels into one international shipment — and to control the weight you pay for.',
     takeaways: [
       'Ship parcels to a warehouse first, then combine them into one international shipment.',
-      'Billing weight is the greater of actual and volumetric weight.',
+      'On many parcel routes, billing weight is the greater of actual and volumetric weight.',
       'The first order should be low-value, non-sensitive and not urgent.'
     ],
     sections: [
@@ -285,8 +285,8 @@ export default [
       }
     ],
     faq: [
-      { q: 'Is consolidation always cheaper?', a: 'No. It reduces repeat first-weight charges, but volumetric weight, oversize fees and handling charges can make a single shipment more expensive.' },
-      { q: 'Do I need to pre-register every parcel?', a: 'Yes, in practice. Unregistered parcels are slower to match and may incur manual handling fees.' },
+      { q: 'Is consolidation always cheaper?', a: 'No. It can reduce repeat first-weight charges, but volumetric weight, oversize fees and handling charges can make a single shipment more expensive.' },
+      { q: 'Do I need to pre-register every parcel?', a: 'Check the warehouse instructions. Some orders may appear in your account automatically; others may need a tracking number before staff can match them.' },
       { q: 'How long does consolidation take?', a: 'It depends on warehouse processing, route, flights or vessel schedules, and customs. Treat any specific day count as an estimate, not a promise.' }
     ],
     related: ['volumetric-weight-explained', 'consolidation-vs-direct-shipping', 'prohibited-items-china-shipping'],
@@ -297,15 +297,15 @@ export default [
     lang: 'en',
     pillar: 'cost',
     title: 'Volumetric Weight Explained: Why Light Parcels Cost More',
-    h1: 'Volumetric weight: the number that decides your shipping bill',
+    h1: 'Volumetric weight: how box size can affect your shipping bill',
     desc: 'How volumetric weight works, how to measure a box, why divisors differ by route, and five ways to lower billing weight without damaging your goods.',
     keyword: 'volumetric weight explained',
     keywords: ['volumetric weight works', 'billing weight is the greater of actual and volumetric weight', 'light and bulky'],
     lead: 'A 3 kg pillow can be billed as 9 kg. Not because the scale is wrong, but because the box takes up space that could carry denser cargo.',
     takeaways: [
       'Volumetric weight = length × width × height ÷ the carrier’s divisor.',
-      'Billing weight is the greater of actual and volumetric weight.',
-      'A smaller box usually saves more than a discount code.'
+      'On many parcel routes, billing weight is the greater of actual and volumetric weight.',
+      'A smaller box may help if the route bills by volume and the new size moves the parcel into a lower price band.'
     ],
     sections: [
       {
@@ -521,7 +521,7 @@ export default [
       {
         h: 'Consolidation basics',
         p: [
-          'Send multiple Taobao orders to one warehouse, then combine them into a single international shipment. This reduces repeated first-weight charges and lets you remove excess packaging.',
+          'Send multiple Taobao orders to one warehouse, then combine them into a single international shipment. This may reduce repeated first-weight charges. Ask whether the warehouse offers repacking and what it costs.',
           'Check the packed dimensions before paying and run them through {{guide:volumetric-weight-calculation}}. Canadian routes can be sensitive to volumetric weight, especially for bulky, light goods.'
         ]
       },
@@ -590,7 +590,7 @@ export default [
     desc: 'Taobao to Japan shipping guide: consolidation, precise address format, customs and consumption tax, food/cosmetics restrictions and delivery.',
     keyword: 'Taobao shipping to Japan',
     keywords: ['consolidation and route choice', 'precise address format', 'food, medicines and cosmetics have separate import rules'],
-    lead: 'Japan rewards accuracy. A complete address and an honest declaration will do more for your delivery time than a faster route.',
+    lead: 'For delivery in Japan, check the complete address and customs declaration before choosing a route. Missing details can delay delivery even on an express service.',
     takeaways: [
       'Include the building name and room number, not just the street number.',
       'Food, medicines and cosmetics have separate import rules.',
@@ -642,7 +642,7 @@ export default [
       }
     ],
     faq: [
-      { q: 'Do I need the building name for a Japanese address?', a: 'Yes. Without the building name and room number, the carrier may not be able to deliver.' },
+      { q: 'Do I need the building name for a Japanese address?', a: 'Include the building name and room number when they form part of the delivery address. Confirm the format with the recipient.' },
       { q: 'Can I ship supplements to Japan?', a: 'Some are allowed, but ingredients and quantities are restricted. Check the health authority rules first.' },
       { q: 'Will I pay consumption tax?', a: 'It depends on the goods, value and current rules. Check Japan Customs and the carrier’s notice.' }
     ],
@@ -669,7 +669,7 @@ export default [
         h: 'Air or sea',
         p: [
           'Air freight suits clothing, accessories, small electronics and most personal orders. Sea freight can suit furniture and bulk goods, but the savings depend on volume and handling fees. The general trade-off is mapped in {{guide:air-vs-sea-freight}} before you request a route quote.',
-          'Consolidation reduces repeated first-weight charges. Check {{guide:singapore-route-comparison}} for the destination-specific choice, then remove packaging before measuring volumetric weight.'
+          'Consolidation can reduce repeated first-weight charges. Check {{guide:singapore-route-comparison}} for the destination-specific choice, then remove packaging before measuring volumetric weight.'
         ]
       },
       {
@@ -697,7 +697,7 @@ export default [
         h: 'Cost checklist',
         p: [
           'Compare freight, GST, handling and delivery together. For small parcels, the fixed fees can dominate the per-kilo rate.',
-          'Apply the destination code SG5BSE at checkout to bring the shipping total down on your route.'
+          'SG5BSE is an unverified reader submission for Singapore. If checkout offers a code field, compare the amount due with and without it on the same route.'
         ]
       },
       {
@@ -771,7 +771,7 @@ export default [
         h: 'Is it worth it?',
         p: [
           'Compare the landed cost with the local price, including tax and delivery. Small, light, hard-to-find items usually work; heavy commodities often do not.',
-          'Use THONLY only if it applies to your destination and route.'
+          'THONLY is an unverified reader submission for Thailand. Check the current terms and compare totals before counting any saving.'
         ]
       },
       {
@@ -880,7 +880,7 @@ export default [
     desc: 'A small-business guide to 1688: sample orders, minimum order quantities, mixed batches, quality checks, payment and consolidation shipping.',
     keyword: '1688 sourcing for small businesses',
     keywords: ['sample orders', 'minimum order quantities', 'shipping and landed cost'],
-    lead: '1688 is a wholesale marketplace, not a retail store. The low prices come with MOQs, longer lead times and weaker buyer protection.',
+    lead: 'When sourcing on 1688, compare the price for your intended quantity with the sample cost, lead time and terms for handling defects. These can vary by supplier.',
     takeaways: [
       'Buy a sample before a bulk order, and a small batch before a container.',
       'Confirm MOQ, mixed-batch rules, lead time and defect policy in writing.',
@@ -951,7 +951,7 @@ export default [
     desc: 'International consolidation vs direct shipping cost comparison: first-weight charges, volumetric weight, handling, customs and after-sales.',
     keyword: 'international consolidation vs direct shipping cost',
     keywords: ['direct shipping prices each order separately', 'hidden costs of consolidation', 'compare the two all-in totals'],
-    lead: 'Direct shipping wins on simplicity. Consolidation wins on flexibility. Which one is cheaper depends on how many parcels you have and how much space they waste.',
+    lead: 'Direct shipping can simplify a single order. Consolidation may give you more packing options for several parcels. Compare the charges for the actual shipment before choosing.',
     takeaways: [
       'One small parcel: direct is often simpler and competitive.',
       'Several sellers: consolidation usually reduces repeat first-weight charges.',
@@ -961,7 +961,7 @@ export default [
       {
         h: 'How the costs differ',
         p: [
-          'Direct shipping prices each order separately, so the first-weight charge repeats. Consolidation pays the first weight once but adds warehouse handling, possible storage and repacking. For the platform-specific Taobao path, see {{guide:taobao-direct-vs-consolidation}}; the comparison here applies to the wider forwarding cost decision.',
+          'If direct shipping prices each order separately, the first-weight charge may repeat. A single consolidated parcel may avoid some of those charges but incur warehouse handling, storage or repacking fees. For the platform-specific Taobao path, see {{guide:taobao-direct-vs-consolidation}}; the comparison here applies to the wider forwarding cost decision.',
           'Consolidation also lets you remove packaging and compress goods, which can reduce volumetric weight. That is often the bigger saving.'
         ],
         table: {
@@ -969,7 +969,7 @@ export default [
           head: ['Order shape', 'Direct', 'Consolidation'],
           rows: [
             ['One small item', 'Usually simpler', 'Fixed fees may not pay off'],
-            ['3–5 sellers', 'Repeated first weight', 'Usually cheaper'],
+            ['3–5 sellers', 'Repeated first weight', 'Compare handling fees with avoided base charges'],
             ['Bulky light goods', 'No repacking', 'Compression can help'],
             ['Urgent item', 'More predictable', 'Warehouse queue adds time'],
             ['Mixed sensitive goods', 'Limited options', 'Can split by route']
@@ -1029,7 +1029,7 @@ export default [
     desc: 'China import landed cost template: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.',
     keyword: 'China import landed cost',
     keywords: ['product price, domestic freight, international shipping', 'duty, tax and returns risk', 'landed-cost worksheet'],
-    lead: 'The product page shows the cheapest number in the whole transaction. Landed cost shows the real one.',
+    lead: 'The product price is only one part of the cost of getting an order to your door. A landed-cost estimate brings freight, fees and potential import charges into the comparison.',
     takeaways: [
       'Landed cost = product + domestic freight + international freight + duty/tax + services + risk.',
       'Estimate international freight from billing weight, not actual weight.',
@@ -1079,7 +1079,7 @@ export default [
         h: 'When to walk away',
         p: [
           'If landed cost is within 10–15% of the local price, the case for importing is weak unless the item is unavailable locally. If the item is fragile, bulky or has no local warranty, the threshold should be even higher.',
-          'A discount code changes the freight line. It does not change the product, duty or risk lines.'
+          'Enter a freight discount only if the quote shows it. Keep the product cost, potential duties and returns allowance separate rather than applying a reported percentage to the entire order.'
         ]
       },
       {
@@ -1250,12 +1250,12 @@ export default [
     slug: 'packing-hacks-volumetric-weight',
     lang: 'en',
     pillar: 'cost',
-    title: 'Packing Hacks That Actually Lower Volumetric Weight',
-    h1: 'Packing changes that lower the shipping bill',
+    title: 'Packing Techniques That Can Lower Volumetric Weight',
+    h1: 'When a smaller carton can lower your shipping bill',
     desc: 'Practical packing techniques to reduce volumetric weight: right-sizing boxes, compressing textiles, removing shoe boxes and flat-packing furniture.',
     keyword: 'packing techniques to reduce volumetric weight',
     keywords: ['right-sizing boxes', 'compressing textiles', 'how to brief the warehouse'],
-    lead: 'Most shipping savings come from the box, not the coupon. These are the changes that reliably move the billing weight.',
+    lead: 'A smaller carton can reduce volumetric weight without changing the price. Before paying for repacking, check which weight determines the charge and how the carrier rounds it.',
     takeaways: [
       'Right-size the box before adding filler.',
       'Compress soft goods and remove packaging that adds no protection.',
@@ -1284,7 +1284,7 @@ export default [
       {
         h: 'What not to compress',
         p: [
-          'Glass, ceramics, instruments, precision equipment and anything with a fragile finish need buffer space. A slightly higher freight bill is cheaper than a broken item and a claim.',
+          'Glass, ceramics, instruments, precision equipment and anything with a fragile finish need buffer space. Weigh the cost of extra protection against the potential cost of damage and a return.',
           'For high-value goods, keep the original packaging and pay for insurance. Where extra protection is necessary, specify it with {{guide:reinforced-packaging}} instead of sacrificing the buffer space.'
         ]
       },
@@ -1299,7 +1299,7 @@ export default [
         h: 'Measure the saving',
         p: [
           'Calculate volumetric weight before and after the change using the route divisor and the steps in {{guide:volumetric-weight-calculation}}. If the box size did not change, the saving is probably zero.',
-          'A smaller box usually beats a discount code because it reduces the billable quantity itself.'
+          'Compare the revised freight quote with the repacking fee. If both cartons fall in the same billing band, reducing the outer dimensions may not save anything.'
         ]
       },
       {

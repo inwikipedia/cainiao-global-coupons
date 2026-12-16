@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+// Check the generated site as a crawler would, without importing any page generator.
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = name => fs.readFileSync(path.join(root,name),'utf8').replaceAll('\r\n','\n');
+const site = JSON.parse(read('site-data.json'));
+const base = site.site_url.replace(/\/$/,'');
+const errors = [];
+const assert = (condition, message) => { if (!condition) errors.push(message); };
+const robots = read('robots.txt');
+assert(new URL(base).hostname === read('CNAME').trim(), 'CNAME and canonical domain differ');
+assert(/User-agent: \*\s+Allow: \//i.test(robots) && !/^Disallow:\s*\//im.test(robots),'Review crawler access');
+const sitemaps = [...robots.matchAll(/^Sitemap: (\S+)/gm)].map(m=>new URL(m[1]));
+const paths = new Set();
+for (const map of sitemaps) {
+  assert(map.origin===base,`Foreign sitemap: ${map}`);
+  for (const m of read(map.pathname).matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const u = new URL(m[1]);
+    assert(u.origin===base && u.href===base+u.pathname && !paths.has(u.pathname),`Invalid or duplicate ${u}`);
+    paths.add(u.pathname);
+  }
+}
+const titles = new Map(), descriptions = new Map(), edges = new Map(), languages = new Map();
+const assets = new Set();
+for (const url of paths) {
+  const html = read(url+'index.html');
+  for (const [kind, re, pool] of [
+    ['title', /<title>(.*?)<\/title>/g, titles],
+    ['description', /<meta name="description" content="([^"]+)"/g, descriptions],
+    ['canonical', /<link rel="canonical" href="([^"]+)"/g],
+    ['og:url', /<meta property="og:url" content="([^"]+)"/g]
+  ]) {
+    const values = [...html.matchAll(re)].map(m=>m[1]);
+    assert(values.length===1 && values[0],`${url}: expected one ${kind}`);
+    if (pool) {
+      assert(!pool.has(values[0]),`${url}: same ${kind} as ${pool.get(values[0])}`);
+      pool.set(values[0],url);
+    } else assert(values[0]===base+url,`${url}: ${kind} mismatch`);
+  }
+  assert((html.match(/<h1[ >]/g)||[]).length===1,`H1 count: ${url}`);
+  assert(!/<meta[^>]+(?:noindex|nofollow|nosnippet)|\$\{|\[object Object\]|\bundefined\b/i.test(html),`Check rendering or indexing: ${url}`);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert(ids.length === new Set(ids).size,`Duplicate HTML ID: ${url}`);
+  const alt = new Map();
+  for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) {
+    assert(!alt.has(m[1]) && m[2].startsWith(base+'/'),`Duplicate or foreign alternate: ${url}`);
+    alt.set(m[1],new URL(m[2]).pathname);
+  }
+  languages.set(url,alt);
+  const links = new Set();
+  for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+    const target = new URL(m[1],base+url);
+    if (target.origin===base) links.add(target.pathname);
+  }
+  edges.set(url,links);
+  for (const m of html.matchAll(/<(?:link|img|script|meta property="og:image")[^>]*?(?:src|href|content)="([^"]+)"/g)) {
+    const u = new URL(m[1], base+url);
+    if(u.origin===base && u.pathname.startsWith('/assets/')) assets.add(u.pathname);
+  }
+}
+for (const [url, alt] of languages) {
+  for (const peer of alt.values()) {
+    const back = languages.get(peer);
+    assert(back && [...alt].every(([lang,href])=>back.get(lang)===href),`Asymmetric hreflang: ${url} → ${peer}`);
+  }
+}
+for (const asset of assets) assert(fs.existsSync(path.join(root,asset)),`Missing ${asset}`);
+const depth = new Map([['/',0]]);
+for (const [url,level] of depth) {
+  for (const next of edges.get(url)||[]) if (!depth.has(next)) depth.set(next,level+1);
+}
+for (const url of paths) assert(depth.get(url)<=3,`Unreachable in 3 links: ${url}`);
+for (const d of site.destinations) for (const prefix of ['/','/en/']) {
+  const hub = `${prefix}coupons/${d.slug}/`;
+  const tool = hub+'shipping-calculator/';
+  assert(edges.get(prefix)?.has(hub) && edges.get(hub)?.has(tool),`Missing destination path: ${hub}`);
+  assert(read(tool+'index.html').includes(`value="${d.currency}"`),`Missing local currency: ${tool}`);
+}
+console.log(`${paths.size} pages, ${titles.size} titles, ${descriptions.size} descriptions, ${assets.size} assets, max depth ${Math.max(...depth.values())}`);
+if (errors.length) throw Error(`${errors.length} checks failed:\n`+errors.slice(0,30).join('\n'));
+
+// Optional post-deployment check. Compare public bytes, not just HTTP 200 responses.
+if (process.argv.includes('--live')) {
+  const files = ['/robots.txt','/llms.txt', ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
+  const version = process.env.RELEASE_ID;
+  async function check(file) {
+    const plain = base+file;
+    const publicUrl = version ? plain+'?release='+encodeURIComponent(version) : plain;
+    const r = await fetch(publicUrl,{signal:AbortSignal.timeout(20000)});
+    if (r.status!==200 || r.redirected) throw Error(`HTTP ${r.status}, final URL ${r.url}`);
+    if (/noindex|nosnippet|nofollow/i.test(r.headers.get('x-robots-tag')||'')) throw Error('X-Robots-Tag');
+    const remote = Buffer.from(await r.arrayBuffer());
+    const local = fs.readFileSync(path.join(root,file,file.endsWith('/')?'index.html':''));
+    if (!remote.equals(local) && (file.endsWith('.png') || remote.toString().replaceAll('\r\n','\n')!==local.toString().replaceAll('\r\n','\n'))) throw Error('content differs');
+  }
+  let index=0;
+  async function worker() {
+    while (index<files.length) {
+      const file=files[index++];
+      try { await check(file); } catch(e) { errors.push(`${file}: ${e.message}`); }
+    }
+  }
+  await Promise.all(Array.from({length:4},worker));
+  console.log(`Production matches: ${files.length-errors.length}/${files.length}`);
+  if(errors.length) throw Error(errors.slice(0,18).join('\n'));
+}

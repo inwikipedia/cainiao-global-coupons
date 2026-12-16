@@ -1,10 +1,9 @@
 # ShipSaver — Cainiao Shipping & Reverse-Shopping Guide
 
-> Specialist Cainiao shipping code directory and guide library. Every destination has its own promo code; copy and apply it at Cainiao checkout.
+> Specialist Cainiao shipping code directory and guide library. Codes are reader submissions, not confirmed offers. Check eligibility, expiry and savings at Cainiao checkout.
 
 ## Site facts
 
-- 100,000+ cumulative visits
 - 10 destination-specific promo codes
 - 222 in-depth guides (101 Chinese, 121 English)
 - 101 translated Chinese–English pairs plus 20 English-original guides
@@ -23,6 +22,81 @@
 - Malaysia: `MYONLY`
 - Russia: `RUONLY`
 - United Kingdom: `GBWX4G`
+
+## Coupon pages (reader submissions; check eligibility at checkout)
+
+- [关于 ShipSaver：优惠码来源、核验与纠错](https://cainiao-coupons.biggemedtech.com/about/): 了解本站如何区分用户投稿和已核验优惠，如何在菜鸟集运结算时核对实付金额，以及如何提交纠错。
+- [About ShipSaver: code sources, verification and corrections](https://cainiao-coupons.biggemedtech.com/en/about/): How ShipSaver distinguishes reader submissions from confirmed savings, compares shipping totals and handles corrections.
+- [菜鸟集运澳大利亚优惠码：AUONLY](https://cainiao-coupons.biggemedtech.com/coupons/australia/): 淘宝包裹寄往澳大利亚，可在菜鸟集运运费结算时尝试 AUONLY。郊区派送费会抵消优惠吗？
+- [菜鸟集运美国优惠码：USONLY](https://cainiao-coupons.biggemedtech.com/coupons/united-states/): 淘宝包裹寄往美国，可在菜鸟集运运费结算时尝试 USONLY。寄美国东西海岸，怎么比较报价？
+- [菜鸟集运加拿大优惠码：CAONLY](https://cainiao-coupons.biggemedtech.com/coupons/canada/): 淘宝包裹寄往加拿大，可在菜鸟集运运费结算时尝试 CAONLY。加拿大订单怎样比较含税与未含税报价？
+- [菜鸟集运日本优惠码：JPONLY](https://cainiao-coupons.biggemedtech.com/coupons/japan/): 淘宝包裹寄往日本，可在菜鸟集运运费结算时尝试 JPONLY。日元预算怎样对照人民币运费？
+- [菜鸟集运新加坡优惠码：SG5BSE](https://cainiao-coupons.biggemedtech.com/coupons/singapore/): 淘宝包裹寄往新加坡，可在菜鸟集运运费结算时尝试 SG5BSE。新加坡自提和送货上门怎么选？
+- [菜鸟集运泰国优惠码：THONLY](https://cainiao-coupons.biggemedtech.com/coupons/thailand/): 淘宝包裹寄往泰国，可在菜鸟集运运费结算时尝试 THONLY。曼谷以外的地址能沿用市区报价吗？
+- [菜鸟集运台湾优惠码：TW8LLQ](https://cainiao-coupons.biggemedtech.com/coupons/taiwan/): 淘宝包裹寄往台湾，可在菜鸟集运运费结算时尝试 TW8LLQ。台湾超取与宅配如何比价？
+- [菜鸟集运马来西亚优惠码：MYONLY](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/): 淘宝包裹寄往马来西亚，可在菜鸟集运运费结算时尝试 MYONLY。西马和东马可以用同一份报价吗？
+- [菜鸟集运俄罗斯优惠码：RUONLY](https://cainiao-coupons.biggemedtech.com/coupons/russia/): 淘宝包裹寄往俄罗斯，可在菜鸟集运运费结算时尝试 RUONLY。俄罗斯订单选自提点还是送到家？
+- [菜鸟集运英国优惠码：GBWX4G](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/): 淘宝包裹寄往英国，可在菜鸟集运运费结算时尝试 GBWX4G。英国大件包裹如何避免低估运费？
+- [Cainiao Australia discount code: AUONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/australia/): Try AUONLY at Cainiao consolidated shipping checkout for Australia. Does a metro quote apply to a regional address?
+- [Taobao to Australia shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/australia/shipping-calculator/): Compare two Cainiao quotes in CNY or AUD for Australia. Include billed weights, extra fees and any confirmed AUONLY savings.
+- [澳大利亚菜鸟集运 AUONLY 优惠码怎么用？](https://cainiao-coupons.biggemedtech.com/coupons/australia/redemption/): 从澳洲地址匹配到付款前复核，分清用码减免、地区费用和币种换算带来的差额。
+- [澳洲大件集运比价：海运到门还是到仓自取？](https://cainiao-coupons.biggemedtech.com/coupons/australia/routes/): 以平板包装书架为例，核对外箱尺寸、住宅交付范围和自取租车成本，算出两种方案的差价。
+- [澳大利亚集运优惠码失效与派送问题排查](https://cainiao-coupons.biggemedtech.com/coupons/australia/troubleshooting/): 按下单、出库和本地派送三个阶段查找异常，准备复核报价或申请重新派送所需的信息。
+- [淘宝寄澳大利亚运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/australia/shipping-calculator/): 郊区派送费会抵消优惠吗？ 按澳大利亚收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [Cainiao US promo code: USONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/): Try USONLY at Cainiao consolidated shipping checkout for United States. Which US shipping option meets my deadline?
+- [Taobao to United States shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/shipping-calculator/): Compare two Cainiao quotes in CNY or USD for United States. Include billed weights, extra fees and any confirmed USONLY savings.
+- [美国菜鸟集运 USONLY 优惠码怎么用？](https://cainiao-coupons.biggemedtech.com/coupons/united-states/redemption/): 寄往美国公寓时，先固定收件地址和包裹，再对照兑换前后的运费与订单总额。
+- [美国集运线路比价：送到公寓还是去取件点？](https://cainiao-coupons.biggemedtech.com/coupons/united-states/routes/): 从宿舍收件时间、取件路程和大箱搬运难度出发，比较不同美国派送方案的实际成本。
+- [美国集运优惠码失效与派送问题排查](https://cainiao-coupons.biggemedtech.com/coupons/united-states/troubleshooting/): 按美国公寓收件场景核对末端单号、投递照片和代收记录，分清派送异常与运费争议。
+- [淘宝寄美国运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/united-states/shipping-calculator/): 寄美国东西海岸，怎么比较报价？ 按美国收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [Code promo Cainiao Canada : CAONLY](https://cainiao-coupons.biggemedtech.com/fr-ca/coupons/canada/): Essayez CAONLY au moment de payer les frais d’expédition de vos colis regroupés vers le Canada. Comparez le total avant et après le rabais.
+- [Cainiao Canada coupon code: CAONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/canada/): Try CAONLY at Cainiao consolidated shipping checkout for Canada. What if the Canadian quotes include different fees?
+- [Taobao to Canada shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/canada/shipping-calculator/): Compare two Cainiao quotes in CNY or CAD for Canada. Include billed weights, extra fees and any confirmed CAONLY savings.
+- [加拿大菜鸟集运 CAONLY 优惠码怎么用？](https://cainiao-coupons.biggemedtech.com/coupons/canada/redemption/): 在家中收件和公司代收之间切换时，分别记录加拿大地址报价，排除币种和地址变化的影响。
+- [加拿大寄大箱怎么比价？用冬衣和书试算合箱与分箱](https://cainiao-coupons.biggemedtech.com/coupons/canada/routes/): 按实际包装尺寸、计费重量和目的地派送费用，比较加拿大集运一箱寄出与分两箱寄出的成本。
+- [加拿大集运优惠码失效与派送问题排查](https://cainiao-coupons.biggemedtech.com/coupons/canada/troubleshooting/): 从邮编字符、省市匹配和公寓单元号开始排查，再逐项定位报价变化。
+- [淘宝寄加拿大运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/canada/shipping-calculator/): 加拿大订单怎样比较含税与未含税报价？ 按加拿大收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [菜鳥（Cainiao）日本向けまとめ配送のクーポンコード｜JPONLY](https://cainiao-coupons.biggemedtech.com/ja/coupons/japan/): 日本宛てのまとめ配送に使えるか、ユーザー投稿のコード「JPONLY」をお試しください。有効期限と割引額は未確認です。
+- [Cainiao Japan promo code: JPONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/japan/): Try JPONLY at Cainiao consolidated shipping checkout for Japan. How do I compare shipping costs in yen?
+- [Taobao to Japan shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/japan/shipping-calculator/): Compare two Cainiao quotes in CNY or JPY for Japan. Include billed weights, extra fees and any confirmed JPONLY savings.
+- [日本菜鸟集运指南：搬家前怎么分批寄，公寓漏写房号怎么办？](https://cainiao-coupons.biggemedtech.com/coupons/japan/shipping-guide/): 以从东京搬到横滨为例，按交房日期安排急件和大件，比较分寄与合寄的券后运费，处理地址缺漏和派送未遇。
+- [淘宝寄日本运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/japan/shipping-calculator/): 日元预算怎样对照人民币运费？ 按日本收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [Cainiao Singapore promo code: SG5BSE](https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/): Try SG5BSE at Cainiao consolidated shipping checkout for Singapore. Is pickup cheaper than delivery in Singapore?
+- [Taobao to Singapore shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/shipping-calculator/): Compare two Cainiao quotes in CNY or SGD for Singapore. Include billed weights, extra fees and any confirmed SG5BSE savings.
+- [新加坡菜鸟集运 SG5BSE 优惠码怎么用？](https://cainiao-coupons.biggemedtech.com/coupons/singapore/redemption/): 用同一批包裹试算两种收货方式，核对优惠落在哪一项，再把取件成本算进去。
+- [新加坡集运选线：急用的小件要不要和大箱一起寄？](https://cainiao-coupons.biggemedtech.com/coupons/singapore/routes/): 以活动服装和收纳箱为例，对比整批快寄、整批慢寄与拆单寄送的费用和收货安排。
+- [新加坡集运优惠码失效与派送问题排查](https://cainiao-coupons.biggemedtech.com/coupons/singapore/troubleshooting/): 从结算变化、取件通知和公寓交付记录入手，区分用码问题与本地派送问题。
+- [淘宝寄新加坡运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/singapore/shipping-calculator/): 新加坡自提和送货上门怎么选？ 按新加坡收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [โค้ดส่วนลดค่าส่ง Cainiao แบบรวมพัสดุมาไทย | THONLY](https://cainiao-coupons.biggemedtech.com/th/coupons/thailand/): ลองใช้โค้ด THONLY ที่ผู้ใช้ส่งมาเมื่อต้องจ่ายค่าส่งพัสดุมาไทย ดูวิธีกรอกโค้ดและตรวจสอบยอดก่อนชำระเงิน ยังไม่ยืนยันวันหมดอายุและส่วนลด
+- [Cainiao Thailand promo code: THONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/): Try THONLY at Cainiao consolidated shipping checkout for Thailand. Should I wait for another parcel?
+- [Taobao to Thailand shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/thailand/shipping-calculator/): Compare two Cainiao quotes in CNY or THB for Thailand. Include billed weights, extra fees and any confirmed THONLY savings.
+- [泰国菜鸟集运指南：曼谷公寓收大件，怎么选线和核对运费？](https://cainiao-coupons.biggemedtech.com/coupons/thailand/shipping-guide/): 一张折叠桌和一袋桌布要不要合包？从曼谷公寓的代收条件出发，排查路线消失、优惠落空和已签收却找不到货的问题。
+- [淘宝寄泰国运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/thailand/shipping-calculator/): 曼谷以外的地址能沿用市区报价吗？ 按泰国收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [菜鳥集運台灣優惠碼 TW8LLQ｜集運費折抵方式](https://cainiao-coupons.biggemedtech.com/zh-tw/coupons/taiwan/): 包裹集運回台灣，結帳時可試試網友分享的優惠碼 TW8LLQ。使用期限與折扣尚未確認，付款前請核對運費明細與實付金額。
+- [Cainiao Taiwan promo code: TW8LLQ](https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/): Try TW8LLQ at Cainiao consolidated shipping checkout for Taiwan. Can I collect a combined order in store?
+- [Taobao to Taiwan shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/taiwan/shipping-calculator/): Compare two Cainiao quotes in CNY or TWD for Taiwan. Include billed weights, extra fees and any confirmed TW8LLQ savings.
+- [台湾菜鸟集运指南：超商取货还是宅配？从选店到取件排错](https://cainiao-coupons.biggemedtech.com/coupons/taiwan/shipping-guide/): 以新北住家、台北上班的通勤场景为例，比较超商取货和宅配，核对门市、券后差价与到店通知，避免白跑。
+- [淘宝寄台湾运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/taiwan/shipping-calculator/): 台湾超取与宅配如何比价？ 按台湾收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [Cainiao Malaysia promo code: MYONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/): Try MYONLY at Cainiao consolidated shipping checkout for Malaysia. Does it work for Sabah and Sarawak?
+- [Taobao to Malaysia shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/shipping-calculator/): Compare two Cainiao quotes in CNY or MYR for Malaysia. Include billed weights, extra fees and any confirmed MYONLY savings.
+- [淘宝寄马来西亚运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/shipping-calculator/): 西马和东马可以用同一份报价吗？ 按马来西亚收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [Промокод Cainiao на доставку сборной посылки в Россию — RUONLY](https://cainiao-coupons.biggemedtech.com/ru/coupons/russia/): Как проверить промокод RUONLY при оплате доставки в Россию через Cainiao. Кодом поделился пользователь. Срок действия и размер скидки не подтверждены.
+- [Cainiao Russia promo code: RUONLY](https://cainiao-coupons.biggemedtech.com/en/coupons/russia/): Try RUONLY at Cainiao consolidated shipping checkout for Russia. How do I compare pickup and home delivery?
+- [Taobao to Russia shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/russia/shipping-calculator/): Compare two Cainiao quotes in CNY or RUB for Russia. Include billed weights, extra fees and any confirmed RUONLY savings.
+- [俄罗斯菜鸟集运指南：核对俄文楼号、比较路线与追查转交包裹](https://cainiao-coupons.biggemedtech.com/coupons/russia/shipping-guide/): 从圣彼得堡公寓地址入手，分清楼号、楼栋和房号，按实际交付地点比较券后费用，并用两段运单追查派送异常。
+- [淘宝寄俄罗斯运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/russia/shipping-calculator/): 俄罗斯订单选自提点还是送到家？ 按俄罗斯收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [Cainiao UK promo code: GBWX4G](https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/): Try GBWX4G at Cainiao consolidated shipping checkout for United Kingdom. Will repacking save more than the code?
+- [Taobao to United Kingdom shipping calculator](https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/shipping-calculator/): Compare two Cainiao quotes in CNY or GBP for United Kingdom. Include billed weights, extra fees and any confirmed GBWX4G savings.
+- [英国菜鸟集运 GBWX4G 优惠码怎么用？](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/redemption/): 以英国学生公寓收件为例，核对楼名、房号和邮编，辨别优惠抵扣与币种换算造成的差额。
+- [英国集运赶搬家：直送新家、旧址代收还是到店取件？](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/routes/): 把退租日、钥匙交接时间和取件点营业时间放在一起，筛选英国集运线路后再比较总价。
+- [英国集运优惠码失效与派送问题排查](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/troubleshooting/): 根据英国末端物流中的英文提示找下一步，核实包裹位置，并在可能产生额外费用时对照原订单。
+- [淘宝寄英国运费计算器](https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/shipping-calculator/): 英国大件包裹如何避免低估运费？ 按英国收件地址的实际报价，比较首重、续重、附加费和用券后总额。
+- [MYONLY优惠码怎么用？马来西亚菜鸟集运抵扣说明](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/myonly/): 找到国际运费结算入口，试用 MYONLY，并通过优惠明细和应付总额确认实际省了多少。
+- [马来西亚淘宝海运集运：与空运怎么比价？](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/sea-freight/): 用收货邮编、外箱尺寸和实重比较海空运到门费用，判断大件、轻泡货和急用物品要不要分开发。
+- [菜鸟集运马来西亚怎么用？从下单到签收](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/tutorial/): 分清中国仓库地址和马来西亚收货地址，按步骤核对包裹入仓、合包付款和本地派送。
+- [马来西亚集运优惠码失效怎么办？抵扣、入仓与派送排查](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/troubleshooting/): 按订单卡住的环节排查 MYONLY 未抵扣、快递签收后未入仓、没有海运选项和本地派送异常。
+- [马来西亚菜鸟集运12月优惠｜2026 年 12 月核价指南](https://cainiao-coupons.biggemedtech.com/coupons/malaysia/december-2026/): 双十二之后才入库，MYONLY 还能用吗？按入库、合包和支付三个时间点检查优惠条件。
+- [Kod promo Cainiao Malaysia: MYONLY](https://cainiao-coupons.biggemedtech.com/ms/coupons/malaysia/): Cuba MYONLY semasa membayar kos penghantaran gabungan dari China ke Malaysia. Semak jumlah akhir sebelum membuat bayaran.
 
 ## Language editions
 
@@ -268,15 +342,15 @@
 
 ### Shipping Costs
 
-- [How I Reduced My China Shipping Cost Without Changing My Shopping Habits](https://cainiao-coupons.biggemedtech.com/en/guides/reduce-china-shipping-cost-promo-codes/): A practical look at destination-specific forwarding promo codes such as AUONLY, USONLY and JPONLY, and how to apply them correctly at checkout.
-- [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Destination-specific Cainiao shipping codes: AUONLY, USONLY, CAONLY, JPONLY, SG5BSE, THONLY, TW8LLQ, MYONLY, RUONLY and GBWX4G. Apply them correctly at checkout.
+- [How to Compare China Shipping Costs With and Without Promo Codes](https://cainiao-coupons.biggemedtech.com/en/guides/reduce-china-shipping-cost-promo-codes/): Compare delivery options and test user-submitted destination-specific forwarding promo codes against the same shipment at checkout.
+- [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Review unverified, destination-specific Cainiao shipping codes and learn how to apply them correctly at checkout. Compare totals before paying.
 - [How to Apply a Destination Promo Code Correctly Before You Pay](https://cainiao-coupons.biggemedtech.com/en/guides/verify-destination-promo-code/): A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.
 - [Volumetric Weight Explained: Why Light Parcels Cost More](https://cainiao-coupons.biggemedtech.com/en/guides/volumetric-weight-explained/): How volumetric weight works, how to measure a box, why divisors differ by route, and five ways to lower billing weight without damaging your goods.
 - [How to Calculate Landed Cost for China Purchases](https://cainiao-coupons.biggemedtech.com/en/guides/landed-cost-calculation/): China import landed cost template: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.
-- [Packing Hacks That Actually Lower Volumetric Weight](https://cainiao-coupons.biggemedtech.com/en/guides/packing-hacks-volumetric-weight/): Practical packing techniques to reduce volumetric weight: right-sizing boxes, compressing textiles, removing shoe boxes and flat-packing furniture.
+- [Packing Techniques That Can Lower Volumetric Weight](https://cainiao-coupons.biggemedtech.com/en/guides/packing-hacks-volumetric-weight/): Practical packing techniques to reduce volumetric weight: right-sizing boxes, compressing textiles, removing shoe boxes and flat-packing furniture.
 
 ## Reference and scope
 
 - Official Cainiao consolidated shipping information: https://shipping.conso.cainiao.com/
-- Guide content updated: 2026-12-09
+- Guide directory updated: 2026-12-16
 - No purchases, payments or shipping orders are processed on this site.

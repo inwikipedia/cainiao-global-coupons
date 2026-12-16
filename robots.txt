@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://cainiao-coupons.biggemedtech.com/sitemap.xml
 Sitemap: https://cainiao-coupons.biggemedtech.com/sitemap-guides.xml
+Sitemap: https://cainiao-coupons.biggemedtech.com/sitemap-coupons.xml

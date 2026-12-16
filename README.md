@@ -2,7 +2,9 @@
 
 A **static, six-language Cainiao shipping guide** for ten international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
 
-> **Site positioning:** ShipSaver is a specialist, publisher-run directory of Cainiao consolidated-shipping promo codes. On-page copy is written in a confident, authoritative tone — the site carries no "unverified / not guaranteed / independent, not an official site" style disclaimers. Two internal guardrails remain: never invent prices, transit times or reviews, and never claim official Cainiao authorization or endorsement that does not exist. The site collects no orders and processes no payments; every transaction takes place inside Cainiao's own service.
+> **Scope:** Independent directory of reader-submitted codes, not proof of a discount. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
+
+The six home pages and 224 guide URLs are joined by 70 coupon resources (including 20 bilingual calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
 
 ## What is included
 
@@ -27,7 +29,7 @@ The guide library covers five content pillars:
 | Consolidation tutorials | 20 | 21 | Step-by-step packing, declaration, tracking and delivery workflows |
 | Cost and promo-code guides | — | 6 | Destination-specific savings and chargeable-weight optimization |
 
-All six home pages, both guide hubs and every one of the 222 guide pages contain all ten destination-specific promo codes and six visible language tabs (简体中文, English, 日本語, ไทย, Русский and Français (CA)). Guide pages repeat the codes in a dark, copy-enabled strip directly below the article hero, with the page's own destination highlighted:
+All six home pages, both guide hubs and every one of the 222 guide pages contain all ten destination-specific promo codes and six visible language tabs (简体中文, English, 日本語, ไทย, Русский and Français (CA)). Guide pages repeat the codes in a dark, copy-enabled strip after the article, with the page's own destination highlighted:
 
 | Destination | Code |
 |---|---|
@@ -217,12 +219,12 @@ Editorial rules used by the library:
 - Unboxing pages are **production scripts**, not claims that the author personally bought or received each item.
 - Comparisons do not invent competitor prices, transit times or service failures; Cainiao advantages are described structurally (consolidation, tracking, destination coverage).
 - Customs and tax pages avoid fixed exemption thresholds because rules change; they point to CBP, ABF, CBSA, Japan Customs and similar primary sources.
-- Promo codes and the advertised 15% discount are presented in a confident, authoritative tone — no "unverified", "not guaranteed" or "not an official site" wording on rendered pages. Troubleshooting content (what to check when a code does not apply) is framed as practical application guidance, not as doubt about the codes.
+- Describe codes as reader submissions. Do not imply guaranteed savings or a known expiry without specific evidence.
 
 ## Update the codes or content
 
 - Codes, country names, content date, authoritative service link and canonical domain are in `site-data.json`. Update there and run `python tools/build.py`, then `node tools/build-guides.mjs`.
-- **Adding a destination is a one-file change.** Append one destination object (slug, flag, code, six locale names, synonyms) to the `destinations` array in `site-data.json` and run both generators. Counts, landing-page titles/descriptions, every guide-page code strip and hub statistic, `llms.txt`, JSON-LD item lists and the `codeTable`/token-driven lists inside articles all update automatically. `tools/make_social_card.py` also reads the JSON and auto-fits the prefix line width.
+- **Adding a destination:** include its currency and names in `site-data.json`, supply local route advice and language pages in `content/coupons.mjs` and its market modules. For new guides set `published` and maintain `updated` separately. `content/guide-dates.json` stores the first Git appearance and optional later editorial change for legacy URLs.
 - Authoring tokens available in `content/*.mjs` (expanded at build time from `site-data.json`): `{{dest_count}}`, `{{names:zh}}`, `{{names:en}}`, `{{codes:zh}}`, `{{codes:en}}`, `{{code_list:en}}`, `{{code_prefixes}}`, `{{code_for:en}}`; a `codeTable: { caption }` section renders the full destination/code table without hand-written rows.
 - The only manual spots after adding a destination are the editorial tables with per-country notes: the address-format tables in `content/zh-reverse.mjs` and `content/en-reverse.mjs`, plus the "what to check first" table in `content/en-cost.mjs`. Their note columns are hand-written, so add one row to each and rerun the guide generator.
 - The text of the six locale landing pages lives in the `T` dictionary in `tools/build.py`, near the top. Edit locale strings, then run the generator.
@@ -239,7 +241,7 @@ Editorial rules used by the library:
 - Each page has fully visible text, all country names and exact codes, so search bots and AI retrieval tools do not need to execute client-side code. Keywords also appear in meaningful headings, prose, tables or FAQs — never only in metadata.
 - Translation pairs expose direct visible language switching and `translationOf`/`workTranslation` relationships in Article JSON-LD. Sensitive customs, tax, address and restricted-goods guidance links to the applicable official references where available.
 - JSON-LD FAQ and item listings describe visible content; they do **not** imply Google will show FAQ rich results or that an AI engine will cite/rank the page.
-- The promotional 15% amount is presented as visible page copy, not as a schema.org `Offer` with invented price specifications.
+- The user-reported 15% amount is labelled as unconfirmed, not as a schema.org `Offer` with invented price specifications.
 - For stronger long-term rankings, keep adding country-specific eligibility details, useful tutorials, screenshots and reliable primary-source attribution. Avoid fabricated reviews, fake scarcity or duplicate keyword pages.
 
 ## Quick checks before launch
@@ -247,9 +249,9 @@ Editorial rules used by the library:
 - [ ] Set real HTTPS canonical domain using `tools/set_domain.py`.
 - [ ] Preview all six locales and all ten copy buttons on desktop/mobile.
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
-- [ ] Grep rendered HTML for banned hedge wording (`unverified`, `not guaranteed`, `not an official`, `未经独立核实`, `不保证`, `非菜鸟官方`) — it must not appear.
+- [ ] Verify the redemption instructions distinguish a submission from a confirmed saving.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in `robots.txt`; the two sitemaps together contain 230 unique content URLs.
+- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in `robots.txt`; the three sitemaps together contain 302 unique content URLs.
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 
