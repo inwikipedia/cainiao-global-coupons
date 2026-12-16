@@ -27,7 +27,6 @@
       "ms": "Muat turun aplikasi Cainiao"
     }
   },
-  "discount_reference": "85折 / 15% off (user-submitted, unverified)",
   "destinations": [
     {
       "slug": "australia",
@@ -159,5 +158,23 @@
       "synonyms": "UK GB Britain England 英国 英國",
       "currency": "GBP"
     }
-  ]
+  ],
+  "code_verification": {
+    "source": "site_operator",
+    "status": "verified",
+    "validity": "long_term",
+    "confirmedOn": "2026-12-16",
+    "codes": {
+      "australia": "AUONLY",
+      "united-states": "USONLY",
+      "canada": "CAONLY",
+      "japan": "JPONLY",
+      "singapore": "SG5BSE",
+      "thailand": "THONLY",
+      "taiwan": "TW8LLQ",
+      "malaysia": "MYONLY",
+      "russia": "RUONLY",
+      "united-kingdom": "GBWX4G"
+    }
+  }
 }

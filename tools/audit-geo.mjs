@@ -25,10 +25,13 @@ for (const map of sitemaps) {
     paths.add(u.pathname);
   }
 }
+const staleStatus = /未核验|未核实代码|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|reader[ -]submi|not confirmed offers|用户投稿/i;
+for(const file of ['llms.txt','coupons.xml','coupon-directory.json']) assert(!staleStatus.test(read(file)),`Old code status in ${file}`);
 const titles = new Map(), descriptions = new Map(), edges = new Map(), languages = new Map();
 const assets = new Set();
 for (const url of paths) {
   const html = read(url+'index.html');
+  assert(!staleStatus.test(html),`Old code status in ${url}`);
   for (const [kind, re, pool] of [
     ['title', /<title>(.*?)<\/title>/g, titles],
     ['description', /<meta name="description" content="([^"]+)"/g, descriptions],
@@ -98,7 +101,9 @@ for (const [,entry] of read('sitemap-coupons.xml').matchAll(/<url>([\s\S]*?)<\/u
 assert(directory.entries.length===site.destinations.length && read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
 for (const d of site.destinations) {
   const entry = directory.entries.find(x=>x.destination===d.slug);
-  assert(entry?.code===d.code && entry.status==='unverified' && entry.discountPercent===null && entry.verifiedAt===null && entry.expiresAt===null, `Review code evidence: ${d.slug}`);
+  assert(entry?.code===d.code && site.code_verification.codes[d.slug]===d.code && entry.source==='site_operator' &&
+    entry.status==='verified' && entry.validity==='long_term' && entry.discountPercent===null &&
+    entry.verifiedAt===site.code_verification.confirmedOn && entry.expiresAt===null, `Review code evidence: ${d.slug}`);
   for (const [lang,url] of Object.entries(entry.pages)) {
     const page=new URL(url).pathname;
     const listed = rssEntries.filter(([,locale,body])=>locale===lang && body.includes(`<link>${url}</link>`));

@@ -27,6 +27,13 @@ import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
+// Verification is scoped to the exact destination/code pairs confirmed by the publisher.
+const verification = SITE_DATA.code_verification;
+if (verification.source !== 'site_operator' || verification.status !== 'verified' || verification.validity !== 'long_term' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(verification.confirmedOn) ||
+    SITE_DATA.destinations.some(d => verification.codes[d.slug] !== d.code)) {
+  throw new Error('Review the publisher confirmation before publishing changed codes.');
+}
 const about = aboutPages(SITE_DATA);
 const coupons = couponPages(SITE_DATA);
 const BASE = SITE_DATA.site_url.replace(/\/+$/, '');
@@ -41,7 +48,7 @@ function articleDates(g) {
   return {published, updated};
 }
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261216-app';
+const ASSET_VER = '20261216-verified';
 
 // Write only when rendered content actually changes, so routine rebuilds keep
 // the git diff and merge-conflict surface limited to genuinely changed files.
@@ -263,8 +270,8 @@ function codebox(g) {
   const lang = g.lang;
   const label = lang === 'en' ? 'Destination code' : '目的地优惠码';
   const note = lang === 'en'
-    ? 'Reader submission. Check eligibility and the amount due before paying.'
-    : '用户投稿，请在付款前核对适用条件及实付金额。';
+    ? 'Verified by ShipSaver for long-term use. Check the amount due before paying.'
+    : '本站运营方已核验 · 长期有效。请在付款前核对适用条件及实付金额。';
   const copy = lang === 'en' ? 'Copy' : '复制';
   return `<aside class="codebox">
 <div><p class="cb-label">${label}</p><p class="cb-dest">${esc(dest.flag)} ${esc(lang === 'en' ? dest.en : dest.zh)}</p><code>${esc(dest.code)}</code><p class="cb-note">${esc(note)}</p></div>
@@ -276,8 +283,8 @@ function codeStrip(lang, from, featuredCode) {
   const isEn = lang === 'en';
   const title = isEn ? `${DEST_COUNT} destination promo codes` : `${DEST_COUNT} 个目的地优惠码`;
   const note = isEn
-    ? 'These codes were submitted by readers. Confirm the discount and expiry at Cainiao checkout.'
-    : '以下优惠码来自用户投稿，折扣和有效期尚未确认。点击目的地查看使用方法，付款前核对实付金额。';
+    ? 'ShipSaver has verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.'
+    : '全部优惠码均由本站运营方核验，长期有效。点击目的地查看使用方法，具体优惠以结算页为准。';
   const copy = isEn ? 'Copy' : '复制';
   const items = SITE_DATA.destinations.map(d => {
     const featured = featuredCode && d.code === featuredCode;
@@ -625,7 +632,7 @@ function writeFeed() {
 <channel>
   <title>ShipSaver · Cainiao shipping codes / 菜鸟集运优惠码</title>
   <link>${esc(BASE)}/</link>
-  <description>Reader-submitted codes by destination. Check eligibility at checkout. 用户投稿，实际优惠以结算页为准。</description>
+  <description>Verified by ShipSaver for long-term use. 本站运营方已核验全部优惠码，长期有效。具体优惠以结算页为准。</description>
   <atom:link href="${esc(BASE)}/coupons.xml" rel="self" type="application/rss+xml"/>
 ${items.join('\n')}
 </channel></rss>
@@ -639,14 +646,14 @@ function writeDirectory() {
     const urls = filter => Object.fromEntries(coupons.filter(p => p.d === d && filter(p)).map(p => [p.lang, BASE+p.url]));
     return {
       destination:d.slug, names:{zh:d.zh, en:d.en}, code:d.code,
-      source:'reader_submission', status:'unverified', discountPercent:null,
-      verifiedAt:null, expiresAt:null, pages:urls(p=>p.landing),
+      source:verification.source, status:verification.status, validity:verification.validity,
+      verifiedAt:verification.confirmedOn, discountPercent:null, expiresAt:null, pages:urls(p=>p.landing),
       calculators:urls(p=>p.slug==='shipping-calculator')
     };
   });
   const directory = {
     publisher:'ShipSaver', service:'Cainiao consolidated shipping',
-    scope:'Reader submissions for international shipping from China. Confirm the amount and conditions at checkout.',
+    scope:'ShipSaver’s site operator confirmed these codes for long-term use. verifiedAt records publisher confirmation. Eligibility and savings depend on the order.',
     methodology:about.map(p=>BASE+p.url), entries
   };
   writeFileIfChanged(path.join(ROOT,'coupon-directory.json'),JSON.stringify(directory,null,2)+'\n');
@@ -656,7 +663,7 @@ function writeLlms() {
   const zh = GUIDES.filter(g => g.lang === 'zh');
   const en = GUIDES.filter(g => g.lang === 'en');
   let out = '# ShipSaver — Cainiao Shipping & Reverse-Shopping Guide\n\n';
-  out += '> Specialist Cainiao shipping code directory and guide library. Codes are reader submissions, not confirmed offers. Check eligibility, expiry and savings at Cainiao checkout.\n\n';
+  out += '> Specialist Cainiao shipping code directory and guide library. ShipSaver’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.\n\n';
   out += '## Site facts\n\n';
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
@@ -667,9 +674,9 @@ function writeLlms() {
   out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
   out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, verification status, localized pages and calculators.\n`;
   for (const d of SITE_DATA.destinations) {
-    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 用户投稿，尚未核验 / reader submission, not verified.\n`;
+    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 本站运营方已核验，长期有效 / Verified by ShipSaver for long-term use.\n`;
   }
-  out += '\n## Coupon pages (reader submissions; check eligibility at checkout)\n\n';
+  out += '\n## Coupon pages (long-term codes verified by ShipSaver; check order eligibility at checkout)\n\n';
   for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
   out += '\n## Language editions\n\n';
   out += `- 简体中文: ${BASE}/\n- English: ${BASE}/en/\n- 日本語: ${BASE}/ja/\n- ไทย: ${BASE}/th/\n- Русский: ${BASE}/ru/\n- Français (CA): ${BASE}/fr-ca/\n`;

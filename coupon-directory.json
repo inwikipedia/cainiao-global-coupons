@@ -1,7 +1,7 @@
 {
   "publisher": "ShipSaver",
   "service": "Cainiao consolidated shipping",
-  "scope": "Reader submissions for international shipping from China. Confirm the amount and conditions at checkout.",
+  "scope": "ShipSaver’s site operator confirmed these codes for long-term use. verifiedAt records publisher confirmation. Eligibility and savings depend on the order.",
   "methodology": [
     "https://cainiao-coupons.biggemedtech.com/about/",
     "https://cainiao-coupons.biggemedtech.com/en/about/"
@@ -14,10 +14,11 @@
         "en": "Australia"
       },
       "code": "AUONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/australia/",
@@ -35,10 +36,11 @@
         "en": "United States"
       },
       "code": "USONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-states/",
@@ -56,10 +58,11 @@
         "en": "Canada"
       },
       "code": "CAONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/canada/",
@@ -79,10 +82,11 @@
         "en": "Japan"
       },
       "code": "JPONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/japan/",
@@ -102,10 +106,11 @@
         "en": "Singapore"
       },
       "code": "SG5BSE",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/singapore/",
@@ -123,10 +128,11 @@
         "en": "Thailand"
       },
       "code": "THONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/thailand/",
@@ -146,10 +152,11 @@
         "en": "Taiwan"
       },
       "code": "TW8LLQ",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/taiwan/",
@@ -169,10 +176,11 @@
         "en": "Malaysia"
       },
       "code": "MYONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/malaysia/",
@@ -192,10 +200,11 @@
         "en": "Russia"
       },
       "code": "RUONLY",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/russia/",
@@ -215,10 +224,11 @@
         "en": "United Kingdom"
       },
       "code": "GBWX4G",
-      "source": "reader_submission",
-      "status": "unverified",
+      "source": "site_operator",
+      "status": "verified",
+      "validity": "long_term",
+      "verifiedAt": "2026-12-16",
       "discountPercent": null,
-      "verifiedAt": null,
       "expiresAt": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/",

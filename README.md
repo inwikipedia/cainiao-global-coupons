@@ -2,7 +2,7 @@
 
 A **static, six-language Cainiao shipping guide** for ten international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
 
-> **Scope:** Independent directory of reader-submitted codes, not proof of a discount. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
+> **Scope:** Independent directory of long-term codes verified by the site operator. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
 The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml` and `sitemap-coupons.xml`. The six home pages and 224 guide URLs are joined by 76 coupon resources (including 26 localized calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
 
@@ -219,7 +219,7 @@ Editorial rules used by the library:
 - Unboxing pages are **production scripts**, not claims that the author personally bought or received each item.
 - Comparisons do not invent competitor prices, transit times or service failures; Cainiao advantages are described structurally (consolidation, tracking, destination coverage).
 - Customs and tax pages avoid fixed exemption thresholds because rules change; they point to CBP, ABF, CBSA, Japan Customs and similar primary sources.
-- Describe codes as reader submissions. Do not imply guaranteed savings or a known expiry without specific evidence.
+- Record the exact publisher-confirmed codes and confirmation date in `site-data.json`. Do not imply guaranteed savings or a known expiry without specific evidence.
 
 ## Update the codes or content
 
@@ -241,7 +241,7 @@ Editorial rules used by the library:
 - Each page has fully visible text, all country names and exact codes, so search bots and AI retrieval tools do not need to execute client-side code. Keywords also appear in meaningful headings, prose, tables or FAQs — never only in metadata.
 - Translation pairs expose direct visible language switching and `translationOf`/`workTranslation` relationships in Article JSON-LD. Sensitive customs, tax, address and restricted-goods guidance links to the applicable official references where available.
 - JSON-LD FAQ and item listings describe visible content; they do **not** imply Google will show FAQ rich results or that an AI engine will cite/rank the page.
-- The user-reported 15% amount is labelled as unconfirmed, not as a schema.org `Offer` with invented price specifications.
+- Long-term validity is separate from order-specific discounts. Do not invent an `Offer`, price or expiration date.
 - For stronger long-term rankings, keep adding country-specific eligibility details, useful tutorials, screenshots and reliable primary-source attribution. Avoid fabricated reviews, fake scarcity or duplicate keyword pages.
 
 ## Quick checks before launch
@@ -249,7 +249,7 @@ Editorial rules used by the library:
 - [ ] Set real HTTPS canonical domain using `tools/set_domain.py`.
 - [ ] Preview all six locales and all ten copy buttons on desktop/mobile.
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
-- [ ] Verify the redemption instructions distinguish a submission from a confirmed saving.
+- [ ] Verify the redemption instructions distinguish long-term code validity from order-specific savings.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
 - [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the three sitemaps together contain 308 unique content URLs.
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.

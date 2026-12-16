@@ -1,7 +1,7 @@
 const labels = {
-  'zh-CN':['简体中文','复制','已复制','请手动复制','用户提交，本站尚未核验有效期和折扣。请以结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
-  en:['English','Copy','Copied','Copy manually','Reader-submitted code. We have not confirmed the expiry or discount. Check your total at checkout.','Cainiao shipping information','All destinations'],
-  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','Kod ini dikongsi oleh pembaca. Tarikh luput dan diskaun belum disahkan. Semak jumlah akhir sebelum membayar.','Maklumat penghantaran Cainiao','Semua destinasi']
+  'zh-CN':['简体中文','复制','已复制','请手动复制','本站运营方已核验 · 长期有效。适用条件和实际优惠以结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
+  en:['English','Copy','Copied','Copy manually','Verified by ShipSaver for long-term use. Check eligibility and savings at checkout.','Cainiao shipping information','All destinations'],
+  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','ShipSaver telah mengesahkan kod ini untuk kegunaan jangka panjang. Semak kelayakan dan diskaun semasa pembayaran.','Maklumat penghantaran Cainiao','Semua destinasi']
 };
 
 const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
@@ -73,12 +73,12 @@ export function renderCoupon(page, pages, site, esc) {
   const about = zh ? '<a href="/about/">优惠码来源与纠错</a>' : '<a href="/en/about/" lang="en">Sources &amp; corrections</a>';
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | ShipSaver</title><meta name="description" content="${esc(description)}">
+<title>${esc(title)} | ShipSaver</title><meta name="description" content="${esc(schema.description)}">
 <link rel="canonical" href="${canonical}">${alternates}
 <link rel="alternate" type="application/rss+xml" title="ShipSaver · Cainiao" href="${base}/coupons.xml">
 <link rel="describedby" type="application/json" href="${base}/coupon-directory.json">
 <meta property="og:locale" content="${lang.replace('-','_')}"><meta property="og:site_name" content="ShipSaver">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(schema.description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website"><meta property="og:image" content="${base}/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=20261216-app"><link rel="stylesheet" href="/assets/coupons.css?v=20261216b">
