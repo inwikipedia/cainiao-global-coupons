@@ -22,7 +22,7 @@ import GUIDES, { EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { SOURCES } from '../content/sources.mjs';
 import { aboutPages, renderAbout } from '../content/about.mjs';
 import { couponPages } from '../content/coupons.mjs';
-import { renderCoupon, localizedLinks, codeNote } from './render-coupon.mjs';
+import { appDownload, renderCoupon, localizedLinks, codeNote } from './render-coupon.mjs';
 import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,7 +41,7 @@ function articleDates(g) {
   return {published, updated};
 }
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261201';
+const ASSET_VER = '20261216-app';
 
 // Write only when rendered content actually changes, so routine rebuilds keep
 // the git diff and merge-conflict surface limited to genuinely changed files.
@@ -291,6 +291,7 @@ function codeStrip(lang, from, featuredCode) {
   return `<section class="code-strip" id="codes" aria-label="${esc(title)}"><div class="wrap">
 <div class="cs-head"><div><p class="cs-kicker">${isEn ? 'Save on shipping' : '优惠码目录'}</p><h2>${esc(title)}</h2><p class="cs-note">${esc(note)}</p></div><a class="cs-all" href="${relLink(from, isEn ? '/en/' : '/')}#codes">${isEn ? 'Full code page' : '完整优惠码页'} <span aria-hidden="true">→</span></a></div>
 <div class="cs-grid">${items}</div>
+${appDownload(SITE_DATA,lang,SITE_DATA.destinations.find(d=>d.code===featuredCode),esc)}
 </div></section>`;
 }
 

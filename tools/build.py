@@ -23,7 +23,7 @@ zh_names='、'.join(c['zh'] for c in D['destinations'])
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261201'
+ASSET_VER='20261216-app'
 T={
 'zh':{
  'title':f'菜鸟集运优惠码｜{zh_names}',
@@ -127,6 +127,9 @@ def build(locale):
  def rel(l):return home if l=='zh' else P+PATHS[l].lstrip('/')
  guides='./guides/' if locale=='zh' else P+'en/guides/'
  about={'zh':'<a href="/about/">关于本站</a>', 'en':'<a href="/en/about/">About ShipSaver</a>'}.get(locale,'')
+ store=D['app_store']
+ store_region={'ja':'jp','th':'th','ru':'ru','fr-ca':'ca'}.get(locale,'us')
+ app_url=store['url'].replace('/us/app/',f'/{store_region}/app/')
  example=next((c for c in D['destinations'] if c['slug']=='united-states'), D['destinations'][0])
  alt='\n'.join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{h(u(l))}">' for l in LOCALES)+'\n<link rel="alternate" hreflang="x-default" href="'+h(u('en'))+'">'
  tabs=''.join(f'<a class="language-tab" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>' for l in LOCALES)
@@ -203,6 +206,7 @@ def build(locale):
 <div class="eyebrow">{h(t['overline'])}</div><h1>{h(t['hero_a'])}<span>{h(t['hero_b'])}</span><br>{h(t['hero_c'])}</h1>
 <p class="lead">{h(t['description'])}</p><div class="hero-steps"><span><span class="tick">✓</span>{h(t['benefit1'])}</span><span><span class="tick">✓</span>{h(t['benefit2'])}</span><span><span class="tick">✓</span>{h(t['benefit3'])}</span></div>
 <div class="actions"><a href="#codes" class="btn btn-primary">{h(t['cta_codes'])} <span aria-hidden="true">→</span></a><a href="#how" class="btn btn-secondary">{h(t['cta_how'])}</a></div>
+<a class="app-download" href="{h(app_url)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>{h(store['labels'][locale])}</a><small class="app-name">CAINIAO - Easier Consolidation</small>
 </div>
 <div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['stat_dest'])}</div><div class="ticket-percent">{N}</div><div class="ticket-sub">{h(t['ticket_discount'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>

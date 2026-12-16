@@ -15,3 +15,11 @@
 .trust-item:first-child strong{color:var(--orange)}
 .trust-item span{display:block;margin-top:7px;font-size:12.5px;font-weight:720;color:var(--muted);letter-spacing:.04em}
 @media(max-width:680px){.trust-strip{padding:30px 0}.trust-grid{grid-template-columns:repeat(2,1fr);gap:12px}.trust-item{padding:17px 10px 14px;border-radius:14px}.trust-item strong{font-size:24px}.trust-item span{font-size:11.5px}}
+
+/* App Store action: separate from the code-copy button and shipping portal. */
+a.app-download{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;max-width:100%;margin-top:16px;padding:12px 16px;min-height:46px;border:1px solid #172943;border-radius:12px;font-size:14px;font-weight:700;line-height:1.5;text-decoration:none;text-align:center;background:#172943;color:#fff}
+a.app-download span{white-space:nowrap;font-size:13px;color:#ffc597}
+main header a.app-download,.code-strip a.app-download{border-color:#7790ac;background:#102035;color:white}
+a.app-download:hover,main header a.app-download:hover,.code-strip a.app-download:hover{background:#28476b;color:white;text-decoration:underline;text-underline-offset:3px}
+a.app-download:focus-visible{outline:3px solid #e86a31;outline-offset:3px}
+.hero .app-name{color:#536277}.app-name{display:block;margin-top:5px;color:#c5d6ea;font-size:12px;line-height:1.5}

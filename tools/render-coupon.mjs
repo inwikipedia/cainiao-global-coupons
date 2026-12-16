@@ -24,6 +24,20 @@ export function localizedLinks(page, pages) {
   return links;
 }
 
+// Pass only the referring origin when the browser permits it. No invented
+// provider or campaign tokens: those come from the app publisher.
+export function appDownload(site,lang,d,esc) {
+  const {url,storefronts,labels} = site.app_store;
+  const locale = lang.toLowerCase();
+  const label = labels[locale] ?? labels[locale.split('-')[0]];
+  const store = d ? storefronts[d.slug] : 'us';
+  const href = store === 'tw'
+    ? url.replace('/us/app/cainiao-easier-consolidation/',`/tw/app/cainiao-${encodeURIComponent('讓集運更簡單')}/`)
+    : url.replace('/us/app/',`/${store}/app/`);
+  const name = store === 'tw' ? 'CAINIAO - 讓集運更簡單' : 'CAINIAO - Easier Consolidation';
+  return `<a class="app-download" href="${esc(href)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>${esc(label)}</a><small class="app-name">${name}</small>`;
+}
+
 export function renderCoupon(page, pages, site, esc) {
   const {lang, d, url, title, description, html} = page;
   const [,copy,copied,failed,note,official,all] = text(page);
@@ -67,13 +81,14 @@ export function renderCoupon(page, pages, site, esc) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website"><meta property="og:image" content="${base}/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/coupons.css?v=20261216b">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=20261216-app"><link rel="stylesheet" href="/assets/coupons.css?v=20261216b">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script></head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
 <nav><a class="brand" href="${home}">ShipSaver</a>${languages}</nav>
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
 <header><b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
-<div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small>${note}</small></div></header>
+<div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small>${note}</small></div>
+${appDownload(site,lang,d,esc)}</header>
 <article>${html}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
 </main><footer class="directory-footer">

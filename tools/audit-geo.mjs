@@ -44,6 +44,17 @@ for (const url of paths) {
   }
   assert((html.match(/<h1[ >]/g)||[]).length===1,`H1 count: ${url}`);
   assert(!/<meta[^>]+(?:noindex|nofollow|nosnippet)|\$\{|\[object Object\]|\bundefined\b/i.test(html),`Check rendering or indexing: ${url}`);
+  if (!url.endsWith('/about/')) {
+    const buttons = [...html.matchAll(/<a class="app-download" href="([^"]+)"([^>]*)>/g)];
+    assert(buttons.length===1,`Expected one iOS download link on ${url}`);
+    for (const [,href,attrs] of buttons) {
+      const store = new URL(href);
+      const market = url.match(/\/coupons\/([^/]+)\//)?.[1];
+      assert(store.origin==='https://apps.apple.com' && /^\/[a-z]{2}\/app\/[^/]+\/id1601564702$/.test(store.pathname) && !store.search && !store.hash,`Unexpected App Store URL: ${url}`);
+      if(market) assert(store.pathname.startsWith('/'+site.app_store.storefronts[market]+'/'),`Wrong storefront: ${url}`);
+      assert(attrs.includes('rel="noopener"') && attrs.includes('referrerpolicy="origin"'),`Check download referrer: ${url}`);
+    }
+  }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert(ids.length === new Set(ids).size,`Duplicate HTML ID: ${url}`);
   const alt = new Map();

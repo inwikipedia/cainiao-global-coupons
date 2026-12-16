@@ -2,6 +2,31 @@
   "site_url": "https://cainiao-coupons.biggemedtech.com",
   "last_updated": "2026-12-16",
   "official_info_url": "https://shipping.conso.cainiao.com/",
+  "app_store": {
+    "url": "https://apps.apple.com/us/app/cainiao-easier-consolidation/id1601564702",
+    "storefronts": {
+      "australia": "au",
+      "united-states": "us",
+      "canada": "ca",
+      "japan": "jp",
+      "singapore": "sg",
+      "thailand": "th",
+      "taiwan": "tw",
+      "malaysia": "my",
+      "russia": "ru",
+      "united-kingdom": "gb"
+    },
+    "labels": {
+      "zh": "下载菜鸟集运 App 开始使用",
+      "en": "Get started with the Cainiao app",
+      "ja": "菜鳥集運アプリをダウンロード",
+      "th": "ดาวน์โหลดแอป Cainiao เพื่อเริ่มใช้งาน",
+      "ru": "Скачать приложение Cainiao",
+      "fr-ca": "Télécharger l’application Cainiao",
+      "zh-tw": "下載菜鳥集運 App 開始使用",
+      "ms": "Muat turun aplikasi Cainiao"
+    }
+  },
   "discount_reference": "85折 / 15% off (user-submitted, unverified)",
   "destinations": [
     {
