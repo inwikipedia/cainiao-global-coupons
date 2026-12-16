@@ -6,6 +6,10 @@
 
 主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml` 和 `sitemap-coupons.xml`。其中 `sitemap-coupons.xml` 包含 70 个优惠专题（含 20 个中英文计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
 
+### 搜索接口验收（独立于发布检查）
+
+`npm run check:search` 查询站点公开的 `/.well-known/search`。先检查 `shipping` 是否指向本站，再查询全部目的地代码。`OTHER_HOST` 代表匹配结果只来自其他主机，`EMPTY` 表示没有结果；`DESTINATION_MATCH` 与 `DIRECTORY_MATCH` 分别表示本站的目的地页或其他页面摘要命中。命中不足时退出码为 1。这个测试不替代 Google、Bing 或其他平台的索引报告，也不在普通构建期间调用远程服务。
+
 ## 最快上线（GitHub Pages 直接发布）
 
 ### 1. 配置域名
