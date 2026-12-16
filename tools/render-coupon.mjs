@@ -6,6 +6,24 @@ const labels = {
 
 const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
 
+export const codeNote = page => text(page)[4];
+
+// Translation sets must never mix a calculator, a tutorial and a landing page.
+export function localizedLinks(page, pages) {
+  if (!page.landing && page.slug !== 'shipping-calculator') return [];
+  const group = pages.filter(p => p.d === page.d &&
+    (page.landing ? p.landing : p.slug === 'shipping-calculator'));
+  const links = group.map(({lang,url}) => ({lang,url}));
+  const english = group.find(p=>p.lang.startsWith('en-'));
+  if (!english) throw new Error(`Missing English fallback for ${page.url}`);
+  for (const {lang,url} of group) {
+    const generic = lang.split('-')[0];
+    if (generic !== 'zh' && !links.some(link=>link.lang===generic)) links.push({lang:generic,url});
+  }
+  links.push({lang:'x-default',url:english.url});
+  return links;
+}
+
 export function renderCoupon(page, pages, site, esc) {
   const {lang, d, url, title, description, html} = page;
   const [,copy,copied,failed,note,official,all] = text(page);
@@ -17,9 +35,12 @@ export function renderCoupon(page, pages, site, esc) {
   const tool = page.slug === 'shipping-calculator';
   const root = pages.find(p => p.landing && p.d === d && p.lang === lang);
   const peers = pages.filter(p => p.d === d && (tool ? p.slug === page.slug : p.landing));
-  const alternates = page.landing || tool ? peers.map(p => `<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('\n') : '';
+  const alternates = localizedLinks(page,pages).map(p => `<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('\n');
   const languages = peers.map(p => `<a hreflang="${p.lang}" lang="${p.lang}" href="${p.url}"${page === p ? ' aria-current="page"':''}>${text(p)[0]}</a>`).join('');
-  const links = items => items.map(p=>`<a href="${p.url}">${esc(p.title)}</a>`).join('');
+  const links = (items, otherMarkets=false) => items.map(p=>{
+    const label = otherMarkets ? (en ? `${p.d.en} shipping codes` : `${p.d.zh}集运优惠码`) : p.title;
+    return `<a href="${p.url}">${esc(label)}</a>`;
+  }).join('');
   const related = pages.filter(p=>p.d === d && p.lang === lang && p !== page);
   const destinations = pages.filter(p=>p.landing && (zh ? p.lang===lang : p.lang.startsWith('en-')) && p.d!==d);
   const crumbs = [{url:home,title:'ShipSaver'}, ...(page.landing ? [] : [root]), page];
@@ -40,10 +61,13 @@ export function renderCoupon(page, pages, site, esc) {
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ShipSaver</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">${alternates}
+<link rel="alternate" type="application/rss+xml" title="ShipSaver · Cainiao" href="${base}/coupons.xml">
+<link rel="describedby" type="application/json" href="${base}/coupon-directory.json">
+<meta property="og:locale" content="${lang.replace('-','_')}"><meta property="og:site_name" content="ShipSaver">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website"><meta property="og:image" content="${base}/assets/social-card.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/coupons.css">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/coupons.css?v=20261216b">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script></head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
 <nav><a class="brand" href="${home}">ShipSaver</a>${languages}</nav>
@@ -52,7 +76,8 @@ export function renderCoupon(page, pages, site, esc) {
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small>${note}</small></div></header>
 <article>${html}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
-${zh||en?`<h2>${all}</h2><div class="links">${links(destinations)}</div>`:''}
+</main><footer class="directory-footer">
+${zh||en?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
-</main><div id="toast" class="toast" role="status"></div></body></html>\n`;
+</footer><div id="toast" class="toast" role="status"></div></body></html>\n`;
 }

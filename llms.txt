@@ -12,6 +12,7 @@
 
 ## Destination promo codes
 
+- [Multilingual RSS directory](https://cainiao-coupons.biggemedtech.com/coupons.xml): one entry for each localized destination page.
 - [Machine-readable code directory](https://cainiao-coupons.biggemedtech.com/coupon-directory.json): source, verification status, localized pages and calculators.
 - 澳大利亚 / Australia: AUONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/australia/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/australia/) · 用户投稿，尚未核验 / reader submission, not verified.
 - 美国 / United States: USONLY · [中文](https://cainiao-coupons.biggemedtech.com/coupons/united-states/) · [English](https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/) · 用户投稿，尚未核验 / reader submission, not verified.

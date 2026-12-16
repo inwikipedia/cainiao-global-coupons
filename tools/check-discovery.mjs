@@ -1,0 +1,138 @@
+// node tools/check-discovery.mjs --live  (synthetic HTTP checks, not crawler verification)
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { setTimeout as wait } from 'node:timers/promises';
+
+export const products = `Googlebot bingbot OAI-SearchBot ChatGPT-User Claude-SearchBot Claude-User
+PerplexityBot Perplexity-User Applebot DuckDuckBot YandexBot Baiduspider Yeti Bytespider Amazonbot
+Meta-ExternalAgent MistralAI-User MistralAI-Index DuckAssistBot Meta-ExternalFetcher Cloudflare-AI-Search
+GPTBot ClaudeBot Google-CloudVertexBot CCBot FacebookBot`.split(/\s+/);
+
+const site = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
+const origin = 'https://cainiao-coupons.biggemedtech.com';
+if (site.site_url.replace(/\/$/, '') !== origin) throw new Error('Unexpected site_url; review the allowed origin');
+const { slug, code } = site.destinations.find(d => d.slug === 'malaysia');
+const path = `/coupons/${slug}/`;
+export const page = origin + path;
+
+// Match only the fixed ASCII coupon path. Merge repeated groups; exact product beats *.
+export function policy(body, product) {
+  const groups = [];
+  let group;
+  for (const line of body.split(/[\r\n]+/)) {
+    const match = line.split('#')[0].match(/^\s*([\w-]+)\s*:\s*(.*?)\s*$/);
+    if (!match) continue;
+    const [, field, value] = match;
+    const key = field.toLowerCase();
+    if (key === 'user-agent') {
+      if (!group || group.rules.length) groups.push(group = { agents: [], rules: [] });
+      group.agents.push(value.toLowerCase());
+    } else if (group && ['allow', 'disallow'].includes(key)) group.rules.push({ key, value });
+  }
+  const forAgent = name => groups.filter(g => g.agents.includes(name));
+  const exact = forAgent(product.toLowerCase());
+  let best = -1, decision = 'allow';
+  for (const { key, value } of (exact.length ? exact : forAgent('*')).flatMap(g => g.rules)) {
+    if (!value) continue;
+    if (value.length > 512) return 'unknown';
+    const pattern = value.replace(/\$$/, '').replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*+/g, '.*');
+    if (!new RegExp('^' + pattern + (value.endsWith('$') ? '$' : '')).test(path)) continue;
+    if (value.length > best || (value.length === best && key === 'allow')) {
+      best = value.length;
+      decision = key;
+    }
+  }
+  return decision;
+}
+
+function attr(tag, key) {
+  const m = tag.match(new RegExp(`\\s${key}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+  return (m?.[1] ?? m?.[2] ?? m?.[3] ?? '').trim();
+}
+
+function restricted(header, product) {
+  let applies = true;
+  return header.split(',').some(part => {
+    const scope = part.trim().match(/^([\w-]+)\s*:/);
+    if (scope && !/^(?:max-|unavailable_after)/i.test(scope[1])) {
+      applies = ['*', product.toLowerCase()].includes(scope[1].toLowerCase());
+    }
+    return applies && /\b(?:noindex|none|nosnippet|nofollow|max-snippet:\s*0)\b/i.test(part);
+  });
+}
+
+// Static HTML signals only; no scripts, CSS rendering or linked resources are fetched.
+export function inspect(html, product) {
+  const clean = html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript|title)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const head = clean.split(/<\/head\s*>|<body\b/i)[0];
+  const canonical = (head.match(/<link\b[^>]*>/gi) ?? [])
+    .filter(tag => attr(tag, 'rel').toLowerCase().split(/\s+/).includes('canonical'))
+    .map(tag => attr(tag, 'href'));
+  const meta = (head.match(/<meta\b[^>]*>/gi) ?? [])
+    .filter(tag => ['robots', product.toLowerCase()].includes(attr(tag, 'name').toLowerCase()))
+    .map(tag => attr(tag, 'content'));
+  const text = clean.replace(/^[\s\S]*?<body\b[^>]*>/i, '').replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, '')
+    .replace(/<([\w-]+)\b[^>]*\s(?:hidden\b|aria-hidden=["']true["']|style=["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden))[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<[^>]*>/g, ' ');
+  const visibleCode = text.split(/[^\w-]+/).includes(code);
+  const ok = canonical.length === 1 && canonical[0] === page && visibleCode && !meta.some(v => /\b(noindex|none|nosnippet|nofollow|max-snippet:\s*0)\b/i.test(v));
+  return { canonical, visibleCode, meta, ok };
+}
+
+async function get(request, url, product) {
+  const response = await request(url, {
+    method: 'GET', redirect: 'manual', signal: AbortSignal.timeout(12000),
+    headers: { 'User-Agent': `SiteDiscoveryCheck/1.0 ${product} (synthetic)` },
+  });
+  const { status, headers } = response;
+  const body = await response.text();
+  const type = headers.get('content-type') ?? '';
+  const xRobots = headers.get('x-robots-tag') ?? '';
+  const challenge = headers.get('cf-mitigated') === 'challenge' || /captcha|challenge/i.test(headers.get('location') ?? '') ||
+    /<title[^>]*>\s*(?:just a moment|access denied|attention required|verify you are human|security check|captcha)|\/cdn-cgi\/challenge-platform\/|cf-chl-|g-recaptcha|hcaptcha|verify you are (?:a )?human/i.test(body);
+  const stop = challenge || [401, 403, 407, 429, 451, 503].includes(status) || headers.has('retry-after');
+  return { body, stop, info: { status, type, xRobots, challenge } };
+}
+
+export async function checkDiscovery(request, pause = () => wait(500)) {
+  const rows = [];
+  for (const product of products) {
+    const row = { product, ok: false };
+    rows.push(row);
+    try {
+      if (rows.length > 1) await pause();
+      const robots = await get(request, origin + '/robots.txt', product);
+      row.robots = robots.info;
+      if (robots.stop) { row.stopped = true; break; }
+      if (robots.info.status !== 200 || !/^text\/plain\b/i.test(robots.info.type)) continue;
+      row.policy = policy(robots.body, product);
+      // A control token only: never send Google-Extended as an HTTP User-Agent.
+      if (product === 'Googlebot') row.controls = { 'Google-Extended': policy(robots.body, 'Google-Extended') };
+      if (row.policy !== 'allow') continue;
+      await pause();
+      const coupon = await get(request, page, product);
+      row.page = coupon.info;
+      if (coupon.stop) { row.stopped = true; break; }
+      if (coupon.info.status !== 200 || !/^text\/html\b/i.test(coupon.info.type)) continue;
+      const signals = inspect(coupon.body, product);
+      row.page = { ...row.page, ...signals, ok: signals.ok && !restricted(row.page.xRobots, product) };
+      row.ok = row.page.ok;
+    } catch (error) {
+      row.error = error.message;
+      row.stopped = true;
+      break;
+    }
+  }
+  return rows;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.slice(2).join(' ') !== '--live') {
+    console.log('Usage: node tools/check-discovery.mjs --live');
+  } else {
+    const rows = await checkDiscovery(fetch);
+    console.log(JSON.stringify({ scope: 'Synthetic HTTP only; not evidence of crawler access, indexing or citation.',
+      page, expectedCode: code, planned: products.length, attempted: rows.length, rows }, null, 2));
+    if (rows.some(row => !row.ok)) process.exitCode = 1;
+  }
+}

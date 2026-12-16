@@ -22,7 +22,7 @@ import GUIDES, { EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { SOURCES } from '../content/sources.mjs';
 import { aboutPages, renderAbout } from '../content/about.mjs';
 import { couponPages } from '../content/coupons.mjs';
-import { renderCoupon } from './render-coupon.mjs';
+import { renderCoupon, localizedLinks, codeNote } from './render-coupon.mjs';
 import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -596,11 +596,38 @@ function writeCoupons() {
   for (const page of about) {
     writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderAbout(page, about, BASE, esc));
   }
-  const urls = [...coupons,...about].map(p => `<url><loc>${esc(BASE+p.url)}</loc></url>`).join('\n');
+  const urls = [...coupons,...about].map(p => {
+    const alternates = p.d ? localizedLinks(p,coupons) : about;
+    const tags = alternates.map(({lang,url}) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(BASE+url)}"/>`).join('');
+    return `<url><loc>${esc(BASE+p.url)}</loc>${tags}</url>`;
+  }).join('\n');
   writeFileIfChanged(path.join(ROOT, 'sitemap-coupons.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
+`);
+}
+
+// RSS is an additional discovery format, not an offer feed. There is no
+// invented publication, verification or expiration timestamp on a code.
+function writeFeed() {
+  const items = coupons.filter(p=>p.landing).map(p=>{
+    const url = esc(BASE+p.url);
+    return `  <item xml:lang="${p.lang}">
+    <title>${esc(p.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>
+    <category>${esc(p.d.en)}</category>
+    <description>${esc(p.description+' '+codeNote(p))}</description>
+  </item>`;
+  });
+  writeFileIfChanged(path.join(ROOT,'coupons.xml'),`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>ShipSaver · Cainiao shipping codes / 菜鸟集运优惠码</title>
+  <link>${esc(BASE)}/</link>
+  <description>Reader-submitted codes by destination. Check eligibility at checkout. 用户投稿，实际优惠以结算页为准。</description>
+  <atom:link href="${esc(BASE)}/coupons.xml" rel="self" type="application/rss+xml"/>
+${items.join('\n')}
+</channel></rss>
 `);
 }
 
@@ -636,6 +663,7 @@ function writeLlms() {
   out += `- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += '## Destination promo codes\n\n';
+  out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
   out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, verification status, localized pages and calculators.\n`;
   for (const d of SITE_DATA.destinations) {
     out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 用户投稿，尚未核验 / reader submission, not verified.\n`;
@@ -721,6 +749,7 @@ renderHub('zh');
 renderHub('en');
 writeCoupons();
 writeDirectory();
+writeFeed();
 writeSitemap();
 writeLlms();
 

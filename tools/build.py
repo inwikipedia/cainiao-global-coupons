@@ -177,7 +177,8 @@ def build(locale):
 <meta name="theme-color" content="#fff7f1">
 <title>{h(t['title'])}</title>
 <meta name="description" content="{h(t['description'])}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="ShipSaver · Cainiao" href="{h(BASE)}/coupons.xml">
 <link rel="describedby" type="application/json" href="/coupon-directory.json">
 <link rel="canonical" href="{h(pageurl)}">
 {alt}

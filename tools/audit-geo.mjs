@@ -72,12 +72,35 @@ for (const [url, alt] of languages) {
 for (const asset of assets) assert(fs.existsSync(path.join(root,asset)),`Missing ${asset}`);
 const feed = '/coupon-directory.json';
 const directory = JSON.parse(read(feed));
+const rssPath = '/coupons.xml';
+const rss = read(rssPath);
+const rssEntries = [...rss.matchAll(/<item xml:lang="([^"]+)">([\s\S]*?)<\/item>/g)];
+assert(rssEntries.length===directory.entries.reduce((count,e)=>count+Object.keys(e.pages).length,0), 'RSS item count');
+assert(read('llms.txt').includes(base+rssPath),'Missing RSS discovery in llms.txt');
+for (const [,entry] of read('sitemap-coupons.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const page = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
+  const mapLinks = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)];
+  const headLinks = languages.get(page);
+  assert(mapLinks.length===headLinks.size && mapLinks.every(([,lang,href])=>href===base+headLinks.get(lang)), `Language sitemap differs from HTML: ${page}`);
+}
+
 assert(directory.entries.length===site.destinations.length && read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
 for (const d of site.destinations) {
   const entry = directory.entries.find(x=>x.destination===d.slug);
   assert(entry?.code===d.code && entry.status==='unverified' && entry.discountPercent===null && entry.verifiedAt===null && entry.expiresAt===null, `Review code evidence: ${d.slug}`);
   for (const [lang,url] of Object.entries(entry.pages)) {
     const page=new URL(url).pathname;
+    const listed = rssEntries.filter(([,locale,body])=>locale===lang && body.includes(`<link>${url}</link>`));
+    assert(listed.length===1 && listed[0][2].includes(d.code),`RSS mismatch: ${url}`);
+    for (const path of [page,page+'shipping-calculator/']) {
+      const alternate=languages.get(path);
+      const english = '/en/coupons/'+d.slug+'/'+(path===page?'':'shipping-calculator/');
+      assert(alternate?.get('x-default')===english && alternate?.get('en')===english,`Missing international fallback: ${path}`);
+      const html=read(path+'index.html');
+      const main=html.split('<main>')[1]?.split('</main>')[0]||'';
+      assert(html.includes(`type="application/rss+xml" title="ShipSaver · Cainiao" href="${base+rssPath}"`),`Missing RSS link: ${path}`);
+      assert(main.includes(`<code>${d.code}</code>`) && !site.destinations.some(other=>other!==d&&main.includes(other.code)),`Ambiguous code: ${path}`);
+    }
     assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);
   }
   for (const [lang,url] of Object.entries(entry.pages)) {
@@ -104,7 +127,7 @@ if (errors.length) throw Error(`${errors.length} checks failed:\n`+errors.slice(
 
 // Optional post-deployment check. Compare public bytes, not just HTTP 200 responses.
 if (process.argv.includes('--live')) {
-  const files = ['/robots.txt','/llms.txt', feed, rootMap, ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
+  const files = ['/robots.txt','/llms.txt', feed, rssPath, rootMap, ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
   const version = process.env.RELEASE_ID;
   // Cloudflare Search for Agents adds four head tags to public HTML. Strip only
   // these tags, never scripts, crawler directives, titles or canonical links.

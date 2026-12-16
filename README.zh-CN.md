@@ -146,3 +146,12 @@ git diff --check
 结构化数据、hreflang、站点地图、FAQ、可见证据和 `llms.txt` 帮助搜索与 AI 系统发现和理解内容，但不等于承诺引用或排名。持续增长依赖具体使用条件、操作截图、可复核的一手来源、差异化搜索意图和持续更新，而不是批量重复近似关键词页。
 
 本项目不包含统计脚本、跟踪像素或第三方 SDK。如以后增加统计、广告、联盟追踪或用户表单，应补充相应告知和隐私政策。
+
+### 全球检索与引用检查
+
+- `npm run check`：离线验证静态页面、语言映射、站点地图、RSS、可见优惠码和访问策略测试用例。
+- `npm run check:live`：部署后比对全部线上页面与资源。
+- `npm run check:discovery`：用明确标注 synthetic 的请求，检查站点对不同爬虫产品标识的响应。仅检查 `robots.txt` 和马来西亚优惠页，不代表真实爬虫到访、搜索排名或第三方 AI 引用。遇到挑战或限流不会尝试绕过。
+- `npm run check:search`：核对公开 Cloudflare Search for Agents 是否能检索到每个代码。这不是 Google、Bing 或其他独立平台的收录报告。
+- 自动发现入口：`/sitemap.xml`、`/coupons.xml`（多语言 RSS）、`/coupon-directory.json`、`/llms.txt`。保留通用 `User-agent: *`，避免只允许少数已知爬虫。
+- 发布者可在已验证的各搜索站长工具中提交 `/sitemap.xml`。记录实际查询词、国家、日期、引用 URL 和原文是否支持答案；不要把 HTTP 200 或 IndexNow 回执记为已引用。
