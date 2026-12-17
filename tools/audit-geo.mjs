@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Check the generated site as a crawler would, without importing any page generator.
 import fs from 'node:fs';
+import { checkLocations } from './check-discovery.mjs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -14,13 +15,17 @@ assert(new URL(base).hostname === read('CNAME').trim(), 'CNAME and canonical dom
 assert(/User-agent: \*\s+Allow: \//i.test(robots) && !/^Disallow:\s*\//im.test(robots),'Review crawler access');
 const rootMap = '/sitemap.xml';
 assert(robots.includes(`Sitemap: ${base+rootMap}`),'Missing root sitemap index');
-const sitemaps = [...read(rootMap).matchAll(/<sitemap><loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
-assert(sitemaps.length === 3, 'Expected three children in sitemap index');
+const mapUrls = [...read(rootMap).matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+checkLocations('sitemap.xml', mapUrls, base, errors);
+if (errors.length) throw Error(errors.join('\n'));
+const sitemaps = mapUrls.map(url=>new URL(url));
 const paths = new Set();
 for (const map of sitemaps) {
   assert(map.origin===base,`Foreign sitemap: ${map}`);
-  for (const m of read(map.pathname).matchAll(/<loc>(.*?)<\/loc>/g)) {
-    const u = new URL(m[1]);
+  const locations = [...read(map.pathname).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+  if (map.pathname === '/sitemap-tools.xml') checkLocations('sitemap-tools.xml', locations, base, errors);
+  for (const location of locations) {
+    const u = new URL(location);
     assert(u.origin===base && u.href===base+u.pathname && !paths.has(u.pathname),`Invalid or duplicate ${u}`);
     paths.add(u.pathname);
   }
@@ -94,7 +99,7 @@ const rss = read(rssPath);
 const rssEntries = [...rss.matchAll(/<item xml:lang="([^"]+)">([\s\S]*?)<\/item>/g)];
 assert(rssEntries.length===directory.entries.reduce((count,e)=>count+Object.keys(e.pages).length,0), 'RSS item count');
 assert(read('llms.txt').includes(base+rssPath),'Missing RSS discovery in llms.txt');
-for (const [,entry] of read('sitemap-coupons.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+for (const file of ['sitemap-coupons.xml', 'sitemap-tools.xml']) for (const [,entry] of read(file).matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const page = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
   const mapLinks = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)];
   const headLinks = languages.get(page);

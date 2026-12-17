@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重新包装计算器 | cainiao集运</title><meta name="description" content="比较更换外箱前后的计费重量，判断缩小包装能否减重。">
+<link rel="canonical" href="https://cainiao-coupons.biggemedtech.com/tools/repacking-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://cainiao-coupons.biggemedtech.com/tools/repacking-calculator/">
+<link rel="alternate" hreflang="en" href="https://cainiao-coupons.biggemedtech.com/en/tools/repacking-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://cainiao-coupons.biggemedtech.com/en/tools/repacking-calculator/">
+<meta property="og:site_name" content="cainiao集运"><meta property="og:url" content="https://cainiao-coupons.biggemedtech.com/tools/repacking-calculator/">
+<meta property="og:title" content="重新包装计算器"><meta property="og:description" content="比较更换外箱前后的计费重量，判断缩小包装能否减重。">
+<link rel="icon" href="/cainiao.ico"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tools.css">
+<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script></head>
+<body data-copied="已复制：" data-copy-failed="请手动复制：">
+<div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="/"><img src="/cainiao.jpg" width="36" height="36" alt="">cainiao集运</a>
+<a href="/#codes">优惠码</a><a href="/guides/">指南库</a><a href="/en/tools/repacking-calculator/" lang="en">English</a></nav></header>
+<main><div class="tools-intro"><div class="wrap"><a href="/tools/">← 集运工具中心</a>
+<h1>重新包装计算器</h1><p>比较更换外箱前后的计费重量，判断缩小包装能否减重。</p></div></div><div class="wrap"><div class="workspace"><div><div class="tool-form" data-extra="repacking-calculator" lang="zh">
+  <p>已填入示例数据，请按实际情况修改。</p>
+  <div class="fields"><h2>重新包装前</h2><label>重包前 实重 (kg)<input type="number" inputmode="decimal" name="aKg" value="3" min="0.001" max="10000" step="any" required></label><label>重包前 长 (cm)<input type="number" inputmode="decimal" name="aL" value="50" min="0.001" max="10000" step="any" required></label><label>重包前 宽 (cm)<input type="number" inputmode="decimal" name="aW" value="40" min="0.001" max="10000" step="any" required></label><label>重包前 高 (cm)<input type="number" inputmode="decimal" name="aH" value="30" min="0.001" max="10000" step="any" required></label><h2>重新包装后</h2><label>重包后 实重 (kg)<input type="number" inputmode="decimal" name="bKg" value="2.8" min="0.001" max="10000" step="any" required></label><label>重包后 长 (cm)<input type="number" inputmode="decimal" name="bL" value="40" min="0.001" max="10000" step="any" required></label><label>重包后 宽 (cm)<input type="number" inputmode="decimal" name="bW" value="30" min="0.001" max="10000" step="any" required></label><label>重包后 高 (cm)<input type="number" inputmode="decimal" name="bH" value="25" min="0.001" max="10000" step="any" required></label><label>材积除数 (cm³/kg)<input type="number" inputmode="decimal" name="divisor" value="6000" min="1" max="1000000" step="any" required></label><label>每箱向上进位<select name="step"><option value="0.5">0.5 kg</option><option value="1">1 kg</option><option value="0.1">0.1 kg</option><option value="0">不进位</option></select></label></div>
+  <p data-error role="alert" hidden></p>
+  <div class="results" aria-live="polite"><span>重包前体积重 <strong>—</strong></span><span>重包后体积重 <strong>—</strong></span><span>重包前计费重 <strong>—</strong></span><span>重包后计费重 <strong>—</strong></span><span>计费重减少量 <strong>—</strong></span><span>计费重降幅 <strong>—</strong></span></div>
+  <p>填写含包装实重和外尺寸。降幅 =（重包前计费重 − 重包后计费重）÷ 重包前计费重，负值表示增加。体积重 = 长 × 宽 × 高 ÷ 材积除数。每箱取实重和体积重的较大值，再按线路规则进位。计费重差不等于运费差。</p>
+</div><script defer src="/assets/extra-tools.js"></script><noscript>请启用 JavaScript 进行本地计算。</noscript></div>
+          <nav aria-label="集运工具中心"><a href="/tools/">集运工具中心</a><a href="/tools/shipping-calculator/">国际运费比价</a><a href="/tools/discount-calculator/">优惠码省钱计算器</a><a href="/tools/consolidation-calculator/">合包与分包比价</a><a href="/tools/repacking-calculator/" aria-current="page">重新包装计算器</a><a href="/tools/volumetric-weight/">体积重计算器</a><a href="/tools/chargeable-weight/">计费重量计算器</a><a href="/tools/cbm-calculator/">海运体积计算器</a><a href="/tools/unit-converter/">国际单位换算</a></nav></div></div></main>
+<footer class="wrap tools-end"><div>独立集运指南，非菜鸟官方。实际费用以结算页为准。</div><div><a class="app-download" href="https://apps.apple.com/us/app/cainiao-easier-consolidation/id1601564702" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>下载菜鸟集运 App 开始使用</a><small class="app-name">CAINIAO - Easier Consolidation</small></div></footer>
+<div class="toast" id="toast" role="status"></div></body></html>

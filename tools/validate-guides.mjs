@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
+import { checkLocations, sitemapFiles, toolPaths } from './check-discovery.mjs';
 import { SOURCES } from '../content/sources.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -446,10 +447,12 @@ export function validateRendered() {
   const coupons = couponPages(SITE_DATA);
   const about = aboutPages(SITE_DATA);
   const sitemapUrls = [];
-  for (const file of ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml']) {
+  for (const file of ['sitemap.xml', ...sitemapFiles]) {
     const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeHtml(match[1]));
     if (new Set(locations).size !== locations.length) errors.push(`Duplicate sitemap URL in ${file}`);
+    if (file === 'sitemap.xml' || file === 'sitemap-tools.xml') checkLocations(file, locations, BASE, errors);
+    if (file === 'sitemap.xml') continue;
     sitemapUrls.push(...locations);
     if (file === 'sitemap-guides.xml') {
       const expectedGuideUrls = GUIDES.length + 2;
@@ -472,7 +475,7 @@ export function validateRendered() {
       }
     }
   }
-  const expectedContentUrls = GUIDES.length + 2 + homePages.length + coupons.length + about.length;
+  const expectedContentUrls = GUIDES.length + 2 + homePages.length + coupons.length + about.length + toolPaths.length;
   if (new Set(sitemapUrls).size !== expectedContentUrls || sitemapUrls.length !== expectedContentUrls) errors.push(`Expected ${expectedContentUrls} unique sitewide URLs, found ${new Set(sitemapUrls).size}`);
   for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url)]) {
     if (!sitemapUrls.includes(expected)) errors.push(`Sitemap missing ${expected}`);
@@ -486,6 +489,15 @@ export function validateRendered() {
   }
 
   validateLanguageTabs(pages, bySlug, errors);
+  for (const url of toolPaths) {
+    if (!fs.existsSync(fileFor(url))) {
+      errors.push(`Missing rendered page ${url}`);
+      continue;
+    }
+    const html = read(url);
+    pages.push({url, html});
+    if (!html.includes(`rel="canonical" href="${BASE+url}"`)) errors.push(`Missing tool canonical on ${url}`);
+  }
   for (const {url} of about) {
     pages.push({url, html:read(url)});
     if (!sitemapUrls.includes(BASE + url) || !llms.includes(`](${BASE+url})`)) errors.push(`Missing about page ${url}`);

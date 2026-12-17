@@ -10,13 +10,28 @@ GPTBot ClaudeBot Google-CloudVertexBot CCBot FacebookBot`.split(/\s+/);
 
 const site = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const origin = 'https://cainiao-coupons.biggemedtech.com';
-if (site.site_url.replace(/\/$/, '') !== origin) throw new Error('Unexpected site_url; review the allowed origin');
 const { slug, code } = site.destinations.find(d => d.slug === 'malaysia');
 const path = `/coupons/${slug}/`;
 export const page = origin + path;
 
-// Match only the fixed ASCII coupon path. Merge repeated groups; exact product beats *.
-export function policy(body, product) {
+// Keep crawler expectations independent of the page generator.
+const toolSlugs = [
+  'shipping-calculator', 'discount-calculator', 'volumetric-weight', 'chargeable-weight',
+  'consolidation-calculator', 'repacking-calculator', 'cbm-calculator', 'unit-converter',
+];
+export const toolPaths = ['/tools/', '/en/tools/'].flatMap(hub => [hub, ...toolSlugs.map(slug => hub + slug + '/')]);
+export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', 'sitemap-tools.xml'];
+
+export function checkLocations(file, locations, base, errors) {
+  const paths = file === 'sitemap.xml' ? sitemapFiles.map(name => '/' + name) : toolPaths;
+  if (locations.length !== paths.length) errors.push(`Expected ${paths.length} locations in ${file}, found ${locations.length}`);
+  for (const path of paths) {
+    if (!locations.includes(base + path)) errors.push(`${file} missing ${base + path}`);
+  }
+}
+
+// Merge repeated groups; exact product beats *.
+export function policy(body, product, target = path) {
   const groups = [];
   let group;
   for (const line of body.split(/[\r\n]+/)) {
@@ -36,7 +51,7 @@ export function policy(body, product) {
     if (!value) continue;
     if (value.length > 512) return 'unknown';
     const pattern = value.replace(/\$$/, '').replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*+/g, '.*');
-    if (!new RegExp('^' + pattern + (value.endsWith('$') ? '$' : '')).test(path)) continue;
+    if (!new RegExp('^' + pattern + (value.endsWith('$') ? '$' : '')).test(target)) continue;
     if (value.length > best || (value.length === best && key === 'allow')) {
       best = value.length;
       decision = key;
@@ -95,6 +110,7 @@ async function get(request, url, product) {
 }
 
 export async function checkDiscovery(request, pause = () => wait(500)) {
+  if (site.site_url.replace(/\/$/, '') !== origin) throw new Error('Unexpected site_url; review the allowed origin');
   const rows = [];
   for (const product of products) {
     const row = { product, ok: false };
@@ -106,6 +122,7 @@ export async function checkDiscovery(request, pause = () => wait(500)) {
       if (robots.stop) { row.stopped = true; break; }
       if (robots.info.status !== 200 || !/^text\/plain\b/i.test(robots.info.type)) continue;
       row.policy = policy(robots.body, product);
+      row.blockedTools = ['/sitemap-tools.xml', ...toolPaths].filter(target => policy(robots.body, product, target) !== 'allow');
       // A control token only: never send Google-Extended as an HTTP User-Agent.
       if (product === 'Googlebot') row.controls = { 'Google-Extended': policy(robots.body, 'Google-Extended') };
       if (row.policy !== 'allow') continue;
@@ -116,7 +133,7 @@ export async function checkDiscovery(request, pause = () => wait(500)) {
       if (coupon.info.status !== 200 || !/^text\/html\b/i.test(coupon.info.type)) continue;
       const signals = inspect(coupon.body, product);
       row.page = { ...row.page, ...signals, ok: signals.ok && !restricted(row.page.xRobots, product) };
-      row.ok = row.page.ok;
+      row.ok = row.page.ok && !row.blockedTools.length;
     } catch (error) {
       row.error = error.message;
       row.stopped = true;

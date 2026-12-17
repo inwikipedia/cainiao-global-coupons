@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkDiscovery, inspect, page, policy, products } from './check-discovery.mjs';
+import { checkDiscovery, checkLocations, inspect, page, policy, products, toolPaths } from './check-discovery.mjs';
 
 const { destinations, site_url } = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const { code } = destinations.find(d => d.slug === 'malaysia');
@@ -94,4 +94,37 @@ test('redirects are not followed; blocking, challenges and errors stop the batch
   assert.equal(blocked.length, 1);
   assert.equal(blocked[0].page.challenge, true);
   assert.equal(blocked[0].ok, false);
+});
+
+test('sitemap index and bilingual tools require exact URLs, not just counts', () => {
+  const maps = ['home', 'guides', 'coupons', 'tools'].map(name => `${site_url}/sitemap-${name}.xml`);
+  const urls = toolPaths.map(path => site_url + path);
+  for (const hub of ['/tools/', '/en/tools/']) {
+    assert.ok(toolPaths.includes(hub));
+    assert.equal(toolPaths.filter(path => path.startsWith(hub)).length, 9);
+  }
+  for (const [file, expected] of [['sitemap.xml', maps], ['sitemap-tools.xml', urls]]) {
+    const check = entries => {
+      const errors = [];
+      checkLocations(file, entries, site_url, errors);
+      return errors;
+    };
+    const replaceLast = value => [...expected.slice(0, -1), value];
+    assert.deepEqual(check([...expected].reverse()), []);
+    assert.ok(check(expected.slice(0, -1)).length);
+    assert.ok(check([...expected, expected[0]]).length);
+    assert.ok(check(replaceLast(expected[0])).length);
+    assert.ok(check(replaceLast(expected.at(-1) + '?bad')).length);
+    assert.ok(check(replaceLast(expected.at(-1).replace(site_url, 'https://example.invalid'))).length);
+  }
+});
+
+test('tool robots restrictions fail discovery even when the coupon is accessible', async () => {
+  const blocked = ['/sitemap-tools.xml', '/tools/', '/en/tools/unit-converter/'];
+  const body = ['User-agent: Googlebot', ...blocked.map(path => `Disallow: ${path}$`)].join('\n');
+  const rows = await checkDiscovery(async url => url === page ? coupon() : robots(body), noWait);
+  assert.deepEqual(rows[0].blockedTools, blocked);
+  assert.equal(rows[0].page.ok, true);
+  assert.equal(rows[0].ok, false);
+  assert.equal(rows[1].ok, true);
 });

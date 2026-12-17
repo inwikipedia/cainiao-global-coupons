@@ -4,7 +4,7 @@
 
 **站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，运营方已核验所有目的地优惠码长期有效，核验记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
-主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml` 和 `sitemap-coupons.xml`。其中 `sitemap-coupons.xml` 包含 76 个优惠专题（含 26 个本地化计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
+主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml`、`sitemap-coupons.xml` 和 `sitemap-tools.xml`。工具地图包含 `/tools/`、`/en/tools/` 及各自的 8 个计算器页面，由 `tools/build-tools.mjs` 随 `npm run build:pages` 生成。其中 `sitemap-coupons.xml` 包含 76 个优惠专题（含 26 个本地化计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
 
 ### 搜索接口验收（独立于发布检查）
 
@@ -45,7 +45,7 @@ git push -u origin master
 4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
 5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
 6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 和 `/sitemap-coupons.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
+7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 、`/sitemap-coupons.xml` 和 `/sitemap-tools.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
 
 以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 
@@ -139,7 +139,7 @@ git diff --check
 
 源数据检查覆盖 222/101/121/101/20 数量、各分类数量、同语言 slug 唯一、101 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，三个站点地图合计 **308 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
+生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，四个站点地图合计 **326 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
 
 ## GEO / SEO 的边界
 

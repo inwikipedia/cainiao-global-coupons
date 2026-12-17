@@ -227,7 +227,7 @@ def build(locale):
  tool_assets=f"""<link rel="stylesheet" href="{P}assets/shipping-tools.css">
 <script src="{P}assets/shipping-math.js" defer></script>
 <script src="{P}assets/shipping-tools.js" defer></script>""" if widget else ''
- tool_nav=f'<a hidden class="nav-link st-nav" href="#shipping-tools">{"集运试算" if locale=="zh" else "Calculator"}</a>' if widget else ''
+ tool_nav=f'<a class="nav-link st-nav" href="{PATHS[locale]}tools/">{"集运工具" if locale=="zh" else "Tools"}</a>' if widget else ''
  markup=f'''<!doctype html>
 <html lang="{LANG[locale]}">
 <head>
@@ -305,7 +305,7 @@ def write_sitemap():
  sitemap_bytes=ET.tostring(urlset,encoding='utf-8',xml_declaration=True)
  write_bytes_if_changed(OUT/'sitemap-home.xml',sitemap_bytes)
  index=ET.Element('{%s}sitemapindex'%NS)
- for name in ('home','guides','coupons'):
+ for name in ('home','guides','coupons','tools'):
   item=ET.SubElement(index,'{%s}sitemap'%NS)
   ET.SubElement(item,'{%s}loc'%NS).text=f'{BASE}/sitemap-{name}.xml'
  write_bytes_if_changed(OUT/'sitemap.xml',ET.tostring(index,encoding='utf-8',xml_declaration=True))

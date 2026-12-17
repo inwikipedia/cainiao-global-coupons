@@ -58,6 +58,15 @@ export function appDownload(site,lang,d,esc) {
   return `<a class="app-download" href="${esc(href)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>${esc(label)}</a><small class="app-name">${name}</small>`;
 }
 
+// Preserve the published country FAQs when rebuilding the destination pages.
+function countryFaq(d, esc) {
+  const jsonText = value => JSON.stringify(value).slice(1, -1).replaceAll('<', '\\u003c');
+  return {
+    schema: `<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "菜鸟集运${jsonText(d.zh)}优惠码是什么？", "acceptedAnswer": {"@type": "Answer", "text": "寄往${jsonText(d.zh)}的菜鸟集运优惠码是 ${jsonText(d.code)}。包裹入库合包后，在菜鸟集运 App 或小程序支付国际运费时，在优惠码输入框粘贴 ${jsonText(d.code)} 并应用，付款前确认优惠已生效；实际优惠以菜鸟结算页为准。"}}, {"@type": "Question", "name": "${jsonText(d.code)} 在哪里填写？", "acceptedAnswer": {"@type": "Answer", "text": "不在淘宝下单页填写。先把包裹寄到菜鸟集运仓、完成合包，进入国际运费结算页后找到“优惠码 / Promo Code”输入框，粘贴 ${jsonText(d.code)}。"}}, {"@type": "Question", "name": "${jsonText(d.code)} 能和优惠券叠加吗？", "acceptedAnswer": {"@type": "Answer", "text": "是否可与优惠券叠加取决于当次订单的适用规则。建议先填优惠码再选优惠券，对比实付金额后付款。"}}, {"@type": "Question", "name": "${jsonText(d.code)} 失效或用不了怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先确认收货目的地是${jsonText(d.zh)}、代码原样复制无空格、结算页提供优惠码栏。若仍无优惠，可能是线路或账户不适用，以结算页显示为准，不要为了用码改错目的地。"}}]}</script>`,
+    html: `<section class="geo-faq" aria-label="常见问题"><h2>菜鸟集运${esc(d.zh)}优惠码是什么？</h2><p>寄往${esc(d.zh)}的菜鸟集运优惠码是 <strong>${esc(d.code)}</strong>，在国际运费结算时填写，实际优惠以菜鸟结算页为准。</p><h3>${esc(d.code)} 在哪里填写？</h3><p>不在淘宝下单页填写。先把包裹寄到菜鸟集运仓、完成合包，进入国际运费结算页后找到“优惠码 / Promo Code”输入框，粘贴 ${esc(d.code)}。</p><h3>${esc(d.code)} 能和优惠券叠加吗？</h3><p>是否可与优惠券叠加取决于当次订单的适用规则。建议先填优惠码再选优惠券，对比实付金额后付款。</p><h3>${esc(d.code)} 失效或用不了怎么办？</h3><p>先确认收货目的地是${esc(d.zh)}、代码原样复制无空格、结算页提供优惠码栏。若仍无优惠，可能是线路或账户不适用，以结算页显示为准，不要为了用码改错目的地。</p><p>页面更新：2026-12-17。本站为独立运营的非官方指南。</p></section>`
+  };
+}
+
 export function renderCoupon(page, pages, site, esc) {
   const {lang, d, url, title, description, html} = page;
   const [,copy,copied,failed,note,official,all] = text(page);
@@ -67,6 +76,7 @@ export function renderCoupon(page, pages, site, esc) {
   const home = {'zh-CN':'/', 'zh-TW':'/', 'fr-CA':'/fr-ca/', 'ja-JP':'/ja/', 'ru-RU':'/ru/', 'th-TH':'/th/'}[lang] ?? '/en/';
   const en = lang.startsWith('en-');
   const zh = lang === 'zh-CN';
+  const faq = zh && page.landing ? countryFaq(d, esc) : {schema:'',html:''};
   const tool = page.slug === 'shipping-calculator';
   const root = pages.find(p => p.landing && p.d === d && p.lang === lang);
   const peers = pages.filter(p => p.d === d && (tool ? p.slug === page.slug : p.landing));
@@ -108,7 +118,7 @@ export function renderCoupon(page, pages, site, esc) {
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">
 ${fontHead(lang)}
 <link rel="stylesheet" href="/assets/style.css?v=20261216-fonts"><link rel="stylesheet" href="/assets/coupons.css?v=20261216-fonts">
-<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script></head>
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script>${faq.schema}</head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
 <nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a>${languages}</nav>
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
@@ -117,7 +127,7 @@ ${fontHead(lang)}
 ${appDownload(site,lang,d,esc)}</header>
 <article>${html}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
-</main><footer class="directory-footer">
+${faq.html}</main><footer class="directory-footer">
 ${zh||en?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
 <p class="independent-note">${esc(identityNote(lang))}</p>

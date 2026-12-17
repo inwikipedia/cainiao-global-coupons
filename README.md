@@ -4,7 +4,7 @@ A **static, six-language Cainiao shipping guide** for ten international consolid
 
 > **Scope:** Independent directory of long-term codes verified by the site operator. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
-The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml` and `sitemap-coupons.xml`. The six home pages and 224 guide URLs are joined by 76 coupon resources (including 26 localized calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
+The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml`, `sitemap-coupons.xml` and `sitemap-tools.xml`. The last contains `/tools/` and `/en/tools/` plus eight calculators per language. The six home pages and 224 guide URLs are joined by 76 coupon resources (including 26 localized calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
 
 ## What is included
 
@@ -201,6 +201,7 @@ Generator ownership:
 | Output | Owner |
 |---|---|
 | Six locale landing pages, `sitemap.xml`, `robots.txt` | `tools/build.py` |
+| Tool hubs and calculators, `sitemap-tools.xml` | `tools/build-tools.mjs` via `tools/build-guides.mjs` |
 | Guide pages, guide hubs, `sitemap-guides.xml`, `llms.txt`, `sitemap-coupons.xml` | `tools/build-guides.mjs` |
 
 If you change `site-data.json`, regenerate everything in one step:
@@ -252,7 +253,7 @@ Editorial rules used by the library:
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Verify the redemption instructions distinguish long-term code validity from order-specific savings.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the three sitemaps together contain 308 unique content URLs.
+- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the four sitemaps together contain 326 unique content URLs.
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 

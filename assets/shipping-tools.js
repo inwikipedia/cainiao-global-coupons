@@ -38,5 +38,4 @@
   window.addEventListener('pageshow', update);
   update();
   tools.hidden = false;
-  document.querySelector('.st-nav').hidden = false;
 })();

@@ -24,6 +24,7 @@ import { SOURCES } from '../content/sources.mjs';
 import { aboutPages, renderAbout } from '../content/about.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { appDownload, renderCoupon, localizedLinks, codeNote, shippingDiscount } from './render-coupon.mjs';
+import { buildTools } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -678,6 +679,7 @@ function writeLlms() {
   out += `- ${EN_TRANSLATIONS.length} translated Chinese–English pairs plus ${EN_ORIGINALS.length} English-original guides\n`;
   out += `- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
+  out += `## Shipping tools\n\n- [集运工具中心](${BASE}/tools/)\n- [Shipping tools](${BASE}/en/tools/)\n\n`;
   out += '## Destination promo codes\n\n';
   out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
   out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, verification status, localized pages and calculators.\n`;
@@ -702,6 +704,10 @@ function writeLlms() {
   out += `- Official Cainiao consolidated shipping information: ${SITE_DATA.official_info_url}\n`;
   out += `- Guide directory updated: ${TODAY}\n`;
   out += '- No purchases, payments or shipping orders are processed on this site.\n';
+  out += '\n## 各目的地优惠码问答\n';
+  for (const d of SITE_DATA.destinations) {
+    out += `- 菜鸟集运${d.zh}优惠码是什么？${d.code}。页面：${BASE}/coupons/${d.slug}/ 实际优惠以菜鸟结算页为准。\n`;
+  }
   writeFileIfChanged(path.join(ROOT, 'llms.txt'), out);
   void zh; void en;
 }
@@ -764,6 +770,7 @@ GUIDES.forEach(renderGuide);
 renderHub('zh');
 renderHub('en');
 writeCoupons();
+buildTools(SITE_DATA, esc, (file, html) => writeFileIfChanged(path.join(ROOT, file), html));
 writeDirectory();
 writeFeed();
 writeSitemap();

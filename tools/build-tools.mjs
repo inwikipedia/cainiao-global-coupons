@@ -1,0 +1,87 @@
+import { calculatorFor } from '../content/my-calculator.mjs';
+import { appDownload } from './render-coupon.mjs';
+import { renderExtra } from './extra-tools.mjs';
+
+// The order also defines the two task groups in the directory.
+const catalog = [
+  ['', '集运工具中心', 'Shipping tools', '从测量包裹到比较报价，按需要选择工具。所有计算都在本机完成。', 'Measure a parcel, compare quotes or check savings. Calculations stay in your browser.'],
+  ['shipping-calculator', '国际运费比价', 'Shipping calculator', '输入两条线路的首重、续重和附加费，比较优惠后的总运费。', 'Compare two quotes including first weight, additional weight, fees and discounts.'],
+  ['discount-calculator', '优惠码省钱计算器', 'Promo code calculator', '按收货地查找优惠码，用符合条件的运费估算 8 折后的金额。', 'Find your destination code and estimate 20% off eligible shipping fees.'],
+  ['consolidation-calculator', '合包与分包比价', 'Consolidation savings', '比较分开发货与合并寄送的总费用，判断合包是否划算。', 'Compare separate shipments with the cost of sending one combined parcel.'],
+  ['repacking-calculator', '重新包装计算器', 'Repacking calculator', '比较更换外箱前后的计费重量，判断缩小包装能否减重。', 'Check whether a smaller box would reduce the weight used for billing.'],
+  ['volumetric-weight', '体积重计算器', 'Volumetric weight', '输入外箱尺寸和线路除数，将包裹占用的空间换算成公斤。', 'Convert the outside dimensions of a box to kilograms using the route divisor.'],
+  ['chargeable-weight', '计费重量计算器', 'Chargeable weight', '比较实重与体积重，再按线路的重量档位向上进位。', 'Take the higher of actual and volumetric weight and round up to the billing increment.'],
+  ['cbm-calculator', '海运体积计算器', 'CBM calculator', '根据外箱长、宽、高及件数计算海运总体积（立方米）。', 'Calculate total cubic metres for one or more identical cartons.'],
+  ['unit-converter', '国际单位换算', 'Unit converter', '在厘米与英寸、公斤与磅之间换算包裹尺寸和重量。', 'Convert parcel measurements between centimetres and inches, or kilograms and pounds.']
+];
+const home = lang => lang === 'zh' ? '/' : '/en/';
+const url = (lang, slug='') => `${home(lang)}tools/${slug ? slug+'/' : ''}`;
+const peers = slug => [['zh-CN',url('zh',slug)],['en',url('en',slug)],['x-default',url('en',slug)]];
+
+function basicForm(slug, lang, site, esc, t) {
+  const field = (name, label, hint, value='', min='0.001', step='any') =>
+    `<label>${label}<input required type="number" inputmode="decimal" name="${name}" min="${min}" max="${name==='amount' ? 9999999 : 10000}" step="${step}" value="${value}" placeholder="${hint}"></label>`;
+  const result = (key, label) => `<span>${label}<strong data-result="${key}">—</strong></span>`;
+  if (slug === 'discount-calculator') {
+    const options = site.destinations.map(d => `<option value="${esc(d.code)}" data-guide="${home(lang)}coupons/${d.slug}/">${esc(d[lang])}</option>`).join('');
+    return `<div class="fields"><label>${t('收货地','Destination')}<select name="destination">${options}</select></label>
+      ${field('amount',t('可优惠运费（元）','Eligible fee (CNY)'),'500.00','','0.01','0.01')}</div>
+      <div class="results" aria-live="polite">${result('total',t('折后运费','After discount'))}${result('saved',t('预计节省','You save'))}</div>
+      <p>${t('只计算可享 8 折的部分，不含附加费。请在结算页确认优惠上限和适用条件。','Only eligible charges receive 20% off. Check limits, surcharges and eligibility at checkout.')}</p>
+      <div class="offer"><code></code><button type="button" class="copy" data-copy="">${t('复制优惠码','Copy code')}</button><a data-guide-link>${t('查看用券步骤','How to redeem')} →</a></div>`;
+  }
+  const billable = slug === 'chargeable-weight';
+  return `<div class="fields">${field('length',t('长','Length')+' (cm)','40')}${field('width',t('宽','Width')+' (cm)','30')}
+    ${field('height',t('高','Height')+' (cm)','25')}${field('divisor',t('材积除数','Divisor')+' (cm³/kg)','','6000','1')}
+    ${billable ? `${field('kg',t('实际重量','Actual weight')+' (kg)','3')}<label>${t('向上进位','Round up to')}<select name="step"><option value="0">${t('不进位','No rounding')}</option>${[0.1,0.5,1].map(n=>`<option value="${n}">${n} kg</option>`).join('')}</select></label>` : ''}</div>
+    <div class="results" aria-live="polite">${result('volume',t('体积重','Volumetric weight'))}${billable ? result('chargeable',t('计费重量','Billable weight')) : ''}</div>
+    <p>${t('体积重 = 长 × 宽 × 高 ÷ 材积除数。例：40 × 30 × 25 ÷ 6000 = 5 kg。请按线路报价调整示例参数。','Volumetric weight = length × width × height ÷ divisor. Example: 40 × 30 × 25 ÷ 6000 = 5 kg. Use the divisor specified by your carrier.')}</p>`;
+}
+
+export function buildTools(site, esc, write) {
+  const base = site.site_url.replace(/\/$/,'');
+  const entries = [];
+  for (const lang of ['zh','en']) {
+    const t = (zh,en) => lang==='zh' ? zh : en;
+    const locale = t('zh-CN','en');
+    const list = catalog.map(([slug,zh,en,cnDesc,enDesc]) => ({slug,title:t(zh,en),desc:t(cnDesc,enDesc),path:url(lang,slug)}));
+    const hub = list[0];
+    for (const page of list) {
+      const {slug,title,desc,path} = page;
+      const alternatives = peers(slug);
+      const links = (tag, end) => alternatives.map(([code,link]) => `<${tag} rel="alternate" hreflang="${code}" href="${base+link}"${end}`).join('\n');
+      entries.push(`<url><loc>${base+path}</loc>${links('xhtml:link','/>')}</url>`);
+      const group = (heading,items) => `<section><h2>${heading}</h2>${items.map(item=>`<a class="tool-row" href="${item.path}"><strong>${item.title}</strong><span>${item.desc}</span></a>`).join('\n')}</section>`;
+      let body;
+      if (!slug) {
+        body = `<div class="directory">${group(t('运费与省钱','Rates and savings'),list.slice(1,5))}${group(t('尺寸与重量','Size and weight'),list.slice(5))}</div>`;
+      } else {
+        const shipping = slug === 'shipping-calculator';
+        const extra = renderExtra(slug,lang);
+        const form = shipping ? calculatorFor(locale) : extra ?
+          `${extra}<script defer src="/assets/extra-tools.js"></script>` :
+          `<div class="tool-form" data-basic="${slug}">${basicForm(slug,lang,site,esc,t)}<p role="status" class="tool-error"></p></div><script defer src="/assets/basic-tools.js"></script>`;
+        body = `<div class="workspace"><div>${form}${!shipping ? `<noscript>${t('请启用 JavaScript 进行本地计算。','Enable JavaScript to calculate locally.')}</noscript>` : ''}</div>
+          <nav aria-label="${hub.title}"><a href="${hub.path}">${hub.title}</a>${list.slice(1).map(item=>`<a href="${item.path}"${item===page?' aria-current="page"':''}>${item.title}</a>`).join('')}</nav></div>`;
+      }
+      write(path+'index.html',`<!doctype html>
+<html lang="${locale}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} | ${site.site_name}</title><meta name="description" content="${desc}">
+<link rel="canonical" href="${base+path}">
+${links('link','>')}
+<meta property="og:site_name" content="${site.site_name}"><meta property="og:url" content="${base+path}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
+<link rel="icon" href="${site.icon}"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tools.css">
+<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script></head>
+<body data-copied="${t('已复制：','Copied:')}" data-copy-failed="${t('请手动复制：','Copy manually:')}">
+<div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${home(lang)}"><img src="${site.logo}" width="36" height="36" alt="">${site.site_name}</a>
+<a href="${home(lang)}#codes">${t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${t('指南库','Guides')}</a><a href="${url(t('en','zh'),slug)}" lang="${t('en','zh-CN')}">${t('English','中文')}</a></nav></header>
+<main><div class="tools-intro"><div class="wrap"><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:t('首页','Home')}</a>
+<h1>${title}</h1><p>${desc}</p></div></div><div class="wrap">${body}</div></main>
+<footer class="wrap tools-end"><div>${t('独立集运指南，非菜鸟官方。实际费用以结算页为准。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>
+<div class="toast" id="toast" role="status"></div></body></html>\n`);
+    }
+  }
+  write('sitemap-tools.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
+}
