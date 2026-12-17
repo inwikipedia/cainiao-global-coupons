@@ -113,3 +113,36 @@ test('core pages, country topics and starter guide always switch to the same top
     if (['ar','ur'].includes(l.key)) assert.match(page,/<html lang="(ar|ur)" dir="rtl">/);
   }
 });
+
+test('all published guide translations preserve article sections, questions, table rows and direct language peers',()=>{
+  const all=urls('sitemap-guides.xml').filter(url=>!url.endsWith('/guides/'));
+  const groups=new Map();
+  for(const url of all){
+    const slug=url.split('/').at(-2);
+    if (!groups.has(slug)) groups.set(slug,new Set());
+    groups.get(slug).add(url);
+  }
+  assert.equal(groups.size,121);
+  function shape(markup) {
+    const article=markup.match(/<article>([\s\S]*?)<\/article>/)?.[1] || '';
+    const count=pattern => [...article.matchAll(pattern)].length;
+    return [count(/<section aria-labelledby="s\d+"/g), count(/<details>/g),count(/<tbody>/g),count(/<tr>/g)];
+  }
+  for(const [slug,paths] of groups) {
+    const source=html(`/en/guides/${slug}/`);
+    const expected=shape(source);
+    assert.ok(expected[0]>0 && expected[1]>=3,slug);
+    for(const url of paths){
+      const page=html(url);
+      const actual=shape(page);
+      assert.deepEqual(actual,expected,url);
+      assert.doesNotMatch(page,/\{\{[^{}]+\}\}|\uFFFD/);
+      assert.equal([...page.matchAll(/<code class="cs-code"/g)].length,10,url);
+      for (const [,href,lang] of page.matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)"/g)) {
+        const locale=locales.find(l=>l.hreflang===lang);
+        const target=locale.path+'guides/'+slug+'/';
+        assert.equal(new URL(href,site.site_url+url).pathname,paths.has(target)?target:locale.path+'guides/',url+' '+lang);
+      }
+    }
+  }
+});

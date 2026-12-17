@@ -1,0 +1,33 @@
+{
+  "hash": "741a39e3f47b67b7",
+  "lines": [
+    "Envíos de China a EE. UU.: transporte aéreo, marítimo y entrega de última milla",
+    "Envíos a Estados Unidos: elige primero la velocidad de tránsito y luego el método de facturación",
+    "Compara las rutas aéreas, marítimas, especializadas y postales a Estados Unidos según la facturación, la aduana, la entrega y el tipo de carga, incluida la verificación de direcciones y códigos.",
+    "Estados Unidos es un gran mercado de entregas con formatos de dirección detallados y normas aduaneras que cambian con frecuencia. El tiempo de tránsito y la facturación son solo la primera parte de la elección de una ruta; el tratamiento aduanero y la entrega de última milla determinan el resto de la experiencia.",
+    "Elige el transporte aéreo o el servicio exprés para paquetes compactos y urgentes, y el transporte marítimo para envíos voluminosos que no sean urgentes.",
+    "Las direcciones de Estados Unidos deben incluir la abreviatura del estado, el código ZIP y el número de apartamento, además de un número de teléfono donde se pueda contactar al destinatario.",
+    "Las normas para las importaciones de bajo valor han cambiado repetidamente en los últimos años; consulta la información vigente de CBP y del transportista antes de despachar el envío.",
+    "Tipos de rutas habituales",
+    "El servicio aéreo exprés ofrece tiempos de tránsito más cortos, cobra por kilogramo y aplica el peso volumétrico, por lo que es adecuado para mercancía compacta o de alto valor. El transporte marítimo y los servicios que combinan transporte marítimo y entrega tienen costos unitarios más bajos para cargas voluminosas o a granel, pero tardan más. Las rutas especializadas combinan el transporte de larga distancia y la entrega de última milla y ofrecen una opción intermedia entre esas modalidades. Los servicios postales ofrecen amplia cobertura, con mayor variación en el seguimiento y los tiempos de tránsito.",
+    "Para los envíos de China a Estados Unidos, consulta los tiempos de tránsito estimados y las tarifas vigentes en la página de la ruta elegida en lugar de dar por sentado un número fijo de días en esta guía. {{guide:air-vs-sea-freight}} explica las ventajas y desventajas de cada modalidad de transporte. Elige una ruta que se ajuste a la categoría del producto y al nivel de servicio que necesitas antes de comparar el costo total.",
+    "Peso facturable y recargos",
+    "En el transporte aéreo, el peso volumétrico generalmente se calcula con un divisor relativamente pequeño, mientras que el transporte marítimo puede cotizarse por metro cúbico o kilogramo, con cargos por tarimas, servicios portuarios y entrega. Algunos destinos pueden estar sujetos a recargos por entrega en zonas remotas. Por eso, para comparar tarifas base de transporte, necesitas conocer las medidas que se usan para facturar y los cargos adicionales.",
+    "Verifica con el código ZIP si la entrega se considera en zona remota y calcula el peso volumétrico con las medidas reales de las cajas exteriores. {{guide:weight-based-vs-volume-based}} muestra cómo calcular el total con todos los cargos incluidos. Para muebles, consulta también {{guide:large-furniture-shipping}} para que el cálculo incluya las tarimas y el nivel de servicio de la entrega final.",
+    "Despacho aduanero",
+    "Las normas de Estados Unidos para las importaciones de bajo valor han cambiado varias veces en los últimos años, así que no es prudente planificar un nuevo envío basándote en un antiguo límite de exención de aranceles que recuerdes. Antes de despachar el envío, consulta los avisos más recientes de CBP o pregunta al transportista cómo se gestionan los trámites aduaneros y los impuestos en la ruta actual.",
+    "Asegúrate de que los valores declarados coincidan con los comprobantes de pago y, si envías varios productos, detalla cada uno por separado. {{guide:us-customs-and-duties}} indica qué debes verificar específicamente para este destino. Los nombres, las cantidades y los valores exactos de los productos permiten evaluar si el método de despacho aduanero es adecuado para lo que realmente vas a enviar.",
+    "Dirección y entrega de última milla",
+    "USPS, UPS, FedEx o un transportista regional pueden encargarse de la entrega de última milla. Escribe con claridad la abreviatura del estado, el código ZIP, el ZIP+4 si lo conoces y el número de apartamento o unidad. Una dirección completa es especialmente importante cuando la etiqueta internacional pasa a una red de entrega nacional.",
+    "Si el destinatario se ausenta por períodos prolongados, considera usar un punto de recolección o autorizar la entrega sin firma si el servicio lo permite. Si autorizas que dejen el paquete en la puerta, por lo general no recibirás compensación en caso de pérdida, así que ten en cuenta el lugar de entrega y el valor del producto al elegir esa opción.",
+    "Lista de seis puntos para elegir una ruta",
+    "Revisa el tiempo de tránsito, el peso facturable, el método de despacho aduanero, la cobertura de entrega, la protección por valor declarado y el costo total. Verifica los seis puntos antes de hacer el pedido de envío internacional y guarda los datos de la ruta que usaste para el cálculo.",
+    "Para una ruta a Estados Unidos, ingresa el código de envío USONLY en el campo de código promocional al finalizar la compra. Verifica si el total baja antes de pagar. El código corresponde a los envíos con destino a Estados Unidos; no modifica las restricciones de los productos, el tratamiento aduanero ni las reglas de facturación de la ruta elegida.",
+    "¿Cuál es el plazo de entrega más corto a Estados Unidos?",
+    "Depende de la ruta elegida, la capacidad disponible en los vuelos y el despacho aduanero. Evita hacer planes inflexibles basándote únicamente en el número de días anunciado y deja un margen de tiempo para el envío.",
+    "¿Vale la pena enviar muebles grandes por vía marítima?",
+    "Para artículos grandes, el transporte marítimo suele ser más económico que el aéreo, pero debes tener en cuenta las cantidades mínimas, las tarimas y los cargos de entrega. Solicita una cotización completa del envío para la dirección exacta.",
+    "¿La aduana de Estados Unidos exige un número de identificación fiscal?",
+    "Los requisitos son distintos para los envíos personales y los comerciales. Cumple con lo que te solicite actualmente el transportista y con las normas de CBP que correspondan al tipo de envío."
+  ]
+}

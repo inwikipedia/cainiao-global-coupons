@@ -47,8 +47,7 @@ export function renderArticleBody(g, key, ui, esc, resolveGuide, after='') {
     ];
     if (s.table) blocks.push(table(s.table));
     if (s.codeTable) {
-      const caption = s.codeTable.caption;
-      blocks.push(`<p>${caption ? `${inline(caption)} ` : ''}<a href="#codes">${esc(ui.codes)}</a></p>`);
+      blocks.push(table({caption:s.codeTable.caption,head:[ui.choose,ui.codes],rows:ui.codeRows}));
     }
     if (s.note) {
       const type = ['tip', 'warn'].includes(s.note.type) ? ` ${s.note.type}` : '';

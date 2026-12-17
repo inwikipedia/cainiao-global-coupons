@@ -1,0 +1,33 @@
+{
+  "hash": "65ca8cf89016eaa9",
+  "lines": [
+    "Envíos de China a Canadá: diferencias entre el servicio postal y la mensajería privada, y cómo se aplican los impuestos",
+    "Envíos a Canadá: el canal de despacho aduanero cambia la experiencia de entrega",
+    "Compara el despacho aduanero por correo y por mensajería privada para envíos a Canadá, el tránsito aéreo y marítimo, los aranceles e impuestos, las entregas en zonas remotas y el formato de las direcciones.",
+    "En los envíos de China a Canadá, el canal de despacho aduanero es un factor clave. Los servicios postales y las empresas de mensajería privada difieren en la gestión del despacho, los cargos por servicio y los métodos de notificación. Si eliges basándote solo en la tarifa de transporte, podrías dejar fuera de la comparación un cargo por intermediación aduanera.",
+    "Antes de comparar las tarifas de transporte, pregunta cómo se realiza el despacho aduanero y si el transportista adelanta el pago de los impuestos.",
+    "Los servicios postales pueden costar menos, pero sus tiempos de tránsito varían más; las empresas de mensajería privada son más rápidas y pueden cobrar cargos por servicio.",
+    "Incluye en la dirección la abreviatura de la provincia, el código postal alfanumérico y el número de unidad.",
+    "Diferencias entre el canal postal y la mensajería privada",
+    "Por lo general, los envíos postales pasan por el despacho aduanero según los procedimientos de Canada Post, y la notificación de impuestos es relativamente sencilla. Las empresas de mensajería privada cuentan con departamentos especializados en despacho aduanero y ofrecen un servicio más proactivo, pero pueden cobrar cargos por intermediación aduanera o por adelantar pagos. Pregunta qué entidad se encarga del despacho del envío y qué cargos se cobran aparte del transporte.",
+    "Por eso, el costo total de un mismo paquete puesto en destino puede variar considerablemente según el canal. Compara en conjunto el transporte, los aranceles, los impuestos y los cargos por servicio. La información de referencia sobre el destino en {{guide:canada-customs-and-duties}} te ayuda a distinguir los cargos del gobierno de los que cobra el proveedor del servicio de entrega.",
+    "Tránsito y facturación",
+    "El transporte aéreo y las rutas exprés son adecuados para envíos compactos o urgentes; el transporte marítimo conviene para artículos grandes, muebles y mercancías en grandes cantidades. Por lo general, el peso facturable es el mayor entre el peso real y el peso volumétrico, mientras que el transporte marítimo puede cobrarse por metro cúbico. Revisa la fórmula de cálculo de cada ruta en lugar de dar por hecho que el medio de transporte determina todos los cargos.",
+    "Las condiciones de entrega varían entre las costas este y oeste de Canadá, y las entregas en zonas remotas pueden generar recargos. {{guide:air-vs-sea-freight}} explica cómo influyen los cargos mínimos y fijos. Usa las mismas dimensiones y el código postal completo de destino al solicitar cotizaciones para poder comparar el costo de entrega entre distintas rutas.",
+    "Aranceles, impuestos y cargos por el servicio de despacho aduanero",
+    "Un envío puede estar sujeto a aranceles, GST/HST y un cargo por el servicio de despacho aduanero. La determinación de estos importes depende de la mercancía, su valor, el canal y la decisión de la aduana. Mantén estos importes separados: el impuesto y el cargo por intermediación aduanera de la empresa de mensajería son conceptos distintos y se pagan a entidades diferentes.",
+    "Aquí no se indica un monto fijo exento de aranceles; consulta la información vigente de la CBSA y la explicación del transportista sobre el servicio elegido. Proporciona descripciones y valores precisos de los productos y conserva los comprobantes del pedido y del pago para poder responder a cualquier consulta sobre los importes determinados sin modificar la declaración.",
+    "Datos de la dirección y la entrega",
+    "Incluye la abreviatura de la provincia, la ciudad, el código postal alfanumérico, el nombre de la calle, el número del inmueble y el número de unidad. Un código postal con un formato incorrecto puede dificultar la clasificación del paquete aunque el nombre de la calle y el número del inmueble sean correctos. Verifica la dirección completa antes de pagar el transporte internacional.",
+    "Si esperas que la recepción de un edificio de apartamentos reciba el paquete, confirma que acepte entregas internacionales y tenga los datos de la unidad del destinatario. {{guide:shipping-address-format}} explica cómo mantener claros los nombres, los datos de la calle y los números de unidad al copiar una dirección en una orden de almacén.",
+    "Cómo elegir la ruta",
+    "Usa el transporte aéreo o una ruta especializada para paquetes pequeños comunes, el transporte marítimo para artículos grandes y un servicio de mensajería privada con seguimiento y protección por valor declarado para mercancías de alto valor. Incluye los cargos por el servicio de despacho aduanero en la comparación antes de concluir que un canal es más económico.",
+    "Para envíos a Canadá, ingresa el código de envío CAONLY en el campo de código promocional de la página de pago. Comprueba si el total disminuye antes de pagar. Aplica el código antes de pagar y luego guarda el comprobante de la operación junto con los documentos del envío. El código de descuento en el transporte no sustituye el pago de aranceles, GST/HST ni de ningún cargo por el servicio de despacho aduanero que figure por separado.",
+    "¿Qué es más económico para enviar a Canadá, el servicio postal o la mensajería privada?",
+    "La tarifa de transporte por sí sola no basta para determinarlo. Las empresas de mensajería privada pueden añadir cargos por el servicio de despacho aduanero. Suma el costo del transporte, los aranceles, los impuestos y los cargos por servicio antes de comparar.",
+    "¿Cuánto se paga de impuestos por un envío a Canadá?",
+    "Depende de la categoría del producto, su valor y el canal de envío. Consulta las normas de la CBSA o pregunta al transportista en lugar de dar por hecho que sigue vigente un límite de exención arancelaria anterior.",
+    "¿Qué pasa si el código postal canadiense es incorrecto?",
+    "Puede provocar errores de clasificación, retrasos o la devolución del paquete. Verifica el código postal con las herramientas de validación de direcciones de Canada Post antes de enviar la orden de envío."
+  ]
+}

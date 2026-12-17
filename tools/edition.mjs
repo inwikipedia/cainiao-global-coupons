@@ -1,5 +1,5 @@
 // Read/write UTF-8 translations without changing markup or retyping field names.
-import { english, units, assemble } from '../content/editions.mjs';
+import { english, units, assemble } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { starterSlug } from '../content/starters.mjs';
