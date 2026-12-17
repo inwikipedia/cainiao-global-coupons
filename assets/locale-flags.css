@@ -1,4 +1,5 @@
-.locale-menu a[hreflang="zh-CN"]::before {
+.locale-menu a[hreflang="zh-CN"]::before,
+.locale-menu a[hreflang="zh-TW"]::before {
   background-image: url("data:image/webp;base64,UklGRqIAAABXRUJQVlA4TJUAAAAvP8ALACcgEEj8ydpqDQJJm/6Zt/1CghRacf7jl4AcgfPaetNGgQEMC4QGMC0g69t/qZCScn9F9H8C8EoXvqof9IqsXNBbeIWq129d2IUdWzVKzq3JWQB4A82FNlewKlhWjLXooCUacGlPxNd0RGFLlNrozVZSGgC34amqFAGKrIrBxSXLNRUXz3xVP8hFnnG1XPafDwA=");
 }
 .locale-menu a[hreflang="en"]::before {
@@ -15,9 +16,6 @@
 }
 .locale-menu a[hreflang="fr-CA"]::before {
   background-image: url("data:image/webp;base64,UklGRrQAAABXRUJQVlA4TKgAAAAvP8ALACcgFkyEeuePloaQgOj8v+YOgQCRYoP/MPMf/wJEIXAcSZIT9QoDaBYDWCyYjXMA4b9VstH3jOj/BHDZYXfFnf8TC0dV7qhUjjGQvT+iJUl3WDjCjor9LPaqiLKAhF7Ss2OYGTtKUJOFZE5klq0XTbNlkPT1FoajclTAtnhIkNYKRLYWVGiWRsj6pagzss6k17VT7EP/OwCARSzrwtP18aiN/xM=");
-}
-.locale-menu a[hreflang="zh-TW"]::before {
-  background-image: url("data:image/webp;base64,UklGRuoAAABXRUJQVlA4TN0AAAAvP8ALAGegqJEkZf2rWhUrAA6fzHc2FDWSpKx/VatiBcDhk/lOcdtIyvZf6D6Zjm/+Az788MXYiIi1pfdDNcx5Mbu9nzGulBZEBCeyrb0JW/hoW+g9E0WX0RTfVRSKYQNdZg9Uh+RXdPjfrtK+fyYKFdH/CQBjyGeASFWmhFQh7ua9qgRa9haBAon2bDeG5Kv2DSJLu/OhHSVq6VBwJiL68InK1JaYsGHidJFs2Np+cORpR4lauoKqZhBZ8TufQG++0HHlA0rZmwZnpnv1VZUqBMQLrjyAgCqvQfP/DwA=");
 }
 .locale-menu a[hreflang="es"]::before {
   background-image: url("data:image/webp;base64,UklGRoACAABXRUJQVlA4THMCAAAvP8ALAN/jtrZt0zq479u23X/2o1/Dj2zbPve14Ta2bVU5777v/j8QERG6dkGzVELmobvLd3Fd27bprGcz/HQjKT6pwbaNx/kPR0ddECJcVxGBFBCBairWYcYFDBOmZUHEQnJOqRq1wjN7SmsJJWa09+bRXz7igfiwlsEAEkwFwPAzVKzBigxUREWKAIMSABzIBYgcciDD/QBIof9QWgnzgE1xkA47OcTHLRYgZBKBqUhlDsOADmwAEfltM+6zIaREDUIADIGvzBAlAFHbubonG857RjZHmeyr818h88GmXrAWu3+f/j5c7hoyOFXBpVrj+TcdlZb+6cG6VjyMwEb9OfKuhg2gv190ANqNTp/MPzRgreA3izijzPEjwnOEUzxfWEcdUjSUpUhwUyWRCQtXaigTce496muiR3x0IhVkot/y5zv9i7Iyo1nzhiM+DgVIMJ+kJhhr/WSAddt6osbD1BWH4F/dXXCr404yQF0TSr0/nz5l6k8R/Z+A+r9/+JFqFFab1Rg0ynm3zY7ifhnXbLsKMZQ44g2OOJ1TiM2EEGesHVVBiZgCgMnYqlafVG0AsnjaYzPIHW33D7c7iwvz1orOKdrY+BjmDHFpayOxuWSZnBJuxjeDuXGCSYG0370E3igIt66h/PStIW370+44jgiHS1nVHVer2WMylXHHS90Fm2AQ88UwZ0/Pl+cej2eJevuwcFlqQ6Tcc3HGCClSngPBsSo401Rt4cRIKHi7qGAQ831A2smwkVHwRkH0vWW7oamXMUKoY3XNJZjrYGTQ1UnKJJRlpApHQ4d2wWDg5QpAM71/E85jgJXXa71o3/P6v38A");

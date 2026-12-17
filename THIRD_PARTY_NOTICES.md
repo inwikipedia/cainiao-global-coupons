@@ -35,7 +35,7 @@ SOFTWARE.
 
 - Upstream: https://github.com/lipis/flag-icons
 - npm source: https://registry.npmjs.org/flag-icons/-/flag-icons-7.9.0.tgz
-- Usage: `assets/locale-flags.css` embeds 22 flags from `package/flags/4x3/` as Base64 backgrounds for 24 language links. The original SVGs were rendered at 64 x 48 pixels on an opaque white canvas in Microsoft Edge via Playwright and encoded as lossless RGB WebP.
+- Usage: `assets/locale-flags.css` embeds 21 flags from `package/flags/4x3/` as Base64 backgrounds for 24 language links. The original SVGs were rendered at 64 x 48 pixels on an opaque white canvas in Microsoft Edge via Playwright and encoded as lossless RGB WebP.
 
 ```text
 The MIT License (MIT)
