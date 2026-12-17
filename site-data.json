@@ -162,11 +162,22 @@
       "currency": "GBP"
     }
   ],
+  "shippingDiscountLabels": {
+    "zh": "运费{rate}折（立省{off}%）",
+    "en": "{off}% off shipping",
+    "ja": "送料{off}%オフ",
+    "th": "ลดค่าจัดส่ง {off}%",
+    "ru": "Скидка {off}% на доставку",
+    "fr": "{off} % de réduction sur la livraison",
+    "ms": "Diskaun {off}% untuk penghantaran",
+    "zh-TW": "運費{rate}折（現省{off}%）"
+  },
   "code_verification": {
+    "discountPercent": 20,
     "source": "site_operator",
     "status": "verified",
     "validity": "long_term",
-    "confirmedOn": "2026-12-16",
+    "confirmedOn": "2026-12-17",
     "codes": {
       "australia": "AUONLY",
       "united-states": "USONLY",

@@ -19,7 +19,14 @@ const identityNote = lang => identityNotes[lang] ?? identityNotes[lang.split('-'
 
 const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
 
-export const codeNote = page => text(page)[4];
+export function shippingDiscount(site, lang) {
+  const off = site.code_verification.discountPercent;
+  const labels = site.shippingDiscountLabels;
+  return (labels[lang] ?? labels[lang.split('-')[0]])
+    .replace('{off}', off).replace('{rate}', (100 - off) / 10);
+}
+
+export const codeNote = (page, site) => `${shippingDiscount(site, page.lang)} · ${text(page)[4]}`;
 
 // Translation sets must never mix a calculator, a tutorial and a landing page.
 export function localizedLinks(page, pages) {
@@ -78,7 +85,7 @@ export function renderCoupon(page, pages, site, esc) {
   const sectionName = page.heading ?? (en ? `Shipping to ${d.en}` : `${d.zh}集运专题`);
   const schema = {
     '@context':'https://schema.org','@type':'WebPage','@id':canonical+'#page',name:title,
-    url:canonical,inLanguage:lang,description:description+' '+note,breadcrumb,
+    url:canonical,inLanguage:lang,description:description+' '+codeNote(page, site),breadcrumb,
     isPartOf:{'@type':'WebSite','@id':base+'/#website',name:brand,url:base+'/'},
     publisher:{'@type':'Organization','@id':base+'/#organization',name:brand,url:base+'/',logo:base+site.logo},
     about:{'@type':'Thing',name:`Cainiao · ${d.en} · ${d.code}`},
@@ -106,7 +113,7 @@ ${fontHead(lang)}
 <nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a>${languages}</nav>
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
 <header><b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
-<div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small>${note}</small></div>
+<div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
 <article>${html}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}

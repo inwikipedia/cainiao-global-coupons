@@ -101,11 +101,21 @@ for (const [,entry] of read('sitemap-coupons.xml').matchAll(/<url>([\s\S]*?)<\/u
   assert(mapLinks.length===headLinks.size && mapLinks.every(([,lang,href])=>href===base+headLinks.get(lang)), `Language sitemap differs from HTML: ${page}`);
 }
 
+assert(site.code_verification.discountPercent===20, 'Expected site.code_verification.discountPercent to be 20');
+function checkDiscount(html, expected, location) {
+  const discounts = html.matchAll(/<strong class="shipping-discount">([^<]*)<\/strong>/g);
+  assert([...discounts].some(([,text])=>text.includes(expected)),`Missing shipping discount (${expected}): ${location}`);
+}
+for (const home of ['/','/en/','/fr-ca/','/ja/','/th/','/ru/']) {
+  const cards = [...read(home+'index.html').matchAll(/<article class="country-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert(cards.length===site.destinations.length,`Unexpected country card count: ${home}`);
+  for (const [,slug,card] of cards) checkDiscount(card,home==='/'?'8折':'20',home+'#'+slug);
+}
 assert(directory.entries.length===site.destinations.length && read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
 for (const d of site.destinations) {
   const entry = directory.entries.find(x=>x.destination===d.slug);
   assert(entry?.code===d.code && site.code_verification.codes[d.slug]===d.code && entry.source==='site_operator' &&
-    entry.status==='verified' && entry.validity==='long_term' && entry.discountPercent===null &&
+    entry.status==='verified' && entry.validity==='long_term' && entry.discountPercent===site.code_verification.discountPercent &&
     entry.verifiedAt===site.code_verification.confirmedOn && entry.expiresAt===null, `Review code evidence: ${d.slug}`);
   for (const [lang,url] of Object.entries(entry.pages)) {
     const page=new URL(url).pathname;
@@ -118,6 +128,7 @@ for (const d of site.destinations) {
       const html=read(path+'index.html');
       const main=html.split('<main>')[1]?.split('</main>')[0]||'';
       assert(html.includes(`type="application/rss+xml" title="cainiao集运 · Cainiao" href="${base+rssPath}"`),`Missing RSS link: ${path}`);
+      checkDiscount(main,lang==='zh-CN'||lang==='zh-TW'?'8折':'20',path);
       assert(main.includes(`<code>${d.code}</code>`) && !site.destinations.some(other=>other!==d&&main.includes(other.code)),`Ambiguous code: ${path}`);
     }
     assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);

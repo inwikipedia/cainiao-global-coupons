@@ -28,7 +28,7 @@ if (confirmation['source'],confirmation['status'],confirmation['validity']) != (
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261216-fonts'
+ASSET_VER='20261217-discount'
 FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))
 
 def font_head(lang):
@@ -115,6 +115,11 @@ T={
 
 # The site operator confirmed the listed codes. Keep every status surface in sync.
 for language,copy in T.items():
+ off=confirmation['discountPercent']
+ label=D['shippingDiscountLabels'][language.split('-')[0]]
+ copy['discount']=label.format(off=off,rate=f'{(100-off)/10:g}')
+ copy['ticket_discount']=f'{(100-off)/10:g}折' if language=='zh' else f'−{off}%'
+ copy['description']=copy['discount']+' · '+copy['description']
  status=copy['status']
  copy['title']+=' | '+status+' | '+SITE_NAME
  if language!='zh': copy['description']=status+' — '+copy['description']
@@ -171,7 +176,7 @@ def build(locale):
   return '|'.join(dict.fromkeys(names))
  cards='\n'.join(f'''<article class="country-card" id="{h(c['slug'])}" data-search="{h(search_terms(c))}">
  <div class="card-top"><div><span class="flag" aria-hidden="true">{c['flag']}</span><h3 class="dest">{h(c[locale])}</h3></div><span class="tag">{h(t['status'])}</span></div>
- <div class="code-label">{h(t['code_label'])}</div><div class="code-row"><code class="code">{h(c['code'])}</code><button type="button" class="copy" data-copy="{h(c['code'])}" aria-label="{h(t['copy']+' '+c['code'])}"><span class="copy-text">{h(t['copy'])}</span></button></div>
+ <div class="code-label">{h(t['code_label'])} · <strong class="shipping-discount">{h(t['discount'])}</strong></div><div class="code-row"><code class="code">{h(c['code'])}</code><button type="button" class="copy" data-copy="{h(c['code'])}" aria-label="{h(t['copy']+' '+c['code'])}"><span class="copy-text">{h(t['copy'])}</span></button></div>
  <div class="card-line"></div><div class="card-foot">{card_note(c)}</div></article>''' for c in D['destinations'])
  steps='\n'.join(f'<article class="step"><div class="step-no">{i:02}</div><h3>{h(a)}</h3><p>{h(b)}</p></article>' for i,(a,b) in enumerate(t['steps'],1))
  trust=f'''<section class="trust-strip" aria-label="{h(t['trust_aria'])}"><div class="wrap trust-grid">
@@ -236,7 +241,7 @@ def build(locale):
 <div class="actions"><a href="#codes" class="btn btn-primary">{h(t['cta_codes'])} <span aria-hidden="true">→</span></a><a href="#how" class="btn btn-secondary">{h(t['cta_how'])}</a></div>
 <a class="app-download" href="{h(app_url)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>{h(store['labels'][locale])}</a><small class="app-name">CAINIAO - Easier Consolidation</small>
 </div>
-<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['stat_dest'])}</div><div class="ticket-percent">{N}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
+<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>
 {trust}
 <section class="section section-alt" id="codes"><div class="wrap"><div class="section-top"><div><div class="kicker">{h(t['kicker_codes'])}</div><h2>{h(t['codes_title'])}</h2><p class="desc">{h(t['codes_desc'])}</p></div>

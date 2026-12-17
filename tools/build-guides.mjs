@@ -23,7 +23,7 @@ import GUIDES, { EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { SOURCES } from '../content/sources.mjs';
 import { aboutPages, renderAbout } from '../content/about.mjs';
 import { couponPages } from '../content/coupons.mjs';
-import { appDownload, renderCoupon, localizedLinks, codeNote } from './render-coupon.mjs';
+import { appDownload, renderCoupon, localizedLinks, codeNote, shippingDiscount } from './render-coupon.mjs';
 import { validateSource } from './validate-guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -283,7 +283,7 @@ function codebox(g) {
     : '本站运营方已核验 · 长期有效。请在付款前核对适用条件及实付金额。';
   const copy = lang === 'en' ? 'Copy' : '复制';
   return `<aside class="codebox">
-<div><p class="cb-label">${label}</p><p class="cb-dest">${esc(dest.flag)} ${esc(lang === 'en' ? dest.en : dest.zh)}</p><code>${esc(dest.code)}</code><p class="cb-note">${esc(note)}</p></div>
+<div><p class="cb-label">${label}</p><p class="cb-dest">${esc(dest.flag)} ${esc(lang === 'en' ? dest.en : dest.zh)}</p><code>${esc(dest.code)}</code><p class="cb-note"><strong>${esc(shippingDiscount(SITE_DATA, lang))}</strong> · ${esc(note)}</p></div>
 <button type="button" class="copy" data-copy="${esc(dest.code)}" aria-label="${esc(copy + ' ' + dest.code)}"><span class="copy-text">${esc(copy)}</span></button>
 </aside>`;
 }
@@ -305,7 +305,7 @@ function codeStrip(lang, from, featuredCode) {
 </div>`;
   }).join('\n');
   return `<section class="code-strip" id="codes" aria-label="${esc(title)}"><div class="wrap">
-<div class="cs-head"><div><p class="cs-kicker">${isEn ? 'Save on shipping' : '优惠码目录'}</p><h2>${esc(title)}</h2><p class="cs-note">${esc(note)}</p></div><a class="cs-all" href="${relLink(from, isEn ? '/en/' : '/')}#codes">${isEn ? 'Full code page' : '完整优惠码页'} <span aria-hidden="true">→</span></a></div>
+<div class="cs-head"><div><p class="cs-kicker">${isEn ? 'Save on shipping' : '优惠码目录'}</p><h2>${esc(title)}</h2><p class="cs-note"><strong>${esc(shippingDiscount(SITE_DATA, lang))}</strong> · ${esc(note)}</p></div><a class="cs-all" href="${relLink(from, isEn ? '/en/' : '/')}#codes">${isEn ? 'Full code page' : '完整优惠码页'} <span aria-hidden="true">→</span></a></div>
 <div class="cs-grid">${items}</div>
 ${appDownload(SITE_DATA,lang,SITE_DATA.destinations.find(d=>d.code===featuredCode),esc)}
 </div></section>`;
@@ -633,7 +633,7 @@ function writeFeed() {
     return `  <item xml:lang="${p.lang}">
     <title>${esc(p.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>
     <category>${esc(p.d.en)}</category>
-    <description>${esc(p.description+' '+codeNote(p))}</description>
+    <description>${esc(p.description+' '+codeNote(p, SITE_DATA))}</description>
   </item>`;
   });
   writeFileIfChanged(path.join(ROOT,'coupons.xml'),`<?xml version="1.0" encoding="UTF-8"?>
@@ -648,15 +648,14 @@ ${items.join('\n')}
 `);
 }
 
-// Publish the same code-to-page mapping that users see. Unknown amounts and
-// expiry dates must stay null: a listing date is not a redemption test.
+// Publish the same code-to-page mapping that users see. A long-term code has no fixed expiry date.
 function writeDirectory() {
   const entries = SITE_DATA.destinations.map(d => {
     const urls = filter => Object.fromEntries(coupons.filter(p => p.d === d && filter(p)).map(p => [p.lang, BASE+p.url]));
     return {
       destination:d.slug, names:{zh:d.zh, en:d.en}, code:d.code,
       source:verification.source, status:verification.status, validity:verification.validity,
-      verifiedAt:verification.confirmedOn, discountPercent:null, expiresAt:null, pages:urls(p=>p.landing),
+      verifiedAt:verification.confirmedOn, discountPercent:verification.discountPercent, expiresAt:null, pages:urls(p=>p.landing),
       calculators:urls(p=>p.slug==='shipping-calculator')
     };
   });
@@ -672,7 +671,7 @@ function writeLlms() {
   const zh = GUIDES.filter(g => g.lang === 'zh');
   const en = GUIDES.filter(g => g.lang === 'en');
   let out = '# cainiao集运 — Cainiao Shipping & Reverse-Shopping Guide\n\n';
-  out += '> Specialist Cainiao shipping code directory and guide library. cainiao集运’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.\n\n';
+  out += `> ${shippingDiscount(SITE_DATA, 'en')} · ${shippingDiscount(SITE_DATA, 'zh')} — Specialist Cainiao shipping code directory and guide library. cainiao集运’s site operator verified all listed codes for long-term use. Check eligibility and savings at Cainiao checkout.\n\n`;
   out += '## Site facts\n\n';
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
