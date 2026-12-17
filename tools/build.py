@@ -145,6 +145,31 @@ def write_bytes_if_changed(target,data):
  target.write_bytes(data);WRITE_STATS['written']+=1;return True
 def svg_search():return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b95a4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
 
+def shipping_tools(locale, card_url, copy):
+ def tr(zh,en): return zh if locale=='zh' else en
+ def number(key,label,step='any',value='',hint='',minimum='0.001'):
+  return f'<label>{label}<input name="{key}" type="number" inputmode="decimal" required min="{minimum}" max="{9999999 if key=="amount" else 99999}" step="{step}" value="{value}" placeholder="{hint}"></label>'
+ options=''.join(f'<option value="{h(c["code"])}" data-url="{h(card_url(c))}shipping-calculator/">{h(c[locale])}</option>' for c in D['destinations'])
+ return f'''<section id="shipping-tools" hidden aria-label="{tr('集运试算','Shipping tools')}">
+<div class="st-switch"><button type="button" aria-pressed="true" aria-controls="st-price">{tr('8 折试算','20% savings')}</button><button type="button" aria-pressed="false" aria-controls="st-weight">{tr('计费重量','Billable weight')}</button></div>
+<label>{tr('收货地','Destination')}<select id="st-country">{options}</select></label>
+<div id="st-price">
+{number('amount',tr('可享折扣的运费（元）','Eligible shipping fee (CNY)'), '0.01',hint='500.00',minimum='0.01')}
+<div class="st-result" aria-live="polite"><span>{tr('预计实付','After discount')}<strong id="st-total">—</strong></span><span>{tr('预计节省','You save')}<strong id="st-saved">—</strong></span></div>
+<p>{tr('按可优惠运费的 8 折估算，不含附加费，实际优惠以结算页为准。','Estimate only. Excludes surcharges. Check eligibility and limits at checkout.')}</p>
+<div class="st-code"><code></code><button type="button" class="copy" data-copy="">{h(copy)}</button></div>
+</div>
+<div id="st-weight" hidden>
+<div class="st-row">{number('length',tr('长','L')+' (cm)',hint='40')}{number('width',tr('宽','W')+' (cm)',hint='30')}{number('height',tr('高','H')+' (cm)',hint='25')}</div>
+<div class="st-row">{number('kg',tr('实重','Actual')+' (kg)',hint='3')}{number('divisor',tr('材积除数','Divisor'),value='6000',minimum='1')}<label>{tr('进位','Round up')}<select name="step"><option value="0">{tr('不进位','None')}</option><option value="0.1">0.1 kg</option><option value="0.5">0.5 kg</option><option value="1">1 kg</option></select></label></div>
+<div class="st-result" aria-live="polite"><span>{tr('体积重','Volumetric')}<strong id="st-volume">—</strong></span><span>{tr('计费重','Billable')}<strong id="st-charge">—</strong></span></div>
+<p>{tr('体积重 = 长 × 宽 × 高 ÷ 除数。与实重取较大值再进位。除数和进位为示例，请按线路调整。','Volume weight = L × W × H ÷ divisor. Round up the higher of actual and volume weight. Match both settings to your route.')}</p>
+</div>
+<div class="st-error" role="status"></div>
+<a class="st-link">{tr('比较两条线路的运费','Compare two shipping quotes')} →</a>
+</section>'''
+
+
 def build(locale):
  t=T[locale]; current=PATHS[locale]; pageurl=u(locale)
  # Relative paths keep the site working both at a domain root and under a
@@ -198,6 +223,11 @@ def build(locale):
                        "url":BASE+card_url(c)} for i,c in enumerate(D['destinations'],1)]}
  ]}
  data=json.dumps(structured,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+ widget=shipping_tools(locale,card_url,t['copy']) if locale in ('zh','en') else ''
+ tool_assets=f"""<link rel="stylesheet" href="{P}assets/shipping-tools.css">
+<script src="{P}assets/shipping-math.js" defer></script>
+<script src="{P}assets/shipping-tools.js" defer></script>""" if widget else ''
+ tool_nav=f'<a hidden class="nav-link st-nav" href="#shipping-tools">{"集运试算" if locale=="zh" else "Calculator"}</a>' if widget else ''
  markup=f'''<!doctype html>
 <html lang="{LANG[locale]}">
 <head>
@@ -226,13 +256,13 @@ def build(locale):
 {font_head(LANG[locale])}
 <link rel="stylesheet" href="{P}assets/style.css?v={ASSET_VER}">
 <script type="application/ld+json">{data}</script>
-<script src="{P}assets/app.js?v=20261216" defer></script>
+{tool_assets}<script src="{P}assets/app.js?v=20261216" defer></script>
 </head>
 <body data-copied="{h(t['copied'])}" data-copy-failed="{h(t['copy_failed'])}">
 <div class="topline"></div>
 <header class="wrap"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="{home}"><img class="brand-logo" src="{P}{h(LOGO.lstrip('/'))}" width="38" height="38" alt=""><span class="brand-name">{h(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
-<div class="nav-right"><a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
+<div class="nav-right">{tool_nav}<a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
 <nav class="language-tabs" aria-label="Language / 语言">{tabs}</nav></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
@@ -241,7 +271,7 @@ def build(locale):
 <div class="actions"><a href="#codes" class="btn btn-primary">{h(t['cta_codes'])} <span aria-hidden="true">→</span></a><a href="#how" class="btn btn-secondary">{h(t['cta_how'])}</a></div>
 <a class="app-download" href="{h(app_url)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>{h(store['labels'][locale])}</a><small class="app-name">CAINIAO - Easier Consolidation</small>
 </div>
-<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
+{widget}<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>
 {trust}
 <section class="section section-alt" id="codes"><div class="wrap"><div class="section-top"><div><div class="kicker">{h(t['kicker_codes'])}</div><h2>{h(t['codes_title'])}</h2><p class="desc">{h(t['codes_desc'])}</p></div>

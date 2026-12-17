@@ -1,0 +1,36 @@
+#shipping-tools:not([hidden]) + .hero-art { display:none }
+.st-nav:not([hidden]) { display:inline-block; color:var(--brand-dark) }
+#shipping-tools {
+  min-width:0; background:white; border:1px solid var(--brand-line); border-radius:20px;
+  padding:clamp(18px,2.3vw,30px); box-shadow:var(--shadow); font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.st-switch { display:flex; border-bottom:1px solid var(--line); margin-bottom:18px }
+.st-switch button {
+  flex:1; background:none; color:#51627b; border:none; border-bottom:3px solid transparent;
+  font-weight:700; padding:5px 0 12px; font-size:16px;
+}
+.st-switch button[aria-pressed=true],.st-switch button:hover { color:var(--brand-dark); border-color:currentColor }
+#shipping-tools label { display:block; min-width:0; font-weight:600; margin-bottom:12px }
+#shipping-tools :is(input,select) {
+  display:block; font:inherit; font-size:16px; font-weight:400; color:inherit; background:white;
+  width:100%; height:44px; padding:0 10px; border:1px solid #afc1d7; border-radius:8px; margin-top:4px;
+}
+#shipping-tools select:focus-visible { outline:3px solid var(--brand); outline-offset:2px }
+#shipping-tools input:user-invalid { border-color:#b32326 }
+.st-row,.st-result { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:10px }
+.st-result { background:var(--brand-tint); padding:14px; border-radius:10px; color:#475e7c }
+.st-result strong { display:block; font-size:clamp(18px,2vw,26px); color:var(--ink); overflow-wrap:anywhere }
+.st-result span:last-child strong,.st-link { color:var(--brand-dark) }
+#shipping-tools p { color:#51627b; margin:10px 0 14px; font-size:13px }
+.st-code { display:flex; align-items:center; justify-content:space-between; border-top:1px dashed #afc1d7; padding-top:14px }
+.st-code code { font-size:22px; font-weight:700 }
+.st-link { display:inline-block; margin-top:12px; font-weight:700; text-underline-offset:4px }
+@media(max-width:780px) {
+  #shipping-tools { padding:16px; font-size:13px }
+  #shipping-tools :is(input,select) { padding:0 4px }
+  .st-row { gap:6px }
+  .st-switch button { font-size:14px }
+}
+@media(max-width:680px) { #shipping-tools { margin-top:22px } }
+.st-error { color:#a91d24; font-size:13px }
