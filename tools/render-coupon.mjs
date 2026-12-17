@@ -83,7 +83,6 @@ export function renderCoupon(page, pages, site, esc) {
   const root = pages.find(p => p.landing && p.d === d && p.lang === lang);
   const peers = pages.filter(p => p.d === d && (tool ? p.slug === page.slug : p.landing));
   const alternates = localizedLinks(page,pages).map(p => `<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('\n');
-  const languages = peers.map(p => `<a hreflang="${p.lang}" lang="${p.lang}" href="${p.url}"${page === p ? ' aria-current="page"':''}>${text(p)[0]}</a>`).join('');
   const links = (items, otherMarkets=false) => items.map(p=>{
     const label = otherMarkets ? (en ? `${p.d.en} shipping codes` : `${p.d.zh}集运优惠码`) : p.title;
     return `<a href="${p.url}">${esc(label)}</a>`;
@@ -119,10 +118,10 @@ export function renderCoupon(page, pages, site, esc) {
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">
 ${fontHead(lang)}
-<link rel="stylesheet" href="/assets/style.css?v=20261217-v3"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v3">
+<link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css?v=20261217-v4"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v4">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script>${faq.schema}</head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
-<nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a>${languages}</nav>
+<nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a></nav>
 ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
 <header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>

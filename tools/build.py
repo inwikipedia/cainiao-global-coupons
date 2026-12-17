@@ -35,7 +35,7 @@ if (confirmation['source'],confirmation['status'],confirmation['validity']) != (
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261217-v3'
+ASSET_VER='20261217-v4'
 FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))
 
 def font_head(lang):
@@ -240,7 +240,11 @@ def build(locale):
  app_url=store['url'].replace('/us/app/',f'/{store_region}/app/')
  example=destinations[0] if locale in QUICK else next((c for c in destinations if c['slug']=='united-states'), destinations[0])
  alt='\n'.join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{h(u(l))}">' for l in LOCALES)+'\n<link rel="alternate" hreflang="x-default" href="'+h(u('en'))+'">'
- tabs=''.join(f'<a class="language-tab" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>' for l in LOCALES)
+ def language_link(l,cls):
+  return f'<a class="{cls}" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>'
+ tabs=''.join(language_link(l,'language-tab') for l in LOCALES)
+ shortcuts=''.join(language_link(l,'locale-shortcut') for l in ([locale]+[key for key in LOCALES if key!=locale])[:12])
+ menu=h(next(item['menu'] for item in LANGUAGES if item['key']==locale))
  local_links={'ja':('japan','クーポンの使い方'),'th':('thailand','วิธีใช้โค้ดส่วนลด'),'ru':('russia','Как применить промокод'),'fr-ca':('canada','Utiliser le code promo'),'ms':('malaysia','Cara menggunakan kod'),'zh-tw':('taiwan','優惠碼使用方式')}
  def card_url(c):
   if locale in ('zh','en') or (locale in local_links and local_links[locale][0]==c['slug']):
@@ -315,6 +319,7 @@ def build(locale):
 <link rel="apple-touch-icon" href="{P}{h(LOGO.lstrip('/'))}">
 {font_head(LANG[locale])}
 <link rel="stylesheet" href="{P}assets/style.css?v={ASSET_VER}">
+<link rel="stylesheet" href="{P}assets/locale-flags.css">
 <script type="application/ld+json">{data}</script>
 {tool_assets}<script src="{P}assets/app.js?v=20261216" defer></script>
 </head>
@@ -323,7 +328,10 @@ def build(locale):
 <header class="wrap"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="{home}"><img class="brand-logo" src="{P}{h(LOGO.lstrip('/'))}" width="38" height="38" alt=""><span class="brand-name">{h(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
 <div class="nav-right">{tool_nav}<a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
-<details class="locale-menu"><summary><span aria-hidden="true">◎</span> {h(LABEL[locale])} · {len(LOCALES)}</summary><nav class="language-tabs" aria-label="Language / 语言">{tabs}</nav></details></header>
+<div class="locale-menu"><div class="locale-shortcuts">{shortcuts}</div>
+<details><summary aria-label="{menu} ({len(LOCALES)})"><span class="locale-globe" aria-hidden="true"></span><span class="locale-label">{menu}</span>{len(LOCALES)}</summary>
+<nav class="language-tabs" aria-label="{menu}">{tabs}</nav></details></div>
+<script defer src="{P}assets/locale-menu.js"></script></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
 <div class="eyebrow">{h(t['overline'])}</div><h1>{heading}</h1>

@@ -36,8 +36,14 @@ test('V3 language groups, destinations, RTL, canonical and home alternates',()=>
 test('language menus on all public pages link to real destinations and mark the current URL',()=>{
   const all = new Set(sitemapFiles.flatMap(urls));
   for(const path of all){
-    const links=[...html(path).matchAll(/<a class="language-tab" href="([^"]+)"[^>]+>/g)];
+    const markup=html(path);
+    const shortcuts=[...markup.matchAll(/<a class="locale-shortcut" href="([^"]+)"[^>]+>/g)];
+    assert.ok(shortcuts.length>1 && shortcuts[0][0].includes('aria-current="page"'),path);
+    assert.match(markup,/locale-flags\.css/);
+    assert.match(markup,/locale-menu\.js/);
+    const links=[...markup.matchAll(/<a class="language-tab" href="([^"]+)"[^>]+>/g)];
     assert.equal(links.length,24,path);
+    for(const [,href] of shortcuts) assert.ok(links.some(link=>link[1]===href),path);
     assert.equal(links.filter(([tag])=>tag.includes('aria-current="page"')).length,1,path);
     for(const [tag,href] of links){
       const target=new URL(href,site.site_url+path).pathname;
@@ -65,4 +71,12 @@ test('every article and coupon has matching embedded art, with reuse only across
     if(slug) assert.ok(html(path).includes(articleArt(slug,'country')),path);
   }
   assert.match(articleArt('new-warehouse-tips'),/data:image\/svg\+xml;base64,/);
+});
+
+test('every language has a local inline flag',()=>{
+  const css=read('/assets/locale-flags.css');
+  for (const {hreflang} of locales) {
+    const rule=css.split(`[hreflang="${hreflang}"]::before`)[1]?.split('}')[0];
+    assert.match(rule,/data:image\/webp;base64,UklGR/);
+  }
 });

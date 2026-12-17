@@ -13,5 +13,11 @@ export function languageMenu(language, peers, esc, relative = path=>path) {
     const target = relative(targets.get(l.key) ?? l.path);
     return `<a class="language-tab" href="${esc(target)}" hreflang="${l.hreflang}" lang="${l.hreflang}"${l===current?' aria-current="page"':''}>${esc(l.label)}</a>`;
   });
-  return `<details class="locale-menu"><summary><span aria-hidden="true">◎</span> ${esc(current.label)} · ${locales.length}</summary><nav class="language-tabs" aria-label="Language / 语言">${links.join('')}</nav></details>`;
+  const first = locales.indexOf(current);
+  const shortcuts = [links[first], ...links.filter((_,i)=>i!==first)].slice(0,12)
+    .map(link=>link.replace('class="language-tab"','class="locale-shortcut"')).join('');
+  return `<div class="locale-menu"><div class="locale-shortcuts">${shortcuts}</div>
+<details><summary aria-label="${esc(current.menu)} (${locales.length})"><span class="locale-globe" aria-hidden="true"></span><span class="locale-label">${esc(current.menu)}</span>${locales.length}</summary>
+<nav class="language-tabs" aria-label="${esc(current.menu)}">${links.join('')}</nav></details></div>
+<script defer src="${relative('/assets/locale-menu.js')}"></script>`;
 }

@@ -56,7 +56,7 @@ function articleDates(g) {
   return {published, updated};
 }
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261217-v3';
+const ASSET_VER = '20261217-v4';
 
 // Write only when rendered content actually changes, so routine rebuilds keep
 // the git diff and merge-conflict surface limited to genuinely changed files.
@@ -223,7 +223,7 @@ ${otherLocale}
 ${published ? `<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${modified}">\n` : ''}<link rel="icon" href="${esc(icon)}" type="image/x-icon" sizes="32x32">
 <link rel="apple-touch-icon" href="${esc(logo)}">
 ${fontHead(lang)}
-<link rel="stylesheet" href="${esc(css)}">
+<link rel="stylesheet" href="${esc(css)}"><link rel="stylesheet" href="${esc(relLink(from, '/assets/locale-flags.css'))}">
 <link rel="stylesheet" href="${esc(guideCss)}">
 ${extraHead}<script type="application/ld+json">${extraLd}</script>
 <script src="${esc(relLink(from, '/assets/app.js'))}" defer></script>
