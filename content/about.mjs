@@ -1,3 +1,4 @@
+import { languageMenu } from './language-menu.mjs';
 import { fontHead } from './fonts.mjs';
 // Public methodology pages: never infer verification from a build date or click.
 export function aboutPages(site) {
@@ -33,9 +34,10 @@ export function renderAbout(page, pages, site, base, esc) {
 <meta name="theme-color" content="#046efe"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.description)}"><meta property="og:image" content="${base}/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(brand)} — ${esc(page.title)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${esc(brand)}"><meta property="og:locale" content="${en?'en_US':'zh_CN'}"><meta property="og:locale:alternate" content="${en?'zh_CN':'en_US'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(page.title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${base}/assets/social-card.png">
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">${fontHead(page.lang)}
-<link rel="stylesheet" href="/assets/style.css?v=20261216-fonts"><link rel="stylesheet" href="/assets/coupons.css?v=20261216-fonts">
+<link rel="stylesheet" href="/assets/style.css?v=20261217-v3"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v3">
 <script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main>
 <nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a><a lang="${alt.lang}" href="${alt.url}">${en?'简体中文':'English'}</a></nav>
+${languageMenu(page.lang,pages,esc)}
 <header><h1>${esc(page.title)}</h1><p>${esc(page.description)}</p></header><article>${page.html}<p><a href="/coupon-directory.json" type="application/json">${en?'Code directory with verification status (JSON)':'优惠码与核验状态目录（JSON）'}</a></p></article>
 <nav><a href="${home}#codes">${en?'Destination codes':'目的地优惠码'}</a><a href="${home}guides/">${en?'Shipping guides':'集运指南'}</a></nav></main></body></html>\n`;
 }

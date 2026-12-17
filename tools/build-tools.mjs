@@ -1,3 +1,4 @@
+import { languageMenu } from '../content/language-menu.mjs';
 import { renderHelp } from './help-content.mjs';
 import { illustration, searchAssets } from './illustrations.mjs';
 import { calculatorFor } from '../content/my-calculator.mjs';
@@ -94,7 +95,7 @@ ${help ? '<link rel="stylesheet" href="/assets/help-center.css"><script defer sr
 ${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}</head>
 <body data-copied="${t('已复制：','Copied:')}" data-copy-failed="${t('请手动复制：','Copy manually:')}">
 <div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${home(lang)}"><img src="${site.logo}" width="36" height="36" alt="">${site.site_name}</a>
-<a href="${home(lang)}${help?'tools':'help'}/">${help?t('工具','Tools'):t('帮助','Help')}</a><a href="${home(lang)}#codes">${t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${t('指南库','Guides')}</a><a href="${url(t('en','zh'),slug)}" lang="${t('en','zh-CN')}">${t('English','中文')}</a></nav></header>
+<a href="${home(lang)}${help?'tools':'help'}/">${help?t('工具','Tools'):t('帮助','Help')}</a><a href="${home(lang)}#codes">${t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${t('指南库','Guides')}</a><a href="${url(t('en','zh'),slug)}" lang="${t('en','zh-CN')}">${t('English','中文')}</a></nav>${languageMenu(locale, [{lang:'zh',url:url('zh',slug)},{lang:'en',url:url('en',slug)}],esc)}</header>
 <main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:t('首页','Home')}</a>
 <h1>${title}</h1><p>${desc}</p></div>${illustration(slug || section)}</div></div><div class="wrap">${!slug ? '<div data-site-search></div>' : ''}${body}</div></main>
 <footer class="wrap tools-end"><div>${t('独立集运指南，非菜鸟官方。实际费用以结算页为准。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>

@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "cainiao集运 static six-language shipping promo code guide and bilingual guide library",
+  "description": "cainiao集运 static 24-language shipping promo code guide and bilingual guide library",
   "scripts": {
     "build": "node tools/build-all.mjs",
     "build:pages": "node tools/build-all.mjs --no-card",
-    "check": "node tools/validate-guides.mjs && node tools/audit-geo.mjs && node --test tools/test-calculator.mjs tools/test-shipping-math.mjs tools/test-agent-search.mjs tools/test-destination-search.mjs tools/test-discovery.mjs tools/test-static-content.mjs",
+    "check": "node tools/validate-guides.mjs && node tools/audit-geo.mjs && node --test tools/test-calculator.mjs tools/test-shipping-math.mjs tools/test-agent-search.mjs tools/test-destination-search.mjs tools/test-discovery.mjs tools/test-static-content.mjs tools/test-global.mjs",
     "check:source": "node tools/validate-guides.mjs --source-only",
     "check:live": "node tools/audit-geo.mjs --live",
     "check:search": "node tools/check-agent-search.mjs",

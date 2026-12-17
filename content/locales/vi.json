@@ -1,0 +1,67 @@
+{
+  "title": "Mã giảm phí vận chuyển Cainiao",
+  "status": "Đã xác minh · Có hiệu lực lâu dài",
+  "discount": "Giảm {off}% phí vận chuyển",
+  "description": "Đơn vị vận hành trang web đã xác minh mã cho cả {N} điểm đến. Hãy kiểm tra tổng tiền khi thanh toán trên Cainiao.",
+  "codes": "Mã giảm giá",
+  "guides": "Hướng dẫn (tiếng Anh)",
+  "how": "Cách sử dụng",
+  "dest": "Điểm đến",
+  "copy": "Sao chép",
+  "free": "Không cần đăng ký",
+  "pairs": "Cặp bài hướng dẫn song ngữ",
+  "articles": "Bài hướng dẫn",
+  "languages": "Ngôn ngữ",
+  "example": "Ví dụ",
+  "choose": "Chọn điểm đến",
+  "note": "Sao chép chính xác mã tương ứng như hiển thị. Tuyệt đối không chia sẻ mật khẩu hoặc thông tin thanh toán tại đây.",
+  "search": "Tìm theo quốc gia hoặc mã",
+  "nothing": "Không tìm thấy điểm đến hoặc mã phù hợp.",
+  "steps": [
+    [
+      "Mở Cainiao",
+      "Mở ứng dụng hoặc dịch vụ vận chuyển chính thức."
+    ],
+    [
+      "Chọn điểm đến",
+      "Chọn điểm đến và tuyến vận chuyển."
+    ],
+    [
+      "Áp dụng mã",
+      "Dán mã vào ô mã giảm giá khi thanh toán phí vận chuyển."
+    ],
+    [
+      "Kiểm tra tổng tiền",
+      "Kiểm tra mức giảm, các khoản phí và tổng tiền trước khi thanh toán."
+    ]
+  ],
+  "official": "Dịch vụ chính thức của Cainiao",
+  "app": "Tải ứng dụng Cainiao",
+  "faq_title": "Câu hỏi thường gặp",
+  "faq": [
+    [
+      "Mã có hiệu lực trong bao lâu?",
+      "Đơn vị vận hành trang web đã xác nhận các mã này có thể sử dụng lâu dài."
+    ],
+    [
+      "Tôi có thể kết hợp các ưu đãi không?",
+      "Xem điều kiện áp dụng và tổng tiền hiển thị khi thanh toán."
+    ]
+  ],
+  "updated": "Cập nhật",
+  "footer": "Trang hướng dẫn độc lập, không chính thức. Chúng tôi không nhận đơn hàng hay xử lý thanh toán.",
+  "copied": "Đã sao chép:",
+  "copy_failed": "Vui lòng sao chép thủ công:",
+  "countries": {
+    "australia": "Úc",
+    "united-states": "Hoa Kỳ",
+    "canada": "Canada",
+    "japan": "Nhật Bản",
+    "singapore": "Singapore",
+    "thailand": "Thái Lan",
+    "taiwan": "Đài Loan",
+    "malaysia": "Malaysia",
+    "russia": "Nga",
+    "united-kingdom": "Vương quốc Anh"
+  }
+}

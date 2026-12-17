@@ -1,10 +1,16 @@
 # cainiao集运 — Cainiao Shipping Promo Code Guide
 
-A **static, six-language Cainiao shipping guide** for ten international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
+A **static, 24-language Cainiao shipping guide** for ten international consolidated-shipping destinations: a coupon directory plus a **222-article guide library** (101 Chinese, 121 English). The published website uses only HTML, CSS and vanilla JavaScript. No backend, database, API, login, analytics or runtime build step is required. Node.js is used only as an optional offline authoring tool for the guide pages.
 
 > **Scope:** Independent directory of long-term codes verified by the site operator. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
-The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml`, `sitemap-coupons.xml`, `sitemap-tools.xml` and `sitemap-help.xml`. The bilingual `/help/` and `/en/help/` hubs cover tracking, delivery issues and restricted items. The tools map contains `/tools/` and `/en/tools/` plus eight calculators per language. The six home pages and 224 guide URLs are joined by 76 coupon resources (including 26 localized calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
+The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml`, `sitemap-coupons.xml`, `sitemap-tools.xml` and `sitemap-help.xml`. The bilingual `/help/` and `/en/help/` hubs cover tracking, delivery issues and restricted items. The tools map contains `/tools/` and `/en/tools/` plus eight calculators per language. The 24 home pages and 224 guide URLs are joined by 76 coupon resources (including 26 localized calculator pages) and two methodology pages in `sitemap-coupons.xml`. Run `npm run check` after building. After deployment use `npm run check:live` to compare all public pages, sitemaps and assets with the checkout. A successful check is not evidence of indexing or ranking.
+
+## V3 language coverage and illustrations
+
+All 24 landing pages support 10 destinations, local search, copying, a shipping discount calculator and redemption instructions. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. The guide library, tools and help hubs remain bilingual. Selectors link to a translated page when available and otherwise to a localized home or guide hub. Only actual translations are included in page-level hreflang metadata.
+
+Artwork is generated from `content/art/recipes.mjs` and the vendored Tabler outlines (see `THIRD_PARTY_NOTICES.md`). `tools/article-art.mjs` builds standalone data URIs; `tools/guide-diagram.mjs` supplies worked examples. No client icon runtime or remote images are required.
 
 ## What is included
 
@@ -16,6 +22,9 @@ The root `/sitemap.xml` indexes `sitemap-home.xml`, `sitemap-guides.xml`, `sitem
 | `/th/` | Thai | Thailand |
 | `/ru/` | Russian | Russia |
 | `/fr-ca/` | Canadian French | Francophone Canada |
+| `/zh-tw/`, `/es/`, `/ms/` | Traditional Chinese, Spanish, Malay | Additional core markets |
+| `/ta/`, `/pa/`, `/vi/`, `/fil/`, `/ar/`, `/ko/`, `/pt/`, `/ur/` | Phase 2 | Reserve editions |
+| `/pl/`, `/ro/`, `/bn/`, `/hi/`, `/id/`, `/my/`, `/km/` | Phase 3 | Market observation |
 | `/guides/` | Simplified Chinese | 101-article Chinese guide hub |
 | `/en/guides/` | English | 121-article English guide hub |
 
@@ -29,7 +38,7 @@ The guide library covers five content pillars:
 | Consolidation tutorials | 20 | 21 | Step-by-step packing, declaration, tracking and delivery workflows |
 | Cost and promo-code guides | — | 6 | Destination-specific savings and chargeable-weight optimization |
 
-All six home pages, both guide hubs and every one of the 222 guide pages contain all ten destination-specific promo codes and six visible language tabs (简体中文, English, 日本語, ไทย, Русский and Français (CA)). Guide pages repeat the codes in a dark, copy-enabled strip after the article, with the page's own destination highlighted:
+All 24 home pages, both guide hubs and every one of the 222 guide pages contain all ten destination-specific promo codes and a 24-language menu. Guide pages repeat the codes in a dark, copy-enabled strip after the article, with the page's own destination highlighted:
 
 | Destination | Code |
 |---|---|
@@ -85,12 +94,12 @@ cainiao-global-coupons/
 ├── _headers                  # Static HTTP response headers
 ├── .nojekyll                 # Tells GitHub Pages to publish files as-is
 ├── robots.txt
-├── sitemap.xml               # Six locale landing pages
+├── sitemap.xml               # 24 locale landing pages
 ├── sitemap-guides.xml        # Two guide hubs + 222 guide articles
 ├── llms.txt
 ├── site-data.json            # Codes, names, source and domain (editable)
 ├── tools/build-all.mjs       # One-command build: locates Python and runs all generators
-├── tools/build.py            # Optional offline generator for the six locale pages
+├── tools/build.py            # Optional offline generator for the 24 locale pages
 ├── tools/build-guides.mjs    # Offline generator for 222 guide pages
 ├── tools/validate-guides.mjs # Source and rendered SEO/link validation
 ├── tools/set_domain.py       # Configure production domain and regenerate HTML
@@ -113,7 +122,7 @@ To change it with Python 3 installed, from the repository folder run:
 python tools/set_domain.py https://deals.yourdomain.com
 ```
 
-The script updates `site-data.json`, regenerates the six locale pages and `sitemap.xml`, then runs the Node guide generator so the 222 guide URLs follow. Without Python, change `site_url` in `site-data.json` and run both generators:
+The script updates `site-data.json`, regenerates the 24 locale pages and `sitemap.xml`, then runs the Node guide generator so the 222 guide URLs follow. Without Python, change `site_url` in `site-data.json` and run both generators:
 
 ```powershell
 python tools/build.py
@@ -176,7 +185,7 @@ Official deployment documentation: https://developers.cloudflare.com/pages/frame
 
 ## Guide library: architecture and authoring
 
-The 222 guide pages are plain static HTML. Each article has its own indexable URL, canonical link, six-language tab navigation, Open Graph tags, breadcrumb, table of contents, FAQ and same-language related links. Translated articles also retain a direct in-body translation link; English originals link their Chinese tab to the Chinese guide hub rather than a nonexistent translation.
+The 222 guide pages are plain static HTML. Each article has its own indexable URL, canonical link, 24-language navigation, Open Graph tags, breadcrumb, table of contents, FAQ and same-language related links. Translated articles also retain a direct in-body translation link; English originals link their Chinese tab to the Chinese guide hub rather than a nonexistent translation.
 
 - Chinese articles: `/guides/<slug>/` (101 pages)
 - English articles: `/en/guides/<slug>/` (121 pages)
@@ -200,7 +209,7 @@ Generator ownership:
 
 | Output | Owner |
 |---|---|
-| Six locale landing pages, `sitemap.xml`, `robots.txt` | `tools/build.py` |
+| 24 locale landing pages, `sitemap.xml`, `robots.txt` | `tools/build.py` |
 | Tool hubs and calculators, `sitemap-tools.xml` | `tools/build-tools.mjs` via `tools/build-guides.mjs` |
 | Guide pages, guide hubs, `sitemap-guides.xml`, `llms.txt`, `sitemap-coupons.xml` | `tools/build-guides.mjs` |
 
@@ -229,7 +238,7 @@ Editorial rules used by the library:
 - **Adding a destination:** include its currency and names in `site-data.json`, supply local route advice and language pages in `content/coupons.mjs` and its market modules. For new guides set `published` and maintain `updated` separately. `content/guide-dates.json` stores the first Git appearance and optional later editorial change for legacy URLs.
 - Authoring tokens available in `content/*.mjs` (expanded at build time from `site-data.json`): `{{dest_count}}`, `{{names:zh}}`, `{{names:en}}`, `{{codes:zh}}`, `{{codes:en}}`, `{{code_list:en}}`, `{{code_prefixes}}`, `{{code_for:en}}`; a `codeTable: { caption }` section renders the full destination/code table without hand-written rows.
 - The only manual spots after adding a destination are the editorial tables with per-country notes: the address-format tables in `content/zh-reverse.mjs` and `content/en-reverse.mjs`, plus the "what to check first" table in `content/en-cost.mjs`. Their note columns are hand-written, so add one row to each and rerun the guide generator.
-- The text of the six locale landing pages lives in the `T` dictionary in `tools/build.py`, near the top. Edit locale strings, then run the generator.
+- The original six translations live in `tools/build.py`; 18 newer ones live in `content/locales/`. Edit `content/languages.json` for phases, labels and markets. Keep codes and business data in `site-data.json`.
 - Guide articles live in `content/`. Edit the relevant module, then run the source validator and `node tools/build-guides.mjs`. Counts come from `content/guide-manifest.json`; adding or removing an article also means updating that manifest, the related-link graph and any hub copy.
 - The 101 translation pairs must retain matching slugs and equivalent section, FAQ, table and HowTo structure. Only those pairs receive direct language switching and article-level alternate links; an English original never receives a made-up Chinese alternate.
 - Each English article defines one distinct primary `keyword`, 2–4 supporting `keywords`, at least two contextual `{{guide:slug}}` body links and three same-language related articles. Primary and supporting terms must also occur naturally in visible article text.
@@ -249,11 +258,11 @@ Editorial rules used by the library:
 ## Quick checks before launch
 
 - [ ] Set real HTTPS canonical domain using `tools/set_domain.py`.
-- [ ] Preview all six locales and all ten copy buttons on desktop/mobile.
+- [ ] Preview all 24 locales and all ten copy buttons on desktop/mobile.
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Verify the redemption instructions distinguish long-term code validity from order-specific savings.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the five sitemaps together contain 334 unique content URLs.
+- [ ] Confirm `sitemap-guides.xml` contains 224 URLs (two hubs + 222 articles) and is listed in the sitemap index; the five sitemaps together contain 352 unique content URLs.
 - [ ] Verify `llms.txt` lists all 222 guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 

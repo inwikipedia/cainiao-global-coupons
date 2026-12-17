@@ -111,7 +111,7 @@ function checkDiscount(html, expected, location) {
   const discounts = html.matchAll(/<strong class="shipping-discount">([^<]*)<\/strong>/g);
   assert([...discounts].some(([,text])=>text.includes(expected)),`Missing shipping discount (${expected}): ${location}`);
 }
-for (const home of ['/','/en/','/fr-ca/','/ja/','/th/','/ru/']) {
+for (const {path:home} of JSON.parse(read('content/languages.json'))) {
   const cards = [...read(home+'index.html').matchAll(/<article class="country-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert(cards.length===site.destinations.length,`Unexpected country card count: ${home}`);
   for (const [,slug,card] of cards) checkDiscount(card,home==='/'?'8折':'20',home+'#'+slug);

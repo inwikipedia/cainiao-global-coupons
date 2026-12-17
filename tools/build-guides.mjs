@@ -26,6 +26,9 @@ import { couponPages } from '../content/coupons.mjs';
 import { appDownload, renderCoupon, localizedLinks, codeNote, shippingDiscount } from './render-coupon.mjs';
 import { buildSearch } from './site-search.mjs';
 import { illustration, searchAssets } from './illustrations.mjs';
+import { locales as LOCALES, languageMenu } from '../content/language-menu.mjs';
+import { articleArt } from './article-art.mjs';
+import { diagram } from './guide-diagram.mjs';
 import { buildTools } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
 
@@ -53,7 +56,7 @@ function articleDates(g) {
   return {published, updated};
 }
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
-const ASSET_VER = '20261216-fonts';
+const ASSET_VER = '20261217-v3';
 
 // Write only when rendered content actually changes, so routine rebuilds keep
 // the git diff and merge-conflict surface limited to genuinely changed files.
@@ -69,14 +72,7 @@ function writeFileIfChanged(file, content) {
   return true;
 }
 
-const LOCALES = [
-  { key: 'zh', path: '/', hreflang: 'zh-CN', label: '简体中文' },
-  { key: 'en', path: '/en/', hreflang: 'en', label: 'English' },
-  { key: 'ja', path: '/ja/', hreflang: 'ja', label: '日本語' },
-  { key: 'th', path: '/th/', hreflang: 'th', label: 'ไทย' },
-  { key: 'ru', path: '/ru/', hreflang: 'ru', label: 'Русский' },
-  { key: 'fr-ca', path: '/fr-ca/', hreflang: 'fr-CA', label: 'Français (CA)' }
-];
+
 
 const PILLARS = {
   unboxing: {
@@ -235,15 +231,9 @@ ${extraHead}<script type="application/ld+json">${extraLd}</script>
 }
 
 function languageTabs(from, lang, peerUrl = null) {
-  const items = LOCALES.map(locale => {
-    let target = locale.path;
-    if (locale.key === lang) target = from;
-    else if (peerUrl && ['zh', 'en'].includes(locale.key)) target = peerUrl;
-    else if (['zh', 'en'].includes(locale.key)) target = locale.key === 'en' ? '/en/guides/' : '/guides/';
-    const current = locale.key === lang ? ' aria-current="page"' : '';
-    return `<a class="language-tab" href="${relLink(from, target)}" hreflang="${locale.hreflang}" lang="${locale.hreflang}"${current}>${esc(locale.label)}</a>`;
-  }).join('');
-  return `<nav class="language-tabs" aria-label="Language / 语言">${items}</nav>`;
+  const other = lang === 'en' ? 'zh' : 'en';
+  const fallback = other === 'zh' ? '/guides/' : '/en/guides/';
+  return languageMenu(lang, [{lang,url:from},{lang:other,url:peerUrl || fallback}],esc,target=>relLink(from,target));
 }
 
 function nav(from, lang, otherGuide = null) {
@@ -480,7 +470,7 @@ ${nav(url, g.lang, translation)}
 <article>
 <div class="guide-hero"><div class="wrap">
 ${crumbs}
-<span class="pillar-badge">${esc(PILLARS[g.pillar][g.lang])}</span>
+${articleArt(g.slug)}<span class="pillar-badge">${esc(PILLARS[g.pillar][g.lang])}</span>
 <h1>${esc(g.h1)}</h1>
 <p class="guide-lead">${inline(g.lead, g)}</p>
 <div class="guide-meta"><span>${g.lang === 'en' ? 'Updated' : '更新'} ${updated}</span><span class="dot" aria-hidden="true"></span><span>${mins} ${g.lang === 'en' ? 'min read' : '分钟阅读'}</span><span class="dot" aria-hidden="true"></span><span>${g.lang === 'en' ? 'cainiao集运 Editorial' : 'cainiao集运 编辑组'}</span></div>
@@ -491,6 +481,7 @@ ${tocHtml(g)}
 <div class="guide-body">
 ${g.pillar === 'unboxing' ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by cainiao集运.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
 ${takeaways}
+${diagram(g)}
 <div class="prose">
 ${sectionsHtml(g)}
 ${codebox(g)}
@@ -573,7 +564,7 @@ function renderHub(lang) {
     const items = list.filter(g => topic(g) === p);
     if (!items.length) return '';
     return `<section class="hub-section" id="${p}">
-<div class="hub-section-head"><h2>${esc(topics[p][isEn ? 1 : 0])}</h2><p>${esc(topics[p][isEn ? 3 : 2])}</p></div>
+<div class="hub-section-head">${articleArt(p,'topic')}<h2>${esc(topics[p][isEn ? 1 : 0])}</h2><p>${esc(topics[p][isEn ? 3 : 2])}</p></div>
 <div class="hub-grid">${items.map(g => `<a class="hub-card" href="${relLink(url, urlFor(g))}">
 <div class="hc-top"><span class="hc-kind">${esc(topics[p][isEn ? 1 : 0])}</span><span class="hc-time">${minutesFor(g)} ${isEn ? 'min' : '分钟'}</span></div>
 <h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></a>`).join('')}</div>
@@ -704,7 +695,7 @@ function writeLlms() {
   out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${GUIDES.length} in-depth guides (${zh.length} Chinese, ${en.length} English)\n`;
   out += `- ${EN_TRANSLATIONS.length} translated Chinese–English pairs plus ${EN_ORIGINALS.length} English-original guides\n`;
-  out += `- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW\n`;
+  out += `- ${LOCALES.length} homepage languages (${LOCALES.map(l=>l.hreflang).join(', ')}); full guide library in Chinese and English\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += `## Shipping help\n\n- [集运帮助](${BASE}/help/)\n- [Shipping help](${BASE}/en/help/)\n\n`;
   out += `## Shipping tools\n\n- [集运工具中心](${BASE}/tools/)\n- [Shipping tools](${BASE}/en/tools/)\n\n`;
@@ -717,7 +708,7 @@ function writeLlms() {
   out += '\n## Coupon pages (long-term codes verified by cainiao集运; check order eligibility at checkout)\n\n';
   for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
   out += '\n## Language editions\n\n';
-  out += `- 简体中文: ${BASE}/\n- English: ${BASE}/en/\n- 日本語: ${BASE}/ja/\n- ไทย: ${BASE}/th/\n- Русский: ${BASE}/ru/\n- Français (CA): ${BASE}/fr-ca/\n`;
+  out += LOCALES.map(l=>`- ${l.label}: ${BASE}${l.path}\n`).join('');
   out += `\n## Guide library (${GUIDES.length} articles)\n\n`;
   out += `- Chinese index: ${BASE}/guides/\n- English index: ${BASE}/en/guides/\n\n`;
   const order = ['tutorial','cost','compare','reverse','unboxing'];

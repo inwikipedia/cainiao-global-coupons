@@ -1,0 +1,67 @@
+{
+  "title": "Mga promo code sa pagpapadala ng Cainiao",
+  "status": "Beripikado · Pangmatagalan",
+  "discount": "{off}% diskuwento sa pagpapadala",
+  "description": "Na-verify ng namamahala sa site ang mga code para sa lahat ng {N} destinasyon. Suriin ang kabuuang babayaran sa checkout ng Cainiao.",
+  "codes": "Mga promo code",
+  "guides": "Mga gabay (Ingles)",
+  "how": "Paano gamitin",
+  "dest": "Mga destinasyon",
+  "copy": "Kopyahin",
+  "free": "Hindi kailangang magrehistro",
+  "pairs": "Mga pares ng gabay sa dalawang wika",
+  "articles": "Mga gabay",
+  "languages": "Mga wika",
+  "example": "Halimbawa",
+  "choose": "Piliin ang destinasyon mo",
+  "note": "Kopyahin ang tamang code nang eksakto gaya ng ipinapakita. Huwag magbahagi rito ng mga password o detalye ng pagbabayad.",
+  "search": "Maghanap ng bansa o code",
+  "nothing": "Walang katugmang destinasyon o code.",
+  "steps": [
+    [
+      "Buksan ang Cainiao",
+      "Buksan ang opisyal na app o serbisyo sa pagpapadala."
+    ],
+    [
+      "Pumili ng destinasyon",
+      "Piliin ang destinasyon at ruta ng pagpapadala."
+    ],
+    [
+      "Gamitin ang code",
+      "I-paste ang code sa kahon para sa promo code sa checkout ng pagpapadala."
+    ],
+    [
+      "Suriin ang kabuuang halaga",
+      "Tingnan ang diskuwento, mga singil at kabuuang halaga bago magbayad."
+    ]
+  ],
+  "official": "Opisyal na serbisyo ng Cainiao",
+  "app": "I-download ang Cainiao app",
+  "faq_title": "Mga madalas itanong",
+  "faq": [
+    [
+      "Gaano katagal valid ang mga code?",
+      "Kinumpirma ng namamahala sa site na magagamit nang pangmatagalan ang mga code."
+    ],
+    [
+      "Puwede bang pagsabayin ang mga diskuwento?",
+      "Tingnan ang mga patakaran at kabuuang halaga sa checkout."
+    ]
+  ],
+  "updated": "Huling na-update",
+  "footer": "Malayang gabay na hindi opisyal. Hindi kami tumatanggap ng mga order o nagpoproseso ng mga bayad.",
+  "copied": "Nakopya na:",
+  "copy_failed": "Manu-manong kopyahin:",
+  "countries": {
+    "australia": "Australia",
+    "united-states": "Estados Unidos",
+    "canada": "Canada",
+    "japan": "Japan",
+    "singapore": "Singapore",
+    "thailand": "Thailand",
+    "taiwan": "Taiwan",
+    "malaysia": "Malaysia",
+    "russia": "Russia",
+    "united-kingdom": "United Kingdom"
+  }
+}

@@ -7,7 +7,7 @@
 - 10 destination-specific promo codes
 - 222 in-depth guides (101 Chinese, 121 English)
 - 101 translated Chinese–English pairs plus 20 English-original guides
-- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW
+- 24 homepage languages (zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms, ta, pa, vi, fil, ar, ko, pt, ur, pl, ro, bn, hi, id, my, km); full guide library in Chinese and English
 - No sign-up, no payment and no order processing on this site
 
 ## Shipping help
@@ -123,7 +123,25 @@
 - 日本語: https://cainiao-coupons.biggemedtech.com/ja/
 - ไทย: https://cainiao-coupons.biggemedtech.com/th/
 - Русский: https://cainiao-coupons.biggemedtech.com/ru/
-- Français (CA): https://cainiao-coupons.biggemedtech.com/fr-ca/
+- Français (Canada): https://cainiao-coupons.biggemedtech.com/fr-ca/
+- 繁體中文: https://cainiao-coupons.biggemedtech.com/zh-tw/
+- Español: https://cainiao-coupons.biggemedtech.com/es/
+- Bahasa Melayu: https://cainiao-coupons.biggemedtech.com/ms/
+- தமிழ்: https://cainiao-coupons.biggemedtech.com/ta/
+- ਪੰਜਾਬੀ: https://cainiao-coupons.biggemedtech.com/pa/
+- Tiếng Việt: https://cainiao-coupons.biggemedtech.com/vi/
+- Filipino: https://cainiao-coupons.biggemedtech.com/fil/
+- العربية: https://cainiao-coupons.biggemedtech.com/ar/
+- 한국어: https://cainiao-coupons.biggemedtech.com/ko/
+- Português: https://cainiao-coupons.biggemedtech.com/pt/
+- اردو: https://cainiao-coupons.biggemedtech.com/ur/
+- Polski: https://cainiao-coupons.biggemedtech.com/pl/
+- Română: https://cainiao-coupons.biggemedtech.com/ro/
+- বাংলা: https://cainiao-coupons.biggemedtech.com/bn/
+- हिन्दी: https://cainiao-coupons.biggemedtech.com/hi/
+- Bahasa Indonesia: https://cainiao-coupons.biggemedtech.com/id/
+- မြန်မာဘာသာ: https://cainiao-coupons.biggemedtech.com/my/
+- ភាសាខ្មែរ: https://cainiao-coupons.biggemedtech.com/km/
 
 ## Guide library (222 articles)
 
@@ -370,7 +388,7 @@
 ## Reference and scope
 
 - Official Cainiao consolidated shipping information: https://shipping.conso.cainiao.com/
-- Guide directory updated: 2026-12-16
+- Guide directory updated: 2026-12-17
 - No purchases, payments or shipping orders are processed on this site.
 
 ## 各目的地优惠码问答

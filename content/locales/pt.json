@@ -1,0 +1,67 @@
+{
+  "title": "Códigos promocionais para envios pela Cainiao",
+  "status": "Verificados · Longa duração",
+  "discount": "{off}% de desconto no envio",
+  "description": "O responsável pelo site verificou os {N} códigos promocionais dos destinos indicados. Confira o total antes de pagar na Cainiao.",
+  "codes": "Códigos promocionais",
+  "guides": "Guias (em inglês)",
+  "how": "Como usar",
+  "dest": "Destinos",
+  "copy": "Copiar",
+  "free": "Não é preciso criar conta",
+  "pairs": "Pares de guias em dois idiomas",
+  "articles": "Guias",
+  "languages": "Idiomas",
+  "example": "Exemplo",
+  "choose": "Escolha o destino",
+  "note": "Copie o código correspondente exatamente como aparece. Nunca divulgue senhas ou dados de pagamento aqui.",
+  "search": "Pesquisar país ou código",
+  "nothing": "Nenhum destino ou código encontrado.",
+  "steps": [
+    [
+      "Abra a Cainiao",
+      "Abra a app oficial ou o serviço de envios."
+    ],
+    [
+      "Escolha o destino",
+      "Selecione o destino e a rota de envio."
+    ],
+    [
+      "Aplique o código",
+      "Cole o código no campo de código promocional na página de pagamento do envio."
+    ],
+    [
+      "Confira o total",
+      "Verifique o desconto, as taxas e o total antes de pagar."
+    ]
+  ],
+  "official": "Serviço oficial da Cainiao",
+  "app": "Obter a app da Cainiao",
+  "faq_title": "Perguntas frequentes",
+  "faq": [
+    [
+      "Qual é a validade dos códigos?",
+      "O responsável pelo site confirmou que os códigos são válidos a longo prazo."
+    ],
+    [
+      "Posso acumular descontos?",
+      "Consulte as regras e o total na página de pagamento."
+    ]
+  ],
+  "updated": "Atualização",
+  "footer": "Guia independente e não oficial. Não recebemos pedidos nem processamos pagamentos.",
+  "copied": "Copiado:",
+  "copy_failed": "Copie manualmente:",
+  "countries": {
+    "australia": "Austrália",
+    "united-states": "Estados Unidos",
+    "canada": "Canadá",
+    "japan": "Japão",
+    "singapore": "Singapura",
+    "thailand": "Tailândia",
+    "taiwan": "Taiwan",
+    "malaysia": "Malásia",
+    "russia": "Rússia",
+    "united-kingdom": "Reino Unido"
+  }
+}

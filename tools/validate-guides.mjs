@@ -20,14 +20,7 @@ const fileFor = url => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
-const LOCALES = [
-  { key: 'zh', path: '/', hreflang: 'zh-CN', label: '简体中文' },
-  { key: 'en', path: '/en/', hreflang: 'en', label: 'English' },
-  { key: 'ja', path: '/ja/', hreflang: 'ja', label: '日本語' },
-  { key: 'th', path: '/th/', hreflang: 'th', label: 'ไทย' },
-  { key: 'ru', path: '/ru/', hreflang: 'ru', label: 'Русский' },
-  { key: 'fr-ca', path: '/fr-ca/', hreflang: 'fr-CA', label: 'Français (CA)' }
-];
+const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/languages.json'), 'utf8'));
 
 const joinAnd = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0];
 const joinOr = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items[0];
@@ -309,7 +302,7 @@ function validateLanguageTabs(pages, bySlug, errors) {
     if (page.html.includes('id="lang-switch"')) errors.push(`Legacy language dropdown remains on ${page.url}`);
     const navigation = page.html.match(/<nav class="language-tabs"[^>]*>([\s\S]*?)<\/nav>/);
     if (!navigation) {
-      errors.push(`Missing six-language tabs on ${page.url}`);
+      errors.push(`Missing language navigation on ${page.url}`);
       continue;
     }
     const tabs = [...navigation[1].matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)" lang="([^"]+)"([^>]*)>([^<]+)<\/a>/g)];

@@ -1,0 +1,67 @@
+{
+  "title": "Kode promo ongkir Cainiao",
+  "status": "Terverifikasi · Berlaku jangka panjang",
+  "discount": "Diskon ongkir {off}%",
+  "description": "Pengelola situs telah memverifikasi seluruh {N} kode untuk tujuan pengiriman yang tercantum. Periksa total tagihan di halaman pembayaran Cainiao.",
+  "codes": "Kode promo",
+  "guides": "Panduan (bahasa Inggris)",
+  "how": "Cara menggunakan",
+  "dest": "Tujuan pengiriman",
+  "copy": "Salin",
+  "free": "Tanpa pendaftaran",
+  "pairs": "Pasangan dwibahasa",
+  "articles": "Panduan",
+  "languages": "Bahasa",
+  "example": "Contoh",
+  "choose": "Pilih tujuan pengiriman",
+  "note": "Salin kode yang sesuai persis seperti yang ditampilkan. Jangan pernah membagikan kata sandi atau informasi pembayaran di sini.",
+  "search": "Cari negara atau kode",
+  "nothing": "Tidak ada tujuan atau kode yang cocok.",
+  "steps": [
+    [
+      "Buka Cainiao",
+      "Buka aplikasi resmi atau layanan pengiriman."
+    ],
+    [
+      "Pilih tujuan",
+      "Pilih tujuan dan rute pengiriman."
+    ],
+    [
+      "Gunakan kode",
+      "Tempel kode di kolom kode promo pada halaman pembayaran ongkir."
+    ],
+    [
+      "Periksa total tagihan",
+      "Periksa diskon, biaya, dan total tagihan sebelum membayar."
+    ]
+  ],
+  "official": "Layanan resmi Cainiao",
+  "app": "Unduh aplikasi Cainiao",
+  "faq_title": "Pertanyaan umum",
+  "faq": [
+    [
+      "Berapa lama kode berlaku?",
+      "Pengelola situs telah memastikan bahwa kode ini berlaku untuk jangka panjang."
+    ],
+    [
+      "Bisakah saya menggabungkan diskon?",
+      "Lihat ketentuan dan total tagihan yang ditampilkan di halaman pembayaran."
+    ]
+  ],
+  "updated": "Diperbarui",
+  "footer": "Panduan independen dan tidak resmi. Kami tidak menerima pesanan atau memproses pembayaran.",
+  "copied": "Disalin:",
+  "copy_failed": "Salin secara manual:",
+  "countries": {
+    "australia": "Australia",
+    "united-states": "Amerika Serikat",
+    "canada": "Kanada",
+    "japan": "Jepang",
+    "singapore": "Singapura",
+    "thailand": "Thailand",
+    "taiwan": "Taiwan",
+    "malaysia": "Malaysia",
+    "russia": "Rusia",
+    "united-kingdom": "Britania Raya"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline authoring generator for the six locale landing pages.
+"""Offline authoring generator for the localized landing pages.
 Run: python tools/build.py && node tools/build-guides.mjs
 The deployed site contains only static HTML/CSS/JS.
 """
@@ -16,10 +16,16 @@ BASE=D['site_url'].rstrip('/')
 SITE_NAME=D['site_name']
 LOGO=D['logo']
 ICON=D['icon']
-LOCALES=['zh','en','ja','th','ru','fr-ca']
-PATHS={'zh':'/','en':'/en/','ja':'/ja/','th':'/th/','ru':'/ru/','fr-ca':'/fr-ca/'}
-LANG={'zh':'zh-CN','en':'en','ja':'ja','th':'th','ru':'ru','fr-ca':'fr-CA'}
-LABEL={'zh':'简体中文','en':'English','ja':'日本語','th':'ไทย','ru':'Русский','fr-ca':'Français (CA)'}
+LANGUAGES=json.loads((ROOT/'content/languages.json').read_text(encoding='utf-8'))
+LOCALES=[item['key'] for item in LANGUAGES]
+PATHS={item['key']:item['path'] for item in LANGUAGES}
+LANG={item['key']:item['hreflang'] for item in LANGUAGES}
+LABEL={item['key']:item['label'] for item in LANGUAGES}
+QUICK=json.loads((ROOT/'content/quick-savings.json').read_text(encoding='utf-8'))
+
+def rtl(tag):
+ return tag.split('-')[0] in ('ar','ur','fa') or 'Arab' in tag.split('-')
+
 # Destination counts, names and code lists are all derived from site-data.json.
 # To add a country, append one destination object there — no copy edits below.
 N=len(D['destinations'])
@@ -29,10 +35,11 @@ if (confirmation['source'],confirmation['status'],confirmation['validity']) != (
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261217-discount'
+ASSET_VER='20261217-v3'
 FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))
 
 def font_head(lang):
+ if lang not in FONTS and lang.split('-')[0] not in FONTS: return ''
  family, maximum = FONTS.get(lang) or FONTS[lang.split('-')[0]]
  query = family.replace(' ', '+') + f':wght@400..{maximum}'
  return f"""<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,18 +121,37 @@ T={
  }
 }
 
+# Destination slugs, not positions, join the shared business data.
+for key in LOCALES:
+ if key in T: continue
+ text=json.loads((ROOT/'content/locales'/f'{key}.json').read_text(encoding='utf-8'))
+ for d in D['destinations']:
+  d[key]=text['countries'][d['slug']]
+ D['app_store']['labels'][key]=text['app']
+ T[key]={**text, 'description':text['description'].format(N=N),
+  'nav_codes':text['codes'], 'nav_guides':text['guides'], 'nav_how':text['how'],
+  'overline':text['status'], 'benefit1':f"{N} · {text['dest']}", 'benefit2':text['copy'], 'benefit3':text['free'],
+  'cta_codes':text['choose'], 'cta_how':text['how'], 'trust_aria':text['dest'],
+  'stat_pairs':text['pairs'], 'stat_dest':text['dest'], 'stat_guides':text['articles'], 'stat_langs':text['languages'],
+  'ticket_code_label':text['example'], 'codes_title':text['choose'], 'codes_desc':text['note'],
+  'kicker_codes':text['dest'], 'code_label':text['codes'], 'card_note':text['how'],
+  'kicker_how':text['codes'], 'how_title':text['how'], 'how_desc':'',
+  'official_title':SITE_NAME, 'official_note':'', 'official_cta':text['official']+' ↗',
+  'kicker_faq':'FAQ', 'modified':text['updated']+' · '+D['last_updated'], 'footer_link':text['official']}
+
 # The site operator confirmed the listed codes. Keep every status surface in sync.
 for language,copy in T.items():
  off=confirmation['discountPercent']
- label=D['shippingDiscountLabels'][language.split('-')[0]]
+ label=copy.get('discount') or D['shippingDiscountLabels'][language.split('-')[0]]
  copy['discount']=label.format(off=off,rate=f'{(100-off)/10:g}')
  copy['ticket_discount']=f'{(100-off)/10:g}折' if language=='zh' else f'−{off}%'
  copy['description']=copy['discount']+' · '+copy['description']
  status=copy['status']
  copy['title']+=' | '+status+' | '+SITE_NAME
- if language!='zh': copy['description']=status+' — '+copy['description']
- question,answer=copy['faq_status']
- copy['faq'].insert(0,(question,status+' — '+answer))
+ if language!='zh' and 'countries' not in copy: copy['description']=status+' — '+copy['description']
+ if 'faq_status' in copy:
+  question,answer=copy['faq_status']
+  copy['faq'].insert(0,(question,status+' — '+answer))
 
 def h(s):return html.escape(str(s),quote=True)
 def u(locale):return BASE+PATHS[locale]
@@ -182,8 +208,26 @@ def step_art(index):
  svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 76"><ellipse cx="52" cy="41" rx="47" ry="33" fill="#eaf4ff"/>{drawings[index-1]}</svg>'
  return f'<img class="step-art" width="104" height="76" alt="" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
 
+def quick_savings(locale, t, destinations):
+ amount,after,saved=QUICK[locale]
+ options=''.join(f'<option value="{h(c["code"])}">{h(c[locale])}</option>' for c in destinations)
+ return f"""<section class="quick-savings" hidden aria-label="{h(t['discount'])}">
+ <strong>{h(t['discount'])}</strong>
+ <label>{h(t['stat_dest'])}<select>{options}</select></label>
+ <label>{h(amount)}<input type="number" inputmode="decimal" min="0.01" step="0.01" max="9999999" required placeholder="500.00"></label>
+ <div role="status"></div><div class="qs-results" aria-live="polite"><span>{h(after)}<strong data-price="total">—</strong></span><span>{h(saved)}<strong data-price="saved">—</strong></span></div>
+ <div class="code-row"><code class="code"></code><button type="button" class="copy" data-copy="">{h(t['copy'])}</button></div>
+ </section>"""
+
 def build(locale):
  t=T[locale]; current=PATHS[locale]; pageurl=u(locale)
+ direction=' dir="rtl"' if rtl(LANG[locale]) else ''
+ heading=(h(t['hero_a'])+'<span>'+h(t['hero_b'])+'</span><br>'+h(t['hero_c'])) if 'hero_a' in t else h(t['title'].split(' | ')[0]).replace('Cainiao','<span>Cainiao</span>')
+ markets=next(item['markets'] for item in LANGUAGES if item['key']==locale)
+ def rank(d):
+  region=D['app_store']['storefronts'][d['slug']].upper()
+  return markets.index(region) if region in markets else len(markets)
+ destinations=sorted(D['destinations'],key=rank) if locale in QUICK else D['destinations']
  # Relative paths keep the site working both at a domain root and under a
  # hosting subpath such as https://user.github.io/repo/
  P='' if locale=='zh' else '../'
@@ -192,12 +236,12 @@ def build(locale):
  guides='./guides/' if locale=='zh' else P+'en/guides/'
  about={'zh':'<a href="/about/">关于本站</a>', 'en':'<a href="/en/about/">About cainiao集运</a>'}.get(locale,'')
  store=D['app_store']
- store_region={'ja':'jp','th':'th','ru':'ru','fr-ca':'ca'}.get(locale,'us')
+ store_region=markets[0].lower() if locale in QUICK else 'us'
  app_url=store['url'].replace('/us/app/',f'/{store_region}/app/')
- example=next((c for c in D['destinations'] if c['slug']=='united-states'), D['destinations'][0])
+ example=destinations[0] if locale in QUICK else next((c for c in destinations if c['slug']=='united-states'), destinations[0])
  alt='\n'.join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{h(u(l))}">' for l in LOCALES)+'\n<link rel="alternate" hreflang="x-default" href="'+h(u('en'))+'">'
  tabs=''.join(f'<a class="language-tab" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>' for l in LOCALES)
- local_links={'ja':('japan','クーポンの使い方'),'th':('thailand','วิธีใช้โค้ดส่วนลด'),'ru':('russia','Как применить промокод'),'fr-ca':('canada','Utiliser le code promo')}
+ local_links={'ja':('japan','クーポンの使い方'),'th':('thailand','วิธีใช้โค้ดส่วนลด'),'ru':('russia','Как применить промокод'),'fr-ca':('canada','Utiliser le code promo'),'ms':('malaysia','Cara menggunakan kod'),'zh-tw':('taiwan','優惠碼使用方式')}
  def card_url(c):
   if locale in ('zh','en') or (locale in local_links and local_links[locale][0]==c['slug']):
    return PATHS[locale]+'coupons/'+c['slug']+'/'
@@ -207,14 +251,14 @@ def build(locale):
   if locale=='en': return f'<a href="{h(card_url(c))}">{h(c["en"])} promo code guide →</a>'
   if locale in local_links and c['slug']==local_links[locale][0]:
    return f'<a href="{h(card_url(c))}">{local_links[locale][1]} →</a>'
-  return h(t['card_note'])
+  return f'<a href="#how">{h(t["card_note"])} →</a>' if 'countries' in t else h(t['card_note'])
  def search_terms(c):
   names=[c[l] for l in LOCALES]+c['synonyms'].split()+[c['currency'], c['code']]
   return '|'.join(dict.fromkeys(names))
  cards='\n'.join(f'''<article class="country-card" id="{h(c['slug'])}" data-search="{h(search_terms(c))}">
  <div class="card-top"><div><span class="flag" aria-hidden="true">{c['flag']}</span><h3 class="dest">{h(c[locale])}</h3></div><span class="tag">{h(t['status'])}</span></div>
  <div class="code-label">{h(t['code_label'])} · <strong class="shipping-discount">{h(t['discount'])}</strong></div><div class="code-row"><code class="code">{h(c['code'])}</code><button type="button" class="copy" data-copy="{h(c['code'])}" aria-label="{h(t['copy']+' '+c['code'])}"><span class="copy-text">{h(t['copy'])}</span></button></div>
- <div class="card-line"></div><div class="card-foot">{card_note(c)}</div></article>''' for c in D['destinations'])
+ <div class="card-line"></div><div class="card-foot">{card_note(c)}</div></article>''' for c in destinations)
  steps='\n'.join(f'<article class="step">{step_art(i)}<div class="step-no">{i:02}</div><h3>{h(a)}</h3><p>{h(b)}</p></article>' for i,(a,b) in enumerate(t['steps'],1))
  trust=f'''<section class="trust-strip" aria-label="{h(t['trust_aria'])}"><div class="wrap trust-grid">
  <div class="trust-item"><strong>{GUIDE_MANIFEST['translatedPairs']}</strong><span>{h(t['stat_pairs'])}</span></div>
@@ -232,7 +276,7 @@ def build(locale):
   {"@type":"ItemList","@id":pageurl+"#codes","name":t['codes_title'],
    "description":t['description'],"numberOfItems":N,
    "itemListElement":[{"@type":"ListItem","position":i,"name":c[locale]+" · "+c["code"],
-                       "url":BASE+card_url(c)} for i,c in enumerate(D['destinations'],1)]}
+                       "url":BASE+card_url(c)} for i,c in enumerate(destinations,1)]}
  ]}
  data=json.dumps(structured,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
  widget=shipping_tools(locale,card_url,t['copy']) if locale in ('zh','en') else ''
@@ -241,9 +285,11 @@ def build(locale):
 <script src="{P}assets/shipping-tools.js" defer></script>
 <link rel="stylesheet" href="{P}assets/tool-history.css"><script defer src="{P}assets/tool-history.js"></script>
 <link rel="stylesheet" href="{P}assets/site-search.css"><script defer src="{P}assets/search-index.js"></script><script defer src="{P}assets/site-search.js"></script>""" if widget else ''
+ if not widget:
+  tool_assets=f'<script defer src="{P}assets/shipping-math.js"></script><script defer src="{P}assets/quick-savings.js"></script>'
  tool_nav=f'<a class="nav-link st-nav" href="{PATHS[locale]}help/">{"帮助" if locale=="zh" else "Help"}</a><a class="nav-link st-nav" href="{PATHS[locale]}tools/">{"集运工具" if locale=="zh" else "Tools"}</a>' if widget else ''
  markup=f'''<!doctype html>
-<html lang="{LANG[locale]}">
+<html lang="{LANG[locale]}"{direction}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,15 +323,15 @@ def build(locale):
 <header class="wrap"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="{home}"><img class="brand-logo" src="{P}{h(LOGO.lstrip('/'))}" width="38" height="38" alt=""><span class="brand-name">{h(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
 <div class="nav-right">{tool_nav}<a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
-<nav class="language-tabs" aria-label="Language / 语言">{tabs}</nav></header>
+<details class="locale-menu"><summary><span aria-hidden="true">◎</span> {h(LABEL[locale])} · {len(LOCALES)}</summary><nav class="language-tabs" aria-label="Language / 语言">{tabs}</nav></details></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
-<div class="eyebrow">{h(t['overline'])}</div><h1>{h(t['hero_a'])}<span>{h(t['hero_b'])}</span><br>{h(t['hero_c'])}</h1>
+<div class="eyebrow">{h(t['overline'])}</div><h1>{heading}</h1>
 <p class="lead">{h(t['description'])}</p><div class="hero-steps"><span><span class="tick">✓</span>{h(t['benefit1'])}</span><span><span class="tick">✓</span>{h(t['benefit2'])}</span><span><span class="tick">✓</span>{h(t['benefit3'])}</span></div>
 <div class="actions"><a href="#codes" class="btn btn-primary">{h(t['cta_codes'])} <span aria-hidden="true">→</span></a><a href="#how" class="btn btn-secondary">{h(t['cta_how'])}</a></div>
 <a class="app-download" href="{h(app_url)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>{h(store['labels'][locale])}</a><small class="app-name">CAINIAO - Easier Consolidation</small>
 </div>
-{widget}<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
+{widget or quick_savings(locale,t,destinations)}<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>
 {'<div class="wrap"><div data-site-search></div></div>' if widget else ''}
 {trust}

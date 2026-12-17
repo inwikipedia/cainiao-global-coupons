@@ -1,0 +1,67 @@
+{
+  "title": "Códigos de descuento para envíos de Cainiao",
+  "status": "Verificados · Vigencia prolongada",
+  "discount": "{off}% de descuento en el envío",
+  "description": "El responsable del sitio verificó los códigos de los {N} destinos. Revisa el total al pagar en Cainiao.",
+  "codes": "Códigos de descuento",
+  "guides": "Guías en inglés",
+  "how": "Cómo usarlos",
+  "dest": "Destinos",
+  "copy": "Copiar",
+  "free": "Sin registro",
+  "pairs": "Pares de guías bilingües",
+  "articles": "Guías",
+  "languages": "Idiomas",
+  "example": "Ejemplo",
+  "choose": "Elige tu destino",
+  "note": "Copia el código correspondiente tal como aparece. Nunca compartas aquí contraseñas ni datos de pago.",
+  "search": "Buscar por país o código",
+  "nothing": "No se encontraron destinos ni códigos que coincidan.",
+  "steps": [
+    [
+      "Abre Cainiao",
+      "Abre la aplicación oficial o el servicio de envíos."
+    ],
+    [
+      "Elige un destino",
+      "Selecciona el destino y la ruta de envío."
+    ],
+    [
+      "Aplica el código",
+      "Al pagar el envío, pega el código en el campo de código promocional."
+    ],
+    [
+      "Revisa el total",
+      "Antes de pagar, verifica el descuento, los cargos y el total."
+    ]
+  ],
+  "official": "Servicio oficial de Cainiao",
+  "app": "Descarga la aplicación de Cainiao",
+  "faq_title": "Preguntas frecuentes",
+  "faq": [
+    [
+      "¿Cuánto tiempo son válidos los códigos?",
+      "El responsable del sitio confirmó que los códigos tienen una vigencia prolongada."
+    ],
+    [
+      "¿Puedo combinar descuentos?",
+      "Consulta las condiciones y el total que aparecen al pagar."
+    ]
+  ],
+  "updated": "Última actualización",
+  "footer": "Guía independiente y no oficial. No recibimos pedidos ni procesamos pagos.",
+  "copied": "Copiado:",
+  "copy_failed": "Copia manualmente:",
+  "countries": {
+    "australia": "Australia",
+    "united-states": "Estados Unidos",
+    "canada": "Canadá",
+    "japan": "Japón",
+    "singapore": "Singapur",
+    "thailand": "Tailandia",
+    "taiwan": "Taiwán",
+    "malaysia": "Malasia",
+    "russia": "Rusia",
+    "united-kingdom": "Reino Unido"
+  }
+}

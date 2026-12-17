@@ -21,7 +21,7 @@
 
 .guide-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:52px;padding-top:46px;padding-bottom:70px;align-items:start}
 .toc{position:sticky;top:96px;border-left:2px solid #dceaff;padding-left:18px}
-.toc-title{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#667385;margin:0 0 12px}
+.toc-title{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#667385;margin:0 0 12px}
 .toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
 .toc li{counter-increment:toc;margin:0 0 10px}
 .toc a{font-size:13px;line-height:1.9;color:#5b6b81;text-decoration:none;display:block}
@@ -110,7 +110,7 @@
 .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .related-card{display:block;text-decoration:none;border:1px solid #e7ebf1;border-radius:14px;padding:16px 17px;background:#fff;transition:border-color .18s,transform .18s,box-shadow .18s}
 .related-card:hover{border-color:var(--brand-line);transform:translateY(-2px);box-shadow:0 10px 26px #18315408}
-.related-card .rc-pillar{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-dark);display:block;margin-bottom:7px}
+.related-card .rc-pillar{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-dark);display:block;margin-bottom:7px}
 .related-card strong{display:block;font-size:14px;line-height:1.5;color:#1d2f49}
 .related-card small{display:block;margin-top:7px;font-size:11.5px;color:#657184}
 
@@ -180,3 +180,12 @@
 .hub-hero .parcel-art {float:right;width:min(30%,320px);height:auto;margin:12px 0 12px 22px}
 .guide-actions {display:flex;gap:22px;justify-content:center;font-weight:bold;color:var(--brand-deep);font-size:15px}
 @media(max-width:640px){.hub-hero .parcel-art {width:96px;margin:0 0 4px 6px}}
+.guide-hero .wrap {max-width:1120px;display:flow-root}
+.guide-hero .article-art {float:right;width:min(32%,330px);height:auto;margin:8px 0 16px 28px}
+.hub-section-head {align-items:center}
+.hub-section-head .article-art {width:112px;height:auto}
+.guide-example {margin:24px 0;border:1px solid var(--brand-line);border-radius:16px;overflow:hidden}
+.guide-example img {display:block;max-width:100%;width:100%;height:auto;background:var(--brand-tint)}
+.guide-example figcaption {padding:14px 18px;line-height:1.7;font-size:14px;color:#384e6b}
+.guide-example a {color:var(--brand-dark);font-weight:650}
+@media(max-width:640px){.guide-hero .article-art{width:min(34%,144px);margin:0 0 8px 10px}.guide-hero h1{clear:both;letter-spacing:-.025em;overflow-wrap:anywhere}.hub-section-head .article-art{width:80px}.hub-section-head p{flex-basis:100%}}

@@ -1,0 +1,68 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { locales } from '../content/language-menu.mjs';
+import { articles } from '../content/art/recipes.mjs';
+import { articleArt } from './article-art.mjs';
+import { sitemapFiles } from './check-discovery.mjs';
+const read = path => readFileSync(new URL('..'+path,import.meta.url),'utf8');
+const site = JSON.parse(read('/site-data.json'));
+const html = url => read(url+'index.html');
+const urls = file => [...read('/'+file).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+
+test('V3 language groups, destinations, RTL, canonical and home alternates',()=>{
+  const phases = ['zh-CN en ja th ru fr-CA zh-TW es ms','ta pa vi fil ar ko pt ur','pl ro bn hi id my km'];
+  assert.equal(locales.length,24);
+  phases.forEach((codes,i)=>assert.deepEqual(locales.filter(l=>l.phase===i+1).map(l=>l.hreflang),codes.split(' ')));
+  assert.deepEqual(urls('sitemap-home.xml'), locales.map(l=>l.path));
+  const xml=read('/sitemap-home.xml');
+  for(const l of locales){
+    const page=html(l.path);
+    const rtl=['ar','ur'].includes(l.key);
+    assert.ok(page.includes(`<html lang="${l.hreflang}"${rtl?' dir="rtl"':''}>`),l.key);
+    const entry=xml.split('<url>').find(part=>part.includes(`<loc>${site.site_url+l.path}</loc>`));
+    for(const peer of [...locales,{hreflang:'x-default',path:'/en/'}]){
+      const url=site.site_url+peer.path;
+      assert.ok(page.includes(`rel="alternate" hreflang="${peer.hreflang}" href="${url}"`));
+      assert.ok(entry.includes(`hreflang="${peer.hreflang}" href="${url}"`));
+    }
+    const destinationSelect=page.match(/<select[^>]*>([\s\S]*?)<\/select>/)[1];
+    const codes = [...destinationSelect.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(codes.sort(),site.destinations.map(d=>d.code).sort());
+    assert.doesNotMatch(page,/\{(?:N|off|rate)\}|\uFFFD/);
+  }
+});
+
+test('language menus on all public pages link to real destinations and mark the current URL',()=>{
+  const all = new Set(sitemapFiles.flatMap(urls));
+  for(const path of all){
+    const links=[...html(path).matchAll(/<a class="language-tab" href="([^"]+)"[^>]+>/g)];
+    assert.equal(links.length,24,path);
+    assert.equal(links.filter(([tag])=>tag.includes('aria-current="page"')).length,1,path);
+    for(const [tag,href] of links){
+      const target=new URL(href,site.site_url+path).pathname;
+      assert.ok(all.has(target),target);
+      if(tag.includes('aria-current="page"')) assert.equal(target,path);
+    }
+  }
+});
+
+test('every article and coupon has matching embedded art, with reuse only across translations and destination pages',()=>{
+  const unique = new Set();
+  const seen = new Set();
+  for(const path of urls('sitemap-guides.xml').filter(path=>!path.endsWith('/guides/'))){
+    const slug=path.split('/').at(-2);
+    const art=articleArt(slug);
+    assert.ok(html(path).includes(art),path);
+    assert.ok(Buffer.byteLength(art)<8192,path);
+    unique.add(art); seen.add(slug);
+  }
+  assert.deepEqual(seen,new Set(articles.keys()));
+  assert.equal(unique.size,seen.size);
+  assert.ok(new Set([...articles.values()].map(a=>a[0])).size>=30);
+  for(const path of urls('sitemap-coupons.xml')){
+    const slug=path.match(/\/coupons\/([^/]+)/)?.[1];
+    if(slug) assert.ok(html(path).includes(articleArt(slug,'country')),path);
+  }
+  assert.match(articleArt('new-warehouse-tips'),/data:image\/svg\+xml;base64,/);
+});

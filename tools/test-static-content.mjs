@@ -24,7 +24,7 @@ test('inline artwork decodes to standalone SVG on every home, guide hub, tool an
   const homes = paths('sitemap-home.xml');
   for (const path of [...homes,'/guides/','/en/guides/',...toolPaths,...helpPaths]) {
     const images = [...page(path).matchAll(/src="data:image\/svg\+xml;base64,([^"]+)"/g)];
-    assert.equal(images.length,homes.includes(path) ? 4 : 1,path);
+    assert.equal(images.length,homes.includes(path) ? 4 : path.endsWith('/guides/') ? 10 : 1,path);
     for (const [,uri] of images) {
       const svg = Buffer.from(uri,'base64').toString();
       assert.match(svg,/^<svg .*<\/svg>$/s);

@@ -1,3 +1,5 @@
+import { languageMenu } from '../content/language-menu.mjs';
+import { articleArt } from './article-art.mjs';
 import { fontHead } from '../content/fonts.mjs';
 const labels = {
   'zh-CN':['简体中文','复制','已复制','请手动复制','本站运营方已核验 · 长期有效。适用条件和实际优惠以结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
@@ -73,7 +75,7 @@ export function renderCoupon(page, pages, site, esc) {
   const base = site.site_url.replace(/\/+$/, '');
   const brand = site.site_name;
   const canonical = base + url;
-  const home = {'zh-CN':'/', 'zh-TW':'/', 'fr-CA':'/fr-ca/', 'ja-JP':'/ja/', 'ru-RU':'/ru/', 'th-TH':'/th/'}[lang] ?? '/en/';
+  const home = {'zh-CN':'/', 'zh-TW':'/zh-tw/', 'ms-MY':'/ms/', 'fr-CA':'/fr-ca/', 'ja-JP':'/ja/', 'ru-RU':'/ru/', 'th-TH':'/th/'}[lang] ?? '/en/';
   const en = lang.startsWith('en-');
   const zh = lang === 'zh-CN';
   const faq = zh && page.landing ? countryFaq(d, esc) : {schema:'',html:''};
@@ -117,12 +119,13 @@ export function renderCoupon(page, pages, site, esc) {
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">
 ${fontHead(lang)}
-<link rel="stylesheet" href="/assets/style.css?v=20261216-fonts"><link rel="stylesheet" href="/assets/coupons.css?v=20261216-fonts">
+<link rel="stylesheet" href="/assets/style.css?v=20261217-v3"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v3">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script>${faq.schema}</head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
 <nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a>${languages}</nav>
+${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
-<header><b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
+<header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
 <article>${html}</article>

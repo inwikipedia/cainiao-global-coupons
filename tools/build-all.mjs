@@ -8,7 +8,7 @@
  * Locates a working Python 3 interpreter automatically (the Windows Store
  * python.exe stub exits without running, so candidates are probed with
  * `python --version`), then runs in order:
- *   1. tools/build.py            — six homepages, sitemap index, homepage sitemap, robots.txt
+ *   1. tools/build.py            — 24 homepages, sitemap index, homepage sitemap, robots.txt
  *   2. tools/build-guides.mjs    — guide library, coupon pages, tools, sitemaps, JSON directory and llms.txt
  *   3. tools/make_social_card.py — assets/social-card.png (unless --no-card)
  *

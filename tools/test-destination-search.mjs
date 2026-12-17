@@ -6,12 +6,14 @@ import { runInNewContext } from 'node:vm';
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const {destinations} = JSON.parse(read('site-data.json'));
 const app = read('assets/app.js');
-for (const locale of ['','en/','fr-ca/','ja/','th/','ru/']) {
+for (const {path,key} of JSON.parse(read('content/languages.json'))) {
+  const locale=path.slice(1);
   test(`destination lookup on /${locale}`,()=>{
     const html = read(locale+'index.html');
     const cards = [...html.matchAll(/<article class="country-card" id="([^"]+)" data-search="([^"]+)">[\s\S]*?<code class="code">([^<]+)<\/code>/g)]
       .map(([,id,search,code])=>({id,dataset:{search},querySelector:()=>({textContent:code})}));
     assert.equal(cards.length,destinations.length);
+    const localized=[...html.matchAll(/<h3 class="dest">([^<]+)<\/h3>/g)].map(m=>m[1]);
     const empty={style:{}};
     const input={value:'',addEventListener(name,fn){this[name]=fn;}};
     runInNewContext(app,{document:{
@@ -19,6 +21,7 @@ for (const locale of ['','en/','fr-ca/','ja/','th/','ru/']) {
       querySelectorAll:sel=>sel==='.country-card'?cards:[]
     }});
     const search = q=>{input.value=q;input.input();return cards.filter(c=>!c.hidden).map(c=>c.id)};
+    localized.forEach((name,i)=>assert.deepEqual(search(name),[cards[i].id],key+name));
     for (const d of destinations) for (const query of [d.code.toLowerCase(),d.currency,d.zh,d.ja,d.ru,d.th,d['fr-ca'],`Cainiao ${d.en} promo code`, `菜鸟集运${d.zh}优惠码`]) {
       assert.deepEqual(search(query),[d.slug],query);
     }

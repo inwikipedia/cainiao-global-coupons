@@ -1,10 +1,18 @@
 # cainiao集运 — 菜鸟集运优惠码与指南库（静态版）
 
-已经生成可部署的完整网站：**中文、英语、日语、泰语、俄语、加拿大法语**六个语言首页，以及 **222 篇独立 GEO/SEO 指南**（中文 101 篇、英文 121 篇）。其中 101 组中英文文章逐篇对应并共享 slug，另外保留 20 篇英文原创。六个首页、两个指南中心和全部文章顶部均提供完整的六语言 Tab，不再使用下拉框；当前语言高亮，手机端自动换行。每个语言首页、两个指南中心和全部 222 篇文章都展示美国、澳大利亚、加拿大、日本、新加坡、泰国、台湾、马来西亚、俄罗斯、英国十个优惠码；文章页在正文之后用高对比色条重复展示代码，并自动高亮本文目的地，均可一键复制。手机端适配，支持目的地搜索；无需服务器、数据库或运行时构建。
+已经生成可部署的完整网站：**24 个语言首页**，以及 **222 篇独立 GEO/SEO 指南**（中文 101 篇、英文 121 篇）。其中 101 组中英文文章逐篇对应并共享 slug，另外保留 20 篇英文原创。24 个首页、两个指南中心和全部文章顶部均提供完整的24 语言菜单，不再使用下拉框；当前语言高亮，手机端自动换行。每个语言首页、两个指南中心和全部 222 篇文章都展示美国、澳大利亚、加拿大、日本、新加坡、泰国、台湾、马来西亚、俄罗斯、英国十个优惠码；文章页在正文之后用高对比色条重复展示代码，并自动高亮本文目的地，均可一键复制。手机端适配，支持目的地搜索；无需服务器、数据库或运行时构建。
 
 **站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，运营方已核验所有目的地优惠码长期有效，核验记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
 主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml`、`sitemap-coupons.xml`、`sitemap-tools.xml` 和 `sitemap-help.xml`。中英文帮助中心含物流状态、包裹异常和限寄品指南。工具地图包含 `/tools/`、`/en/tools/` 及各自的 8 个计算器页面，由 `tools/build-tools.mjs` 随 `npm run build:pages` 生成。其中 `sitemap-coupons.xml` 包含 76 个优惠专题（含 26 个本地化计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
+
+### V3.0 语言与市场
+
+`content/languages.json` 是语言注册表。第一阶段 9 种核心语言，第二阶段 8 种储备语言，第三阶段 7 种市场观察语言（不代表已验证需求）。24 个首页均包含十个目的地、搜索、复制、折扣试算及使用说明。攻略、工具和帮助中心仍以中英文为主；菜单优先跳到真实译文，缺少译文时返回对应语言首页或指南中心。
+
+- `site-data.json` 统一维护目的地、优惠码与折扣。译名按目的地 slug 关联，不依赖数组顺序。`ms` 是马来语，`my` 是缅甸语。
+- 英文按目的地复用 `en-US`、`en-CA`、`en-AU`、`en-GB` 等国家专题。西班牙语优先美国，葡语预留 `pt-BR`、`pt-PT`。旁遮普语使用古木基文，预留 `pa-Arab`；阿拉伯语、乌尔都语使用 RTL，波斯语仅预留排版能力。
+- `tools/article-art.mjs` 按 `content/art/recipes.mjs` 匹配插图，新增攻略没有专属配置时按主题回退。`tools/guide-diagram.mjs` 生成正文示例。Tabler 源文件和许可见 `content/art/tabler/` 与 `THIRD_PARTY_NOTICES.md`。
 
 ### 站内搜索、插图与本地记录
 
@@ -24,7 +32,7 @@
 python tools/set_domain.py https://deals.example.com
 ```
 
-将 `deals.example.com` 替换成你的域名。脚本会更新 `site-data.json`、六个语言首页和 `sitemap.xml`，然后自动调用 `node tools/build-guides.mjs` 同步 222 篇指南的 canonical 与 `sitemap-guides.xml`。如果本机没有 Node.js，脚本会提示稍后手动执行。
+将 `deals.example.com` 替换成你的域名。脚本会更新 `site-data.json`、24 个语言首页和 `sitemap.xml`，然后自动调用 `node tools/build-guides.mjs` 同步 222 篇指南的 canonical 与 `sitemap-guides.xml`。如果本机没有 Node.js，脚本会提示稍后手动执行。
 
 ### 2. 上传 GitHub
 
@@ -49,7 +57,7 @@ git push -u origin master
 4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
 5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
 6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查六个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 、`/sitemap-coupons.xml` 和 `/sitemap-tools.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
+7. 正式域名上线后，检查24 个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 、`/sitemap-coupons.xml` 和 `/sitemap-tools.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
 
 以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 
@@ -61,9 +69,9 @@ git push -u origin master
 - 新增目的地时在 `site-data.json` 填写币种等信息，再在 `content/coupons.mjs` 和对应市场模块中补齐路线建议和语言版本。新文章分别维护 `published` 与 `updated`，历史文章用 `content/guide-dates.json` 记录首次进入 Git 的日期和后续内容修订日期。
 - 可用构建令牌：`{{dest_count}}`、`{{names:zh}}`、`{{names:en}}`、`{{codes:zh}}`、`{{codes:en}}`、`{{code_list:en}}`、`{{code_prefixes}}`、`{{code_for:en}}`；`codeTable: { caption }` 会自动渲染完整目的地/代码表格。
 - 三张带手工点评的国家表格仍需分别补行：`content/zh-reverse.mjs` 与 `content/en-reverse.mjs` 的地址格式表，以及 `content/en-cost.mjs` 的 "what to check first" 表。
-- 修改六种语言的首页文案：编辑 `tools/build.py` 中的 `T` 字典。
+- 首页文案：原有六种语言在 `tools/build.py` 的 `T` 字典，其余 18 种在 `content/locales/`。运费试算标签见 `content/quick-savings.json`。
 - 修改指南：编辑 `content/` 下对应模块，先运行 `node tools/validate-guides.mjs --source-only`，再运行生成器和完整验证。文章总数与各分类基线位于 `content/guide-manifest.json`；增删文章时需同步更新该文件、相关链接和中心页文案。
-- `tools/build.py` 负责六个首页、`sitemap.xml` 和 `robots.txt`；`tools/build-guides.mjs` 负责指南页、两个指南中心、`sitemap-guides.xml`、`llms.txt` 和 robots 中的指南站点地图声明。`build.py` 不会覆盖 `llms.txt`。
+- `tools/build.py` 负责24 个首页、`sitemap.xml` 和 `robots.txt`；`tools/build-guides.mjs` 负责指南页、两个指南中心、`sitemap-guides.xml`、`llms.txt` 和 robots 中的指南站点地图声明。`build.py` 不会覆盖 `llms.txt`。
 - **静态资源缓存版本号：** 每次修改 `style.css` 或 `guide.css`，必须同步调大 `tools/build.py` 和 `tools/build-guides.mjs` 中的 `ASSET_VER` 再重新生成。页面会输出 `*.css?v=版本号`，让浏览器和 Cloudflare 获取新样式。
 - 可以直接修改生成的 HTML，但重新生成会覆盖手工编辑；应将修改同步到内容源或模板。
 - 可选本地预览：在仓库根目录执行 `python -m http.server 8080`，浏览器打开 `http://localhost:8080/`。
@@ -99,7 +107,7 @@ content/
   sources.mjs               # 已核查官方来源与文章映射
   guide-manifest.json       # 总数、语言数和分类数
 assets/guide.css            # 指南页、表格、目录、译文切换与来源样式
-sitemap.xml                 # 六个语言首页
+sitemap.xml                 # 24 个语言首页
 sitemap-guides.xml          # 两个指南中心 + 222 篇文章，共 224 个 URL
 robots.txt                  # 搜索爬虫规则
 llms.txt                    # AI 可读的站点摘要和完整指南索引
@@ -107,7 +115,7 @@ _headers                    # 静态 HTTP 响应头
 .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
 site-data.json              # 网站信息与优惠码
 tools/build-all.mjs         # 一键构建：自动定位 Python 并串联全部生成器
-tools/build.py              # 生成六个语言首页
+tools/build.py              # 生成24 个语言首页
 tools/build-guides.mjs      # 生成 222 篇指南及配套索引
 tools/validate-guides.mjs   # 源数据与生成物 SEO/链接验证
 tools/set_domain.py         # 修改部署域名并重新生成
@@ -117,7 +125,7 @@ package.json                # npm run build / check 快捷脚本（Node 18+，�
 ## 双语指南架构与编辑规则
 
 - 中文文章走 `/guides/<slug>/`，英文文章走 `/en/guides/<slug>/`，每个 URL 独立可索引并保留 self-canonical。
-- 101 组译文共享 slug，输出全站六语言 Tab、文章内直接语言切换、互惠的 head `hreflang`、站点地图 `xhtml:link` alternate，以及 Article JSON-LD 的 `translationOf` / `workTranslation`。
+- 101 组译文共享 slug，输出全站24 语言菜单、文章内直接语言切换、互惠的 head `hreflang`、站点地图 `xhtml:link` alternate，以及 Article JSON-LD 的 `translationOf` / `workTranslation`。
 - `content/festivals/` 收录11组双语文章：9个市场完整日历、25个节点的全球索引和年度日期管理规则；固定日期、星期规则、农历或宗教历法与商业活动均单独保留。
 - 20 篇英文原创没有对应中文文章，不生成虚假的中文 alternate，语言导航仍指向中文指南中心。
 - 每篇包含目录、要点、正文、表格或步骤、FAQ、同语言相关阅读与十目的地优惠码色条，并输出 `Article`、`BreadcrumbList`、`FAQPage`；教程按内容输出 `HowTo`。
@@ -143,7 +151,7 @@ git diff --check
 
 源数据检查覆盖 222/101/121/101/20 数量、各分类数量、同语言 slug 唯一、101 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，五个站点地图合计 **334 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
+生成物检查覆盖 222 篇文章、两个中心、24 个首页、canonical、OG、唯一 H1、每页完整24 语言菜单 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，五个站点地图合计 **352 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
 
 ## GEO / SEO 的边界
 

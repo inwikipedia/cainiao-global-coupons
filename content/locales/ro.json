@@ -1,0 +1,67 @@
+{
+  "title": "Coduri de reducere pentru livrarea prin Cainiao",
+  "status": "Verificate · Valabile pe termen lung",
+  "discount": "Reducere de {off}% la livrare",
+  "description": "Administratorul site-ului a verificat toate cele {N} coduri pentru destinațiile afișate. Verifică totalul pe pagina de plată Cainiao.",
+  "codes": "Coduri de reducere",
+  "guides": "Ghiduri (în engleză)",
+  "how": "Cum folosești codurile",
+  "dest": "Destinații",
+  "copy": "Copiază",
+  "free": "Fără înregistrare",
+  "pairs": "Perechi bilingve",
+  "articles": "Ghiduri",
+  "languages": "Limbi",
+  "example": "Exemplu",
+  "choose": "Alege destinația",
+  "note": "Copiază codul corespunzător exact așa cum apare. Nu divulga niciodată aici parole sau date de plată.",
+  "search": "Caută o țară sau un cod",
+  "nothing": "Nu s-a găsit nicio destinație și niciun cod care să corespundă căutării.",
+  "steps": [
+    [
+      "Deschide Cainiao",
+      "Deschide aplicația oficială sau serviciul de livrare."
+    ],
+    [
+      "Alege destinația",
+      "Selectează destinația și ruta de transport."
+    ],
+    [
+      "Aplică codul",
+      "Pe pagina de plată a livrării, lipește codul în câmpul pentru coduri de reducere."
+    ],
+    [
+      "Verifică totalul",
+      "Verifică reducerea, taxele și totalul înainte de a plăti."
+    ]
+  ],
+  "official": "Serviciul oficial Cainiao",
+  "app": "Descarcă aplicația Cainiao",
+  "faq_title": "Întrebări frecvente",
+  "faq": [
+    [
+      "Cât timp sunt valabile codurile?",
+      "Administratorul site-ului a confirmat că aceste coduri sunt valabile pe termen lung."
+    ],
+    [
+      "Pot cumula reducerile?",
+      "Consultă regulile și totalul afișate pe pagina de plată."
+    ]
+  ],
+  "updated": "Ultima actualizare",
+  "footer": "Ghid independent, neoficial. Nu preluăm comenzi și nu procesăm plăți.",
+  "copied": "Cod copiat:",
+  "copy_failed": "Copiază manual:",
+  "countries": {
+    "australia": "Australia",
+    "united-states": "Statele Unite",
+    "canada": "Canada",
+    "japan": "Japonia",
+    "singapore": "Singapore",
+    "thailand": "Thailanda",
+    "taiwan": "Taiwan",
+    "malaysia": "Malaezia",
+    "russia": "Rusia",
+    "united-kingdom": "Regatul Unit"
+  }
+}

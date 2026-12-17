@@ -1,0 +1,67 @@
+{
+  "title": "Kody rabatowe na wysyłkę z Cainiao",
+  "status": "Zweryfikowane · Długoterminowe",
+  "discount": "{off}% zniżki na wysyłkę",
+  "description": "Operator strony zweryfikował wszystkie kody dla podanych kierunków ({N}). Sprawdź łączną kwotę przed płatnością w Cainiao.",
+  "codes": "Kody rabatowe",
+  "guides": "Poradniki (po angielsku)",
+  "how": "Jak skorzystać",
+  "dest": "Kraje docelowe",
+  "copy": "Kopiuj",
+  "free": "Bez rejestracji",
+  "pairs": "Pary dwujęzyczne",
+  "articles": "Poradniki",
+  "languages": "Języki",
+  "example": "Przykład",
+  "choose": "Wybierz kraj docelowy",
+  "note": "Skopiuj odpowiedni kod dokładnie w podanej formie. Nigdy nie podawaj tu haseł ani danych płatniczych.",
+  "search": "Wyszukaj kraj lub kod",
+  "nothing": "Nie znaleziono pasującego kraju ani kodu.",
+  "steps": [
+    [
+      "Otwórz Cainiao",
+      "Otwórz oficjalną aplikację lub serwis wysyłkowy."
+    ],
+    [
+      "Wybierz kraj docelowy",
+      "Wybierz kraj docelowy i trasę przesyłki."
+    ],
+    [
+      "Zastosuj kod",
+      "Na stronie płatności za wysyłkę wklej kod w polu kodu rabatowego."
+    ],
+    [
+      "Sprawdź łączną kwotę",
+      "Przed zapłatą sprawdź rabat, opłaty i łączną kwotę."
+    ]
+  ],
+  "official": "Oficjalny serwis Cainiao",
+  "app": "Pobierz aplikację Cainiao",
+  "faq_title": "Częste pytania",
+  "faq": [
+    [
+      "Jak długo są ważne kody?",
+      "Operator strony potwierdził, że kody mają długi okres ważności."
+    ],
+    [
+      "Czy mogę łączyć rabaty?",
+      "Sprawdź zasady i łączną kwotę na stronie płatności."
+    ]
+  ],
+  "updated": "Ostatnia aktualizacja",
+  "footer": "Niezależny, nieoficjalny poradnik. Nie przyjmujemy zamówień ani nie obsługujemy płatności.",
+  "copied": "Skopiowano:",
+  "copy_failed": "Skopiuj ręcznie:",
+  "countries": {
+    "australia": "Australia",
+    "united-states": "Stany Zjednoczone",
+    "canada": "Kanada",
+    "japan": "Japonia",
+    "singapore": "Singapur",
+    "thailand": "Tajlandia",
+    "taiwan": "Tajwan",
+    "malaysia": "Malezja",
+    "russia": "Rosja",
+    "united-kingdom": "Wielka Brytania"
+  }
+}

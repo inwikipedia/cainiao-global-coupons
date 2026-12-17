@@ -12,3 +12,7 @@ article li{margin-bottom:10px}article :is(ol,ul){padding-left:1.5em}article tabl
 
 .directory-footer{padding-bottom:12px;border-top:1px solid #dbe2ed}.directory-footer nav{padding-bottom:0}
 .independent-note{margin:18px 0 0;color:#5f6c7f;font-size:12px;line-height:1.7}
+header .article-art{float:right;max-width:29%;height:auto;margin:0 0 14px 20px}
+header .coupon{clear:both}
+@media(max-width:540px){header .article-art{max-width:33%;margin:0 0 10px 10px}header h1{clear:both}}
+.locale-menu .language-tabs a:first-child{margin:0}.locale-menu .language-tabs a{text-decoration:none}

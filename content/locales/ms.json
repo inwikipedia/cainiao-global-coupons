@@ -1,0 +1,67 @@
+{
+  "title": "Kod promo penghantaran Cainiao",
+  "status": "Disahkan · Sah untuk jangka panjang",
+  "discount": "Diskaun {off}% untuk kos penghantaran",
+  "description": "Pengendali laman ini telah mengesahkan kod untuk kesemua {N} destinasi. Semak jumlah bayaran di halaman pembayaran Cainiao.",
+  "codes": "Kod promo",
+  "guides": "Panduan (bahasa Inggeris)",
+  "how": "Cara penggunaan",
+  "dest": "Destinasi",
+  "copy": "Salin",
+  "free": "Tanpa pendaftaran",
+  "pairs": "Pasangan panduan dwibahasa",
+  "articles": "Panduan",
+  "languages": "Bahasa",
+  "example": "Contoh",
+  "choose": "Pilih destinasi anda",
+  "note": "Salin kod yang sepadan tepat seperti yang dipaparkan. Jangan kongsi kata laluan atau butiran pembayaran di sini.",
+  "search": "Cari negara atau kod",
+  "nothing": "Tiada destinasi atau kod yang sepadan.",
+  "steps": [
+    [
+      "Buka Cainiao",
+      "Buka aplikasi rasmi atau perkhidmatan penghantaran rasmi."
+    ],
+    [
+      "Pilih destinasi",
+      "Pilih destinasi dan laluan penghantaran anda."
+    ],
+    [
+      "Gunakan kod",
+      "Tampalkan kod dalam ruangan kod promo di halaman pembayaran penghantaran."
+    ],
+    [
+      "Semak jumlah bayaran",
+      "Semak diskaun, caj dan jumlah bayaran sebelum membayar."
+    ]
+  ],
+  "official": "Perkhidmatan rasmi Cainiao",
+  "app": "Muat turun aplikasi Cainiao",
+  "faq_title": "Soalan lazim",
+  "faq": [
+    [
+      "Berapa lamakah kod ini sah?",
+      "Pengendali laman ini telah mengesahkan bahawa kod ini sah untuk jangka panjang."
+    ],
+    [
+      "Bolehkah saya menggabungkan diskaun?",
+      "Rujuk syarat dan jumlah yang dipaparkan di halaman pembayaran."
+    ]
+  ],
+  "updated": "Dikemas kini",
+  "footer": "Panduan bebas dan tidak rasmi. Kami tidak menerima pesanan atau memproses pembayaran.",
+  "copied": "Disalin:",
+  "copy_failed": "Salin secara manual:",
+  "countries": {
+    "australia": "Australia",
+    "united-states": "Amerika Syarikat",
+    "canada": "Kanada",
+    "japan": "Jepun",
+    "singapore": "Singapura",
+    "thailand": "Thailand",
+    "taiwan": "Taiwan",
+    "malaysia": "Malaysia",
+    "russia": "Rusia",
+    "united-kingdom": "United Kingdom"
+  }
+}
