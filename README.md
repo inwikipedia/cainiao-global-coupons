@@ -4,11 +4,11 @@ Static shipping directory with 24 localized editions covering ten destinations. 
 
 > **Scope:** Independent directory of long-term codes verified by the site operator. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
-The five sitemaps list 1,272 pages: 24 homepages, 408 guide pages including hubs, 216 tool pages, 96 help pages, and 528 destination, calculator, special-topic and methodology pages. Run `npm ci`, `npm run build:pages` and `npm run check`. The optional `npm run check:live` compares published files only after deployment.
+The five sitemaps contain 24 homepages, all translated articles and their 24 hubs, 216 tool pages, 96 help pages, and 1,080 destination, calculator, special-topic and methodology pages. Run `npm ci`, `npm run build:pages` and `npm run check`. The optional `npm run check:live` compares published files only after deployment.
 
 ## V3 language coverage and illustrations
 
-All 24 languages cover 36 core routes and the beginner’s guide. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. See [per-route coverage](reports/language-coverage.md) for outstanding translations. `npm run check:coverage` verifies files, local links and sitemap membership; it does not certify linguistic accuracy. Only real translations are used in article-level hreflang.
+All 24 languages cover 36 core routes, 24 market topics and the beginner’s guide. `npm run check:full` additionally requires full coverage of all 121 guide topics in each locale. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. See [per-route coverage](reports/language-coverage.md) for outstanding translations. `npm run check:coverage` verifies files, local links and sitemap membership; it does not certify linguistic accuracy. Only real translations are used in article-level hreflang.
 
 Artwork is generated from `content/art/recipes.mjs` and the vendored Tabler outlines (see `THIRD_PARTY_NOTICES.md`). `tools/article-art.mjs` builds standalone data URIs; `tools/guide-diagram.mjs` supplies worked examples. No client icon runtime or remote images are required.
 
@@ -53,7 +53,7 @@ All 24 editions use the same destination codes:
 | Russia | `RUONLY` |
 | United Kingdom | `GBWX4G` |
 
-Features: destination search, one-click copy, responsive cards, a ten-code strip on every guide page, usage instructions, accessibility support, FAQ answers, JSON-LD `WebSite`/`WebPage`/`FAQPage`/`ItemList`, `hreflang`, self-canonical links, Open Graph image, XML sitemaps, robots rules, basic HTTP security headers. The 384 guide pages add `Article`/`BreadcrumbList`/`FAQPage`/`HowTo` structured data, tables of contents, source notes and same-language related links. Static HTML is readable by search bots and text-first AI retrieval systems without executing JavaScript.
+Features: destination search, one-click copy, responsive cards, a ten-code strip on every guide page, usage instructions, accessibility support, FAQ answers, JSON-LD `WebSite`/`WebPage`/`FAQPage`/`ItemList`, `hreflang`, self-canonical links, Open Graph image, XML sitemaps, robots rules, basic HTTP security headers. The localized guide pages add `Article`/`BreadcrumbList`/`FAQPage`/`HowTo` structured data, tables of contents, source notes and same-language related links. Static HTML is readable by search bots and text-first AI retrieval systems without executing JavaScript.
 
 ## Repository layout
 
@@ -95,12 +95,12 @@ cainiao-global-coupons/
 ├── .nojekyll                 # Tells GitHub Pages to publish files as-is
 ├── robots.txt
 ├── sitemap.xml               # 24 locale landing pages
-├── sitemap-guides.xml        # 24 guide hubs + 384 guide articles
+├── sitemap-guides.xml        # 24 guide hubs + every translated guide
 ├── llms.txt
 ├── site-data.json            # Codes, names, source and domain (editable)
 ├── tools/build-all.mjs       # One-command build: locates Python and runs all generators
 ├── tools/build.py            # Optional offline generator for the 24 locale pages
-├── tools/build-guides.mjs    # Offline generator for 384 guide pages
+├── tools/build-guides.mjs    # Offline generator for localized guide pages
 ├── tools/validate-guides.mjs # Source and rendered SEO/link validation
 ├── tools/set_domain.py       # Configure production domain and regenerate HTML
 ├── tools/make_social_card.py # Optional preview image generator (requires Pillow)
@@ -122,7 +122,7 @@ To change it with Python 3 installed, from the repository folder run:
 python tools/set_domain.py https://deals.yourdomain.com
 ```
 
-The script updates `site-data.json`, regenerates the 24 locale pages and `sitemap.xml`, then runs the Node guide generator so the 384 guide URLs follow. Without Python, change `site_url` in `site-data.json` and run both generators:
+The script updates `site-data.json`, regenerates the 24 locale pages and `sitemap.xml`, then runs the Node guide generator so the localized guide URLs follow. Without Python, change `site_url` in `site-data.json` and run both generators:
 
 ```powershell
 python tools/build.py
@@ -204,7 +204,7 @@ npm run check          # validate the rendered site
 
 The raw generator commands remain available (`node tools/build-guides.mjs`, `python tools/build.py`; set the `PYTHON` environment variable if your interpreter is not on the PATH). Every generator skips files whose rendered content is unchanged, so a routine rebuild only rewrites the files that actually differ and keeps the diff reviewable.
 
-The generator checks 242 source articles (121 Simplified Chinese and 121 English) and writes 384 article pages including the derived Traditional Chinese edition and additional starter translations.
+The generator checks 242 source articles (121 Simplified Chinese and 121 English) and writes static article pages including the derived Traditional Chinese edition and additional starter translations.
 
 Generator ownership:
 
@@ -263,8 +263,8 @@ Editorial rules used by the library:
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
 - [ ] Verify the redemption instructions distinguish long-term code validity from order-specific savings.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains 408 URLs (24 hubs + 384 articles) and is listed in the sitemap index; the five sitemaps together contain 1,272 unique content URLs.
-- [ ] Verify `llms.txt` lists all 384 guides after running the guide generator.
+- [ ] Confirm `sitemap-guides.xml` contains every translated article and the 24 hubs and is listed in the sitemap index; the five sitemaps together match the local page inventory.
+- [ ] Verify `llms.txt` lists all guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 
 © cainiao集运 — independent, unofficial Cainiao shipping code guide.

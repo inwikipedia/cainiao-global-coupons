@@ -1,4 +1,4 @@
-import { starterEditions } from '../content/starters.mjs';
+import { editions } from '../content/editions.mjs';
 import { traditional } from './traditional.mjs';
 import { otherLocales, copyFor } from '../content/global.mjs';
 import { toolText } from './local-tools.mjs';
@@ -76,8 +76,7 @@ export function buildSearch(site, guides, write, coupons) {
       add(ui.codes,p.url.slice(path.length),p.landing?p.d[key]:p.title,
         [p.d.en,p.d[key],p.d.synonyms,p.d.currency,p.title].join(' '),p.landing?p.d.code:'');
     }
-    const starter=starterEditions.find(g=>g.key===key);
-    if(starter) add(ui.guides,`guides/${starter.slug}/`,starter.text.title,starter.text.desc);
+    for(const article of editions.filter(g=>g.key===key)) add(ui.guides,`guides/${article.slug}/`,article.text.title,article.text.desc);
     if(key==='zh-tw') for(const g of guides.filter(g=>g.lang==='zh')) add(ui.guides,`guides/${g.slug}/`,traditional(g.title),traditional(g.desc));
     add(ui.about,'about/',ui.about,ui.method);
     add(ui.guides,'guides/',ui.guides,[ui.steps,ui.step1,ui.step2,ui.step3,ui.step4].join(' '));

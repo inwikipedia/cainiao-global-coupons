@@ -1,3 +1,4 @@
+import { appendTopics } from './topics.mjs';
 import { completeCountries } from './global-coupons.mjs';
 import { calculatorGuide } from './calculator-guides.mjs';
 import { malaysiaGuides } from './my-guides.mjs';
@@ -85,5 +86,5 @@ export function couponPages(site) {
     result.push({d,lang,labels,heading,title,description,slug:'shipping-calculator',
       url:landing.url+'shipping-calculator/', html:before+calculatorFor(lang,d.currency)+after});
   }
-  return completeCountries(site,result);
+  return appendTopics(completeCountries(site,result));
 }

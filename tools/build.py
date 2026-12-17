@@ -34,7 +34,7 @@ confirmation=D['code_verification']
 if (confirmation['source'],confirmation['status'],confirmation['validity']) != ('site_operator','verified','long_term') or confirmation['codes'] != {d['slug']:d['code'] for d in D['destinations']}:
  raise ValueError('Review publisher verification before changing destination codes.')
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
-GUIDE_COUNT=GUIDE_MANIFEST['total']+GUIDE_MANIFEST['languages']['zh']+len(list((ROOT/'content/start').glob('*.json')))
+GUIDE_COUNT=GUIDE_MANIFEST['total']+GUIDE_MANIFEST['languages']['zh']+len(list((ROOT/'content/start').glob('*.json')))+len(list((ROOT/'content/editions').glob('*/*.json')))
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
 ASSET_VER='20261217-v4'
 FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))

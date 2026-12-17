@@ -34,9 +34,8 @@ export const codeNote = (page, site) => `${shippingDiscount(site, page.lang)} ·
 
 // Translation sets must never mix a calculator, a tutorial and a landing page.
 export function localizedLinks(page, pages) {
-  if (!page.landing && page.slug !== 'shipping-calculator') return [];
   const group = pages.filter(p => p.d === page.d &&
-    (page.landing ? p.landing : p.slug === 'shipping-calculator'));
+    (page.landing ? p.landing : !p.landing && p.slug===page.slug));
   const links = group.map(({lang,url}) => ({lang,url}));
   const english = group.find(p=>p.lang.startsWith('en-'));
   if (!english) throw new Error(`Missing English fallback for ${page.url}`);
@@ -85,7 +84,7 @@ export function renderCoupon(page, pages, site, esc) {
   const faq = zh && page.landing ? countryFaq(d, esc) : {schema:'',html:''};
   const tool = page.slug === 'shipping-calculator';
   const root = pages.find(p => p.landing && p.d === d && p.lang === lang);
-  const peers = pages.filter(p => p.d === d && (tool ? p.slug === page.slug : p.landing));
+  const peers = pages.filter(p=>p.d===d && (page.landing ? p.landing : !p.landing && p.slug===page.slug));
   const alternates = localizedLinks(page,pages).map(p => `<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('\n');
   const links = (items, otherMarkets=false) => items.map(p=>{
     const label = otherMarkets ? (ui ? p.d[key] : en ? `${p.d.en} shipping codes` : `${p.d.zh}集运优惠码`) : p.title;

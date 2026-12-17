@@ -1,0 +1,482 @@
+{
+  "zh": {
+    "takeaways": "要点",
+    "related": "相关阅读",
+    "sources": "参考来源",
+    "updated": "更新日期",
+    "minutes": "分钟",
+    "read": "阅读指南",
+    "all": "全部",
+    "topics": {
+      "tutorial": "新手入门",
+      "cost": "运费与省钱",
+      "compare": "线路与目的地",
+      "warehouse": "仓库与合包",
+      "customs": "限寄与清关",
+      "delivery": "物流与售后",
+      "reverse": "购物平台与选品",
+      "events": "购物节与日历",
+      "unboxing": "好物开箱"
+    }
+  },
+  "en": {
+    "takeaways": "Key takeaways",
+    "related": "Related reading",
+    "sources": "Sources",
+    "updated": "Updated",
+    "minutes": "minutes",
+    "read": "Read guide",
+    "all": "All",
+    "topics": {
+      "tutorial": "Getting started",
+      "cost": "Shipping costs and savings",
+      "compare": "Routes and destinations",
+      "warehouse": "Warehousing and consolidation",
+      "customs": "Shipping restrictions and customs",
+      "delivery": "Delivery and after-sales support",
+      "reverse": "Shopping platforms and product selection",
+      "events": "Shopping events and calendar",
+      "unboxing": "Product unboxings"
+    }
+  },
+  "ja": {
+    "takeaways": "ポイント",
+    "related": "関連記事",
+    "sources": "参考資料",
+    "updated": "更新日",
+    "minutes": "分",
+    "read": "ガイドを読む",
+    "all": "すべて",
+    "topics": {
+      "tutorial": "初めての方へ",
+      "cost": "送料と節約術",
+      "compare": "配送ルートとお届け先",
+      "warehouse": "倉庫と同梱",
+      "customs": "配送制限と通関",
+      "delivery": "配送とアフターサービス",
+      "reverse": "通販サイトと商品選び",
+      "events": "セール情報とカレンダー",
+      "unboxing": "おすすめ商品の開封レビュー"
+    }
+  },
+  "th": {
+    "takeaways": "ประเด็นสำคัญ",
+    "related": "บทความที่เกี่ยวข้อง",
+    "sources": "แหล่งอ้างอิง",
+    "updated": "อัปเดตเมื่อ",
+    "minutes": "นาที",
+    "read": "อ่านคู่มือ",
+    "all": "ทั้งหมด",
+    "topics": {
+      "tutorial": "เริ่มต้นสำหรับมือใหม่",
+      "cost": "ค่าจัดส่งและวิธีประหยัด",
+      "compare": "เส้นทางและปลายทาง",
+      "warehouse": "คลังสินค้าและการรวมพัสดุ",
+      "customs": "ข้อจำกัดในการจัดส่งและพิธีการศุลกากร",
+      "delivery": "การจัดส่งและบริการหลังการขาย",
+      "reverse": "แพลตฟอร์มช้อปปิ้งและการเลือกสินค้า",
+      "events": "เทศกาลช้อปปิ้งและปฏิทิน",
+      "unboxing": "แกะกล่องสินค้าแนะนำ"
+    }
+  },
+  "ru": {
+    "takeaways": "Главное",
+    "related": "Читайте также",
+    "sources": "Источники",
+    "updated": "Дата обновления",
+    "minutes": "мин",
+    "read": "Читать руководство",
+    "all": "Все",
+    "topics": {
+      "tutorial": "Для начинающих",
+      "cost": "Стоимость доставки и экономия",
+      "compare": "Маршруты и направления",
+      "warehouse": "Склад и объединение посылок",
+      "customs": "Ограничения на пересылку и таможенное оформление",
+      "delivery": "Доставка и послепродажное обслуживание",
+      "reverse": "Торговые площадки и выбор товаров",
+      "events": "Распродажи и календарь акций",
+      "unboxing": "Распаковка удачных покупок"
+    }
+  },
+  "fr-ca": {
+    "takeaways": "À retenir",
+    "related": "À lire aussi",
+    "sources": "Sources",
+    "updated": "Mise à jour",
+    "minutes": "min",
+    "read": "Lire le guide",
+    "all": "Tout",
+    "topics": {
+      "tutorial": "Pour débuter",
+      "cost": "Frais d’expédition et économies",
+      "compare": "Trajets et destinations",
+      "warehouse": "Entreposage et regroupement de colis",
+      "customs": "Restrictions d’expédition et dédouanement",
+      "delivery": "Livraison et service après-vente",
+      "reverse": "Plateformes d’achat et choix de produits",
+      "events": "Événements et calendrier des soldes",
+      "unboxing": "Déballage de nos trouvailles"
+    }
+  },
+  "zh-tw": {
+    "takeaways": "重點整理",
+    "related": "延伸閱讀",
+    "sources": "參考來源",
+    "updated": "更新日期",
+    "minutes": "分鐘",
+    "read": "閱讀指南",
+    "all": "全部",
+    "topics": {
+      "tutorial": "新手入門",
+      "cost": "運費與省錢技巧",
+      "compare": "運送路線與目的地",
+      "warehouse": "倉儲與合箱",
+      "customs": "寄送限制與清關",
+      "delivery": "物流與售後服務",
+      "reverse": "購物平台與選品",
+      "events": "購物節與行事曆",
+      "unboxing": "好物開箱"
+    }
+  },
+  "es": {
+    "takeaways": "Puntos clave",
+    "related": "Lecturas relacionadas",
+    "sources": "Fuentes",
+    "updated": "Última actualización",
+    "minutes": "minutos",
+    "read": "Leer la guía",
+    "all": "Todo",
+    "topics": {
+      "tutorial": "Primeros pasos",
+      "cost": "Costos de envío y ahorro",
+      "compare": "Rutas y destinos",
+      "warehouse": "Almacenamiento y consolidación de paquetes",
+      "customs": "Restricciones de envío y trámites aduaneros",
+      "delivery": "Entregas y servicio posventa",
+      "reverse": "Plataformas de compra y selección de productos",
+      "events": "Eventos y calendario de ofertas",
+      "unboxing": "Desempaque de productos recomendados"
+    }
+  },
+  "ms": {
+    "takeaways": "Isi penting",
+    "related": "Bacaan berkaitan",
+    "sources": "Sumber rujukan",
+    "updated": "Tarikh kemas kini",
+    "minutes": "minit",
+    "read": "Baca panduan",
+    "all": "Semua",
+    "topics": {
+      "tutorial": "Panduan pemula",
+      "cost": "Kos penghantaran dan penjimatan",
+      "compare": "Laluan dan destinasi",
+      "warehouse": "Gudang dan penggabungan bungkusan",
+      "customs": "Sekatan penghantaran dan pelepasan kastam",
+      "delivery": "Penghantaran dan khidmat selepas jualan",
+      "reverse": "Platform beli-belah dan pemilihan produk",
+      "events": "Pesta beli-belah dan kalendar jualan",
+      "unboxing": "Buka kotak produk pilihan"
+    }
+  },
+  "ta": {
+    "takeaways": "முக்கியக் குறிப்புகள்",
+    "related": "தொடர்புடைய கட்டுரைகள்",
+    "sources": "ஆதாரங்கள்",
+    "updated": "புதுப்பித்த தேதி",
+    "minutes": "நிமிடங்கள்",
+    "read": "வழிகாட்டியைப் படிக்கவும்",
+    "all": "அனைத்தும்",
+    "topics": {
+      "tutorial": "புதியவர்களுக்கான அறிமுகம்",
+      "cost": "அனுப்பும் செலவும் சேமிப்பும்",
+      "compare": "வழித்தடங்களும் சேருமிடங்களும்",
+      "warehouse": "கிடங்கும் பார்சல்களை ஒன்றிணைத்தலும்",
+      "customs": "அனுப்புவதற்கான கட்டுப்பாடுகளும் சுங்க அனுமதியும்",
+      "delivery": "விநியோகமும் விற்பனைக்குப் பிந்தைய சேவையும்",
+      "reverse": "இணையக் கடைகளும் பொருள் தேர்வும்",
+      "events": "விற்பனைத் திருவிழாக்களும் நாட்காட்டியும்",
+      "unboxing": "சிறந்த பொருட்களின் பெட்டித் திறப்பு விமர்சனங்கள்"
+    }
+  },
+  "pa": {
+    "takeaways": "ਮੁੱਖ ਨੁਕਤੇ",
+    "related": "ਸੰਬੰਧਿਤ ਲੇਖ",
+    "sources": "ਹਵਾਲੇ",
+    "updated": "ਅੱਪਡੇਟ ਦੀ ਮਿਤੀ",
+    "minutes": "ਮਿੰਟ",
+    "read": "ਗਾਈਡ ਪੜ੍ਹੋ",
+    "all": "ਸਾਰੇ",
+    "topics": {
+      "tutorial": "ਨਵੇਂ ਵਰਤੋਂਕਾਰਾਂ ਲਈ",
+      "cost": "ਸ਼ਿਪਿੰਗ ਦਾ ਖ਼ਰਚਾ ਅਤੇ ਬੱਚਤ",
+      "compare": "ਰੂਟ ਅਤੇ ਮੰਜ਼ਿਲਾਂ",
+      "warehouse": "ਗੋਦਾਮ ਅਤੇ ਪਾਰਸਲ ਇਕੱਠੇ ਕਰਨਾ",
+      "customs": "ਸ਼ਿਪਿੰਗ ਪਾਬੰਦੀਆਂ ਅਤੇ ਕਸਟਮ ਕਲੀਅਰੈਂਸ",
+      "delivery": "ਡਿਲੀਵਰੀ ਅਤੇ ਵਿਕਰੀ ਤੋਂ ਬਾਅਦ ਦੀ ਸੇਵਾ",
+      "reverse": "ਖਰੀਦਦਾਰੀ ਪਲੇਟਫਾਰਮ ਅਤੇ ਉਤਪਾਦਾਂ ਦੀ ਚੋਣ",
+      "events": "ਖਰੀਦਦਾਰੀ ਦੇ ਤਿਉਹਾਰ ਅਤੇ ਕੈਲੰਡਰ",
+      "unboxing": "ਚੋਣਵੇਂ ਉਤਪਾਦਾਂ ਦੀ ਅਨਬਾਕਸਿੰਗ"
+    }
+  },
+  "vi": {
+    "takeaways": "Điểm chính",
+    "related": "Bài viết liên quan",
+    "sources": "Nguồn tham khảo",
+    "updated": "Ngày cập nhật",
+    "minutes": "phút",
+    "read": "Đọc hướng dẫn",
+    "all": "Tất cả",
+    "topics": {
+      "tutorial": "Dành cho người mới",
+      "cost": "Cước vận chuyển và cách tiết kiệm",
+      "compare": "Tuyến vận chuyển và điểm đến",
+      "warehouse": "Kho hàng và gộp kiện",
+      "customs": "Hạn chế vận chuyển và thông quan",
+      "delivery": "Giao hàng và dịch vụ hậu mãi",
+      "reverse": "Sàn mua sắm và cách chọn hàng",
+      "events": "Lễ hội mua sắm và lịch khuyến mãi",
+      "unboxing": "Mở hộp sản phẩm đáng mua"
+    }
+  },
+  "fil": {
+    "takeaways": "Mahahalagang punto",
+    "related": "Mga kaugnay na babasahin",
+    "sources": "Mga sanggunian",
+    "updated": "Huling na-update",
+    "minutes": "minuto",
+    "read": "Basahin ang gabay",
+    "all": "Lahat",
+    "topics": {
+      "tutorial": "Para sa mga baguhan",
+      "cost": "Gastos sa pagpapadala at pagtitipid",
+      "compare": "Mga ruta at destinasyon",
+      "warehouse": "Bodega at pagsasama ng mga pakete",
+      "customs": "Mga limitasyon sa pagpapadala at pagproseso sa adwana",
+      "delivery": "Paghahatid at serbisyo pagkatapos ng pagbili",
+      "reverse": "Mga platform sa pamimili at pagpili ng produkto",
+      "events": "Mga pista ng pamimili at kalendaryo ng mga sale",
+      "unboxing": "Pag-unbox ng mga sulit na produkto"
+    }
+  },
+  "ar": {
+    "takeaways": "أهم النقاط",
+    "related": "قراءات ذات صلة",
+    "sources": "المصادر",
+    "updated": "تاريخ التحديث",
+    "minutes": "دقائق",
+    "read": "اقرأ الدليل",
+    "all": "الكل",
+    "topics": {
+      "tutorial": "دليل المبتدئين",
+      "cost": "تكاليف الشحن وطرق التوفير",
+      "compare": "مسارات الشحن والوجهات",
+      "warehouse": "التخزين وتجميع الطرود",
+      "customs": "قيود الشحن والتخليص الجمركي",
+      "delivery": "التوصيل وخدمات ما بعد البيع",
+      "reverse": "منصات التسوق واختيار المنتجات",
+      "events": "مهرجانات التسوق وتقويم العروض",
+      "unboxing": "فتح علب المنتجات المميزة"
+    }
+  },
+  "ko": {
+    "takeaways": "핵심 요약",
+    "related": "관련 글",
+    "sources": "참고 자료",
+    "updated": "업데이트 날짜",
+    "minutes": "분",
+    "read": "가이드 읽기",
+    "all": "전체",
+    "topics": {
+      "tutorial": "초보자 가이드",
+      "cost": "배송비와 절약 방법",
+      "compare": "배송 경로와 목적지",
+      "warehouse": "창고 보관과 합배송",
+      "customs": "배송 제한과 통관",
+      "delivery": "배송과 사후 서비스",
+      "reverse": "쇼핑 플랫폼과 상품 선택",
+      "events": "쇼핑 행사와 할인 일정",
+      "unboxing": "추천 상품 개봉기"
+    }
+  },
+  "pt": {
+    "takeaways": "Pontos principais",
+    "related": "Leituras relacionadas",
+    "sources": "Fontes",
+    "updated": "Última atualização",
+    "minutes": "minutos",
+    "read": "Ler o guia",
+    "all": "Todos",
+    "topics": {
+      "tutorial": "Primeiros passos",
+      "cost": "Custos de envio e economia",
+      "compare": "Rotas e destinos",
+      "warehouse": "Armazenagem e consolidação de pacotes",
+      "customs": "Restrições de envio e desembaraço aduaneiro",
+      "delivery": "Entrega e atendimento pós-venda",
+      "reverse": "Plataformas de compras e escolha de produtos",
+      "events": "Eventos de compras e calendário de promoções",
+      "unboxing": "Abrindo as melhores compras"
+    }
+  },
+  "ur": {
+    "takeaways": "اہم نکات",
+    "related": "متعلقہ مضامین",
+    "sources": "حوالہ جات",
+    "updated": "آخری اپ ڈیٹ",
+    "minutes": "منٹ",
+    "read": "رہنما پڑھیں",
+    "all": "سبھی",
+    "topics": {
+      "tutorial": "نئے صارفین کے لیے",
+      "cost": "ترسیل کے اخراجات اور بچت",
+      "compare": "راستے اور منزلیں",
+      "warehouse": "گودام اور پارسل یکجا کرنا",
+      "customs": "ترسیل پر پابندیاں اور کسٹم کلیئرنس",
+      "delivery": "ترسیل اور فروخت کے بعد کی خدمات",
+      "reverse": "خریداری کے پلیٹ فارم اور مصنوعات کا انتخاب",
+      "events": "خریداری کے تہوار اور رعایتی فروخت کا کیلنڈر",
+      "unboxing": "منتخب مصنوعات کی ان باکسنگ"
+    }
+  },
+  "pl": {
+    "takeaways": "Najważniejsze informacje",
+    "related": "Powiązane artykuły",
+    "sources": "Źródła",
+    "updated": "Data aktualizacji",
+    "minutes": "min",
+    "read": "Przeczytaj poradnik",
+    "all": "Wszystkie",
+    "topics": {
+      "tutorial": "Pierwsze kroki",
+      "cost": "Koszty wysyłki i oszczędności",
+      "compare": "Trasy i miejsca docelowe",
+      "warehouse": "Magazynowanie i łączenie paczek",
+      "customs": "Ograniczenia w wysyłce i odprawa celna",
+      "delivery": "Dostawa i obsługa posprzedażowa",
+      "reverse": "Platformy zakupowe i wybór produktów",
+      "events": "Wydarzenia zakupowe i kalendarz promocji",
+      "unboxing": "Rozpakowywanie udanych zakupów"
+    }
+  },
+  "ro": {
+    "takeaways": "Idei principale",
+    "related": "Articole conexe",
+    "sources": "Surse",
+    "updated": "Data actualizării",
+    "minutes": "minute",
+    "read": "Citește ghidul",
+    "all": "Toate",
+    "topics": {
+      "tutorial": "Primii pași",
+      "cost": "Costuri de transport și economii",
+      "compare": "Rute și destinații",
+      "warehouse": "Depozitare și gruparea coletelor",
+      "customs": "Restricții de expediere și vămuire",
+      "delivery": "Livrare și servicii postvânzare",
+      "reverse": "Platforme de cumpărături și alegerea produselor",
+      "events": "Evenimente de cumpărături și calendarul reducerilor",
+      "unboxing": "Despachetarea produselor recomandate"
+    }
+  },
+  "bn": {
+    "takeaways": "মূল বিষয়গুলো",
+    "related": "সম্পর্কিত লেখা",
+    "sources": "তথ্যসূত্র",
+    "updated": "হালনাগাদের তারিখ",
+    "minutes": "মিনিট",
+    "read": "নির্দেশিকা পড়ুন",
+    "all": "সব",
+    "topics": {
+      "tutorial": "নতুনদের জন্য",
+      "cost": "শিপিং খরচ ও সাশ্রয়",
+      "compare": "পরিবহনপথ ও গন্তব্য",
+      "warehouse": "গুদাম ও পার্সেল একত্র করা",
+      "customs": "শিপিংয়ের বিধিনিষেধ ও শুল্ক ছাড়পত্র",
+      "delivery": "ডেলিভারি ও বিক্রয়োত্তর সেবা",
+      "reverse": "কেনাকাটার প্ল্যাটফর্ম ও পণ্য বাছাই",
+      "events": "কেনাকাটার উৎসব ও ছাড়ের ক্যালেন্ডার",
+      "unboxing": "পছন্দের পণ্যের আনবক্সিং"
+    }
+  },
+  "hi": {
+    "takeaways": "मुख्य बातें",
+    "related": "संबंधित लेख",
+    "sources": "स्रोत",
+    "updated": "अपडेट की तारीख",
+    "minutes": "मिनट",
+    "read": "गाइड पढ़ें",
+    "all": "सभी",
+    "topics": {
+      "tutorial": "शुरुआती गाइड",
+      "cost": "शिपिंग खर्च और बचत",
+      "compare": "शिपिंग मार्ग और मंज़िलें",
+      "warehouse": "गोदाम और पार्सल एक साथ भेजना",
+      "customs": "शिपिंग प्रतिबंध और कस्टम क्लीयरेंस",
+      "delivery": "डिलीवरी और बिक्री के बाद की सेवा",
+      "reverse": "खरीदारी के प्लेटफ़ॉर्म और उत्पादों का चयन",
+      "events": "खरीदारी के त्योहार और सेल कैलेंडर",
+      "unboxing": "चुनिंदा उत्पादों की अनबॉक्सिंग"
+    }
+  },
+  "id": {
+    "takeaways": "Poin penting",
+    "related": "Bacaan terkait",
+    "sources": "Sumber referensi",
+    "updated": "Terakhir diperbarui",
+    "minutes": "menit",
+    "read": "Baca panduan",
+    "all": "Semua",
+    "topics": {
+      "tutorial": "Panduan pemula",
+      "cost": "Ongkos kirim dan cara berhemat",
+      "compare": "Rute dan tujuan",
+      "warehouse": "Gudang dan penggabungan paket",
+      "customs": "Pembatasan pengiriman dan proses kepabeanan",
+      "delivery": "Pengiriman dan layanan purnajual",
+      "reverse": "Platform belanja dan pemilihan produk",
+      "events": "Festival belanja dan kalender promo",
+      "unboxing": "Buka kemasan produk pilihan"
+    }
+  },
+  "my": {
+    "takeaways": "အဓိကအချက်များ",
+    "related": "ဆက်စပ်ဆောင်းပါးများ",
+    "sources": "ကိုးကားရင်းမြစ်များ",
+    "updated": "နောက်ဆုံးပြင်ဆင်သည့်ရက်",
+    "minutes": "မိနစ်",
+    "read": "လမ်းညွှန်ဖတ်ရန်",
+    "all": "အားလုံး",
+    "topics": {
+      "tutorial": "စတင်သူများအတွက်",
+      "cost": "ပို့ဆောင်ခနှင့် ငွေချွေတာနည်းများ",
+      "compare": "လမ်းကြောင်းများနှင့် ပို့မည့်နေရာများ",
+      "warehouse": "ဂိုဒေါင်နှင့် ပါဆယ်ပေါင်းထုပ်ခြင်း",
+      "customs": "ပို့ဆောင်ရေးကန့်သတ်ချက်များနှင့် အကောက်ခွန်ရှင်းလင်းခြင်း",
+      "delivery": "ပို့ဆောင်မှုနှင့် ရောင်းချပြီးနောက် ဝန်ဆောင်မှု",
+      "reverse": "ဈေးဝယ်ပလက်ဖောင်းများနှင့် ကုန်ပစ္စည်းရွေးချယ်ခြင်း",
+      "events": "ဈေးဝယ်ပွဲတော်များနှင့် အထူးလျှော့ဈေးပြက္ခဒိန်",
+      "unboxing": "ရွေးချယ်ထားသော ပစ္စည်းများကို ဖွင့်ဖောက်ကြည့်ခြင်း"
+    }
+  },
+  "km": {
+    "takeaways": "ចំណុចសំខាន់ៗ",
+    "related": "អត្ថបទពាក់ព័ន្ធ",
+    "sources": "ប្រភពឯកសារយោង",
+    "updated": "កាលបរិច្ឆេទធ្វើបច្ចុប្បន្នភាព",
+    "minutes": "នាទី",
+    "read": "អានការណែនាំ",
+    "all": "ទាំងអស់",
+    "topics": {
+      "tutorial": "សម្រាប់អ្នកចាប់ផ្តើម",
+      "cost": "ថ្លៃដឹកជញ្ជូន និងវិធីសន្សំប្រាក់",
+      "compare": "ផ្លូវដឹកជញ្ជូន និងគោលដៅ",
+      "warehouse": "ឃ្លាំង និងការរួមបញ្ចូលកញ្ចប់",
+      "customs": "ការរឹតបន្តឹងលើការផ្ញើ និងការបំពេញបែបបទគយ",
+      "delivery": "ការដឹកជញ្ជូន និងសេវាក្រោយការលក់",
+      "reverse": "វេទិកាទិញទំនិញ និងការជ្រើសរើសផលិតផល",
+      "events": "ពិធីបុណ្យទិញទំនិញ និងប្រតិទិនប្រូម៉ូសិន",
+      "unboxing": "ការបើកប្រអប់ផលិតផលពិសេស"
+    }
+  }
+}

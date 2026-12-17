@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { starterSlug, starterEditions } from '../content/starters.mjs';
+import { editions } from '../content/editions.mjs';
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
@@ -21,7 +21,7 @@ const fileFor = url => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
-const ARTICLE_COUNT = GUIDES.length + ZH_GUIDES.length + starterEditions.length;
+const ARTICLE_COUNT = GUIDES.length + ZH_GUIDES.length + editions.length;
 const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/languages.json'), 'utf8'));
 
 const joinAnd = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0];
@@ -257,14 +257,10 @@ function graphObjects(document) {
 
 function guideAlternates(g, bySlug) {
   const pair = bySlug.get(g.slug);
-  if (g.slug===starterSlug) return [...LOCALES.map(l=>({hreflang:l.hreflang,href:BASE+l.path+'guides/'+starterSlug+'/'})),{hreflang:'x-default',href:BASE+urlFor(pair.en)}];
+
   if (!pair?.zh || !pair?.en) return [];
-  return [
-    { hreflang: 'zh-CN', href: BASE + urlFor(pair.zh) },
-    { hreflang: 'en', href: BASE + urlFor(pair.en) },
-    { hreflang:'zh-TW',href:BASE+'/zh-tw'+urlFor(pair.zh) },
-    { hreflang: 'x-default', href: BASE + urlFor(pair.en) }
-  ];
+  const available = new Set(['zh','en','zh-tw',...editions.filter(e=>e.slug===g.slug).map(e=>e.key)]);
+  return [...LOCALES.filter(l=>available.has(l.key)).map(l=>({hreflang:l.hreflang,href:BASE+l.path+'guides/'+g.slug+'/'})),{hreflang:'x-default',href:BASE+urlFor(pair.en)}];
 }
 
 function validateLinks(pages, errors) {
@@ -317,7 +313,7 @@ function validateLanguageTabs(pages, bySlug, errors) {
     const currentKey = guide?.lang || hubs.get(page.url) || homeLocale?.key;
     const expectedTargets = new Map(LOCALES.map(locale => [locale.key, homeLocale ? locale.path : locale.path+'guides/']));
     if (guide) {
-      if (guide.slug===starterSlug) for (const l of LOCALES) expectedTargets.set(l.key,l.path+'guides/'+starterSlug+'/');
+      for (const e of editions) if (e.slug===guide.slug) expectedTargets.set(e.key,e.url);
       expectedTargets.set(guide.lang, page.url);
       expectedTargets.set('zh-tw',`/zh-tw/guides/${guide.slug}/`);
       const otherKey = guide.lang === 'en' ? 'zh' : 'en';
@@ -454,11 +450,11 @@ export function validateRendered() {
       if (locations.length !== expectedGuideUrls) errors.push(`Expected ${expectedGuideUrls} guide sitemap URLs, found ${locations.length}`);
       const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
       const withAlternates = entries.filter(entry => entry.includes('<xhtml:link'));
-      const expectedAlternates = MANIFEST.translatedPairs * 3 + LOCALES.length + starterEditions.length;
+      const expectedAlternates = MANIFEST.translatedPairs * 3 + LOCALES.length + editions.length;
       if (withAlternates.length !== expectedAlternates) errors.push(`Expected ${expectedAlternates} sitemap entries with alternates, found ${withAlternates.length}`);
       const expectedByUrl = new Map([
         ...LOCALES.map(l=>[BASE+l.path+'guides/',hubAlternate]),
-        ...starterEditions.map(g=>[BASE+g.url,guideAlternates(g,bySlug)]),
+        ...editions.map(g=>[BASE+g.url,guideAlternates(g,bySlug)]),
         ...ZH_GUIDES.map(g=>[BASE+'/zh-tw'+urlFor(g),guideAlternates(g,bySlug)]),
         ...GUIDES.map(g => [BASE + urlFor(g), guideAlternates(g, bySlug)])
       ]);
@@ -478,7 +474,7 @@ export function validateRendered() {
   }
 
   const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
-  if (!llms.includes(`${ARTICLE_COUNT} guide pages (${MANIFEST.languages.zh} Simplified Chinese, ${MANIFEST.languages.en} English, ${MANIFEST.languages.zh} Traditional Chinese and ${starterEditions.length} other starter editions)`)) errors.push('llms.txt guide statistics are stale');
+  if (!llms.includes(`${ARTICLE_COUNT} guide pages (${MANIFEST.languages.zh} Simplified Chinese, ${MANIFEST.languages.en} English, ${MANIFEST.languages.zh} Traditional Chinese and ${editions.length} other localized articles)`)) errors.push('llms.txt guide statistics are stale');
   if (!llms.includes(`${MANIFEST.translatedPairs} Chinese–English pairs, including ${MANIFEST.englishOriginals} originally written in English`)) errors.push('llms.txt translation statistics are stale');
   for (const g of GUIDES) {
     if (!llms.includes(`](${BASE + urlFor(g)})`)) errors.push(`llms.txt missing ${urlFor(g)}`);
@@ -495,13 +491,13 @@ export function validateRendered() {
     if (article?.url!==BASE+url || article.inLanguage!=='zh-TW' || !html.includes('<html lang="zh-TW">')) errors.push(`Invalid Traditional Chinese article ${url}`);
     if (!llms.includes(`](${BASE+url})`)) errors.push(`Missing Traditional Chinese reference ${url}`);
   }
-  for(const g of starterEditions) {
+  for(const g of editions) {
     const {url,hreflang}=g;
     const html=read(url);
     pages.push({url,html});
     expectAlternates(html,guideAlternates(g,bySlug),url,errors);
     const article=jsonLdIn(html,url,errors).flatMap(graphObjects).find(item=>item['@type']==='Article');
-    if(article?.url!==BASE+url || article.inLanguage!==hreflang || !llms.includes(BASE+url)) errors.push(`Wrong localized starter ${url}`);
+    if(article?.url!==BASE+url || article.inLanguage!==hreflang || !llms.includes(BASE+url)) errors.push(`Wrong localized guide ${url}`);
   }
   for (const url of [...toolPaths, ...helpPaths]) {
     if (!fs.existsSync(fileFor(url))) {

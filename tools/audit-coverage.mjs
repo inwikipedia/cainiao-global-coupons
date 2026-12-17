@@ -48,8 +48,8 @@ function topics(countries, slugs) {
 topics(['australia','canada','singapore','united-kingdom','united-states'], ['redemption','routes','troubleshooting']);
 topics(['japan','russia','taiwan','thailand'], ['shipping-guide']);
 topics(['malaysia'], ['tutorial','myonly','sea-freight','troubleshooting','december-2026']);
-const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['中文特有专题',specials.sort()]]);
-for (const [name, expected] of [['核心',36],['长篇指南',121],['中文特有专题',24]]) {
+const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['国家专题',specials.sort()]]);
+for (const [name, expected] of [['核心',36],['长篇指南',121],['国家专题',24]]) {
   if (new Set(layers.get(name)).size !== expected) fail(name, `基准路径数应为 ${expected}`);
 }
 
@@ -223,8 +223,8 @@ for (const paths of layers.values()) for (const relative of paths) {
   }
 }
 const covered = (l,p) => pages.get(route(l,p))?.valid === true;
-for (const language of languages) for (const path of corePaths) {
-  if (!covered(language,path)) fail(route(language,path),'核心页缺失或正文无效');
+for (const language of languages) for (const path of [...corePaths,...specials]) {
+  if (!covered(language,path)) fail(route(language,path),'核心或国家专题缺失或正文无效');
 }
 
 const countKnown = paths => languages.reduce((n,l)=>n+paths.filter(p=>covered(l,p)).length,0);
@@ -235,7 +235,7 @@ const lines = ['# 静态页面语言覆盖矩阵','',
   ...[...layers].map(([name,paths])=>`- ${name}：${countKnown(paths)} / ${paths.length*languages.length}，缺 ${paths.length*languages.length-countKnown(paths)}。`),'',
   '覆盖 = 本地同路径有独立静态页，且通过语言、标题、正文与重复内容检查。语言入口、备用链接和 sitemap 声明不产生覆盖。',
   '按语言前缀归一化；根目录为简中。文字脚本和同主题正文查重为启发式检查，不能证明翻译质量。登记与链接问题另列，不改变正文覆盖数。',
-  '表格为 **已覆盖 / 缺失**。长篇和中文特有专题按全部语言展示差距，未翻译的页面即使有语言菜单也计为缺失。strict 检查核心缺页和一致性错误；全量缺译另列。',''];
+  '表格为 **已覆盖 / 缺失**。长篇和国家专题按全部语言展示差距，未翻译的页面即使有语言菜单也计为缺失。strict 检查核心页、国家专题和一致性错误；--full 同时检查全部缺译。',''];
 function row(...cells) { lines.push('| '+cells.map(s=>String(s).replaceAll('|','\\|').replace(/[\r\n]/g,' ')).join(' | ')+' |'); }
 function header(...cells) { row(...cells); row(...cells.map(()=>'---')); }
 function counts(language, paths) {
@@ -268,7 +268,8 @@ const file = join(root,'reports/language-coverage.md');
 const report = lines.join('\n')+'\n';
 if (!existsSync(file) || readFileSync(file,'utf8').replaceAll('\r\n','\n') !== report) writeFileSync(file,report,'utf8');
 console.log(`reports/language-coverage.md — ${lines[2]}`);
-if (process.argv.includes('--strict') && errors.size) {
+if (process.argv.includes('--full') && missing) { console.error(`${missing} missing editions`); process.exitCode=1; }
+if ((process.argv.includes('--strict') || process.argv.includes('--full')) && errors.size) {
   for (const message of errors) console.error(message);
   process.exitCode = 1;
 }

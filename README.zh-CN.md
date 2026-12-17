@@ -1,10 +1,10 @@
 # cainiao集运 — 菜鸟集运优惠码与指南库（静态版）
 
-网站使用纯静态 HTML、CSS 和 JavaScript。**24 种语言各有 36 个核心页**，共享十个目的地和优惠码数据。121 个长篇主题均有简体中文、英文和繁体中文版本，其中集运入门指南有全部 24 个语言版本。共有 384 个长篇文章页面，另有 24 个简中专题。
+网站使用纯静态 HTML、CSS 和 JavaScript。**24 种语言各有 36 个核心页**，共享十个目的地和优惠码数据。121 个长篇主题均有简体中文、英文和繁体中文版本，其中集运入门指南有全部 24 个语言版本。每种语言另有 24 个国家专题，长文实时覆盖范围以 [语言覆盖矩阵](reports/language-coverage.md) 为准。
 
 **站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，运营方已核验所有目的地优惠码长期有效，核验记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
-站点地图索引 `sitemap.xml`：首页 24 页，指南 408 页（含 24 个中心），工具 216 页，帮助 96 页，优惠与关于 528 页（240 个国家优惠码页、240 个地区计算器、24 个简中专题和 24 个关于页），合计 1,272 页。
+站点地图索引 `sitemap.xml`：首页 24 页，指南按实际译文生成（含 24 个中心），工具 216 页，帮助 96 页，优惠与关于 1,080 页（240 个国家优惠码页、240 个地区计算器、576 个专题和 24 个关于页）。全部翻译完成时共 4,344 页。
 
 ### V3.0 语言与市场
 
@@ -16,11 +16,17 @@
 
 ### 完整性审计与翻译范围
 
-先运行 `npm ci` 安装离线生成依赖，执行 `npm run build:pages` 和 `npm run check`。`npm run check:coverage` 可单独生成 [语言覆盖矩阵](reports/language-coverage.md)，按每个相对路径列出译文和缺口。`--strict` 对核心缺页、站点地图和链接等一致性错误返回非零；全量缺译数独立列出，不能用测试通过代替翻译完成。
+先运行 `npm ci` 安装离线生成依赖，执行 `npm run build:pages` 和 `npm run check`。`npm run check:coverage` 可单独生成 [语言覆盖矩阵](reports/language-coverage.md)，按每个相对路径列出译文和缺口。`--strict` 对核心和国家专题缺页、站点地图和链接等一致性错误返回非零；`npm run check:full` 也会对任何未译长文返回非零，缺译数独立列出，不能用测试通过代替翻译完成。
 
 - `content/global-ui.json`、`content/locales/`、`content/local-tools/`、`content/local-help/` 管理页面翻译；`content/global-coupons.mjs` 只补尚无人工专题的目的地。
 - `content/zh-originals-*.mjs` 是 20 篇英文原创的简中译文。繁体通过 `tools/traditional.mjs` 使用 OpenCC 在本地构建，保留品牌、代码、引用与图片。`content/start/` 是其余 21 种语言的完整入门指南。
 - 不按语言批量克隆其他文章。语言菜单会回到对应语言指南目录；只有真实同主题版本才互列到文章 hreflang 中。新增语言文本上线前仍需母语编辑审校。
+
+### 添加完整文章译文
+
+1. `node tools/edition.mjs list` 查看英文稿编号、slug 和去重后的文本段数。`node tools/edition.mjs read 105` 按顺序导出英文稿。每行译一条，保留代码、数字、`{{guide:...}}` 及其他占位符。
+2. `node tools/edition.mjs write 105 es path/to/translation.txt` 写入 `content/editions/es/`。构建时按英文原稿规范还原表格、步骤、问答及内链。翻译的原稿指纹变化会阻止静默错配。`content/start/` 中的完整入门稿单独维护。
+3. 运行 `npm run build:pages` 和 `npm run check`，检查唯一标题、目录、搜索索引、站点地图及页面链接。`npm run check:full` 为全量发布门槛。
 
 ### 站内搜索、插图与本地记录
 
@@ -40,7 +46,7 @@
 python tools/set_domain.py https://deals.example.com
 ```
 
-将 `deals.example.com` 替换成你的域名。脚本会更新 `site-data.json`、24 个语言首页和 `sitemap.xml`，然后自动调用 `node tools/build-guides.mjs` 同步 384 篇指南的 canonical 与 `sitemap-guides.xml`。如果本机没有 Node.js，脚本会提示稍后手动执行。
+将 `deals.example.com` 替换成你的域名。脚本会更新 `site-data.json`、24 个语言首页和 `sitemap.xml`，然后自动调用 `node tools/build-guides.mjs` 同步 多语言指南的 canonical 与 `sitemap-guides.xml`。如果本机没有 Node.js，脚本会提示稍后手动执行。
 
 ### 2. 上传 GitHub
 
@@ -116,7 +122,7 @@ content/
   guide-manifest.json       # 总数、语言数和分类数
 assets/guide.css            # 指南页、表格、目录、译文切换与来源样式
 sitemap.xml                 # 24 个语言首页
-sitemap-guides.xml          # 24 个指南中心 + 384 篇文章，共 408 个 URL
+sitemap-guides.xml          # 24 个指南中心 + 对应语言实际译文
 robots.txt                  # 搜索爬虫规则
 llms.txt                    # AI 可读的站点摘要和完整指南索引
 _headers                    # 静态 HTTP 响应头
@@ -124,7 +130,7 @@ _headers                    # 静态 HTTP 响应头
 site-data.json              # 网站信息与优惠码
 tools/build-all.mjs         # 一键构建：自动定位 Python 并串联全部生成器
 tools/build.py              # 生成24 个语言首页
-tools/build-guides.mjs      # 生成 384 篇指南及配套索引
+tools/build-guides.mjs      # 生成 多语言指南及配套索引
 tools/validate-guides.mjs   # 源数据与生成物 SEO/链接验证
 tools/set_domain.py         # 修改部署域名并重新生成
 package.json                # npm run build / check 快捷脚本（Node 18+，无依赖）
@@ -160,7 +166,8 @@ git diff --check
 
 源数据检查覆盖 242/121/121/121/20 数量、各分类数量、同语言 slug 唯一、121 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖 384 篇文章、24 个中心、24 个首页、canonical、OG、唯一 H1、每页完整24 语言菜单 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **408 个 URL**，五个站点地图合计 **1,272 个唯一内容 URL**，`llms.txt` 列出全部 **384 篇文章**。
+生成物检查覆盖所有文章、24 个中心、24 个首页、canonical、OG、唯一 H1、每页完整24 语言菜单 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：全部已生成 URL 进入对应 sitemap，且所有指南都在 `llms.txt` 中。
+
 
 ## GEO / SEO 的边界
 

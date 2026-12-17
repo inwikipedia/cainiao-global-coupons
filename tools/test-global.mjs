@@ -97,11 +97,12 @@ test('localized indexes include all same-language pages with exact destinations'
   }
 });
 
-test('the 36 primary routes and starter guide always switch directly to their translation',()=>{
+test('core pages, country topics and starter guide always switch to the same topic',()=>{
   const relative=urls('sitemap-tools.xml').concat(urls('sitemap-help.xml')).filter(p=>/^\/(tools|help)\//.test(p));
   relative.push('/','/about/','/guides/','/guides/china-consolidation-shipping-guide/');
   for (const d of site.destinations) relative.push(`/coupons/${d.slug}/`,`/coupons/${d.slug}/shipping-calculator/`);
-  assert.equal(relative.length,37);
+  relative.push(...urls('sitemap-coupons.xml').filter(p=>p.startsWith('/coupons/') && !relative.includes(p)));
+  assert.equal(relative.length,61);
   for (const l of locales) for(const suffix of relative){
     const url=l.path+suffix.slice(1), page=html(url);
     const links=[...page.matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)"/g)];
