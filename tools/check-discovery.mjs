@@ -20,10 +20,11 @@ const toolSlugs = [
   'consolidation-calculator', 'repacking-calculator', 'cbm-calculator', 'unit-converter',
 ];
 export const toolPaths = ['/tools/', '/en/tools/'].flatMap(hub => [hub, ...toolSlugs.map(slug => hub + slug + '/')]);
-export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', 'sitemap-tools.xml'];
+export const helpPaths = ['/help/', '/en/help/'].flatMap(hub => [hub, ...['tracking','problems','restrictions'].map(slug => hub + slug + '/')]);
+export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', 'sitemap-tools.xml', 'sitemap-help.xml'];
 
 export function checkLocations(file, locations, base, errors) {
-  const paths = file === 'sitemap.xml' ? sitemapFiles.map(name => '/' + name) : toolPaths;
+  const paths = file === 'sitemap.xml' ? sitemapFiles.map(name => '/' + name) : file === 'sitemap-help.xml' ? helpPaths : toolPaths;
   if (locations.length !== paths.length) errors.push(`Expected ${paths.length} locations in ${file}, found ${locations.length}`);
   for (const path of paths) {
     if (!locations.includes(base + path)) errors.push(`${file} missing ${base + path}`);
@@ -122,7 +123,7 @@ export async function checkDiscovery(request, pause = () => wait(500)) {
       if (robots.stop) { row.stopped = true; break; }
       if (robots.info.status !== 200 || !/^text\/plain\b/i.test(robots.info.type)) continue;
       row.policy = policy(robots.body, product);
-      row.blockedTools = ['/sitemap-tools.xml', ...toolPaths].filter(target => policy(robots.body, product, target) !== 'allow');
+      row.blockedTools = ['/sitemap-tools.xml', ...toolPaths, '/sitemap-help.xml', ...helpPaths].filter(target => policy(robots.body, product, target) !== 'allow');
       // A control token only: never send Google-Extended as an HTTP User-Agent.
       if (product === 'Googlebot') row.controls = { 'Google-Extended': policy(robots.body, 'Google-Extended') };
       if (row.policy !== 'allow') continue;

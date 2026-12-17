@@ -27,3 +27,7 @@ a.app-download:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .hero .app-name{color:#536277}.app-name{display:block;margin-top:5px;color:#c5d6ea;font-size:12px;line-height:1.5}
 
 @media(max-width:680px){.country-card .card-top{flex-wrap:wrap;gap:6px}.country-card .dest{overflow-wrap:anywhere}}
+.step-art {float:right;width:88px;height:auto;margin:-10px 0 8px 8px}
+.step h3 {clear:both}
+@media(max-width:680px){.step-art {grid-row:1/3;grid-column:1;width:48px;margin:0}.step .step-no {display:none}.step h3,.step p {grid-column:2}}
+@media(min-width:681px) and (max-width:810px){.nav-right {gap:10px}.nav-right .nav-link {font-size:12px}}

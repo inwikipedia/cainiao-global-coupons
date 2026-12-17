@@ -1,0 +1,78 @@
+.help-center {
+  max-width: 52rem;
+  margin: 1.5rem auto 3rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.help-center [hidden] { display: none; }
+.help-center h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.4; }
+.help-center p { margin: .65rem 0 1rem; }
+.help-center a { color: var(--brand-dark); font-weight: 650; text-underline-offset: .2em; }
+.help-center a:hover { color: var(--brand-deep); }
+.help-center .hc-official {
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-line);
+  border-radius: 18px;
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+.help-center .hc-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
+.help-center .hc-official a:first-child, .help-center button {
+  background: var(--brand-dark);
+  color: var(--white);
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.help-center .hc-official a:first-child:hover, .help-center button:hover { background: var(--brand-deep); }
+.help-center .hc-list { margin: 2rem 0 1.5rem; }
+.help-center .hc-search { margin-top: 1rem; }
+.help-center .hc-search > div { display: flex; gap: .5rem; margin-top: .4rem; }
+.help-center input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--muted);
+  padding: .65rem .875rem;
+  color: inherit;
+  background: var(--white);
+  font-size: 1rem;
+}
+.help-center .hc-search p, .help-center small { font-size: .9rem; color: var(--muted); font-weight: 500; }
+.help-center details {
+  margin-top: .65rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.help-center details[open] { border-color: var(--brand-line); }
+.help-center summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+}
+.help-center summary::-webkit-details-marker { display: none; }
+.help-center summary::after {
+  content: '';
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--brand-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-right: .25rem;
+}
+.help-center details[open] summary::after { transform: rotate(225deg); }
+.help-center summary:hover, .help-center details[open] summary { color: var(--brand-dark); }
+.help-center small { display: block; }
+.help-center details > div { padding: 0 1rem 1rem; }
+.help-center details p { margin: 0; }
+.help-center details a { display: inline-block; margin-top: .65rem; }
+.help-center nav { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }

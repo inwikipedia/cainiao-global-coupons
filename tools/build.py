@@ -3,6 +3,7 @@
 Run: python tools/build.py && node tools/build-guides.mjs
 The deployed site contains only static HTML/CSS/JS.
 """
+import base64
 import json
 import html
 import pathlib
@@ -170,6 +171,17 @@ def shipping_tools(locale, card_url, copy):
 </section>'''
 
 
+def step_art(index):
+ # Self-contained illustrations for the four checkout steps, in every language.
+ drawings = [
+  '<rect x="31" y="6" width="45" height="65" rx="8" fill="#11478e"/><rect x="35" y="13" width="37" height="49" rx="4" fill="#fff"/><path fill="#ffb342" d="M40 35l14-7 14 7-14 7z"/><path fill="#ff9027" d="M40 35v15l14 7V42z"/><path fill="#e37819" d="M54 42l14-7v15l-14 7z"/><circle cx="54" cy="66" r="2" fill="white"/>',
+  '<path fill="#81beff" d="M5 60l15-31 30 7 25-6 23 30-28 6-29-6-16 7z"/><path fill="#d8efff" d="M25 67l9-35 16 4-9 24zm45-1l-8-33 13-3 23 30z"/><path fill="#0968db" d="M57 56Q35 34 35 24a22 22 0 0 1 44 0Q79 34 57 56"/><circle cx="57" cy="24" r="9" fill="white"/>',
+  '<g transform="rotate(-12 52 38)"><rect x="14" y="19" width="76" height="48" rx="5" fill="#035ecc"/><path fill="#ffb43d" d="M14 10h76v17a7 7 0 0 0 0 14v17H14V41a7 7 0 0 0 0-14z"/><path stroke="#fff" stroke-dasharray="4 4" stroke-width="3" d="M34 11v46"/><g fill="none" stroke="white" stroke-width="4"><circle cx="53" cy="26" r="5"/><circle cx="70" cy="42" r="5"/><path d="M52 48l20-28"/></g></g>',
+  '<rect x="21" y="8" width="51" height="61" rx="7" fill="white" stroke="#195098" stroke-width="3"/><rect x="33" y="4" width="27" height="11" rx="4" fill="#ffa637"/><path stroke="#66aaf8" stroke-width="4" d="M29 25h31m-31 10h21m-21 10h25"/><circle cx="71" cy="51" r="20" fill="#0571e6"/><path fill="none" stroke="white" stroke-width="5" d="M61 51l7 7 13-15"/>'
+ ]
+ svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 76"><ellipse cx="52" cy="41" rx="47" ry="33" fill="#eaf4ff"/>{drawings[index-1]}</svg>'
+ return f'<img class="step-art" width="104" height="76" alt="" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
+
 def build(locale):
  t=T[locale]; current=PATHS[locale]; pageurl=u(locale)
  # Relative paths keep the site working both at a domain root and under a
@@ -203,7 +215,7 @@ def build(locale):
  <div class="card-top"><div><span class="flag" aria-hidden="true">{c['flag']}</span><h3 class="dest">{h(c[locale])}</h3></div><span class="tag">{h(t['status'])}</span></div>
  <div class="code-label">{h(t['code_label'])} · <strong class="shipping-discount">{h(t['discount'])}</strong></div><div class="code-row"><code class="code">{h(c['code'])}</code><button type="button" class="copy" data-copy="{h(c['code'])}" aria-label="{h(t['copy']+' '+c['code'])}"><span class="copy-text">{h(t['copy'])}</span></button></div>
  <div class="card-line"></div><div class="card-foot">{card_note(c)}</div></article>''' for c in D['destinations'])
- steps='\n'.join(f'<article class="step"><div class="step-no">{i:02}</div><h3>{h(a)}</h3><p>{h(b)}</p></article>' for i,(a,b) in enumerate(t['steps'],1))
+ steps='\n'.join(f'<article class="step">{step_art(i)}<div class="step-no">{i:02}</div><h3>{h(a)}</h3><p>{h(b)}</p></article>' for i,(a,b) in enumerate(t['steps'],1))
  trust=f'''<section class="trust-strip" aria-label="{h(t['trust_aria'])}"><div class="wrap trust-grid">
  <div class="trust-item"><strong>{GUIDE_MANIFEST['translatedPairs']}</strong><span>{h(t['stat_pairs'])}</span></div>
  <div class="trust-item"><strong>{N}</strong><span>{h(t['stat_dest'])}</span></div>
@@ -226,8 +238,10 @@ def build(locale):
  widget=shipping_tools(locale,card_url,t['copy']) if locale in ('zh','en') else ''
  tool_assets=f"""<link rel="stylesheet" href="{P}assets/shipping-tools.css">
 <script src="{P}assets/shipping-math.js" defer></script>
-<script src="{P}assets/shipping-tools.js" defer></script>""" if widget else ''
- tool_nav=f'<a class="nav-link st-nav" href="{PATHS[locale]}tools/">{"集运工具" if locale=="zh" else "Tools"}</a>' if widget else ''
+<script src="{P}assets/shipping-tools.js" defer></script>
+<link rel="stylesheet" href="{P}assets/tool-history.css"><script defer src="{P}assets/tool-history.js"></script>
+<link rel="stylesheet" href="{P}assets/site-search.css"><script defer src="{P}assets/search-index.js"></script><script defer src="{P}assets/site-search.js"></script>""" if widget else ''
+ tool_nav=f'<a class="nav-link st-nav" href="{PATHS[locale]}help/">{"帮助" if locale=="zh" else "Help"}</a><a class="nav-link st-nav" href="{PATHS[locale]}tools/">{"集运工具" if locale=="zh" else "Tools"}</a>' if widget else ''
  markup=f'''<!doctype html>
 <html lang="{LANG[locale]}">
 <head>
@@ -273,6 +287,7 @@ def build(locale):
 </div>
 {widget}<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>
+{'<div class="wrap"><div data-site-search></div></div>' if widget else ''}
 {trust}
 <section class="section section-alt" id="codes"><div class="wrap"><div class="section-top"><div><div class="kicker">{h(t['kicker_codes'])}</div><h2>{h(t['codes_title'])}</h2><p class="desc">{h(t['codes_desc'])}</p></div>
 <label class="searchbox">{svg_search()}<span class="sr-only">{h(t['search'])}</span><input id="country-search" type="search" placeholder="{h(t['search'])}" autocomplete="off" spellcheck="false"></label></div>
@@ -305,7 +320,7 @@ def write_sitemap():
  sitemap_bytes=ET.tostring(urlset,encoding='utf-8',xml_declaration=True)
  write_bytes_if_changed(OUT/'sitemap-home.xml',sitemap_bytes)
  index=ET.Element('{%s}sitemapindex'%NS)
- for name in ('home','guides','coupons','tools'):
+ for name in ('home','guides','coupons','tools','help'):
   item=ET.SubElement(index,'{%s}sitemap'%NS)
   ET.SubElement(item,'{%s}loc'%NS).text=f'{BASE}/sitemap-{name}.xml'
  write_bytes_if_changed(OUT/'sitemap.xml',ET.tostring(index,encoding='utf-8',xml_declaration=True))

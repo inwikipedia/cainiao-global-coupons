@@ -24,6 +24,8 @@ import { SOURCES } from '../content/sources.mjs';
 import { aboutPages, renderAbout } from '../content/about.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { appDownload, renderCoupon, localizedLinks, codeNote, shippingDiscount } from './render-coupon.mjs';
+import { buildSearch } from './site-search.mjs';
+import { illustration, searchAssets } from './illustrations.mjs';
 import { buildTools } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
 
@@ -186,7 +188,7 @@ function jsonLd(obj) {
 }
 
 /* --------------------------------------------------------------- fragments */
-function head({ lang, title, desc, canonical, ogType, published, modified, extraLd, from, alternates = [] }) {
+function head({ lang, title, desc, canonical, ogType, published, modified, extraLd, from, alternates = [], extraHead = '' }) {
   const root = relLink(from, '/');
   const css = relLink(from, '/assets/style.css') + '?v=' + ASSET_VER;
   const guideCss = relLink(from, '/assets/guide.css') + '?v=' + ASSET_VER;
@@ -227,7 +229,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 ${fontHead(lang)}
 <link rel="stylesheet" href="${esc(css)}">
 <link rel="stylesheet" href="${esc(guideCss)}">
-<script type="application/ld+json">${extraLd}</script>
+${extraHead}<script type="application/ld+json">${extraLd}</script>
 <script src="${esc(relLink(from, '/assets/app.js'))}" defer></script>
 </head>`;
 }
@@ -513,8 +515,32 @@ function renderHub(lang) {
   const list = GUIDES.filter(g => g.lang === lang);
   const url = lang === 'en' ? '/en/guides/' : '/guides/';
   const canonical = BASE + url;
-  const pillars = ['unboxing', 'cost', 'compare', 'reverse', 'tutorial']
-    .filter(p => list.some(g => g.pillar === p));
+  // Keep old section IDs for existing links, but group by the task at hand.
+  const topics = {
+    tutorial: ['新手入门', 'Getting started', '第一次集运，从下单到选择仓库地址。', 'From your first purchase to setting a warehouse address.'],
+    cost: ['运费与省钱', 'Costs and savings', '估算费用、核对计费重、使用优惠码。', 'Estimate charges, check billable weight and use a code.'],
+    compare: ['线路与目的地', 'Routes and destinations', '按收货地、时效和运输方式比较线路。', 'Compare routes, destinations and transit options.'],
+    warehouse: ['仓库与合包', 'Warehouse and packing', '入库、合箱、拆包与仓储管理。', 'Manage arrivals, storage, consolidation and repacking.'],
+    customs: ['限寄与清关', 'Restrictions and customs', '寄送前检查商品、申报资料和清关要求。', 'Check items, documents and import requirements.'],
+    delivery: ['物流与售后', 'Tracking and support', '追踪包裹、签收验货和处理异常。', 'Follow shipments, inspect deliveries and handle problems.'],
+    reverse: ['购物平台与选品', 'Shopping from China', '国内平台购物、付款与选品经验。', 'Shopping platforms, payments and product choices.'],
+    events: ['购物节与日历', 'Shopping calendars', '按节日安排下单与发货。', 'Plan purchases and shipping around sales.'],
+    unboxing: [PILLARS.unboxing.zh,PILLARS.unboxing.en,PILLARS.unboxing.zhDesc,PILLARS.unboxing.enDesc]
+  };
+  function topic(g) {
+    if (g.pillar==='unboxing') return 'unboxing';
+    if (/calendar|black-friday|festival|double-11|^618/.test(g.slug)) return 'events';
+    if (/customs|sensitive|prohibited|food-shipping|cosmetics/.test(g.slug)) return 'customs';
+    if (/track-|delivery|insurance|claim|return/.test(g.slug)) return 'delivery';
+    if (/combine-parcels|packaging|parcel-arrival|split-shipment|storage|remove-shoe/.test(g.slug)) return 'warehouse';
+    if (/first-consolidation|beginners|register-|get-warehouse|what-is-consolidated|shipping-address|taobao-order/.test(g.slug)) return 'tutorial';
+    if (/weight|billing|budget|promo-code|pay-shipping/.test(g.slug)) return 'cost';
+    return g.pillar;
+  }
+  const pillars = Object.keys(topics).filter(p => list.some(g=>topic(g)===p));
+  const first = ['what-is-consolidated-shipping','first-consolidation-step-by-step','get-warehouse-address'];
+  const priority = g => first.includes(g.slug) ? first.indexOf(g.slug) : first.length;
+  list.sort((a,b)=>pillars.indexOf(topic(a))-pillars.indexOf(topic(b)) || priority(a)-priority(b));
   const isEn = lang === 'en';
   const title = isEn
     ? 'China Shipping Guides: Consolidation, Promo Codes & Costs'
@@ -544,12 +570,12 @@ function renderHub(lang) {
   });
 
   const sections = pillars.map(p => {
-    const items = list.filter(g => g.pillar === p);
+    const items = list.filter(g => topic(g) === p);
     if (!items.length) return '';
     return `<section class="hub-section" id="${p}">
-<div class="hub-section-head"><h2>${esc(PILLARS[p][lang])}</h2><p>${esc(PILLARS[p][lang + 'Desc'])}</p></div>
+<div class="hub-section-head"><h2>${esc(topics[p][isEn ? 1 : 0])}</h2><p>${esc(topics[p][isEn ? 3 : 2])}</p></div>
 <div class="hub-grid">${items.map(g => `<a class="hub-card" href="${relLink(url, urlFor(g))}">
-<div class="hc-top"><span class="hc-kind">${esc(PILLARS[g.pillar][lang])}</span><span class="hc-time">${minutesFor(g)} ${isEn ? 'min' : '分钟'}</span></div>
+<div class="hc-top"><span class="hc-kind">${esc(topics[p][isEn ? 1 : 0])}</span><span class="hc-time">${minutesFor(g)} ${isEn ? 'min' : '分钟'}</span></div>
 <h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></a>`).join('')}</div>
 </section>`;
   }).join('\n');
@@ -562,27 +588,28 @@ function renderHub(lang) {
     ogType: 'website',
     extraLd: ld,
     from: url,
-    alternates: hubAlternates()
+    alternates: hubAlternates(), extraHead: searchAssets
   })}
 <body class="guide-page">
 ${nav(url, lang)}
 <main>
 <section class="hub-hero"><div class="wrap">
 <nav class="crumbs" aria-label="${isEn ? 'Breadcrumb' : '面包屑'}"><a href="${relLink(url, isEn ? '/en/' : '/')}">${isEn ? 'Home' : '首页'}</a><span aria-hidden="true">/</span><span>${isEn ? 'Guides' : '指南库'}</span></nav>
-<span class="pillar-badge">${isEn ? 'Guide library' : '集运知识库'}</span>
+${illustration('guides')}<span class="pillar-badge">${isEn ? 'Guide library' : '集运知识库'}</span>
 <h1>${isEn ? 'Buy from China.<br><span>Ship it smarter.</span>' : '从中国下单，<br><span>把运费花在刀刃上</span>'}</h1>
 <p class="lead">${esc(desc)}</p>
 <div class="hub-stats"><div class="hub-stat"><strong>${MANIFEST.translatedPairs}</strong><span>${isEn ? 'bilingual guide pairs' : '中英对照指南'}</span></div><div class="hub-stat"><strong>${list.length}</strong><span>${isEn ? 'in-depth guides' : '篇实操指南'}</span></div><div class="hub-stat"><strong>${DEST_COUNT}</strong><span>${isEn ? 'destinations' : '个目的国家'}</span></div><div class="hub-stat"><strong>0</strong><span>${isEn ? 'sign-ups required' : '注册门槛'}</span></div></div>
 </div></section>
-${codeStrip(lang, url)}
-<div class="wrap">
-<nav class="hub-nav" aria-label="${isEn ? 'Jump to section' : '跳转到分类'}" style="margin-top:34px">${pillars.map(p => `<a href="#${p}">${esc(PILLARS[p][lang])}</a>`).join('')}<a href="#codes">${isEn ? 'Promo codes' : '优惠码速查'}</a></nav>
+<div class="wrap"><div data-site-search></div>
+<nav class="guide-actions"><a href="${isEn?'/en':''}/tools/">${isEn?'Shipping tools':'集运工具'} →</a><a href="${isEn?'/en':''}/help/">${isEn?'Shipping help':'集运帮助'} →</a></nav>
+<nav class="hub-nav" aria-label="${isEn ? 'Jump to section' : '跳转到分类'}" style="margin-top:34px">${pillars.map(p => `<a href="#${p}">${esc(topics[p][isEn ? 1 : 0])}</a>`).join('')}<a href="#codes">${isEn ? 'Promo codes' : '优惠码速查'}</a></nav>
 ${sections}
 <div class="hub-note"><strong>${isEn ? 'How to use this library.' : '怎么用这个指南库。'}</strong> ${isEn
-    ? 'Start with the cost or comparison section if you are choosing a shipping method, then use the tutorial section while you set up your first consolidation. Try the matching code at shipping checkout and compare the total before paying.'
-    : '如果你还在选运输方式，先看“集运对比”和“运费优化”；第一次寄件，按“集运教程”的顺序操作。结算时可尝试目的地优惠码，付款前核对优惠明细与实付金额。'}</div>
+    ? 'Start with the cost or comparison section if you are choosing a shipping method, then use Getting started while you set up your first consolidation. Try the matching code at shipping checkout and compare the total before paying.'
+    : '如果你还在选运输方式，先看“线路与目的地”和“运费与省钱”；第一次寄件，按“新手入门”的顺序操作。结算时可尝试目的地优惠码，付款前核对优惠明细与实付金额。'}</div>
 <p class="guide-footer-note">${isEn ? `Updated ${TODAY} · cainiao集运 Editorial` : `更新于 ${TODAY} · cainiao集运 编辑组`}</p>
 </div>
+${codeStrip(lang, url)}
 </main>
 ${footer(url, lang)}
 </body></html>
@@ -679,6 +706,7 @@ function writeLlms() {
   out += `- ${EN_TRANSLATIONS.length} translated Chinese–English pairs plus ${EN_ORIGINALS.length} English-original guides\n`;
   out += `- 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
+  out += `## Shipping help\n\n- [集运帮助](${BASE}/help/)\n- [Shipping help](${BASE}/en/help/)\n\n`;
   out += `## Shipping tools\n\n- [集运工具中心](${BASE}/tools/)\n- [Shipping tools](${BASE}/en/tools/)\n\n`;
   out += '## Destination promo codes\n\n';
   out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
@@ -692,7 +720,7 @@ function writeLlms() {
   out += `- 简体中文: ${BASE}/\n- English: ${BASE}/en/\n- 日本語: ${BASE}/ja/\n- ไทย: ${BASE}/th/\n- Русский: ${BASE}/ru/\n- Français (CA): ${BASE}/fr-ca/\n`;
   out += `\n## Guide library (${GUIDES.length} articles)\n\n`;
   out += `- Chinese index: ${BASE}/guides/\n- English index: ${BASE}/en/guides/\n\n`;
-  const order = ['unboxing', 'compare', 'reverse', 'tutorial', 'cost'];
+  const order = ['tutorial','cost','compare','reverse','unboxing'];
   for (const p of order) {
     const items = GUIDES.filter(g => g.pillar === p);
     if (!items.length) continue;
@@ -770,6 +798,7 @@ GUIDES.forEach(renderGuide);
 renderHub('zh');
 renderHub('en');
 writeCoupons();
+buildSearch(SITE_DATA, GUIDES, (file, data) => writeFileIfChanged(path.join(ROOT, file), data), coupons);
 buildTools(SITE_DATA, esc, (file, html) => writeFileIfChanged(path.join(ROOT, file), html));
 writeDirectory();
 writeFeed();

@@ -10,6 +10,11 @@
 - 6 homepage languages (zh-CN, en, ja, th, ru, fr-CA); additional coupon pages in ms-MY and zh-TW
 - No sign-up, no payment and no order processing on this site
 
+## Shipping help
+
+- [集运帮助](https://cainiao-coupons.biggemedtech.com/help/)
+- [Shipping help](https://cainiao-coupons.biggemedtech.com/en/help/)
+
 ## Shipping tools
 
 - [集运工具中心](https://cainiao-coupons.biggemedtech.com/tools/)
@@ -125,48 +130,58 @@
 - Chinese index: https://cainiao-coupons.biggemedtech.com/guides/
 - English index: https://cainiao-coupons.biggemedtech.com/en/guides/
 
-### Unboxing
+### Tutorials
 
-- [淘宝家居好物开箱 VLOG 脚本：8 个镜头拍出真实感](https://cainiao-coupons.biggemedtech.com/guides/taobao-home-goods-unboxing-vlog/): 淘宝家居好物开箱 VLOG 拍摄脚本：开场钩子、8 个镜头、选品清单、集运到货细节与发布文案，适合海外家居博主。
-- [厨房小家电开箱 VLOG 脚本：电压、插头与实测](https://cainiao-coupons.biggemedtech.com/guides/kitchen-appliance-unboxing-vlog/): 厨房小家电开箱 VLOG 脚本：电压插头核对、8 个镜头、实测项目、集运加固细节与发布文案，适合海外厨房博主。
-- [手机配件开箱 VLOG 脚本：小件怎么拍出信息量](https://cainiao-coupons.biggemedtech.com/guides/phone-accessories-unboxing-vlog/): 手机配件开箱 VLOG 脚本：壳膜、充电、支架的对比拍法，8 个镜头、集运合单细节与发布文案。
-- [汉服开箱 VLOG 脚本：面料、版型与上身效果](https://cainiao-coupons.biggemedtech.com/guides/hanfu-unboxing-vlog/): 汉服开箱 VLOG 脚本：面料、刺绣、版型、配饰的拍摄顺序，8 个镜头、集运防皱细节与发布文案。
-- [宠物用品开箱 VLOG 脚本：让宠物自己“测评”](https://cainiao-coupons.biggemedtech.com/guides/pet-supplies-unboxing-vlog/): 宠物用品开箱 VLOG 脚本：玩具、窝、牵引、零食的拍法，8 个镜头、宠物反应捕捉与集运细节。
-- [文具手帐开箱 VLOG 脚本：ASMR 与实用信息兼顾](https://cainiao-coupons.biggemedtech.com/guides/stationery-unboxing-vlog/): 文具手帐开箱 VLOG 脚本：纸张、墨水、胶带、本册的拍摄与测试，8 个镜头、ASMR 收音与集运细节。
-- [露营装备开箱 VLOG 脚本：重量、收纳与实战](https://cainiao-coupons.biggemedtech.com/guides/camping-gear-unboxing-vlog/): 露营装备开箱 VLOG 脚本：帐篷、桌椅、炉具的重量与收纳测试，8 个镜头、集运大件细节与发布文案。
-- [家用健身器材开箱 VLOG 脚本：占地、噪音与承重](https://cainiao-coupons.biggemedtech.com/guides/home-gym-unboxing-vlog/): 家用健身器材开箱 VLOG 脚本：哑铃、划船机、引体架的占地与噪音测试，8 个镜头、集运大件细节与安全提示。
-- [母婴用品开箱 VLOG 脚本：安全认证与细节](https://cainiao-coupons.biggemedtech.com/guides/baby-products-unboxing-vlog/): 母婴用品开箱 VLOG 脚本：材质、认证、尺寸与清洁的拍摄重点，8 个镜头、集运卫生细节与安全提示。
-- [美妆护肤开箱 VLOG 脚本：成分、肤感与真实测试](https://cainiao-coupons.biggemedtech.com/guides/skincare-unboxing-vlog/): 美妆护肤开箱 VLOG 脚本：成分表、质地、上脸测试与空瓶记录的拍法，8 个镜头、集运液体限制与合规提示。
-- [收纳用品开箱 VLOG 脚本：前后对比最抓人](https://cainiao-coupons.biggemedtech.com/guides/storage-organizers-unboxing-vlog/): 收纳用品开箱 VLOG 脚本：抽屉、衣柜、厨房的整理前后对比拍法，8 个镜头、尺寸测量与集运减重细节。
-- [茶具咖啡器具开箱 VLOG 脚本：声音、手感与出水](https://cainiao-coupons.biggemedtech.com/guides/tea-and-coffee-unboxing-vlog/): 茶具咖啡器具开箱 VLOG 脚本：壶、杯、滤杯的收音与出水测试，8 个镜头、易碎品集运加固与发布文案。
-- [电竞外设开箱 VLOG 脚本：延迟、手感与驱动](https://cainiao-coupons.biggemedtech.com/guides/gaming-gear-unboxing-vlog/): 电竞外设开箱 VLOG 脚本：键盘、鼠标、耳机的按键、延迟与驱动测试，8 个镜头、集运含电池细节与发布文案。
-- [汽车用品开箱 VLOG 脚本：车型适配与安装](https://cainiao-coupons.biggemedtech.com/guides/car-accessories-unboxing-vlog/): 汽车用品开箱 VLOG 脚本：脚垫、支架、清洁用品的适配与安装，8 个镜头、集运体积与安全提示。
-- [模型玩具开箱 VLOG 脚本：板件、细节与拼装](https://cainiao-coupons.biggemedtech.com/guides/model-kits-unboxing-vlog/): 模型玩具开箱 VLOG 脚本：板件、水口、贴纸与拼装的拍摄顺序，8 个镜头、集运防压细节与发布文案。
-- [节庆装饰开箱 VLOG 脚本：氛围感与复用性](https://cainiao-coupons.biggemedtech.com/guides/festival-decor-unboxing-vlog/): 节庆装饰开箱 VLOG 脚本：春节、中秋、圣诞装饰的布景拍法，8 个镜头、时效与集运防压细节。
-- [小户型家具开箱 VLOG 脚本：尺寸、组装与动线](https://cainiao-coupons.biggemedtech.com/guides/small-apartment-furniture-unboxing-vlog/): 小户型家具开箱 VLOG 脚本：尺寸测量、组装、动线与收纳的拍法，8 个镜头、集运大件细节与安全提示。
-- [骑行装备开箱 VLOG 脚本：重量、贴合与安全](https://cainiao-coupons.biggemedtech.com/guides/cycling-gear-unboxing-vlog/): 骑行装备开箱 VLOG 脚本：头盔、码表、灯、骑行服的重量与贴合测试，8 个镜头、含电池集运细节与安全提示。
-- [手工 DIY 材料开箱 VLOG 脚本：材料、工具与成品](https://cainiao-coupons.biggemedtech.com/guides/diy-craft-materials-unboxing-vlog/): 手工 DIY 材料开箱 VLOG 脚本：黏土、树脂、编织、拼豆的材料与工具拍法，8 个镜头、集运液体限制与安全提示。
-- [桌面改造开箱 VLOG 脚本：线材、灯光与效率](https://cainiao-coupons.biggemedtech.com/guides/desk-setup-unboxing-vlog/): 桌面改造开箱 VLOG 脚本：显示器支架、理线、灯光、收纳的拍法，8 个镜头、集运体积与发布文案。
-- [Home Goods Unboxing Vlog Script: 8 Shots for an Authentic Video](https://cainiao-coupons.biggemedtech.com/en/guides/taobao-home-goods-unboxing-vlog/): A home goods unboxing vlog script with a hook, 8 shots, product picks, consolidated-shipping details and publish-ready copy.
-- [Kitchen Appliance Unboxing Video Script: Voltage, Plugs and Tests](https://cainiao-coupons.biggemedtech.com/en/guides/kitchen-appliance-unboxing-vlog/): A kitchen appliance unboxing video script covering voltage and plugs, 8 shots, practical tests, reinforced shipping and publishing copy.
-- [Phone Accessories Unboxing Script: Make Small Items Informative](https://cainiao-coupons.biggemedtech.com/en/guides/phone-accessories-unboxing-vlog/): A phone accessories unboxing script for cases, screen protectors, chargers and stands, with 8 shots, comparisons and consolidation tips.
-- [Hanfu Unboxing Video Script: Fabric, Construction and Fit](https://cainiao-coupons.biggemedtech.com/en/guides/hanfu-unboxing-vlog/): A hanfu unboxing video script covering fabric, embroidery, construction and accessories in 8 shots, plus wrinkle-safe consolidation tips.
-- [Pet Supplies Unboxing Video Script: Let the Pet Do the Testing](https://cainiao-coupons.biggemedtech.com/en/guides/pet-supplies-unboxing-vlog/): A pet supplies unboxing video script for toys, beds, harnesses and treats, with 8 shots, pet reactions and consolidation details.
-- [Stationery Unboxing Vlog Script: Balance ASMR and Useful Tests](https://cainiao-coupons.biggemedtech.com/en/guides/stationery-unboxing-vlog/): A stationery unboxing vlog script for paper, ink, tape and notebooks, with 8 shots, ASMR recording and consolidated-shipping tips.
-- [Camping Gear Unboxing Script: Weight, Packing and Field Setup](https://cainiao-coupons.biggemedtech.com/en/guides/camping-gear-unboxing-vlog/): A camping gear unboxing script for tents, tables, chairs and stoves, with 8 shots, weight tests, bulky shipping and packing checks.
-- [Home Gym Equipment Unboxing Script: Space, Noise and Capacity](https://cainiao-coupons.biggemedtech.com/en/guides/home-gym-unboxing-vlog/): A home gym equipment unboxing script for dumbbells, rowers and pull-up racks, with 8 shots, space and noise tests plus safety tips.
-- [Baby Products Unboxing Video Script: Certifications and Details](https://cainiao-coupons.biggemedtech.com/en/guides/baby-products-unboxing-vlog/): A baby products unboxing video script covering materials, certifications, sizing and cleaning in 8 shots, with hygiene and safety checks.
-- [Skincare Unboxing Video Script: Ingredients, Texture and Use Over Time](https://cainiao-coupons.biggemedtech.com/en/guides/skincare-unboxing-vlog/): A skincare unboxing video script for ingredients, texture, application and usage diaries, with 8 shots and liquid-shipping compliance checks.
-- [Storage Organizer Unboxing Video Script: Make Before-and-After the Hook](https://cainiao-coupons.biggemedtech.com/en/guides/storage-organizers-unboxing-vlog/): A storage organizer unboxing video script for drawers, closets and kitchens, with 8 shots, measurements and volume-saving packing tips.
-- [Tea and Coffee Gear Unboxing Script: Sound, Feel and Water Flow](https://cainiao-coupons.biggemedtech.com/en/guides/tea-and-coffee-unboxing-vlog/): A tea and coffee gear unboxing script for kettles, cups and drippers, with 8 shots, sound and flow tests plus fragile-item packing tips.
-- [Gaming Peripherals Unboxing Script: Latency, Feel and Software](https://cainiao-coupons.biggemedtech.com/en/guides/gaming-gear-unboxing-vlog/): A gaming peripherals unboxing script for keyboards, mice and headsets, with 8 shots, latency and driver tests plus battery-shipping checks.
-- [Car Accessories Unboxing Video Script: Fitment and Installation](https://cainiao-coupons.biggemedtech.com/en/guides/car-accessories-unboxing-vlog/): A car accessories unboxing video script for mats, mounts and cleaning products, with 8 shots, fitment, installation, shipping and safety checks.
-- [Model Kit Unboxing Video Script: Runners, Details and Assembly](https://cainiao-coupons.biggemedtech.com/en/guides/model-kits-unboxing-vlog/): A model kit unboxing video script covering runners, gates, decals and assembly in 8 shots, with crush protection and publishing details.
-- [Festival Decor Unboxing Video Script: Atmosphere and Reuse](https://cainiao-coupons.biggemedtech.com/en/guides/festival-decor-unboxing-vlog/): A festival decor unboxing video script for Lunar New Year, Mid-Autumn Festival and Christmas, with 8 shots, timing and packing checks.
-- [Small Apartment Furniture Unboxing Script: Size, Assembly and Flow](https://cainiao-coupons.biggemedtech.com/en/guides/small-apartment-furniture-unboxing-vlog/): A small apartment furniture unboxing script with 8 shots for measurements, assembly, traffic flow, storage, bulky shipping and safety checks.
-- [Cycling Gear Unboxing Video Script: Weight, Fit and Safety](https://cainiao-coupons.biggemedtech.com/en/guides/cycling-gear-unboxing-vlog/): A cycling gear unboxing video script for helmets, computers, lights and clothing, with 8 shots, fit tests, battery shipping and safety checks.
-- [DIY Craft Materials Unboxing Script: Materials, Tools and a Finished Piece](https://cainiao-coupons.biggemedtech.com/en/guides/diy-craft-materials-unboxing-vlog/): A DIY craft materials unboxing script for clay, resin, weaving and fuse beads, with 8 shots, liquid restrictions and safety checks.
-- [Desk Setup Unboxing Video Script: Cables, Lighting and Efficiency](https://cainiao-coupons.biggemedtech.com/en/guides/desk-setup-unboxing-vlog/): A desk setup unboxing video script for monitor arms, cable management, lighting and storage, with 8 shots, dimensions and shipping tips.
+- [集运是什么？合单、计费与适用场景一次讲清](https://cainiao-coupons.biggemedtech.com/guides/what-is-consolidated-shipping/): 集运是把多个国内包裹先寄到仓库，再合单统一发往海外的物流方式。本文讲清合单逻辑、计费重、常见时效与适合人群。
+- [第一次用集运：从注册到签收的完整步骤](https://cainiao-coupons.biggemedtech.com/guides/first-consolidation-step-by-step/): 第一次用集运的完整流程：注册、拿仓库地址、入库预报、合单、付款、清关、签收，每一步做什么、容易错在哪。
+- [集运账户注册与实名认证：需要准备什么](https://cainiao-coupons.biggemedtech.com/guides/register-and-verify-account/): 集运注册要准备什么？手机号、邮箱、实名认证、收货人信息与常见失败原因，一次说清，避免入库时才发现账户不可用。
+- [集运仓库地址怎么填：识别码、收件人与常见错误](https://cainiao-coupons.biggemedtech.com/guides/get-warehouse-address/): 集运仓库地址填写指南：识别码、收件人、电话、邮编怎么填，卖家改地址怎么办，以及包裹显示签收却没入库的排查方法。
+- [包裹入库预报与签收核对：别让包裹变成无主件](https://cainiao-coupons.biggemedtech.com/guides/parcel-arrival-notice/): 集运入库预报与签收核对指南：预报要填哪些信息、包裹显示签收未入库怎么办、重量尺寸异常如何申诉。
+- [合单怎么合：哪些包裹该一起寄，哪些要分开](https://cainiao-coupons.biggemedtech.com/guides/combine-parcels/): 集运合单指南：哪些包裹适合同票、哪些必须分箱、合单前如何估算计费重、混装敏感货的风险与操作建议。
+- [集运计费规则：实重、体积重、首重与续重](https://cainiao-coupons.biggemedtech.com/guides/weight-and-billing-rules/): 集运运费计算规则详解：实重与体积重取大、首重续重、进位方式、附加费与常见计费争议，附自查方法。
+- [体积重怎么算：公式、抛比系数与省运费方法](https://cainiao-coupons.biggemedtech.com/guides/volumetric-weight-calculation/): 体积重计算公式与抛比系数说明，教你测量外箱、估算计费重、判断轻抛货，并用换箱和压缩降低运费。
+- [集运运费怎么付：支付方式、汇率与付款前核对](https://cainiao-coupons.biggemedtech.com/guides/pay-shipping-fee/): 集运运费支付指南：常见支付方式、汇率与手续费、付款前核对清单、优惠码使用顺序与付款后改单处理。
+- [国际集运轨迹怎么查：为什么物流会“卡住”](https://cainiao-coupons.biggemedtech.com/guides/track-international-parcel/): 国际集运物流轨迹查询指南：国内段、出库、国际段、清关、派送各节点含义，轨迹长时间不更新的常见原因与处理方式。
+- [集运清关资料怎么准备：证件、税号与申报价值](https://cainiao-coupons.biggemedtech.com/guides/customs-documents/): 集运清关资料清单：身份证明、税号、购物凭证、申报价值怎么写，以及被查验、补资料、退运时的处理方式。
+- [国际包裹派送与签收：破损、少件、代收怎么处理](https://cainiao-coupons.biggemedtech.com/guides/delivery-and-signing/): 国际集运派送签收指南：派送方式、代收点、签收前检查、外箱破损拍照、少件与错发的申诉流程。
+- [集运保价与理赔：保多少、怎么赔、需要什么证据](https://cainiao-coupons.biggemedtech.com/guides/insurance-and-claims/): 集运保价与理赔指南：保价费怎么算、赔付上限、免赔额、丢件与破损的申诉流程、常见拒赔原因。
+- [集运加固怎么做：易碎、液体、大件的包装方案](https://cainiao-coupons.biggemedtech.com/guides/reinforced-packaging/): 集运加固包装指南：易碎品、液体、电子产品、大件家具分别怎么打包，哪些增值服务值得买，如何避免过度包装。
+- [拆包减重：鞋盒、礼盒、填充物该不该拆](https://cainiao-coupons.biggemedtech.com/guides/remove-shoe-boxes-and-extra-weight/): 集运拆包减重指南：鞋盒、礼盒、填充物、吊牌分别要不要拆，拆包风险、操作备注与体积重节省估算方法。
+- [分箱策略：什么时候该拆成两票寄](https://cainiao-coupons.biggemedtech.com/guides/split-shipment-strategy/): 集运分箱策略：超重超尺寸、敏感货混装、高价值商品、时效差异时如何拆分，分箱的额外首重与风险权衡。
+- [敏感货怎么申报：电池、液体、食品、化妆品的边界](https://cainiao-coupons.biggemedtech.com/guides/declare-sensitive-goods/): 集运敏感货申报指南：电池、液体、粉末、食品、化妆品、品牌商品的申报要点、可收线路判断与常见退运原因。
+- [集运仓退换货：包裹还没出国，怎么退给卖家](https://cainiao-coupons.biggemedtech.com/guides/return-and-exchange-warehouse/): 集运仓退换货指南：入库后发现质量问题、发错货、想退货时怎么操作，退回卖家的运费、时效与责任划分。
+- [集运仓保管期与超期费：包裹能放多久](https://cainiao-coupons.biggemedtech.com/guides/warehouse-storage-overdue/): 集运仓免费保管期、超期费、滞留原因与处理方法，教你安排合单节奏，避免包裹放太久产生额外费用。
+- [集运优惠码怎么用：入口、生效判断与失败排查](https://cainiao-coupons.biggemedtech.com/guides/use-promo-code-at-checkout/): 集运优惠码使用教程：在哪里输入、如何判断是否生效、目的地不匹配/最低消费/互斥的排查方法，以及付款前核对。
+- [What Is Consolidated Shipping? Combining Parcels, Billing and Best Uses](https://cainiao-coupons.biggemedtech.com/en/guides/what-is-consolidated-shipping/): Learn how consolidated shipping combines domestic parcels for international delivery, how chargeable weight works, typical stages and who benefits most.
+- [Using Consolidated Shipping for the First Time: Every Step from Registration to Delivery](https://cainiao-coupons.biggemedtech.com/en/guides/first-consolidation-step-by-step/): A first-time consolidated shipping guide covering registration, warehouse addresses, inbound pre-registration, consolidation, payment, customs and delivery.
+- [Consolidation Account Registration and Real-Name Verification: What to Prepare](https://cainiao-coupons.biggemedtech.com/en/guides/register-and-verify-account/): Prepare your mobile number, email, identity verification and recipient details for a consolidation account, and resolve common verification failures early.
+- [How to Fill In a Consolidation Warehouse Address: Codes, Recipients and Errors](https://cainiao-coupons.biggemedtech.com/en/guides/get-warehouse-address/): Learn how to fill in a consolidation warehouse address, including identification codes, recipient names, phone numbers, postcodes and missing-parcel checks.
+- [Inbound Parcel Pre-Registration and Receipt Checks: Prevent Unclaimed Parcels](https://cainiao-coupons.biggemedtech.com/en/guides/parcel-arrival-notice/): Learn how to pre-register an inbound parcel, which details to supply, how to resolve delivered-but-not-checked-in status and dispute weight errors.
+- [How to Consolidate Parcels: What to Ship Together and What to Separate](https://cainiao-coupons.biggemedtech.com/en/guides/combine-parcels/): Learn how to consolidate parcels by route, product type, size and value, estimate chargeable weight first and manage sensitive-goods mixing risks.
+- [Consolidated Shipping Billing: Actual Weight, Volumetric Weight and Base Rates](https://cainiao-coupons.biggemedtech.com/en/guides/weight-and-billing-rules/): Understand consolidated shipping chargeable weight rules, base and additional weight, rounding units, surcharges and practical billing-dispute checks.
+- [Volumetric Weight Calculation: Formula, Divisors and Ways to Reduce Freight](https://cainiao-coupons.biggemedtech.com/en/guides/volumetric-weight-calculation/): Use the volumetric weight calculation for shipping, measure outer cartons, compare divisors and reduce freight through better cartons and compression.
+- [How to Pay Consolidated Shipping Fees: Payment Methods, Exchange Rates and Checks](https://cainiao-coupons.biggemedtech.com/en/guides/pay-shipping-fee/): Learn how to pay consolidated shipping fees, compare payment and exchange-rate costs, check five pre-payment items and apply promo codes correctly.
+- [How to Track an International Consolidated Parcel and Understand Stalled Updates](https://cainiao-coupons.biggemedtech.com/en/guides/track-international-parcel/): Learn how to track an international consolidated parcel through warehouse, dispatch, international transit, customs and delivery, including stalled-update checks.
+- [Customs Documents for Consolidated Shipping: ID, Tax Numbers and Declared Value](https://cainiao-coupons.biggemedtech.com/en/guides/customs-documents/): Prepare customs documents for consolidated shipping: recipient ID, tax numbers, purchase evidence, declared value, inspections and additional-document requests.
+- [International Parcel Delivery and Signing: Damage, Missing Items and Collection](https://cainiao-coupons.biggemedtech.com/en/guides/delivery-and-signing/): An international parcel delivery and signing guide covering delivery options, collection points, carton checks, damage photographs and missing-item claims.
+- [Shipping Insurance and Claims for Consolidation: Coverage, Limits and Evidence](https://cainiao-coupons.biggemedtech.com/en/guides/insurance-and-claims/): Understand shipping insurance and claims for consolidation, including protection fees, compensation caps, deductibles, claim steps and common rejection reasons.
+- [Reinforced Packaging for Consolidation: Fragile Goods, Liquids and Bulky Items](https://cainiao-coupons.biggemedtech.com/en/guides/reinforced-packaging/): Choose reinforced packaging for international shipping by product: fragile goods, liquids, electronics and furniture, with sensible protection and volume control.
+- [Packaging Removal to Reduce Shipping Weight: Shoe Boxes, Gift Boxes and Filler](https://cainiao-coupons.biggemedtech.com/en/guides/remove-shoe-boxes-and-extra-weight/): Decide when to remove shoe boxes to reduce shipping weight, which gift boxes and tags to retain, and how packaging changes affect volumetric weight.
+- [When to Split a Consolidated Shipment into Two Parcels](https://cainiao-coupons.biggemedtech.com/en/guides/split-shipment-strategy/): Learn when to split a consolidated shipment for size limits, sensitive goods, high-value products and urgency, balancing extra base fees against reduced risk.
+- [How to Declare Sensitive Goods: Batteries, Liquids, Food and Cosmetics](https://cainiao-coupons.biggemedtech.com/en/guides/declare-sensitive-goods/): Learn how to declare sensitive goods for shipping, including batteries, liquids, powders, food, cosmetics and branded products, plus return triggers.
+- [Warehouse Returns for Consolidated Shipping: Send Goods Back Before Export](https://cainiao-coupons.biggemedtech.com/en/guides/return-and-exchange-warehouse/): Manage warehouse returns for consolidated shipping after damage, incorrect items or quality problems, including seller returns, domestic freight and evidence.
+- [Consolidation Warehouse Free Storage Period and Overdue Fees](https://cainiao-coupons.biggemedtech.com/en/guides/warehouse-storage-overdue/): Understand the consolidation warehouse free storage period, overdue fees, common delays and consolidation timing that prevents unnecessary storage charges.
+- [How to Use a Consolidated Shipping Promo Code: Entry, Verification and Errors](https://cainiao-coupons.biggemedtech.com/en/guides/use-promo-code-at-checkout/): Learn how to use a consolidated shipping promo code, verify the checkout discount applied and fix destination, minimum-spend and exclusion errors.
+- [China Consolidation Shipping: A Beginner’s Guide](https://cainiao-coupons.biggemedtech.com/en/guides/china-consolidation-shipping-guide/): China consolidation shipping planning: warehouse address, parcel pre-registration, combining parcels, billing weight, customs and delivery, with a first-order checklist.
+
+### Shipping Costs
+
+- [How to Compare China Shipping Costs With and Without Promo Codes](https://cainiao-coupons.biggemedtech.com/en/guides/reduce-china-shipping-cost-promo-codes/): Compare delivery options and check publisher-verified destination-specific forwarding promo codes against the same shipment at checkout.
+- [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Review destination-specific Cainiao shipping codes verified by cainiao集运 for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.
+- [How to Apply a Destination Promo Code Correctly Before You Pay](https://cainiao-coupons.biggemedtech.com/en/guides/verify-destination-promo-code/): A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.
+- [Volumetric Weight Explained: Why Light Parcels Cost More](https://cainiao-coupons.biggemedtech.com/en/guides/volumetric-weight-explained/): How volumetric weight works, how to measure a box, why divisors differ by route, and five ways to lower billing weight without damaging your goods.
+- [How to Calculate Landed Cost for China Purchases](https://cainiao-coupons.biggemedtech.com/en/guides/landed-cost-calculation/): China import landed cost template: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.
+- [Packing Techniques That Can Lower Volumetric Weight](https://cainiao-coupons.biggemedtech.com/en/guides/packing-hacks-volumetric-weight/): Practical packing techniques to reduce volumetric weight: right-sizing boxes, compressing textiles, removing shoe boxes and flat-packing furniture.
 
 ### Comparisons
 
@@ -309,58 +324,48 @@
 - [What Is Actually Worth Buying from China and Shipping Abroad](https://cainiao-coupons.biggemedtech.com/en/guides/best-things-to-buy-from-china/): A category-by-category guide to what is worth importing from China: price gap, weight, fragility, compliance and local availability.
 - [China Shopping Sale Calendar: 11.11, 618 and Spring Festival](https://cainiao-coupons.biggemedtech.com/en/guides/china-shopping-sale-calendar/): A practical calendar of Chinese shopping events — 11.11, 618, Spring Festival — plus shipping cut-offs, warehouse congestion and pre-order timing.
 
-### Tutorials
+### Unboxing
 
-- [集运是什么？合单、计费与适用场景一次讲清](https://cainiao-coupons.biggemedtech.com/guides/what-is-consolidated-shipping/): 集运是把多个国内包裹先寄到仓库，再合单统一发往海外的物流方式。本文讲清合单逻辑、计费重、常见时效与适合人群。
-- [第一次用集运：从注册到签收的完整步骤](https://cainiao-coupons.biggemedtech.com/guides/first-consolidation-step-by-step/): 第一次用集运的完整流程：注册、拿仓库地址、入库预报、合单、付款、清关、签收，每一步做什么、容易错在哪。
-- [集运账户注册与实名认证：需要准备什么](https://cainiao-coupons.biggemedtech.com/guides/register-and-verify-account/): 集运注册要准备什么？手机号、邮箱、实名认证、收货人信息与常见失败原因，一次说清，避免入库时才发现账户不可用。
-- [集运仓库地址怎么填：识别码、收件人与常见错误](https://cainiao-coupons.biggemedtech.com/guides/get-warehouse-address/): 集运仓库地址填写指南：识别码、收件人、电话、邮编怎么填，卖家改地址怎么办，以及包裹显示签收却没入库的排查方法。
-- [包裹入库预报与签收核对：别让包裹变成无主件](https://cainiao-coupons.biggemedtech.com/guides/parcel-arrival-notice/): 集运入库预报与签收核对指南：预报要填哪些信息、包裹显示签收未入库怎么办、重量尺寸异常如何申诉。
-- [合单怎么合：哪些包裹该一起寄，哪些要分开](https://cainiao-coupons.biggemedtech.com/guides/combine-parcels/): 集运合单指南：哪些包裹适合同票、哪些必须分箱、合单前如何估算计费重、混装敏感货的风险与操作建议。
-- [集运计费规则：实重、体积重、首重与续重](https://cainiao-coupons.biggemedtech.com/guides/weight-and-billing-rules/): 集运运费计算规则详解：实重与体积重取大、首重续重、进位方式、附加费与常见计费争议，附自查方法。
-- [体积重怎么算：公式、抛比系数与省运费方法](https://cainiao-coupons.biggemedtech.com/guides/volumetric-weight-calculation/): 体积重计算公式与抛比系数说明，教你测量外箱、估算计费重、判断轻抛货，并用换箱和压缩降低运费。
-- [集运运费怎么付：支付方式、汇率与付款前核对](https://cainiao-coupons.biggemedtech.com/guides/pay-shipping-fee/): 集运运费支付指南：常见支付方式、汇率与手续费、付款前核对清单、优惠码使用顺序与付款后改单处理。
-- [国际集运轨迹怎么查：为什么物流会“卡住”](https://cainiao-coupons.biggemedtech.com/guides/track-international-parcel/): 国际集运物流轨迹查询指南：国内段、出库、国际段、清关、派送各节点含义，轨迹长时间不更新的常见原因与处理方式。
-- [集运清关资料怎么准备：证件、税号与申报价值](https://cainiao-coupons.biggemedtech.com/guides/customs-documents/): 集运清关资料清单：身份证明、税号、购物凭证、申报价值怎么写，以及被查验、补资料、退运时的处理方式。
-- [国际包裹派送与签收：破损、少件、代收怎么处理](https://cainiao-coupons.biggemedtech.com/guides/delivery-and-signing/): 国际集运派送签收指南：派送方式、代收点、签收前检查、外箱破损拍照、少件与错发的申诉流程。
-- [集运保价与理赔：保多少、怎么赔、需要什么证据](https://cainiao-coupons.biggemedtech.com/guides/insurance-and-claims/): 集运保价与理赔指南：保价费怎么算、赔付上限、免赔额、丢件与破损的申诉流程、常见拒赔原因。
-- [集运加固怎么做：易碎、液体、大件的包装方案](https://cainiao-coupons.biggemedtech.com/guides/reinforced-packaging/): 集运加固包装指南：易碎品、液体、电子产品、大件家具分别怎么打包，哪些增值服务值得买，如何避免过度包装。
-- [拆包减重：鞋盒、礼盒、填充物该不该拆](https://cainiao-coupons.biggemedtech.com/guides/remove-shoe-boxes-and-extra-weight/): 集运拆包减重指南：鞋盒、礼盒、填充物、吊牌分别要不要拆，拆包风险、操作备注与体积重节省估算方法。
-- [分箱策略：什么时候该拆成两票寄](https://cainiao-coupons.biggemedtech.com/guides/split-shipment-strategy/): 集运分箱策略：超重超尺寸、敏感货混装、高价值商品、时效差异时如何拆分，分箱的额外首重与风险权衡。
-- [敏感货怎么申报：电池、液体、食品、化妆品的边界](https://cainiao-coupons.biggemedtech.com/guides/declare-sensitive-goods/): 集运敏感货申报指南：电池、液体、粉末、食品、化妆品、品牌商品的申报要点、可收线路判断与常见退运原因。
-- [集运仓退换货：包裹还没出国，怎么退给卖家](https://cainiao-coupons.biggemedtech.com/guides/return-and-exchange-warehouse/): 集运仓退换货指南：入库后发现质量问题、发错货、想退货时怎么操作，退回卖家的运费、时效与责任划分。
-- [集运仓保管期与超期费：包裹能放多久](https://cainiao-coupons.biggemedtech.com/guides/warehouse-storage-overdue/): 集运仓免费保管期、超期费、滞留原因与处理方法，教你安排合单节奏，避免包裹放太久产生额外费用。
-- [集运优惠码怎么用：入口、生效判断与失败排查](https://cainiao-coupons.biggemedtech.com/guides/use-promo-code-at-checkout/): 集运优惠码使用教程：在哪里输入、如何判断是否生效、目的地不匹配/最低消费/互斥的排查方法，以及付款前核对。
-- [What Is Consolidated Shipping? Combining Parcels, Billing and Best Uses](https://cainiao-coupons.biggemedtech.com/en/guides/what-is-consolidated-shipping/): Learn how consolidated shipping combines domestic parcels for international delivery, how chargeable weight works, typical stages and who benefits most.
-- [Using Consolidated Shipping for the First Time: Every Step from Registration to Delivery](https://cainiao-coupons.biggemedtech.com/en/guides/first-consolidation-step-by-step/): A first-time consolidated shipping guide covering registration, warehouse addresses, inbound pre-registration, consolidation, payment, customs and delivery.
-- [Consolidation Account Registration and Real-Name Verification: What to Prepare](https://cainiao-coupons.biggemedtech.com/en/guides/register-and-verify-account/): Prepare your mobile number, email, identity verification and recipient details for a consolidation account, and resolve common verification failures early.
-- [How to Fill In a Consolidation Warehouse Address: Codes, Recipients and Errors](https://cainiao-coupons.biggemedtech.com/en/guides/get-warehouse-address/): Learn how to fill in a consolidation warehouse address, including identification codes, recipient names, phone numbers, postcodes and missing-parcel checks.
-- [Inbound Parcel Pre-Registration and Receipt Checks: Prevent Unclaimed Parcels](https://cainiao-coupons.biggemedtech.com/en/guides/parcel-arrival-notice/): Learn how to pre-register an inbound parcel, which details to supply, how to resolve delivered-but-not-checked-in status and dispute weight errors.
-- [How to Consolidate Parcels: What to Ship Together and What to Separate](https://cainiao-coupons.biggemedtech.com/en/guides/combine-parcels/): Learn how to consolidate parcels by route, product type, size and value, estimate chargeable weight first and manage sensitive-goods mixing risks.
-- [Consolidated Shipping Billing: Actual Weight, Volumetric Weight and Base Rates](https://cainiao-coupons.biggemedtech.com/en/guides/weight-and-billing-rules/): Understand consolidated shipping chargeable weight rules, base and additional weight, rounding units, surcharges and practical billing-dispute checks.
-- [Volumetric Weight Calculation: Formula, Divisors and Ways to Reduce Freight](https://cainiao-coupons.biggemedtech.com/en/guides/volumetric-weight-calculation/): Use the volumetric weight calculation for shipping, measure outer cartons, compare divisors and reduce freight through better cartons and compression.
-- [How to Pay Consolidated Shipping Fees: Payment Methods, Exchange Rates and Checks](https://cainiao-coupons.biggemedtech.com/en/guides/pay-shipping-fee/): Learn how to pay consolidated shipping fees, compare payment and exchange-rate costs, check five pre-payment items and apply promo codes correctly.
-- [How to Track an International Consolidated Parcel and Understand Stalled Updates](https://cainiao-coupons.biggemedtech.com/en/guides/track-international-parcel/): Learn how to track an international consolidated parcel through warehouse, dispatch, international transit, customs and delivery, including stalled-update checks.
-- [Customs Documents for Consolidated Shipping: ID, Tax Numbers and Declared Value](https://cainiao-coupons.biggemedtech.com/en/guides/customs-documents/): Prepare customs documents for consolidated shipping: recipient ID, tax numbers, purchase evidence, declared value, inspections and additional-document requests.
-- [International Parcel Delivery and Signing: Damage, Missing Items and Collection](https://cainiao-coupons.biggemedtech.com/en/guides/delivery-and-signing/): An international parcel delivery and signing guide covering delivery options, collection points, carton checks, damage photographs and missing-item claims.
-- [Shipping Insurance and Claims for Consolidation: Coverage, Limits and Evidence](https://cainiao-coupons.biggemedtech.com/en/guides/insurance-and-claims/): Understand shipping insurance and claims for consolidation, including protection fees, compensation caps, deductibles, claim steps and common rejection reasons.
-- [Reinforced Packaging for Consolidation: Fragile Goods, Liquids and Bulky Items](https://cainiao-coupons.biggemedtech.com/en/guides/reinforced-packaging/): Choose reinforced packaging for international shipping by product: fragile goods, liquids, electronics and furniture, with sensible protection and volume control.
-- [Packaging Removal to Reduce Shipping Weight: Shoe Boxes, Gift Boxes and Filler](https://cainiao-coupons.biggemedtech.com/en/guides/remove-shoe-boxes-and-extra-weight/): Decide when to remove shoe boxes to reduce shipping weight, which gift boxes and tags to retain, and how packaging changes affect volumetric weight.
-- [When to Split a Consolidated Shipment into Two Parcels](https://cainiao-coupons.biggemedtech.com/en/guides/split-shipment-strategy/): Learn when to split a consolidated shipment for size limits, sensitive goods, high-value products and urgency, balancing extra base fees against reduced risk.
-- [How to Declare Sensitive Goods: Batteries, Liquids, Food and Cosmetics](https://cainiao-coupons.biggemedtech.com/en/guides/declare-sensitive-goods/): Learn how to declare sensitive goods for shipping, including batteries, liquids, powders, food, cosmetics and branded products, plus return triggers.
-- [Warehouse Returns for Consolidated Shipping: Send Goods Back Before Export](https://cainiao-coupons.biggemedtech.com/en/guides/return-and-exchange-warehouse/): Manage warehouse returns for consolidated shipping after damage, incorrect items or quality problems, including seller returns, domestic freight and evidence.
-- [Consolidation Warehouse Free Storage Period and Overdue Fees](https://cainiao-coupons.biggemedtech.com/en/guides/warehouse-storage-overdue/): Understand the consolidation warehouse free storage period, overdue fees, common delays and consolidation timing that prevents unnecessary storage charges.
-- [How to Use a Consolidated Shipping Promo Code: Entry, Verification and Errors](https://cainiao-coupons.biggemedtech.com/en/guides/use-promo-code-at-checkout/): Learn how to use a consolidated shipping promo code, verify the checkout discount applied and fix destination, minimum-spend and exclusion errors.
-- [China Consolidation Shipping: A Beginner’s Guide](https://cainiao-coupons.biggemedtech.com/en/guides/china-consolidation-shipping-guide/): China consolidation shipping planning: warehouse address, parcel pre-registration, combining parcels, billing weight, customs and delivery, with a first-order checklist.
-
-### Shipping Costs
-
-- [How to Compare China Shipping Costs With and Without Promo Codes](https://cainiao-coupons.biggemedtech.com/en/guides/reduce-china-shipping-cost-promo-codes/): Compare delivery options and check publisher-verified destination-specific forwarding promo codes against the same shipment at checkout.
-- [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Review destination-specific Cainiao shipping codes verified by cainiao集运 for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.
-- [How to Apply a Destination Promo Code Correctly Before You Pay](https://cainiao-coupons.biggemedtech.com/en/guides/verify-destination-promo-code/): A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.
-- [Volumetric Weight Explained: Why Light Parcels Cost More](https://cainiao-coupons.biggemedtech.com/en/guides/volumetric-weight-explained/): How volumetric weight works, how to measure a box, why divisors differ by route, and five ways to lower billing weight without damaging your goods.
-- [How to Calculate Landed Cost for China Purchases](https://cainiao-coupons.biggemedtech.com/en/guides/landed-cost-calculation/): China import landed cost template: product price, domestic freight, international shipping, volumetric weight, duty, tax and returns risk.
-- [Packing Techniques That Can Lower Volumetric Weight](https://cainiao-coupons.biggemedtech.com/en/guides/packing-hacks-volumetric-weight/): Practical packing techniques to reduce volumetric weight: right-sizing boxes, compressing textiles, removing shoe boxes and flat-packing furniture.
+- [淘宝家居好物开箱 VLOG 脚本：8 个镜头拍出真实感](https://cainiao-coupons.biggemedtech.com/guides/taobao-home-goods-unboxing-vlog/): 淘宝家居好物开箱 VLOG 拍摄脚本：开场钩子、8 个镜头、选品清单、集运到货细节与发布文案，适合海外家居博主。
+- [厨房小家电开箱 VLOG 脚本：电压、插头与实测](https://cainiao-coupons.biggemedtech.com/guides/kitchen-appliance-unboxing-vlog/): 厨房小家电开箱 VLOG 脚本：电压插头核对、8 个镜头、实测项目、集运加固细节与发布文案，适合海外厨房博主。
+- [手机配件开箱 VLOG 脚本：小件怎么拍出信息量](https://cainiao-coupons.biggemedtech.com/guides/phone-accessories-unboxing-vlog/): 手机配件开箱 VLOG 脚本：壳膜、充电、支架的对比拍法，8 个镜头、集运合单细节与发布文案。
+- [汉服开箱 VLOG 脚本：面料、版型与上身效果](https://cainiao-coupons.biggemedtech.com/guides/hanfu-unboxing-vlog/): 汉服开箱 VLOG 脚本：面料、刺绣、版型、配饰的拍摄顺序，8 个镜头、集运防皱细节与发布文案。
+- [宠物用品开箱 VLOG 脚本：让宠物自己“测评”](https://cainiao-coupons.biggemedtech.com/guides/pet-supplies-unboxing-vlog/): 宠物用品开箱 VLOG 脚本：玩具、窝、牵引、零食的拍法，8 个镜头、宠物反应捕捉与集运细节。
+- [文具手帐开箱 VLOG 脚本：ASMR 与实用信息兼顾](https://cainiao-coupons.biggemedtech.com/guides/stationery-unboxing-vlog/): 文具手帐开箱 VLOG 脚本：纸张、墨水、胶带、本册的拍摄与测试，8 个镜头、ASMR 收音与集运细节。
+- [露营装备开箱 VLOG 脚本：重量、收纳与实战](https://cainiao-coupons.biggemedtech.com/guides/camping-gear-unboxing-vlog/): 露营装备开箱 VLOG 脚本：帐篷、桌椅、炉具的重量与收纳测试，8 个镜头、集运大件细节与发布文案。
+- [家用健身器材开箱 VLOG 脚本：占地、噪音与承重](https://cainiao-coupons.biggemedtech.com/guides/home-gym-unboxing-vlog/): 家用健身器材开箱 VLOG 脚本：哑铃、划船机、引体架的占地与噪音测试，8 个镜头、集运大件细节与安全提示。
+- [母婴用品开箱 VLOG 脚本：安全认证与细节](https://cainiao-coupons.biggemedtech.com/guides/baby-products-unboxing-vlog/): 母婴用品开箱 VLOG 脚本：材质、认证、尺寸与清洁的拍摄重点，8 个镜头、集运卫生细节与安全提示。
+- [美妆护肤开箱 VLOG 脚本：成分、肤感与真实测试](https://cainiao-coupons.biggemedtech.com/guides/skincare-unboxing-vlog/): 美妆护肤开箱 VLOG 脚本：成分表、质地、上脸测试与空瓶记录的拍法，8 个镜头、集运液体限制与合规提示。
+- [收纳用品开箱 VLOG 脚本：前后对比最抓人](https://cainiao-coupons.biggemedtech.com/guides/storage-organizers-unboxing-vlog/): 收纳用品开箱 VLOG 脚本：抽屉、衣柜、厨房的整理前后对比拍法，8 个镜头、尺寸测量与集运减重细节。
+- [茶具咖啡器具开箱 VLOG 脚本：声音、手感与出水](https://cainiao-coupons.biggemedtech.com/guides/tea-and-coffee-unboxing-vlog/): 茶具咖啡器具开箱 VLOG 脚本：壶、杯、滤杯的收音与出水测试，8 个镜头、易碎品集运加固与发布文案。
+- [电竞外设开箱 VLOG 脚本：延迟、手感与驱动](https://cainiao-coupons.biggemedtech.com/guides/gaming-gear-unboxing-vlog/): 电竞外设开箱 VLOG 脚本：键盘、鼠标、耳机的按键、延迟与驱动测试，8 个镜头、集运含电池细节与发布文案。
+- [汽车用品开箱 VLOG 脚本：车型适配与安装](https://cainiao-coupons.biggemedtech.com/guides/car-accessories-unboxing-vlog/): 汽车用品开箱 VLOG 脚本：脚垫、支架、清洁用品的适配与安装，8 个镜头、集运体积与安全提示。
+- [模型玩具开箱 VLOG 脚本：板件、细节与拼装](https://cainiao-coupons.biggemedtech.com/guides/model-kits-unboxing-vlog/): 模型玩具开箱 VLOG 脚本：板件、水口、贴纸与拼装的拍摄顺序，8 个镜头、集运防压细节与发布文案。
+- [节庆装饰开箱 VLOG 脚本：氛围感与复用性](https://cainiao-coupons.biggemedtech.com/guides/festival-decor-unboxing-vlog/): 节庆装饰开箱 VLOG 脚本：春节、中秋、圣诞装饰的布景拍法，8 个镜头、时效与集运防压细节。
+- [小户型家具开箱 VLOG 脚本：尺寸、组装与动线](https://cainiao-coupons.biggemedtech.com/guides/small-apartment-furniture-unboxing-vlog/): 小户型家具开箱 VLOG 脚本：尺寸测量、组装、动线与收纳的拍法，8 个镜头、集运大件细节与安全提示。
+- [骑行装备开箱 VLOG 脚本：重量、贴合与安全](https://cainiao-coupons.biggemedtech.com/guides/cycling-gear-unboxing-vlog/): 骑行装备开箱 VLOG 脚本：头盔、码表、灯、骑行服的重量与贴合测试，8 个镜头、含电池集运细节与安全提示。
+- [手工 DIY 材料开箱 VLOG 脚本：材料、工具与成品](https://cainiao-coupons.biggemedtech.com/guides/diy-craft-materials-unboxing-vlog/): 手工 DIY 材料开箱 VLOG 脚本：黏土、树脂、编织、拼豆的材料与工具拍法，8 个镜头、集运液体限制与安全提示。
+- [桌面改造开箱 VLOG 脚本：线材、灯光与效率](https://cainiao-coupons.biggemedtech.com/guides/desk-setup-unboxing-vlog/): 桌面改造开箱 VLOG 脚本：显示器支架、理线、灯光、收纳的拍法，8 个镜头、集运体积与发布文案。
+- [Home Goods Unboxing Vlog Script: 8 Shots for an Authentic Video](https://cainiao-coupons.biggemedtech.com/en/guides/taobao-home-goods-unboxing-vlog/): A home goods unboxing vlog script with a hook, 8 shots, product picks, consolidated-shipping details and publish-ready copy.
+- [Kitchen Appliance Unboxing Video Script: Voltage, Plugs and Tests](https://cainiao-coupons.biggemedtech.com/en/guides/kitchen-appliance-unboxing-vlog/): A kitchen appliance unboxing video script covering voltage and plugs, 8 shots, practical tests, reinforced shipping and publishing copy.
+- [Phone Accessories Unboxing Script: Make Small Items Informative](https://cainiao-coupons.biggemedtech.com/en/guides/phone-accessories-unboxing-vlog/): A phone accessories unboxing script for cases, screen protectors, chargers and stands, with 8 shots, comparisons and consolidation tips.
+- [Hanfu Unboxing Video Script: Fabric, Construction and Fit](https://cainiao-coupons.biggemedtech.com/en/guides/hanfu-unboxing-vlog/): A hanfu unboxing video script covering fabric, embroidery, construction and accessories in 8 shots, plus wrinkle-safe consolidation tips.
+- [Pet Supplies Unboxing Video Script: Let the Pet Do the Testing](https://cainiao-coupons.biggemedtech.com/en/guides/pet-supplies-unboxing-vlog/): A pet supplies unboxing video script for toys, beds, harnesses and treats, with 8 shots, pet reactions and consolidation details.
+- [Stationery Unboxing Vlog Script: Balance ASMR and Useful Tests](https://cainiao-coupons.biggemedtech.com/en/guides/stationery-unboxing-vlog/): A stationery unboxing vlog script for paper, ink, tape and notebooks, with 8 shots, ASMR recording and consolidated-shipping tips.
+- [Camping Gear Unboxing Script: Weight, Packing and Field Setup](https://cainiao-coupons.biggemedtech.com/en/guides/camping-gear-unboxing-vlog/): A camping gear unboxing script for tents, tables, chairs and stoves, with 8 shots, weight tests, bulky shipping and packing checks.
+- [Home Gym Equipment Unboxing Script: Space, Noise and Capacity](https://cainiao-coupons.biggemedtech.com/en/guides/home-gym-unboxing-vlog/): A home gym equipment unboxing script for dumbbells, rowers and pull-up racks, with 8 shots, space and noise tests plus safety tips.
+- [Baby Products Unboxing Video Script: Certifications and Details](https://cainiao-coupons.biggemedtech.com/en/guides/baby-products-unboxing-vlog/): A baby products unboxing video script covering materials, certifications, sizing and cleaning in 8 shots, with hygiene and safety checks.
+- [Skincare Unboxing Video Script: Ingredients, Texture and Use Over Time](https://cainiao-coupons.biggemedtech.com/en/guides/skincare-unboxing-vlog/): A skincare unboxing video script for ingredients, texture, application and usage diaries, with 8 shots and liquid-shipping compliance checks.
+- [Storage Organizer Unboxing Video Script: Make Before-and-After the Hook](https://cainiao-coupons.biggemedtech.com/en/guides/storage-organizers-unboxing-vlog/): A storage organizer unboxing video script for drawers, closets and kitchens, with 8 shots, measurements and volume-saving packing tips.
+- [Tea and Coffee Gear Unboxing Script: Sound, Feel and Water Flow](https://cainiao-coupons.biggemedtech.com/en/guides/tea-and-coffee-unboxing-vlog/): A tea and coffee gear unboxing script for kettles, cups and drippers, with 8 shots, sound and flow tests plus fragile-item packing tips.
+- [Gaming Peripherals Unboxing Script: Latency, Feel and Software](https://cainiao-coupons.biggemedtech.com/en/guides/gaming-gear-unboxing-vlog/): A gaming peripherals unboxing script for keyboards, mice and headsets, with 8 shots, latency and driver tests plus battery-shipping checks.
+- [Car Accessories Unboxing Video Script: Fitment and Installation](https://cainiao-coupons.biggemedtech.com/en/guides/car-accessories-unboxing-vlog/): A car accessories unboxing video script for mats, mounts and cleaning products, with 8 shots, fitment, installation, shipping and safety checks.
+- [Model Kit Unboxing Video Script: Runners, Details and Assembly](https://cainiao-coupons.biggemedtech.com/en/guides/model-kits-unboxing-vlog/): A model kit unboxing video script covering runners, gates, decals and assembly in 8 shots, with crush protection and publishing details.
+- [Festival Decor Unboxing Video Script: Atmosphere and Reuse](https://cainiao-coupons.biggemedtech.com/en/guides/festival-decor-unboxing-vlog/): A festival decor unboxing video script for Lunar New Year, Mid-Autumn Festival and Christmas, with 8 shots, timing and packing checks.
+- [Small Apartment Furniture Unboxing Script: Size, Assembly and Flow](https://cainiao-coupons.biggemedtech.com/en/guides/small-apartment-furniture-unboxing-vlog/): A small apartment furniture unboxing script with 8 shots for measurements, assembly, traffic flow, storage, bulky shipping and safety checks.
+- [Cycling Gear Unboxing Video Script: Weight, Fit and Safety](https://cainiao-coupons.biggemedtech.com/en/guides/cycling-gear-unboxing-vlog/): A cycling gear unboxing video script for helmets, computers, lights and clothing, with 8 shots, fit tests, battery shipping and safety checks.
+- [DIY Craft Materials Unboxing Script: Materials, Tools and a Finished Piece](https://cainiao-coupons.biggemedtech.com/en/guides/diy-craft-materials-unboxing-vlog/): A DIY craft materials unboxing script for clay, resin, weaving and fuse beads, with 8 shots, liquid restrictions and safety checks.
+- [Desk Setup Unboxing Video Script: Cables, Lighting and Efficiency](https://cainiao-coupons.biggemedtech.com/en/guides/desk-setup-unboxing-vlog/): A desk setup unboxing video script for monitor arms, cable management, lighting and storage, with 8 shots, dimensions and shipping tips.
 
 ## Reference and scope
 

@@ -127,7 +127,7 @@
 .hub-stat span{font-size:11.5px;color:#7d8797;letter-spacing:.04em;text-transform:uppercase;font-weight:650}
 .hub-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 34px}
 .hub-nav a{text-decoration:none;font-size:12.5px;font-weight:700;color:#4d5e75;background:#fff;border:1px solid #e6eaf0;border-radius:999px;padding:8px 14px}
-.hub-nav a:hover{border-color:var(--brand-line);color:var(--brand)}
+.hub-nav a:hover{border-color:var(--brand-line);color:var(--brand-dark)}
 .hub-section{padding:44px 0 8px}
 .hub-section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:20px}
 .hub-section-head h2{font-size:clamp(23px,2.8vw,30px);letter-spacing:-.035em;margin:0}
@@ -137,7 +137,7 @@
 .hub-card:hover{border-color:var(--brand-line);transform:translateY(-3px);box-shadow:0 14px 32px #1831540b}
 .hub-card .hc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
 .hub-card .hc-kind{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-dark)}
-.hub-card .hc-time{font-size:10.5px;color:#6b7789;white-space:nowrap}
+.hub-card .hc-time{font-size:12px;color:#52627a;white-space:nowrap}
 .hub-card h3{font-size:15.5px;line-height:1.48;letter-spacing:-.015em;margin:0 0 9px;color:#1c2e47}
 .hub-card p{font-size:12.5px;line-height:1.7;color:#657184;margin:0}
 .hub-note{background:#f8fafc;border:1px solid #e9eef5;border-radius:16px;padding:22px 24px;margin:44px 0 0;font-size:12.5px;line-height:1.8;color:#5f6c7f}
@@ -177,3 +177,6 @@
   .guide-hero{background:#fff;border:0}
   .prose a{color:#000}
 }
+.hub-hero .parcel-art {float:right;width:min(30%,320px);height:auto;margin:12px 0 12px 22px}
+.guide-actions {display:flex;gap:22px;justify-content:center;font-weight:bold;color:var(--brand-deep);font-size:15px}
+@media(max-width:640px){.hub-hero .parcel-art {width:96px;margin:0 0 4px 6px}}

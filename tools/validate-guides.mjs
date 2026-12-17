@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
-import { checkLocations, sitemapFiles, toolPaths } from './check-discovery.mjs';
+import { checkLocations, sitemapFiles, toolPaths, helpPaths } from './check-discovery.mjs';
 import { SOURCES } from '../content/sources.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -451,7 +451,7 @@ export function validateRendered() {
     const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeHtml(match[1]));
     if (new Set(locations).size !== locations.length) errors.push(`Duplicate sitemap URL in ${file}`);
-    if (file === 'sitemap.xml' || file === 'sitemap-tools.xml') checkLocations(file, locations, BASE, errors);
+    if (file === 'sitemap.xml' || file === 'sitemap-tools.xml' || file === 'sitemap-help.xml') checkLocations(file, locations, BASE, errors);
     if (file === 'sitemap.xml') continue;
     sitemapUrls.push(...locations);
     if (file === 'sitemap-guides.xml') {
@@ -475,7 +475,7 @@ export function validateRendered() {
       }
     }
   }
-  const expectedContentUrls = GUIDES.length + 2 + homePages.length + coupons.length + about.length + toolPaths.length;
+  const expectedContentUrls = GUIDES.length + 2 + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length;
   if (new Set(sitemapUrls).size !== expectedContentUrls || sitemapUrls.length !== expectedContentUrls) errors.push(`Expected ${expectedContentUrls} unique sitewide URLs, found ${new Set(sitemapUrls).size}`);
   for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url)]) {
     if (!sitemapUrls.includes(expected)) errors.push(`Sitemap missing ${expected}`);
@@ -489,7 +489,7 @@ export function validateRendered() {
   }
 
   validateLanguageTabs(pages, bySlug, errors);
-  for (const url of toolPaths) {
+  for (const url of [...toolPaths, ...helpPaths]) {
     if (!fs.existsSync(fileFor(url))) {
       errors.push(`Missing rendered page ${url}`);
       continue;

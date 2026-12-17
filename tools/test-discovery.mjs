@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkDiscovery, checkLocations, inspect, page, policy, products, toolPaths } from './check-discovery.mjs';
+import { checkDiscovery, checkLocations, inspect, page, policy, products, toolPaths, helpPaths } from './check-discovery.mjs';
 
 const { destinations, site_url } = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const { code } = destinations.find(d => d.slug === 'malaysia');
@@ -97,13 +97,13 @@ test('redirects are not followed; blocking, challenges and errors stop the batch
 });
 
 test('sitemap index and bilingual tools require exact URLs, not just counts', () => {
-  const maps = ['home', 'guides', 'coupons', 'tools'].map(name => `${site_url}/sitemap-${name}.xml`);
+  const maps = ['home', 'guides', 'coupons', 'tools', 'help'].map(name => `${site_url}/sitemap-${name}.xml`);
   const urls = toolPaths.map(path => site_url + path);
   for (const hub of ['/tools/', '/en/tools/']) {
     assert.ok(toolPaths.includes(hub));
     assert.equal(toolPaths.filter(path => path.startsWith(hub)).length, 9);
   }
-  for (const [file, expected] of [['sitemap.xml', maps], ['sitemap-tools.xml', urls]]) {
+  for (const [file, expected] of [['sitemap.xml', maps], ['sitemap-tools.xml', urls], ['sitemap-help.xml', helpPaths.map(path => site_url + path)]]) {
     const check = entries => {
       const errors = [];
       checkLocations(file, entries, site_url, errors);

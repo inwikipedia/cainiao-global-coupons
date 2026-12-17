@@ -4,7 +4,11 @@
 
 **站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，运营方已核验所有目的地优惠码长期有效，核验记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
-主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml`、`sitemap-coupons.xml` 和 `sitemap-tools.xml`。工具地图包含 `/tools/`、`/en/tools/` 及各自的 8 个计算器页面，由 `tools/build-tools.mjs` 随 `npm run build:pages` 生成。其中 `sitemap-coupons.xml` 包含 76 个优惠专题（含 26 个本地化计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
+主索引 `sitemap.xml` 指向 `sitemap-home.xml`、`sitemap-guides.xml`、`sitemap-coupons.xml`、`sitemap-tools.xml` 和 `sitemap-help.xml`。中英文帮助中心含物流状态、包裹异常和限寄品指南。工具地图包含 `/tools/`、`/en/tools/` 及各自的 8 个计算器页面，由 `tools/build-tools.mjs` 随 `npm run build:pages` 生成。其中 `sitemap-coupons.xml` 包含 76 个优惠专题（含 26 个本地化计算器）和 2 个来源与纠错页面。构建后运行 `npm run check`，上线后运行 `npm run check:live` 比较线上内容与本地文件。通过检查不代表搜索引擎已经收录。
+
+### 站内搜索、插图与本地记录
+
+运行 `npm run build:pages` 生成静态搜索索引、中英文工具及帮助页。首页步骤配图来自 `tools/build.py`，其他主题插图来自 `tools/illustrations.mjs`，构建时编码为 Base64 SVG。浏览器仅在本地记住目的地和用户主动保存的工具输入，每种工具最多 5 条，可删除。查物流跳转官方服务，本站不读取运单数据。
 
 ### 搜索接口验收（独立于发布检查）
 
@@ -139,7 +143,7 @@ git diff --check
 
 源数据检查覆盖 222/101/121/101/20 数量、各分类数量、同语言 slug 唯一、101 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，四个站点地图合计 **326 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
+生成物检查覆盖 222 篇文章、两个中心、六个首页、canonical、OG、唯一 H1、每页完整六语言 Tab 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：`sitemap-guides.xml` 恰有 **224 个 URL**，五个站点地图合计 **334 个唯一内容 URL**，`llms.txt` 列出全部 **222 篇文章**。
 
 ## GEO / SEO 的边界
 

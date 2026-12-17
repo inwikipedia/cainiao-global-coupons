@@ -23,7 +23,7 @@ const paths = new Set();
 for (const map of sitemaps) {
   assert(map.origin===base,`Foreign sitemap: ${map}`);
   const locations = [...read(map.pathname).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  if (map.pathname === '/sitemap-tools.xml') checkLocations('sitemap-tools.xml', locations, base, errors);
+  if (['/sitemap-tools.xml','/sitemap-help.xml'].includes(map.pathname)) checkLocations(map.pathname.slice(1), locations, base, errors);
   for (const location of locations) {
     const u = new URL(location);
     assert(u.origin===base && u.href===base+u.pathname && !paths.has(u.pathname),`Invalid or duplicate ${u}`);
@@ -99,7 +99,7 @@ const rss = read(rssPath);
 const rssEntries = [...rss.matchAll(/<item xml:lang="([^"]+)">([\s\S]*?)<\/item>/g)];
 assert(rssEntries.length===directory.entries.reduce((count,e)=>count+Object.keys(e.pages).length,0), 'RSS item count');
 assert(read('llms.txt').includes(base+rssPath),'Missing RSS discovery in llms.txt');
-for (const file of ['sitemap-coupons.xml', 'sitemap-tools.xml']) for (const [,entry] of read(file).matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+for (const file of ['sitemap-coupons.xml', 'sitemap-tools.xml', 'sitemap-help.xml']) for (const [,entry] of read(file).matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const page = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
   const mapLinks = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)];
   const headLinks = languages.get(page);

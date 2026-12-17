@@ -1,9 +1,11 @@
+import { renderHelp } from './help-content.mjs';
+import { illustration, searchAssets } from './illustrations.mjs';
 import { calculatorFor } from '../content/my-calculator.mjs';
 import { appDownload } from './render-coupon.mjs';
 import { renderExtra } from './extra-tools.mjs';
 
 // The order also defines the two task groups in the directory.
-const catalog = [
+export const catalog = [
   ['', '集运工具中心', 'Shipping tools', '从测量包裹到比较报价，按需要选择工具。所有计算都在本机完成。', 'Measure a parcel, compare quotes or check savings. Calculations stay in your browser.'],
   ['shipping-calculator', '国际运费比价', 'Shipping calculator', '输入两条线路的首重、续重和附加费，比较优惠后的总运费。', 'Compare two quotes including first weight, additional weight, fees and discounts.'],
   ['discount-calculator', '优惠码省钱计算器', 'Promo code calculator', '按收货地查找优惠码，用符合条件的运费估算 8 折后的金额。', 'Find your destination code and estimate 20% off eligible shipping fees.'],
@@ -14,9 +16,13 @@ const catalog = [
   ['cbm-calculator', '海运体积计算器', 'CBM calculator', '根据外箱长、宽、高及件数计算海运总体积（立方米）。', 'Calculate total cubic metres for one or more identical cartons.'],
   ['unit-converter', '国际单位换算', 'Unit converter', '在厘米与英寸、公斤与磅之间换算包裹尺寸和重量。', 'Convert parcel measurements between centimetres and inches, or kilograms and pounds.']
 ];
+export const helpCatalog = [
+  ['', '集运帮助中心', 'Shipping help', '寄件前核对物品，发货后读懂物流状态，遇到异常时找到下一步。', 'Check items before shipping, interpret tracking updates and find out who to contact.'],
+  ['tracking', '物流查询与状态解析', 'Parcel tracking', '前往官方渠道查件，或输入中英文物流状态查看含义和下一步。', 'Track a parcel on the official site or look up a status in English or Chinese.'],
+  ['problems', '包裹异常处理', 'Shipping problems', '按仓库、清关和派送阶段查找问题，准备联系相关方所需的资料。', 'Find next steps and supporting documents for warehouse, customs and delivery issues.'],
+  ['restrictions', '禁运与限寄物品', 'Shipping restrictions', '按商品类别查找寄送前需要确认的条件。最终以目的地和所选线路的要求为准。', 'Look up an item category and check the requirements for your route and destination.']
+];
 const home = lang => lang === 'zh' ? '/' : '/en/';
-const url = (lang, slug='') => `${home(lang)}tools/${slug ? slug+'/' : ''}`;
-const peers = slug => [['zh-CN',url('zh',slug)],['en',url('en',slug)],['x-default',url('en',slug)]];
 
 function basicForm(slug, lang, site, esc, t) {
   const field = (name, label, hint, value='', min='0.001', step='any') =>
@@ -39,12 +45,20 @@ function basicForm(slug, lang, site, esc, t) {
 }
 
 export function buildTools(site, esc, write) {
+  buildDirectory('tools', catalog, site, esc, write);
+  buildDirectory('help', helpCatalog, site, esc, write);
+}
+
+function buildDirectory(section, pages, site, esc, write) {
+  const help = section === 'help';
+  const url = (lang, slug='') => `${home(lang)}${section}/${slug ? slug+'/' : ''}`;
+  const peers = slug => [['zh-CN',url('zh',slug)],['en',url('en',slug)],['x-default',url('en',slug)]];
   const base = site.site_url.replace(/\/$/,'');
   const entries = [];
   for (const lang of ['zh','en']) {
     const t = (zh,en) => lang==='zh' ? zh : en;
     const locale = t('zh-CN','en');
-    const list = catalog.map(([slug,zh,en,cnDesc,enDesc]) => ({slug,title:t(zh,en),desc:t(cnDesc,enDesc),path:url(lang,slug)}));
+    const list = pages.map(([slug,zh,en,cnDesc,enDesc]) => ({slug,title:t(zh,en),desc:t(cnDesc,enDesc),path:url(lang,slug)}));
     const hub = list[0];
     for (const page of list) {
       const {slug,title,desc,path} = page;
@@ -53,7 +67,9 @@ export function buildTools(site, esc, write) {
       entries.push(`<url><loc>${base+path}</loc>${links('xhtml:link','/>')}</url>`);
       const group = (heading,items) => `<section><h2>${heading}</h2>${items.map(item=>`<a class="tool-row" href="${item.path}"><strong>${item.title}</strong><span>${item.desc}</span></a>`).join('\n')}</section>`;
       let body;
-      if (!slug) {
+      if (help) {
+        body = slug ? renderHelp(slug,lang) : `<div class="help-list">${group(t('按问题查找','Find help by topic'),list.slice(1))}</div>`;
+      } else if (!slug) {
         body = `<div class="directory">${group(t('运费与省钱','Rates and savings'),list.slice(1,5))}${group(t('尺寸与重量','Size and weight'),list.slice(5))}</div>`;
       } else {
         const shipping = slug === 'shipping-calculator';
@@ -73,15 +89,17 @@ ${links('link','>')}
 <meta property="og:site_name" content="${site.site_name}"><meta property="og:url" content="${base+path}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
 <link rel="icon" href="${site.icon}"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tools.css">
-<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script></head>
+${!slug ? searchAssets : ''}
+${help ? '<link rel="stylesheet" href="/assets/help-center.css"><script defer src="/assets/help-center.js"></script>' : '<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script>'}
+${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}</head>
 <body data-copied="${t('已复制：','Copied:')}" data-copy-failed="${t('请手动复制：','Copy manually:')}">
 <div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${home(lang)}"><img src="${site.logo}" width="36" height="36" alt="">${site.site_name}</a>
-<a href="${home(lang)}#codes">${t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${t('指南库','Guides')}</a><a href="${url(t('en','zh'),slug)}" lang="${t('en','zh-CN')}">${t('English','中文')}</a></nav></header>
-<main><div class="tools-intro"><div class="wrap"><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:t('首页','Home')}</a>
-<h1>${title}</h1><p>${desc}</p></div></div><div class="wrap">${body}</div></main>
+<a href="${home(lang)}${help?'tools':'help'}/">${help?t('工具','Tools'):t('帮助','Help')}</a><a href="${home(lang)}#codes">${t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${t('指南库','Guides')}</a><a href="${url(t('en','zh'),slug)}" lang="${t('en','zh-CN')}">${t('English','中文')}</a></nav></header>
+<main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:t('首页','Home')}</a>
+<h1>${title}</h1><p>${desc}</p></div>${illustration(slug || section)}</div></div><div class="wrap">${!slug ? '<div data-site-search></div>' : ''}${body}</div></main>
 <footer class="wrap tools-end"><div>${t('独立集运指南，非菜鸟官方。实际费用以结算页为准。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>
 <div class="toast" id="toast" role="status"></div></body></html>\n`);
     }
   }
-  write('sitemap-tools.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
+  write(`sitemap-${section}.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
 }

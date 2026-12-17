@@ -40,3 +40,14 @@
 .workspace .fields h2:first-child {border:0;margin:0;padding:0}
 @media(max-width:660px){.results {grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}.results strong {font-size:17px}}
 .offer .copy:hover {background:var(--brand-dark)}
+.intro-layout {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.intro-layout .parcel-art {width:clamp(180px,23vw,292px);height:auto;flex:none}
+.help-list {max-width:860px;margin:34px 0 48px}
+.tools-intro + .wrap > [data-site-search] {margin-top:24px}
+@media(max-width:640px){
+  .intro-layout {display:block;position:relative}
+  .intro-layout .parcel-art {position:absolute;width:102px;right:14px;top:-12px}
+  .intro-layout h1 {margin-top:36px}
+  .tools-top {gap:12px}
+}
+@media(max-width:390px){.tools-top {gap:8px}.tools-top img {display:none}}
