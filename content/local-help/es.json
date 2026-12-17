@@ -1,0 +1,80 @@
+{
+  "track": "Seguimiento oficial de Cainiao",
+  "portal": "Servicio oficial de consolidación",
+  "search": "Filtrar consejos por palabra clave",
+  "clear": "Borrar",
+  "pages": {
+    "": {
+      "title": "Centro de ayuda para envíos",
+      "desc": "Consulta el estado de tu paquete, resuelve problemas al agrupar envíos y revisa las restricciones antes de comprar."
+    },
+    "tracking": {
+      "title": "Estados del seguimiento",
+      "desc": "Identifica si el número corresponde al tramo hasta el almacén, al transporte internacional o al reparto local. Luego revisa el último registro."
+    },
+    "problems": {
+      "title": "Problemas al consolidar envíos",
+      "desc": "Ten a mano el número de seguimiento y una captura de pantalla para contactar con el equipo indicado."
+    },
+    "restrictions": {
+      "title": "Artículos prohibidos y restringidos",
+      "desc": "Comprueba las normas de importación del destino y las condiciones de aceptación de la ruta elegida."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Recibido en el almacén",
+        "El paquete está registrado, pero aún no ha salido al extranjero. Revisa la solicitud de consolidación y el plazo de almacenamiento."
+      ],
+      [
+        "Entregado al transportista",
+        "No significa que el avión o el barco ya haya salido. Usa el número de seguimiento internacional para consultar el siguiente movimiento."
+      ],
+      [
+        "En trámite aduanero",
+        "Revisa tu correo y mensajes de texto. Confirma con el transportista cualquier solicitud de documentos antes de enviarlos."
+      ],
+      [
+        "En reparto",
+        "Usa el número local para consultar el aviso de entrega. Si debes recoger el paquete, confirma dónde y hasta cuándo."
+      ]
+    ],
+    "problems": [
+      [
+        "Entregado al almacén pero no aparece",
+        "Comprueba la dirección y tu identificador de cliente. Pide al vendedor la etiqueta de envío y envíala al almacén con la prueba de entrega."
+      ],
+      [
+        "El envío cuesta más de lo esperado",
+        "Compara el peso real con el volumétrico. Pide al almacén que vuelva a pesar y medir la caja."
+      ],
+      [
+        "Figura como entregado pero no lo recibí",
+        "Pregunta en recepción y en el punto de recogida. Solicita al transportista local un comprobante de entrega."
+      ],
+      [
+        "Faltan artículos o llegaron dañados",
+        "Fotografía la caja y la etiqueta antes de abrirla. Graba la apertura, conserva el embalaje y avisa cuanto antes al servicio de atención al cliente."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Baterías de litio y cargadores portátiles",
+        "Indica las especificaciones y si la batería va instalada o suelta. Confirma con el transportista si la acepta y cómo embalarla."
+      ],
+      [
+        "Líquidos y aerosoles",
+        "Indica los ingredientes, el tipo de envase y su capacidad. Consulta las restricciones sobre el alcohol y los envases a presión."
+      ],
+      [
+        "Alimentos",
+        "Identifica el origen y los ingredientes, en especial carne y lácteos. Revisa los requisitos sanitarios y de importación del destino."
+      ],
+      [
+        "Medicamentos y suplementos",
+        "Anota los principios activos y la cantidad. Consulta con la autoridad sanitaria del destino si necesitas receta o certificado."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Envíos consolidados desde China: guía para principiantes",
+  "h1": "Cómo consolidar envíos desde China paso a paso",
+  "desc": "Planifica tu envío consolidado desde China: dirección del almacén, registro previo de paquetes, consolidación, peso facturable, aduana y entrega. Incluye una lista de verificación para tu primer pedido.",
+  "lead": "Consolidar no significa contratar una mensajería más barata. Consiste en reunir varios paquetes pequeños en un solo envío internacional y controlar el peso por el que pagas.",
+  "takeaways": [
+    "Primero envía los paquetes a un almacén y luego agrúpalos en un solo envío internacional.",
+    "En muchas rutas de paquetería, el peso facturable es el mayor entre el peso real y el volumétrico.",
+    "Para el primer pedido, elige artículos de poco valor, sin restricciones especiales de transporte y que no necesites con urgencia."
+  ],
+  "sections": [
+    {
+      "h": "En qué consiste la consolidación",
+      "p": [
+        "Compras en una o varias plataformas chinas. En lugar de pedir a cada vendedor que haga un envío internacional, mandas todo a un mismo almacén. Allí reciben, pesan y guardan cada paquete. Después eliges qué paquetes agrupar y qué ruta usar. Si buscas una definición básica, consulta la explicación de qué es un envío consolidado. Esta guía se centra en planificar todo el envío y controlar su costo.",
+        "El ahorro tiene una explicación sencilla. Pagas menos veces la tarifa del primer tramo de peso, reduces el número de trámites aduaneros por separado y puedes retirar parte del embalaje antes del trayecto internacional."
+      ]
+    },
+    {
+      "h": "Los seis pasos",
+      "p": [
+        "El orden importa. La mayoría de los problemas de quienes empiezan surgen al cambiar la secuencia. Cuando vayas a usar el panel de gestión del almacén, complementa este resumen de planificación con las instrucciones paso a paso para tu primera consolidación."
+      ],
+      "ol": [
+        "Regístrate y revisa las rutas. Antes de comprar, confirma el destino, los métodos de envío disponibles y los artículos prohibidos.",
+        "Obtén la dirección del almacén. Incluye un código de miembro o de paquete. Guarda la dirección completa en la plataforma de compras.",
+        "Haz el pedido y registra el paquete por adelantado. Cuando el vendedor lo despache, registra en el sistema del almacén el número de seguimiento del trayecto dentro de China.",
+        "Verifica los paquetes cuando lleguen al almacén. Revisa la cantidad, el peso, las dimensiones y el estado. Informa de cualquier diferencia antes de agruparlos.",
+        "Agrupa los paquetes y paga. Elige los paquetes, la ruta y los servicios, como el refuerzo del embalaje o el seguro. Confirma el peso facturable.",
+        "Completa los trámites aduaneros y recibe el envío. Presenta los documentos que te soliciten e inspecciona el exterior de la caja antes de firmar la entrega."
+      ]
+    },
+    {
+      "h": "El peso facturable en pocas palabras",
+      "p": [
+        "Los transportistas comparan el peso real con el peso volumétrico (largo × ancho × alto ÷ divisor) y cobran según el mayor de los dos. Sigue el método de cálculo del peso volumétrico y aplica el divisor de tu ruta a las medidas del paquete ya embalado. Los artículos blandos y voluminosos suelen cobrarse por volumen. Por eso, quitar las cajas de zapatos y comprimir los textiles puede ahorrar más que buscar un cupón.",
+        "El divisor y las reglas de redondeo varían según la ruta. Usa el valor que aparece en la página de tu ruta, no la fórmula de otro transportista."
+      ]
+    },
+    {
+      "h": "Qué agrupar y qué enviar por separado",
+      "p": [
+        "Agrupa los paquetes que tengan el mismo destino, sigan la misma ruta y tengan una urgencia similar. Envía por separado los artículos que excedan los límites de tamaño, los sujetos a restricciones de transporte y los productos de alto valor que necesiten seguro y seguimiento individuales.",
+        "Agrupar no siempre sale más barato. Si la caja conjunta aumenta el peso volumétrico o genera un recargo por exceso de tamaño, dos envíos pueden costar menos."
+      ]
+    },
+    {
+      "h": "Lista de verificación para tu primer pedido",
+      "p": [
+        "Elige artículos de poco valor, sin restricciones especiales, que no sean frágiles ni urgentes. Bastan dos o tres paquetes. Completa todo el proceso una vez y anota cada cargo antes de aumentar el volumen de tus envíos.",
+        "Si aún estás eligiendo entre envío directo y consolidado, compara el costo total en lugar del precio por kilo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Siempre es más barato consolidar los envíos?",
+      "a": "No. Puedes evitar pagar varias veces la tarifa del primer tramo de peso, pero el peso volumétrico, los recargos por exceso de tamaño y los gastos de manipulación pueden encarecer el envío conjunto."
+    },
+    {
+      "q": "¿Tengo que registrar cada paquete por adelantado?",
+      "a": "Consulta las instrucciones del almacén. Algunos pedidos pueden aparecer automáticamente en tu cuenta. En otros casos, el personal necesitará el número de seguimiento para vincular el paquete con tu pedido."
+    },
+    {
+      "q": "¿Cuánto tarda un envío consolidado?",
+      "a": "Depende de los tiempos de gestión del almacén, la ruta, los horarios de los vuelos o las salidas de los barcos y los trámites aduaneros. Cualquier plazo en días es una estimación, no una garantía."
+    }
+  ],
+  "cta": {
+    "h": "Consulta el código promocional de tu destino antes de enviar",
+    "p": "Un código puede reducir el costo del envío, pero solo si es válido para la ruta que elegiste."
+  }
+}

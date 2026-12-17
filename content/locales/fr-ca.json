@@ -1,0 +1,67 @@
+{
+  "title": "Codes promo de livraison Cainiao",
+  "status": "Vérifiés · Valides à long terme",
+  "discount": "{off} % de réduction sur la livraison",
+  "description": "Le responsable du site a vérifié les codes promo pour les {N} destinations. Vérifiez le total à la caisse de Cainiao.",
+  "codes": "Codes promo",
+  "guides": "Guides",
+  "how": "Mode d’emploi",
+  "dest": "Destinations",
+  "copy": "Copier",
+  "free": "Sans inscription",
+  "pairs": "Paires de guides en chinois et en anglais",
+  "articles": "Guides",
+  "languages": "Langues",
+  "example": "Exemple",
+  "choose": "Choisissez votre destination",
+  "note": "Copiez le code de votre destination tel qu’il apparaît. Ne communiquez jamais vos mots de passe ni vos renseignements de paiement sur ce site.",
+  "search": "Rechercher un pays ou un code promo",
+  "nothing": "Aucune destination ni aucun code ne correspond à votre recherche.",
+  "steps": [
+    [
+      "Ouvrir Cainiao",
+      "Ouvrez l’application officielle de Cainiao ou accédez à son service d’expédition en ligne."
+    ],
+    [
+      "Choisir une destination",
+      "Sélectionnez la destination et l’itinéraire d’expédition."
+    ],
+    [
+      "Appliquer le code",
+      "Au moment de payer les frais de livraison, collez le code dans le champ réservé aux codes promo et appliquez-le."
+    ],
+    [
+      "Vérifier le total",
+      "Avant de payer, vérifiez le rabais, les frais et le montant total."
+    ]
+  ],
+  "official": "Service officiel de Cainiao",
+  "app": "Télécharger l’application Cainiao",
+  "faq_title": "Questions fréquentes",
+  "faq": [
+    [
+      "Combien de temps les codes promo sont-ils valides?",
+      "Le responsable du site a confirmé que les codes promo sont valides à long terme."
+    ],
+    [
+      "Puis-je combiner des rabais?",
+      "Consultez les conditions et le total affichés à la caisse."
+    ]
+  ],
+  "updated": "Dernière mise à jour",
+  "footer": "Guide indépendant et non officiel. Nous ne prenons pas de commandes et ne traitons aucun paiement.",
+  "copied": "Copié :",
+  "copy_failed": "Copiez manuellement :",
+  "countries": {
+    "australia": "Australie",
+    "united-states": "États-Unis",
+    "canada": "Canada",
+    "japan": "Japon",
+    "singapore": "Singapour",
+    "thailand": "Thaïlande",
+    "taiwan": "Taïwan",
+    "malaysia": "Malaisie",
+    "russia": "Russie",
+    "united-kingdom": "Royaume-Uni"
+  }
+}

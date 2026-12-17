@@ -1,0 +1,73 @@
+{
+  "title": "Expedierea coletelor grupate din China: ghid pentru începători",
+  "h1": "Cum grupezi și expediezi coletele din China, pas cu pas",
+  "desc": "Cum planifici o expediere grupată din China: adresa depozitului, preînregistrarea și gruparea coletelor, greutatea facturabilă, vama și livrarea. Ce verifici la prima comandă.",
+  "lead": "Expedierea grupată nu este un serviciu de curierat mai ieftin. Este o modalitate de a reuni mai multe colete mici într-o singură expediere internațională și de a controla greutatea pentru care plătești.",
+  "takeaways": [
+    "Trimite mai întâi coletele la un depozit, apoi grupează-le într-o singură expediere internațională.",
+    "Pe multe rute, greutatea facturabilă este cea mai mare dintre greutatea reală și cea volumetrică.",
+    "Pentru prima comandă, alege produse de valoare mică, fără cerințe speciale de transport, de care nu ai nevoie urgent."
+  ],
+  "sections": [
+    {
+      "h": "Cum funcționează gruparea coletelor",
+      "p": [
+        "Cumperi de pe una sau mai multe platforme chinezești. În loc să ceri fiecărui vânzător să expedieze produsele în străinătate, trimiți totul la un depozit. Personalul de acolo primește, cântărește și păstrează fiecare colet. Apoi alegi ce colete grupezi și pe ce rută le trimiți. Acesta este principiul expedierii grupate. În continuare vei vedea cum să planifici întregul transport și să ții costurile sub control.",
+        "Economiile au o explicație simplă: plătești de mai puține ori tariful pentru prima tranșă de greutate, reduci numărul de vămuiri separate și poți elimina ambalajele inutile înainte de transportul internațional."
+      ]
+    },
+    {
+      "h": "Cei șase pași",
+      "p": [
+        "Ordinea pașilor contează. Cele mai multe probleme la prima expediere apar atunci când nu respecți această ordine. Când începi să folosești panoul de administrare al depozitului, urmează, pe lângă acest plan, instrucțiunile pas cu pas pentru prima expediere grupată, de la înregistrare până la livrare."
+      ],
+      "ol": [
+        "Înregistrează-te și verifică rutele. Înainte de a cumpăra ceva, verifică dacă se livrează la destinația ta, ce metode de transport sunt disponibile și ce articole sunt interzise.",
+        "Obține adresa depozitului. Aceasta include un cod de client sau de colet. Salvează adresa completă pe platforma de cumpărături.",
+        "Plasează comanda și preînregistrează coletul. După ce vânzătorul îl expediază, introdu în sistemul depozitului numărul de urmărire pentru transportul pe teritoriul Chinei.",
+        "Verifică pachetul când ajunge la depozit. Controlează cantitatea, greutatea, dimensiunile și starea produselor. Semnalează orice neconcordanță înainte de grupare.",
+        "Grupează coletele și plătește. Alege coletele, ruta și serviciile, cum ar fi întărirea ambalajului sau asigurarea. Confirmă greutatea facturabilă.",
+        "Îndeplinește formalitățile vamale și primește coletul. Prezintă documentele dacă ți se cer, apoi inspectează exteriorul cutiei înainte de a semna de primire."
+      ]
+    },
+    {
+      "h": "Pe scurt despre greutatea facturabilă",
+      "p": [
+        "Transportatorii compară greutatea reală cu cea volumetrică (lungime × lățime × înălțime ÷ divizor) și facturează valoarea mai mare. Pentru a calcula greutatea volumetrică, măsoară coletul după ambalare și folosește în formulă divizorul rutei alese. Pentru articolele moi și voluminoase, tariful se stabilește de obicei în funcție de volum. De aceea, renunțarea la cutiile de pantofi și comprimarea textilelor îți pot aduce economii mai mari decât găsirea unui cupon de reducere.",
+        "Divizorul și regulile de rotunjire diferă de la o rută la alta. Folosește valoarea de pe pagina rutei tale, nu formula altui transportator."
+      ]
+    },
+    {
+      "h": "Ce grupezi și ce trimiți separat",
+      "p": [
+        "Grupează coletele care au aceeași destinație, urmează aceeași rută și au un grad de urgență asemănător. Trimite separat articolele agabaritice, mărfurile cu cerințe speciale de transport și produsele de valoare mare care necesită asigurare și urmărire individuală.",
+        "Gruparea nu este întotdeauna mai ieftină. Dacă ambalarea într-o singură cutie crește greutatea volumetrică sau atrage o taxă pentru depășirea dimensiunilor, două expedieri pot costa mai puțin."
+      ]
+    },
+    {
+      "h": "Ce verifici la prima comandă",
+      "p": [
+        "Alege produse ieftine, care nu sunt fragile, nu necesită condiții speciale de transport și nu trebuie să ajungă urgent. Două sau trei colete sunt suficiente. Parcurge o dată întregul proces, notează fiecare cost și abia apoi mărește volumul comenzilor.",
+        "Dacă încă alegi între expedierea directă și cea grupată, compară costurile totale, nu doar tarifele pe kilogram."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Expedierea grupată este întotdeauna mai ieftină?",
+      "a": "Nu. Poți evita plata repetată a tarifului pentru prima tranșă de greutate, dar greutatea volumetrică, taxele pentru depășirea dimensiunilor și cele de manipulare pot face ca o singură expediere să coste mai mult."
+    },
+    {
+      "q": "Trebuie să preînregistrez fiecare colet?",
+      "a": "Consultă instrucțiunile depozitului. Unele comenzi pot apărea automat în contul tău. Pentru altele, personalul poate avea nevoie de numărul de urmărire pentru a le asocia contului tău."
+    },
+    {
+      "q": "Cât durează o expediere grupată?",
+      "a": "Depinde de timpul de procesare la depozit, de rută, de orarul zborurilor sau al plecărilor navelor și de formalitățile vamale. Numărul de zile indicat este o estimare, nu o promisiune."
+    }
+  ],
+  "cta": {
+    "h": "Verifică înainte de expediere codul promoțional pentru destinația ta",
+    "p": "Codul poate reduce costul transportului, dar numai dacă este valabil pentru ruta aleasă."
+  }
+}

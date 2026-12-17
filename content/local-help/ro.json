@@ -1,0 +1,80 @@
+{
+  "track": "Urmărire oficială Cainiao",
+  "portal": "Serviciul de consolidare Cainiao",
+  "search": "Filtrează după cuvinte-cheie",
+  "clear": "Șterge",
+  "pages": {
+    "": {
+      "title": "Centru de ajutor pentru livrări",
+      "desc": "Urmărește coletul, rezolvă problemele de consolidare și verifică restricțiile înainte de cumpărare."
+    },
+    "tracking": {
+      "title": "Ce înseamnă starea coletului?",
+      "desc": "Verifică dacă numărul de urmărire este pentru transportul până la depozit, cel internațional sau livrarea locală. Citește ultima actualizare."
+    },
+    "problems": {
+      "title": "Probleme la consolidarea coletelor",
+      "desc": "Pregătește numărul de urmărire și o captură de ecran înainte de a contacta echipa potrivită."
+    },
+    "restrictions": {
+      "title": "Produse interzise sau cu restricții",
+      "desc": "Verifică regulile de import la destinație și condițiile de acceptare pe ruta aleasă."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Primit în depozit",
+        "Coletul este înregistrat, dar nu a plecat încă din țară. Verifică cererea de consolidare și termenul de depozitare."
+      ],
+      [
+        "Predat transportatorului",
+        "Este posibil ca avionul sau nava să nu fi plecat încă. Folosește numărul internațional de urmărire pentru actualizări."
+      ],
+      [
+        "În curs de vămuire",
+        "Verifică e-mailurile și mesajele SMS. Confirmă solicitarea cu transportatorul înainte de a trimite documente."
+      ],
+      [
+        "În curs de livrare",
+        "Consultă notificarea folosind numărul local de urmărire. Ține telefonul la îndemână pentru apelul curierului."
+      ]
+    ],
+    "problems": [
+      [
+        "Livrat la depozit, dar nu apare în cont",
+        "Verifică adresa și codul de client. Cere vânzătorului eticheta de expediere și trimite-o depozitului împreună cu dovada livrării."
+      ],
+      [
+        "Costul livrării este mai mare decât estimarea",
+        "Compară greutatea reală cu cea volumetrică. Cere depozitului să cântărească și să măsoare din nou coletul."
+      ],
+      [
+        "Colet marcat ca livrat, dar neprimit",
+        "Întreabă la recepție și la punctul de ridicare. Solicită dovada livrării de la curierul local."
+      ],
+      [
+        "Produse deteriorate sau lipsă",
+        "Fotografiază cutia și eticheta înainte de deschidere. Filmează despachetarea, păstrează ambalajul și contactează rapid serviciul de asistență."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Baterii cu litiu și baterii externe",
+        "Precizează specificațiile și dacă bateria este montată în dispozitiv. Întreabă transportatorul dacă o acceptă și cum trebuie ambalată."
+      ],
+      [
+        "Lichide și aerosoli",
+        "Indică ingredientele, tipul și volumul fiecărui recipient. Verifică restricțiile privind alcoolul și recipientele sub presiune."
+      ],
+      [
+        "Alimente",
+        "Verifică originea și ingredientele, în special carnea și lactatele. Consultă cerințele sanitare și de import la destinație."
+      ],
+      [
+        "Medicamente și suplimente",
+        "Notează substanțele active și cantitatea. Întreabă autoritatea competentă de la destinație dacă este necesară o rețetă sau o adeverință."
+      ]
+    ]
+  }
+}

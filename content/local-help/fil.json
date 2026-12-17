@@ -1,0 +1,80 @@
+{
+  "track": "Opisyal na pagsubaybay ng Cainiao",
+  "portal": "Serbisyo ng Cainiao sa pagsasama ng mga pakete",
+  "search": "Salain gamit ang keyword",
+  "clear": "Burahin",
+  "pages": {
+    "": {
+      "title": "Gabay sa pagpapadala",
+      "desc": "Subaybayan ang pakete, lutasin ang problema sa pagsasama ng mga pakete at alamin ang mga limitasyon bago bumili."
+    },
+    "tracking": {
+      "title": "Kahulugan ng status ng pakete",
+      "desc": "Tingnan kung ang tracking number ay para sa biyahe papuntang bodega, sa ibang bansa o sa lokal na paghahatid. Basahin ang huling update."
+    },
+    "problems": {
+      "title": "Mga problema sa pagsasama ng mga pakete",
+      "desc": "Ihanda ang tracking number at screenshot bago makipag-ugnayan sa kinauukulan."
+    },
+    "restrictions": {
+      "title": "Mga bawal at may limitasyong ipadala",
+      "desc": "Suriin ang mga patakaran sa pag-angkat sa destinasyon at ang mga kondisyon ng pagtanggap sa napiling ruta."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Natanggap sa bodega",
+        "Naitala na ang pakete pero hindi pa naipadala sa ibang bansa. Tingnan ang kahilingan sa pagsasama at ang huling araw ng pag-iimbak."
+      ],
+      [
+        "Naibigay na sa tagapagdala",
+        "Maaaring hindi pa umaalis ang eroplano o barko. Gamitin ang internasyonal na tracking number para sa susunod na update."
+      ],
+      [
+        "Pinoproseso sa adwana",
+        "Basahin ang email at mga text. Kumpirmahin muna sa tagapagdala ang anumang kahilingan bago magpadala ng mga dokumento."
+      ],
+      [
+        "Inihahatid na",
+        "Gamitin ang lokal na tracking number para tingnan ang abiso sa paghahatid. Tiyaking matatawagan ka ng courier."
+      ]
+    ],
+    "problems": [
+      [
+        "Dumating sa bodega pero wala sa account",
+        "Suriin ang address ng bodega at member ID. Hingin sa nagbenta ang shipping label at ipadala ito sa bodega kasama ang patunay ng paghahatid."
+      ],
+      [
+        "Mas mataas sa inaasahan ang singil",
+        "Ihambing ang aktuwal na timbang sa timbang batay sa laki ng kahon. Ipatimbang at ipasukat muli ang kahon sa bodega."
+      ],
+      [
+        "Nakalagay na naihatid na pero wala pa ang pakete",
+        "Magtanong sa guwardiya o sa pickup point. Humingi ng patunay ng paghahatid sa lokal na courier."
+      ],
+      [
+        "May sira o kulang ang laman",
+        "Kunan ng litrato ang kahon at label bago buksan. I-video ang pagbubukas, itabi ang balot at iulat agad sa customer service."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Mga bateryang lithium at power bank",
+        "Ibigay ang detalye ng baterya at sabihin kung nakakabit ito sa aparato. Itanong sa tagapagdala kung tinatanggap ito at paano babalutin."
+      ],
+      [
+        "Mga likido at spray",
+        "Ibigay ang mga sangkap, uri at kapasidad ng bawat lalagyan. Suriin ang mga limitasyon sa alkohol at mga lalagyang may presyon."
+      ],
+      [
+        "Pagkain",
+        "Alamin ang pinagmulan at mga sangkap, lalo na ang karne at gatas. Tingnan ang mga tuntunin sa pag-angkat at kuwarantina sa destinasyon."
+      ],
+      [
+        "Mga gamot at suplemento",
+        "Ilista ang mga aktibong sangkap at dami. Itanong sa awtoridad sa kalusugan sa destinasyon kung kailangan ng reseta o sertipiko."
+      ]
+    ]
+  }
+}

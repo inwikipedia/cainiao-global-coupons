@@ -1,3 +1,4 @@
+import { completeCountries } from './global-coupons.mjs';
 import { calculatorGuide } from './calculator-guides.mjs';
 import { malaysiaGuides } from './my-guides.mjs';
 import { englishLanding, frenchCanada } from './international.mjs';
@@ -21,7 +22,8 @@ const routes = {
   'united-kingdom': ['英国大件包裹如何避免低估运费？','先用完整的英国邮编确认派送区域，再向仓库核对合包后外箱尺寸。羽绒服、靠垫等轻抛货要同时比较实重和线路规定的体积重，不能只用商品净重估价。','volumetric-weight-calculation']
 };
 
-export function couponPages({ destinations }) {
+export function couponPages(site) {
+  const {destinations} = site;
   const my = destinations.find(d => d.slug === 'malaysia');
   const pages = destinations.map(d => {
     const [question, advice, guide] = routes[d.slug];
@@ -83,5 +85,5 @@ export function couponPages({ destinations }) {
     result.push({d,lang,labels,heading,title,description,slug:'shipping-calculator',
       url:landing.url+'shipping-calculator/', html:before+calculatorFor(lang,d.currency)+after});
   }
-  return result;
+  return completeCountries(site,result);
 }

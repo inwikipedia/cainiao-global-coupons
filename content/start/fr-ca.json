@@ -1,0 +1,73 @@
+{
+  "title": "Expédition groupée depuis la Chine : guide pour débutants",
+  "h1": "Comment regrouper et expédier vos colis depuis la Chine, étape par étape",
+  "desc": "Envoi groupé depuis la Chine : adresse de l’entrepôt, préinscription et regroupement des colis, poids facturable, douane et livraison. Aide-mémoire pour la première commande.",
+  "lead": "L’expédition groupée, ce n’est pas un service de messagerie à rabais. C’est une façon de réunir plusieurs petits colis en un seul envoi international et de mieux maîtriser le poids qui vous sera facturé.",
+  "takeaways": [
+    "Faites d’abord livrer vos colis à un entrepôt, puis regroupez-les en un seul envoi international.",
+    "Sur de nombreux trajets, le poids facturable correspond au plus élevé des deux poids : le poids réel ou le poids volumétrique.",
+    "Pour votre première commande, choisissez des articles peu coûteux qui ne nécessitent ni précautions particulières de transport ni livraison urgente."
+  ],
+  "sections": [
+    {
+      "h": "Comment fonctionne l’expédition groupée?",
+      "p": [
+        "Vous achetez des articles sur une ou plusieurs plateformes chinoises. Au lieu de demander à chaque vendeur d’expédier sa commande à l’étranger, vous faites tout livrer à un entrepôt. Le personnel y reçoit, pèse et entrepose chaque colis. Vous choisissez ensuite les colis à regrouper et le trajet à emprunter. Voilà le principe de l’expédition groupée. Ce guide vous explique comment planifier l’envoi de bout en bout et en maîtriser le coût.",
+        "Les économies s’expliquent simplement : vous payez moins souvent le tarif de la première tranche de poids, vous réduisez le nombre de dédouanements distincts et vous pouvez faire retirer les emballages superflus avant l’expédition internationale."
+      ]
+    },
+    {
+      "h": "Les six étapes",
+      "p": [
+        "L’ordre des étapes est important. La plupart des problèmes rencontrés lors d’un premier envoi surviennent quand on ne le respecte pas. Au moment d’utiliser le tableau de bord de l’entrepôt, complétez ce plan en suivant les instructions détaillées pour un premier envoi groupé, de l’inscription à la livraison."
+      ],
+      "ol": [
+        "Inscrivez-vous et vérifiez les trajets. Avant tout achat, vérifiez si votre destination est desservie, quels modes d’expédition sont offerts et quels articles sont interdits.",
+        "Obtenez l’adresse de l’entrepôt. Elle comprend un code de membre ou de colis. Enregistrez l’adresse complète sur la plateforme d’achat.",
+        "Passez votre commande et préinscrivez le colis. Une fois le colis expédié par le vendeur, ajoutez le numéro de suivi de l’envoi en Chine dans le système de l’entrepôt.",
+        "Vérifiez le colis à son arrivée à l’entrepôt. Examinez la quantité, le poids, les dimensions et l’état des articles. Signalez tout écart avant le regroupement.",
+        "Regroupez les colis et payez. Choisissez les colis, le trajet et les services, comme le renforcement de l’emballage ou l’assurance. Confirmez le poids facturable.",
+        "Faites dédouaner l’envoi et réceptionnez-le. Fournissez les documents demandés, s’il y a lieu, puis inspectez l’extérieur de la boîte avant de signer."
+      ]
+    },
+    {
+      "h": "Le poids facturable en bref",
+      "p": [
+        "Le transporteur compare le poids réel au poids volumétrique (longueur × largeur × hauteur ÷ diviseur) et facture le plus élevé des deux. Pour calculer le poids volumétrique, mesurez la boîte une fois le colis emballé et utilisez le diviseur du trajet choisi. Les articles souples et volumineux sont généralement facturés selon leur volume. Retirer les boîtes à chaussures et comprimer les textiles peut donc vous faire économiser plus que la recherche d’un coupon.",
+        "Le diviseur et les règles d’arrondissement varient selon le trajet. Utilisez le chiffre indiqué sur la page de votre trajet, et non la formule d’un autre transporteur."
+      ]
+    },
+    {
+      "h": "Quels colis regrouper et lesquels expédier séparément?",
+      "p": [
+        "Regroupez les colis qui ont la même destination, empruntent le même trajet et présentent un degré d’urgence semblable. Expédiez séparément les articles hors format, les marchandises soumises à des conditions de transport particulières et les produits de grande valeur qui exigent une assurance et un suivi distincts.",
+        "Le regroupement n’est pas toujours moins cher. Si la boîte commune augmente le poids volumétrique ou entraîne un supplément pour colis hors format, deux envois pourraient coûter moins cher."
+      ]
+    },
+    {
+      "h": "Aide-mémoire pour la première commande",
+      "p": [
+        "Choisissez des articles peu coûteux, non fragiles, sans exigences particulières de transport et dont vous n’avez pas besoin rapidement. Deux ou trois colis suffisent. Suivez toutes les étapes une première fois et notez chacun des frais avant de passer à des commandes plus importantes.",
+        "Si vous hésitez encore entre l’expédition directe et l’expédition groupée, comparez le coût total plutôt que le tarif au kilo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "L’expédition groupée est-elle toujours moins chère?",
+      "a": "Non. Elle permet de payer moins souvent la première tranche de poids, mais le poids volumétrique, les suppléments pour colis hors format et les frais de manutention peuvent rendre un envoi unique plus coûteux."
+    },
+    {
+      "q": "Dois-je préinscrire chaque colis?",
+      "a": "Consultez les instructions de l’entrepôt. Certaines commandes peuvent apparaître automatiquement dans votre compte. Pour d’autres, le personnel pourrait avoir besoin du numéro de suivi pour associer le colis à votre compte."
+    },
+    {
+      "q": "Combien de temps prend une expédition groupée?",
+      "a": "Le délai dépend du traitement à l’entrepôt, du trajet, des horaires des vols ou des départs de navires et du dédouanement. Le nombre de jours indiqué est une estimation, pas une promesse."
+    }
+  ],
+  "cta": {
+    "h": "Vérifiez le code promo de votre destination avant l’envoi",
+    "p": "Un code promo peut réduire les frais d’expédition, mais seulement s’il s’applique au trajet choisi."
+  }
+}

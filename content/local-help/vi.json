@@ -1,0 +1,80 @@
+{
+  "track": "Tra cứu chính thức trên Cainiao",
+  "portal": "Dịch vụ gộp kiện của Cainiao",
+  "search": "Lọc theo từ khóa",
+  "clear": "Xóa",
+  "pages": {
+    "": {
+      "title": "Trung tâm trợ giúp vận chuyển",
+      "desc": "Theo dõi kiện hàng, xử lý sự cố khi gộp kiện và kiểm tra hạn chế trước khi mua."
+    },
+    "tracking": {
+      "title": "Ý nghĩa trạng thái vận chuyển",
+      "desc": "Xác định mã vận đơn thuộc chặng đến kho, chặng quốc tế hay chặng giao tại nơi nhận rồi xem cập nhật mới nhất."
+    },
+    "problems": {
+      "title": "Sự cố khi gộp kiện",
+      "desc": "Chuẩn bị mã vận đơn và ảnh chụp màn hình để liên hệ đúng bộ phận phụ trách."
+    },
+    "restrictions": {
+      "title": "Hàng cấm và hàng hạn chế vận chuyển",
+      "desc": "Kiểm tra cả quy định nhập khẩu tại nơi nhận và điều kiện nhận hàng của tuyến đã chọn."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Đã nhập kho",
+        "Kiện hàng đã được ghi nhận nhưng chưa gửi ra nước ngoài. Kiểm tra yêu cầu gộp kiện và hạn lưu kho."
+      ],
+      [
+        "Đã bàn giao cho đơn vị vận chuyển",
+        "Máy bay hoặc tàu có thể chưa khởi hành. Dùng mã vận đơn quốc tế để xem cập nhật tiếp theo."
+      ],
+      [
+        "Đang làm thủ tục hải quan",
+        "Kiểm tra email và tin nhắn. Xác minh yêu cầu bổ sung chứng từ với đơn vị vận chuyển trước khi gửi."
+      ],
+      [
+        "Đang giao hàng",
+        "Dùng mã vận đơn tại nơi nhận để xem thông báo giao hàng. Giữ điện thoại bên mình để nhân viên giao hàng liên hệ."
+      ]
+    ],
+    "problems": [
+      [
+        "Kho đã nhận nhưng tài khoản chưa hiện kiện hàng",
+        "Đối chiếu địa chỉ kho và mã thành viên. Xin người bán ảnh nhãn vận chuyển rồi gửi cho kho cùng bằng chứng giao hàng."
+      ],
+      [
+        "Phí vận chuyển cao hơn dự kiến",
+        "So sánh khối lượng thực và khối lượng quy đổi theo thể tích. Đề nghị kho cân và đo lại thùng hàng."
+      ],
+      [
+        "Báo đã giao nhưng chưa nhận được",
+        "Hỏi lễ tân hoặc điểm nhận hàng. Yêu cầu đơn vị giao hàng địa phương cung cấp bằng chứng giao hàng."
+      ],
+      [
+        "Hàng hỏng hoặc thiếu",
+        "Chụp thùng và nhãn trước khi mở. Quay video mở kiện, giữ bao bì và báo ngay cho bộ phận hỗ trợ."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Pin lithium và sạc dự phòng",
+        "Nêu thông số pin và cho biết pin rời hay lắp trong thiết bị. Hỏi đơn vị vận chuyển về điều kiện nhận và đóng gói."
+      ],
+      [
+        "Chất lỏng và bình xịt",
+        "Cung cấp thành phần, loại bình và dung tích mỗi bình. Kiểm tra hạn chế với sản phẩm chứa cồn và bình chịu áp suất."
+      ],
+      [
+        "Thực phẩm",
+        "Xác định xuất xứ và thành phần, nhất là thịt và sản phẩm từ sữa. Kiểm tra yêu cầu nhập khẩu và kiểm dịch tại nơi nhận."
+      ],
+      [
+        "Thuốc và thực phẩm bổ sung",
+        "Liệt kê hoạt chất và số lượng. Hỏi cơ quan y tế nơi nhận xem có cần đơn thuốc hoặc giấy chứng nhận không."
+      ]
+    ]
+  }
+}

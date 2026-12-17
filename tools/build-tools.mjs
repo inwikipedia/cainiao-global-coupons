@@ -1,6 +1,10 @@
+import { locales } from '../content/language-menu.mjs';
+import { copyFor, direction, versions } from '../content/global.mjs';
+import { toolText, renderLocalTool } from './local-tools.mjs';
+import { helpText, renderLocalHelp } from './local-help.mjs';
 import { languageMenu } from '../content/language-menu.mjs';
 import { renderHelp } from './help-content.mjs';
-import { illustration, searchAssets } from './illustrations.mjs';
+import { illustration, searchAssetsFor } from './illustrations.mjs';
 import { calculatorFor } from '../content/my-calculator.mjs';
 import { appDownload } from './render-coupon.mjs';
 import { renderExtra } from './extra-tools.mjs';
@@ -23,7 +27,7 @@ export const helpCatalog = [
   ['problems', '包裹异常处理', 'Shipping problems', '按仓库、清关和派送阶段查找问题，准备联系相关方所需的资料。', 'Find next steps and supporting documents for warehouse, customs and delivery issues.'],
   ['restrictions', '禁运与限寄物品', 'Shipping restrictions', '按商品类别查找寄送前需要确认的条件。最终以目的地和所选线路的要求为准。', 'Look up an item category and check the requirements for your route and destination.']
 ];
-const home = lang => lang === 'zh' ? '/' : '/en/';
+const home = lang => lang === 'zh' ? '/' : `/${lang}/`;
 
 function basicForm(slug, lang, site, esc, t) {
   const field = (name, label, hint, value='', min='0.001', step='any') =>
@@ -53,13 +57,16 @@ export function buildTools(site, esc, write) {
 function buildDirectory(section, pages, site, esc, write) {
   const help = section === 'help';
   const url = (lang, slug='') => `${home(lang)}${section}/${slug ? slug+'/' : ''}`;
-  const peers = slug => [['zh-CN',url('zh',slug)],['en',url('en',slug)],['x-default',url('en',slug)]];
+  const peers = slug => [...locales.map(l=>[l.hreflang,url(l.key,slug)]),['x-default',url('en',slug)]];
   const base = site.site_url.replace(/\/$/,'');
   const entries = [];
-  for (const lang of ['zh','en']) {
+  for (const {key:lang,hreflang:locale,label} of locales) {
     const t = (zh,en) => lang==='zh' ? zh : en;
-    const locale = t('zh-CN','en');
-    const list = pages.map(([slug,zh,en,cnDesc,enDesc]) => ({slug,title:t(zh,en),desc:t(cnDesc,enDesc),path:url(lang,slug)}));
+    const local = copyFor(locale);
+    const u = local?.ui;
+    const localized = local && (help ? helpText(lang) : toolText(lang));
+    const history = u && Object.fromEntries(['save','history','restore','remove','local','saved','clear','storage','choose'].map(k=>[k,u[k]]));
+    const list = pages.map(([slug,zh,en,cnDesc,enDesc]) => ({slug,title:localized ? esc(localized[slug].title) : t(zh,en),desc:localized ? esc(localized[slug].desc) : t(cnDesc,enDesc),path:url(lang,slug)}));
     const hub = list[0];
     for (const page of list) {
       const {slug,title,desc,path} = page;
@@ -69,36 +76,36 @@ function buildDirectory(section, pages, site, esc, write) {
       const group = (heading,items) => `<section><h2>${heading}</h2>${items.map(item=>`<a class="tool-row" href="${item.path}"><strong>${item.title}</strong><span>${item.desc}</span></a>`).join('\n')}</section>`;
       let body;
       if (help) {
-        body = slug ? renderHelp(slug,lang) : `<div class="help-list">${group(t('按问题查找','Find help by topic'),list.slice(1))}</div>`;
+        body = slug ? (local ? renderLocalHelp(slug,lang) : renderHelp(slug,lang)) : `<div class="help-list">${group(u?.help ?? t('按问题查找','Find help by topic'),list.slice(1))}</div>`;
       } else if (!slug) {
-        body = `<div class="directory">${group(t('运费与省钱','Rates and savings'),list.slice(1,5))}${group(t('尺寸与重量','Size and weight'),list.slice(5))}</div>`;
+        body = local ? `<div class="directory">${group(u.compare,list.slice(1,5))}${group(u.tools,list.slice(5))}</div>` : `<div class="directory">${group(t('运费与省钱','Rates and savings'),list.slice(1,5))}${group(t('尺寸与重量','Size and weight'),list.slice(5))}</div>`;
       } else {
         const shipping = slug === 'shipping-calculator';
-        const extra = renderExtra(slug,lang);
-        const form = shipping ? calculatorFor(locale) : extra ?
+        const extra = !local && renderExtra(slug,lang);
+        const form = shipping ? calculatorFor(locale) : local ? renderLocalTool(slug,lang,site,esc) : extra ?
           `${extra}<script defer src="/assets/extra-tools.js"></script>` :
           `<div class="tool-form" data-basic="${slug}">${basicForm(slug,lang,site,esc,t)}<p role="status" class="tool-error"></p></div><script defer src="/assets/basic-tools.js"></script>`;
-        body = `<div class="workspace"><div>${form}${!shipping ? `<noscript>${t('请启用 JavaScript 进行本地计算。','Enable JavaScript to calculate locally.')}</noscript>` : ''}</div>
+        body = `<div class="workspace"><div>${form}${!shipping && !local ? `<noscript>${t('请启用 JavaScript 进行本地计算。','Enable JavaScript to calculate locally.')}</noscript>` : ''}</div>
           <nav aria-label="${hub.title}"><a href="${hub.path}">${hub.title}</a>${list.slice(1).map(item=>`<a href="${item.path}"${item===page?' aria-current="page"':''}>${item.title}</a>`).join('')}</nav></div>`;
       }
       write(path+'index.html',`<!doctype html>
-<html lang="${locale}"><head>
+<html lang="${locale}"${direction(locale)}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | ${site.site_name}</title><meta name="description" content="${desc}">
+<title>${title}${local?' · '+esc(label):''} | ${site.site_name}</title><meta name="description" content="${desc}">
 <link rel="canonical" href="${base+path}">
 ${links('link','>')}
 <meta property="og:site_name" content="${site.site_name}"><meta property="og:url" content="${base+path}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
 <link rel="icon" href="${site.icon}"><link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tools.css">
-${!slug ? searchAssets : ''}
-${help ? '<link rel="stylesheet" href="/assets/help-center.css"><script defer src="/assets/help-center.js"></script>' : '<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script>'}
+${!slug ? searchAssetsFor(lang) : ''}
+${help && local ? '<link rel="stylesheet" href="/assets/help-center.css">' : help ? '<link rel="stylesheet" href="/assets/help-center.css"><script defer src="/assets/help-center.js"></script>' : '<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script>'}
 ${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}</head>
-<body data-copied="${t('已复制：','Copied:')}" data-copy-failed="${t('请手动复制：','Copy manually:')}">
+<body data-copied="${local?esc(local.copied):t('已复制：','Copied:')}" data-copy-failed="${local?esc(local.copy_failed):t('请手动复制：','Copy manually:')}"${history && !help && slug ? ` data-history="${esc(JSON.stringify(history))}"` : ''}>
 <div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${home(lang)}"><img src="${site.logo}" width="36" height="36" alt="">${site.site_name}</a>
-<a href="${home(lang)}${help?'tools':'help'}/">${help?t('工具','Tools'):t('帮助','Help')}</a><a href="${home(lang)}#codes">${t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${t('指南库','Guides')}</a></nav>${languageMenu(locale, [{lang:'zh',url:url('zh',slug)},{lang:'en',url:url('en',slug)}],esc)}</header>
-<main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:t('首页','Home')}</a>
+<a href="${home(lang)}${help?'tools':'help'}/">${help?(u?.tools ?? t('工具','Tools')):(u?.help ?? t('帮助','Help'))}</a><a href="${home(lang)}#codes">${u?.codes ?? t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${u?.guides ?? t('指南库','Guides')}</a></nav>${languageMenu(locale, versions(path.slice(home(lang).length)),esc)}</header>
+<main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:(u?.home ?? t('首页','Home'))}</a>
 <h1>${title}</h1><p>${desc}</p></div>${illustration(slug || section)}</div></div><div class="wrap">${!slug ? '<div data-site-search></div>' : ''}${body}</div></main>
-<footer class="wrap tools-end"><div>${t('独立集运指南，非菜鸟官方。实际费用以结算页为准。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>
+<footer class="wrap tools-end"><div>${local?.footer ?? t('独立集运指南，非菜鸟官方。实际费用以结算页为准。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>
 <div class="toast" id="toast" role="status"></div></body></html>\n`);
     }
   }

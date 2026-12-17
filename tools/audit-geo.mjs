@@ -151,7 +151,7 @@ for (const [url,level] of depth) {
   for (const next of edges.get(url)||[]) if (!depth.has(next)) depth.set(next,level+1);
 }
 for (const url of paths) assert(depth.get(url)<=3,`Unreachable in 3 links: ${url}`);
-for (const d of site.destinations) for (const prefix of ['/','/en/']) {
+for (const d of site.destinations) for (const {path:prefix} of JSON.parse(read('content/languages.json'))) {
   const hub = `${prefix}coupons/${d.slug}/`;
   const tool = hub+'shipping-calculator/';
   assert(edges.get(prefix)?.has(hub) && edges.get(hub)?.has(tool),`Missing destination path: ${hub}`);

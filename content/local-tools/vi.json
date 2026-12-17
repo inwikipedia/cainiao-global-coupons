@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Công cụ vận chuyển",
+      "desc": "Tính kích thước kiện hàng, so sánh cước phí và ước tính mức tiết kiệm ngay trong trình duyệt."
+    },
+    "shipping-calculator": {
+      "title": "So sánh cước quốc tế",
+      "desc": "So sánh hai tuyến dựa trên cước ban đầu, cước cho trọng lượng tăng thêm, phụ phí và ưu đãi."
+    },
+    "discount-calculator": {
+      "title": "Tính tiền giảm theo mã",
+      "desc": "Tìm mã theo điểm đến và ước tính mức giảm 20% cho phần cước đủ điều kiện."
+    },
+    "consolidation-calculator": {
+      "title": "Gửi riêng hay gộp kiện",
+      "desc": "So sánh trọng lượng tính cước và tổng phí khi gửi riêng hai kiện hoặc gộp chung một thùng."
+    },
+    "repacking-calculator": {
+      "title": "Đóng gói lại",
+      "desc": "So sánh trọng lượng tính cước trước và sau khi đổi thùng."
+    },
+    "volumetric-weight": {
+      "title": "Trọng lượng quy đổi",
+      "desc": "Tính trọng lượng từ kích thước ngoài của thùng và số chia của hãng vận chuyển."
+    },
+    "chargeable-weight": {
+      "title": "Trọng lượng tính cước",
+      "desc": "Chọn số lớn hơn giữa trọng lượng thực và trọng lượng quy đổi rồi làm tròn lên theo nấc cước."
+    },
+    "cbm-calculator": {
+      "title": "Tính thể tích (CBM)",
+      "desc": "Tính tổng thể tích của các thùng cùng kích thước theo mét khối."
+    },
+    "unit-converter": {
+      "title": "Đổi đơn vị",
+      "desc": "Đổi đơn vị khối lượng, chiều dài và thể tích giữa hệ mét và hệ Anh."
+    }
+  },
+  "destination": "Điểm đến",
+  "fee": "Cước đủ điều kiện",
+  "afterDiscount": "Cước sau giảm",
+  "saved": "Tiết kiệm",
+  "copy": "Sao chép mã",
+  "how": "Cách sử dụng",
+  "length": "Chiều dài",
+  "width": "Chiều rộng",
+  "height": "Chiều cao",
+  "divisor": "Số chia thể tích",
+  "actual": "Trọng lượng thực",
+  "rounding": "Nấc làm tròn lên",
+  "none": "Không làm tròn",
+  "weight": "Khối lượng",
+  "box": "Thùng",
+  "separate": "Gửi riêng",
+  "merged": "Gộp kiện",
+  "before": "Trước khi đóng lại",
+  "after": "Sau khi đóng lại",
+  "reduction": "Trọng lượng tính cước giảm",
+  "volume": "Thể tích",
+  "count": "Số thùng cùng kích thước",
+  "total": "Tổng",
+  "unit": "Đơn vị",
+  "quote": "Báo giá",
+  "service": "Phí gộp kiện",
+  "difference": "Chênh lệch",
+  "optional": "Nếu muốn so sánh chi phí, hãy nhập đủ bốn khoản. Báo giá gửi chung không gồm phí gộp kiện. Nhập 0 nếu miễn phí.",
+  "kg": "Kilôgam",
+  "lb": "Pao",
+  "oz": "Ao-xơ",
+  "g": "Gam",
+  "in": "Inch",
+  "cm": "Xentimét",
+  "ft": "Foot",
+  "m": "Mét",
+  "m3": "Mét khối",
+  "ft3": "Foot khối",
+  "litre": "Lít",
+  "sample": "Thay số liệu mẫu bằng số liệu thực tế.",
+  "invalid": "Kiểm tra giá trị",
+  "integer": "Số nguyên",
+  "decimals": "Tối đa hai chữ số thập phân",
+  "discountNote": "Chỉ giảm trên phần cước đủ điều kiện. Kiểm tra phụ phí, mức giảm tối đa và điều kiện khi thanh toán.",
+  "rule": "Với mỗi thùng, lấy số lớn hơn giữa trọng lượng thực và trọng lượng quy đổi rồi làm tròn lên theo quy định của hãng.",
+  "mergeNote": "Trọng lượng thực khi gộp là A + B, giả sử trọng lượng bao bì không đổi. Chênh lệch dương nghĩa là gộp rẻ hơn, âm nghĩa là gửi riêng rẻ hơn.",
+  "repackNote": "Cân cả bao bì và đo kích thước ngoài. Mức giảm tính theo trọng lượng tính cước ban đầu. Giá trị âm nghĩa là tăng.",
+  "unitNote": "Các phép đổi độc lập với nhau. Ao-xơ ở đây là đơn vị khối lượng, không phải thể tích chất lỏng.",
+  "noscript": "Bật JavaScript để tính toán.",
+  "cbmNote": "Dùng kích thước ngoài của thùng, không tính khoảng trống giữa các thùng hay pallet."
+}

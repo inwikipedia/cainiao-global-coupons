@@ -1,0 +1,80 @@
+{
+  "track": "Penjejakan rasmi Cainiao",
+  "portal": "Perkhidmatan gabungan bungkusan Cainiao",
+  "search": "Tapis dengan kata kunci",
+  "clear": "Kosongkan",
+  "pages": {
+    "": {
+      "title": "Pusat bantuan penghantaran",
+      "desc": "Jejaki bungkusan, selesaikan masalah penggabungan dan semak sekatan sebelum membeli."
+    },
+    "tracking": {
+      "title": "Maksud status penghantaran",
+      "desc": "Kenal pasti sama ada nombor penjejakan itu untuk perjalanan ke gudang, penghantaran antarabangsa atau penghantaran tempatan. Semak rekod terkini."
+    },
+    "problems": {
+      "title": "Masalah penggabungan bungkusan",
+      "desc": "Sediakan nombor penjejakan dan tangkap layar sebelum menghubungi pihak yang berkenaan."
+    },
+    "restrictions": {
+      "title": "Barang larangan dan barang terhad",
+      "desc": "Semak peraturan import di destinasi serta syarat penerimaan barang bagi laluan yang dipilih."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Diterima di gudang",
+        "Bungkusan sudah didaftarkan tetapi belum dihantar ke luar negara. Semak permohonan penggabungan dan tarikh akhir penyimpanan."
+      ],
+      [
+        "Diserahkan kepada pengangkut",
+        "Pesawat atau kapal mungkin belum bertolak. Gunakan nombor penjejakan antarabangsa untuk menyemak perkembangan seterusnya."
+      ],
+      [
+        "Dalam proses pelepasan kastam",
+        "Semak e-mel dan SMS. Sahkan permintaan dokumen dengan pengangkut sebelum menghantarnya."
+      ],
+      [
+        "Sedang dihantar kepada penerima",
+        "Semak notis penghantaran dengan nombor penjejakan tempatan. Pastikan kurier boleh menghubungi anda melalui telefon."
+      ]
+    ],
+    "problems": [
+      [
+        "Sudah sampai di gudang tetapi tiada dalam akaun",
+        "Semak alamat gudang dan ID ahli. Minta label penghantaran daripada penjual dan serahkan kepada gudang bersama bukti penerimaan."
+      ],
+      [
+        "Caj penghantaran lebih tinggi daripada jangkaan",
+        "Bandingkan berat sebenar dengan berat volumetrik. Minta gudang menimbang dan mengukur semula kotak."
+      ],
+      [
+        "Status sudah dihantar tetapi bungkusan belum diterima",
+        "Semak dengan pengawal atau pusat pengambilan. Minta bukti serahan daripada kurier tempatan."
+      ],
+      [
+        "Barang rosak atau tidak cukup",
+        "Ambil gambar kotak dan label sebelum dibuka. Rakam video semasa membuka bungkusan, simpan pembungkus dan segera hubungi khidmat pelanggan."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Bateri litium dan bank kuasa",
+        "Nyatakan spesifikasi bateri dan sama ada bateri dipasang dalam peranti. Sahkan syarat penerimaan dan pembungkusan dengan pengangkut."
+      ],
+      [
+        "Cecair dan semburan",
+        "Berikan senarai ramuan, jenis bekas dan isi padu setiap bekas. Semak sekatan bagi alkohol dan bekas bertekanan."
+      ],
+      [
+        "Makanan",
+        "Kenal pasti negara asal dan ramuan, terutama daging dan tenusu. Semak syarat import dan kuarantin di destinasi."
+      ],
+      [
+        "Ubat dan suplemen",
+        "Senaraikan bahan aktif dan kuantiti. Tanya pihak berkuasa kesihatan di destinasi sama ada preskripsi atau sijil diperlukan."
+      ]
+    ]
+  }
+}

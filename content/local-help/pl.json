@@ -1,0 +1,80 @@
+{
+  "track": "Oficjalne śledzenie Cainiao",
+  "portal": "Serwis łączenia przesyłek Cainiao",
+  "search": "Filtruj według słów kluczowych",
+  "clear": "Wyczyść",
+  "pages": {
+    "": {
+      "title": "Centrum pomocy w sprawie wysyłki",
+      "desc": "Sprawdź status paczki, rozwiąż problemy z łączeniem przesyłek i poznaj ograniczenia przed zakupem."
+    },
+    "tracking": {
+      "title": "Co oznacza status przesyłki?",
+      "desc": "Sprawdź, czy numer dotyczy dostawy do magazynu, transportu międzynarodowego czy doręczenia lokalnego. Odczytaj ostatni wpis."
+    },
+    "problems": {
+      "title": "Problemy z łączeniem przesyłek",
+      "desc": "Przygotuj numer przesyłki i zrzut ekranu. Wybierz problem, aby ustalić, do kogo się zwrócić."
+    },
+    "restrictions": {
+      "title": "Towary zakazane i objęte ograniczeniami",
+      "desc": "Sprawdź zasady importu w kraju docelowym oraz warunki przyjęcia towaru na wybranej trasie."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Przyjęto do magazynu",
+        "Paczka jest zarejestrowana, ale nie ruszyła jeszcze za granicę. Sprawdź zlecenie łączenia paczek i termin przechowywania."
+      ],
+      [
+        "Przekazano przewoźnikowi",
+        "Przekazanie paczki nie oznacza, że samolot już wystartował lub statek wypłynął. Kolejne wpisy sprawdzaj pod międzynarodowym numerem przesyłki."
+      ],
+      [
+        "Odprawa celna",
+        "Sprawdź e-mail i SMS-y. Zanim wyślesz dokumenty, potwierdź prośbę u przewoźnika."
+      ],
+      [
+        "Wydano do doręczenia",
+        "Sprawdź powiadomienie za pomocą lokalnego numeru przesyłki. Miej telefon pod ręką na wypadek kontaktu z kurierem."
+      ]
+    ],
+    "problems": [
+      [
+        "Paczka dotarła do magazynu, ale nie ma jej na koncie",
+        "Sprawdź adres i numer klienta. Poproś sprzedawcę o etykietę nadawczą i prześlij ją do magazynu z potwierdzeniem doręczenia."
+      ],
+      [
+        "Wysyłka kosztuje więcej niż przewidywano",
+        "Porównaj wagę rzeczywistą i gabarytową. Poproś magazyn o ponowne zważenie i zmierzenie paczki."
+      ],
+      [
+        "Status „Doręczono”, ale paczki nie ma",
+        "Zapytaj w recepcji i punkcie odbioru. Poproś lokalnego przewoźnika o potwierdzenie doręczenia."
+      ],
+      [
+        "Uszkodzenia lub braki",
+        "Przed otwarciem zrób zdjęcia kartonu i etykiety. Nagraj rozpakowywanie, zachowaj opakowanie i jak najszybciej zgłoś problem obsłudze."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Baterie litowe i powerbanki",
+        "Podaj parametry baterii i zaznacz, czy jest zamontowana w urządzeniu. Zapytaj przewoźnika o warunki przyjęcia i pakowania."
+      ],
+      [
+        "Płyny i aerozole",
+        "Podaj skład, typ i pojemność każdego opakowania. Sprawdź ograniczenia dotyczące alkoholu i pojemników pod ciśnieniem."
+      ],
+      [
+        "Żywność",
+        "Sprawdź pochodzenie i skład, zwłaszcza zawartość mięsa i nabiału. Zapoznaj się z wymogami sanitarnymi i importowymi kraju docelowego."
+      ],
+      [
+        "Leki i suplementy",
+        "Spisz substancje czynne i ilość produktu. Zapytaj właściwy urząd w kraju docelowym, czy potrzebujesz recepty lub zaświadczenia."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Gom hàng từ Trung Quốc: Hướng dẫn cho người mới",
+  "h1": "Các bước gom hàng từ Trung Quốc để gửi đi quốc tế",
+  "desc": "Lên kế hoạch gom hàng từ Trung Quốc, từ việc lấy địa chỉ kho, khai báo trước và gộp kiện đến xác định trọng lượng tính cước, thông quan và nhận hàng. Có kèm danh sách kiểm tra cho đơn đầu tiên.",
+  "lead": "Gom hàng không phải là chọn một hãng chuyển phát rẻ hơn. Đây là cách gộp nhiều kiện nhỏ thành một lô hàng quốc tế và kiểm soát trọng lượng dùng để tính cước.",
+  "takeaways": [
+    "Trước tiên, gửi các kiện hàng đến kho, sau đó gộp lại thành một lô để gửi đi quốc tế.",
+    "Trên nhiều tuyến vận chuyển bưu kiện, trọng lượng tính cước là số lớn hơn giữa trọng lượng thực và trọng lượng quy đổi theo thể tích.",
+    "Với đơn đầu tiên, hãy chọn hàng có giá trị thấp, không thuộc nhóm hàng nhạy cảm và không cần gấp."
+  ],
+  "sections": [
+    {
+      "h": "Gom hàng thực chất là gì?",
+      "p": [
+        "Bạn mua hàng trên một hoặc nhiều sàn thương mại điện tử Trung Quốc. Thay vì yêu cầu từng người bán gửi hàng đi quốc tế, bạn cho chuyển tất cả về cùng một kho. Kho tiếp nhận, cân và lưu từng kiện. Sau đó, bạn chọn những kiện cần gộp và tuyến vận chuyển. Để hiểu khái niệm cơ bản, hãy xem bài giải thích về hình thức vận chuyển gom hàng. Bài này tập trung vào cách lập kế hoạch cho toàn bộ lô hàng và kiểm soát chi phí.",
+        "Lợi ích đến từ việc giảm số lần phải trả cước cho nấc cân đầu tiên và giảm số lần làm thủ tục hải quan riêng lẻ. Bạn cũng có thể bỏ bớt bao bì trước chặng vận chuyển quốc tế."
+      ]
+    },
+    {
+      "h": "Sáu bước gom hàng",
+      "p": [
+        "Điều quan trọng là làm đúng thứ tự. Hầu hết vướng mắc của người mới đều xảy ra khi đảo lộn các bước. Khi bắt đầu thao tác trên trang quản lý của kho, hãy kết hợp phần tổng quan này với hướng dẫn từng bước cho lần gom hàng đầu tiên."
+      ],
+      "ol": [
+        "Đăng ký và kiểm tra tuyến. Trước khi mua hàng, hãy xác nhận nơi nhận, các phương thức vận chuyển hiện có và danh mục hàng cấm gửi.",
+        "Lấy địa chỉ kho. Địa chỉ này có kèm mã thành viên hoặc mã kiện hàng. Hãy lưu đầy đủ địa chỉ trên sàn mua sắm.",
+        "Đặt hàng và khai báo trước. Sau khi người bán gửi hàng, nhập mã vận đơn nội địa Trung Quốc vào hệ thống của kho.",
+        "Kiểm tra khi hàng về kho. Đối chiếu số lượng, trọng lượng, kích thước và tình trạng hàng. Nếu có sai lệch, hãy báo trước khi gộp kiện.",
+        "Gộp kiện và thanh toán. Chọn các kiện cần gộp, tuyến vận chuyển và dịch vụ như gia cố bao bì hoặc mua bảo hiểm. Xác nhận trọng lượng tính cước.",
+        "Thông quan và nhận hàng. Cung cấp giấy tờ nếu được yêu cầu, sau đó kiểm tra bên ngoài thùng trước khi ký nhận."
+      ]
+    },
+    {
+      "h": "Hiểu nhanh về trọng lượng tính cước",
+      "p": [
+        "Đơn vị vận chuyển so sánh trọng lượng thực với trọng lượng quy đổi theo thể tích (dài × rộng × cao ÷ hệ số chia) và tính cước theo số lớn hơn. Hãy làm theo hướng dẫn tính trọng lượng quy đổi, dùng kích thước sau khi đóng gói và hệ số chia của tuyến bạn chọn. Hàng mềm, cồng kềnh thường được tính cước theo thể tích. Vì vậy, bỏ hộp giày và nén đồ vải có thể giúp tiết kiệm nhiều hơn cả việc săn mã giảm giá.",
+        "Hệ số chia và quy tắc làm tròn khác nhau tùy tuyến. Hãy dùng con số ghi trên trang thông tin của tuyến bạn chọn, đừng lấy công thức của đơn vị vận chuyển khác."
+      ]
+    },
+    {
+      "h": "Hàng nào nên gộp, hàng nào nên gửi riêng?",
+      "p": [
+        "Nên gộp các kiện có cùng nơi nhận, cùng tuyến và mức độ gấp tương đương nhau. Hãy tách riêng hàng quá khổ, hàng nhạy cảm và hàng giá trị cao cần bảo hiểm và theo dõi riêng.",
+        "Gộp kiện không phải lúc nào cũng rẻ hơn. Nếu thùng sau khi gộp làm tăng trọng lượng quy đổi hoặc phát sinh phụ phí quá khổ, chia thành hai lô có thể ít tốn kém hơn."
+      ]
+    },
+    {
+      "h": "Danh sách kiểm tra cho đơn đầu tiên",
+      "p": [
+        "Chọn hàng giá trị thấp, không nhạy cảm, không dễ vỡ và không cần gấp. Hai hoặc ba kiện là đủ. Hãy thử trọn quy trình một lần, ghi lại từng khoản phí rồi mới tăng lượng hàng.",
+        "Nếu vẫn đang cân nhắc giữa gửi thẳng và gom hàng, hãy so sánh tổng chi phí thay vì chỉ nhìn vào đơn giá mỗi ki-lô-gam."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gom hàng lúc nào cũng rẻ hơn sao?",
+      "a": "Không. Gom hàng có thể giảm số lần trả cước cho nấc cân đầu tiên, nhưng trọng lượng quy đổi, phụ phí quá khổ và phí xử lý có thể khiến việc gửi chung một lô đắt hơn."
+    },
+    {
+      "q": "Tôi có cần khai báo trước từng kiện hàng không?",
+      "a": "Hãy xem hướng dẫn của kho. Một số đơn có thể tự động hiện trong tài khoản của bạn. Với các đơn khác, nhân viên kho có thể cần mã vận đơn mới đối chiếu được kiện hàng với đơn của bạn."
+    },
+    {
+      "q": "Gom hàng mất bao lâu?",
+      "a": "Thời gian phụ thuộc vào khâu xử lý tại kho, tuyến vận chuyển, lịch bay hoặc lịch tàu và thủ tục hải quan. Số ngày cụ thể chỉ là ước tính, không phải cam kết."
+    }
+  ],
+  "cta": {
+    "h": "Kiểm tra mã giảm giá theo nơi nhận trước khi gửi hàng",
+    "p": "Mã giảm giá có thể giúp giảm phí vận chuyển, nhưng chỉ khi áp dụng được cho tuyến bạn chọn."
+  }
+}

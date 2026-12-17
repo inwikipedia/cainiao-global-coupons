@@ -1,0 +1,80 @@
+{
+  "track": "Pelacakan resmi Cainiao",
+  "portal": "Layanan penggabungan paket Cainiao",
+  "search": "Saring berdasarkan kata kunci",
+  "clear": "Hapus",
+  "pages": {
+    "": {
+      "title": "Pusat bantuan pengiriman",
+      "desc": "Lacak paket, atasi masalah penggabungan paket, dan periksa pembatasan sebelum membeli."
+    },
+    "tracking": {
+      "title": "Arti status pengiriman",
+      "desc": "Pastikan nomor resi sesuai dengan tahap pengiriman: menuju gudang, pengiriman internasional, atau pengantaran lokal. Lihat catatan terakhir."
+    },
+    "problems": {
+      "title": "Kendala penggabungan paket",
+      "desc": "Siapkan nomor resi dan tangkapan layar sebelum menghubungi pihak yang menangani kendala Anda."
+    },
+    "restrictions": {
+      "title": "Barang terlarang dan dibatasi",
+      "desc": "Periksa aturan impor di tujuan serta syarat penerimaan barang untuk rute yang dipilih."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Diterima di gudang",
+        "Paket sudah tercatat tetapi belum dikirim ke luar negeri. Periksa permintaan penggabungan dan batas waktu penyimpanan."
+      ],
+      [
+        "Diserahkan kepada pengangkut",
+        "Pesawat atau kapal belum tentu berangkat. Gunakan nomor resi internasional untuk memeriksa pembaruan berikutnya."
+      ],
+      [
+        "Dalam proses bea cukai",
+        "Periksa email dan SMS. Konfirmasikan permintaan dokumen kepada pengangkut sebelum mengirimkannya."
+      ],
+      [
+        "Sedang diantar kurir",
+        "Periksa pemberitahuan pengantaran dengan nomor resi lokal. Pastikan kurir bisa menghubungi Anda melalui telepon."
+      ]
+    ],
+    "problems": [
+      [
+        "Paket tiba di gudang tetapi tidak muncul di akun",
+        "Cocokkan alamat gudang dan ID anggota. Minta label pengiriman dari penjual lalu kirimkan ke gudang beserta bukti penerimaan."
+      ],
+      [
+        "Ongkir lebih tinggi dari perkiraan",
+        "Bandingkan berat aktual dan berat volumetrik. Minta petugas gudang menimbang dan mengukur ulang kardus."
+      ],
+      [
+        "Status terkirim tetapi paket belum diterima",
+        "Tanyakan kepada petugas keamanan atau tempat pengambilan paket. Minta bukti serah terima dari kurir lokal."
+      ],
+      [
+        "Barang rusak atau kurang",
+        "Foto kardus dan label sebelum dibuka. Rekam proses membuka paket, simpan kemasan, dan segera hubungi layanan pelanggan."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Baterai litium dan power bank",
+        "Sebutkan spesifikasi baterai dan apakah baterai terpasang di perangkat. Tanyakan syarat penerimaan dan pengemasan kepada pengangkut."
+      ],
+      [
+        "Cairan dan aerosol",
+        "Berikan komposisi, jenis wadah, dan volume tiap wadah. Periksa pembatasan untuk alkohol dan wadah bertekanan."
+      ],
+      [
+        "Makanan",
+        "Periksa asal dan komposisi, terutama daging dan produk susu. Tinjau persyaratan impor dan karantina di tujuan."
+      ],
+      [
+        "Obat dan suplemen",
+        "Catat bahan aktif dan jumlah produk. Tanyakan kepada otoritas kesehatan di tujuan apakah perlu resep atau surat keterangan."
+      ]
+    ]
+  }
+}

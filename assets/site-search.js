@@ -1,7 +1,8 @@
 (() => {
   'use strict';
   const roots = document.querySelectorAll('[data-site-search]');
-  if (!roots.length || !window.CainiaoSearchIndex?.length) return;
+  const local = window.CainiaoLocalSearch;
+  if (!roots.length || (!local && !window.CainiaoSearchIndex?.length)) return;
 
   const english = /^en\b/i.test(document.documentElement.lang) || location.pathname.startsWith('/en/');
   const lang = english ? 'en' : 'zh';
@@ -13,8 +14,11 @@
     help: ['帮助', 'Help', '']
   };
   const normalize = text => text.normalize('NFKC').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const pages = window.CainiaoSearchIndex.map(page => {
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  const pages = local ? local.pages.map(p=>({
+    ...p, titles:normalize(p.title), aliases:normalize(p.words), code:p.code.toLowerCase() || undefined,
+    text:normalize([p.title,p.words,p.code,p.href,p.category].join(' '))
+  })) : window.CainiaoSearchIndex.map(page => {
     const locale = page[lang] ? lang : (english ? 'zh' : 'en');
     const titles = normalize([page.zh, page.en].join(' '));
     const aliases = normalize(page.keywords || '');
@@ -56,11 +60,11 @@
     return node;
   }
   roots.forEach((root, index) => {
-    const label = element('label', t('全站搜索', 'Search this site'));
+    const label = element('label', local?.search ?? t('全站搜索', 'Search this site'));
     const input = element('input');
     input.type = 'search';
     input.autocomplete = 'off';
-    input.placeholder = t('搜索攻略、工具、国家、优惠码或帮助', 'Guides, tools, countries, codes or help');
+    input.placeholder = local?.placeholder ?? t('搜索攻略、工具、国家、优惠码或帮助', 'Guides, tools, countries, codes or help');
     input.id = `site-search-${index}`;
     label.htmlFor = input.id;
     const status = element('div');
@@ -75,8 +79,8 @@
       const matches = query ? search(query) : [];
       list.replaceChildren();
       status.textContent = !query ? '' : matches.length
-        ? t(`${matches.length} 条结果`, `${matches.length} result${matches.length === 1 ? '' : 's'}`)
-        : t('未找到结果，请试试其他关键词或优惠码。', 'No results. Try another keyword or promo code.');
+        ? local ? String(matches.length) : t(`${matches.length} 条结果`, `${matches.length} result${matches.length === 1 ? '' : 's'}`)
+        : local?.noResults ?? t('未找到结果，请试试其他关键词或优惠码。', 'No results. Try another keyword or promo code.');
       for (const { page } of matches) {
         const item = element('li');
         const link = element('a');

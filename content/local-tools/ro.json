@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Instrumente pentru expediere",
+      "desc": "Calculează dimensiunile coletului, compară tarifele și estimează economiile în browser."
+    },
+    "shipping-calculator": {
+      "title": "Compararea tarifelor internaționale",
+      "desc": "Compară două rute pe baza tarifului inițial, a greutății suplimentare, a taxelor și a reducerilor."
+    },
+    "discount-calculator": {
+      "title": "Calculator de reduceri",
+      "desc": "Găsește codul destinației și estimează reducerea de 20% pentru costurile de transport eligibile."
+    },
+    "consolidation-calculator": {
+      "title": "Expediere separată sau grupată",
+      "desc": "Compară greutatea facturabilă și costul total pentru două colete trimise separat sau într-o singură cutie."
+    },
+    "repacking-calculator": {
+      "title": "Reambalare",
+      "desc": "Compară greutatea facturabilă înainte și după schimbarea cutiei."
+    },
+    "volumetric-weight": {
+      "title": "Greutate volumetrică",
+      "desc": "Calculează greutatea folosind dimensiunile exterioare și divizorul transportatorului."
+    },
+    "chargeable-weight": {
+      "title": "Greutate facturabilă",
+      "desc": "Rotunjește în sus greutatea mai mare dintre cea reală și cea volumetrică, conform tarifului."
+    },
+    "cbm-calculator": {
+      "title": "Calculator de volum (CBM)",
+      "desc": "Calculează volumul total al cutiilor identice în metri cubi."
+    },
+    "unit-converter": {
+      "title": "Convertor de unități",
+      "desc": "Convertește greutatea, lungimea și volumul între sistemul metric și cel imperial."
+    }
+  },
+  "destination": "Destinație",
+  "fee": "Cost de transport eligibil",
+  "afterDiscount": "După reducere",
+  "saved": "Economii",
+  "copy": "Copiază codul",
+  "how": "Cum se folosește",
+  "length": "Lungime",
+  "width": "Lățime",
+  "height": "Înălțime",
+  "divisor": "Divizor volumetric",
+  "actual": "Greutate reală",
+  "rounding": "Pas de rotunjire în sus",
+  "none": "Fără rotunjire",
+  "weight": "Greutate",
+  "box": "Cutie",
+  "separate": "Expediere separată",
+  "merged": "Expediere grupată",
+  "before": "Înainte",
+  "after": "După",
+  "reduction": "Reducerea greutății facturabile",
+  "volume": "Volum",
+  "count": "Număr de cutii identice",
+  "total": "Total",
+  "unit": "Unitate",
+  "quote": "Ofertă",
+  "service": "Taxă de grupare",
+  "difference": "Diferență",
+  "optional": "Pentru a compara costurile, introdu toate cele patru sume. Nu include taxa de grupare în oferta comună. Introdu 0 dacă este gratuit.",
+  "kg": "Kilograme",
+  "lb": "Livre",
+  "oz": "Uncii",
+  "g": "Grame",
+  "in": "Țoli",
+  "cm": "Centimetri",
+  "ft": "Picioare",
+  "m": "Metri",
+  "m3": "Metri cubi",
+  "ft3": "Picioare cubice",
+  "litre": "Litri",
+  "sample": "Înlocuiește exemplele cu datele reale.",
+  "invalid": "Verifică valoarea",
+  "integer": "Număr întreg",
+  "decimals": "Cel mult două zecimale",
+  "discountNote": "Reducerea se aplică doar costurilor eligibile. Verifică taxele suplimentare, limitele și condițiile la plată.",
+  "rule": "Pentru fiecare cutie, rotunjește în sus greutatea mai mare dintre cea reală și cea volumetrică, conform regulilor transportatorului.",
+  "mergeNote": "Greutatea reală grupată este A + B, fără modificări ale greutății ambalajului. O diferență pozitivă favorizează expedierea grupată, iar una negativă pe cea separată.",
+  "repackNote": "Include ambalajul și măsoară dimensiunile exterioare. Reducerea se raportează la greutatea facturabilă inițială. O valoare negativă indică o creștere.",
+  "unitNote": "Conversiile sunt independente. Uncia este o unitate de greutate, nu de volum.",
+  "noscript": "Activează JavaScript pentru a calcula.",
+  "cbmNote": "Folosește dimensiunile exterioare. Nu sunt incluse spațiile dintre cutii sau paleții."
+}

@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Ferramentas de envio",
+      "desc": "Calcule medidas, compare preços e estime a economia no próprio navegador."
+    },
+    "shipping-calculator": {
+      "title": "Comparador de envios internacionais",
+      "desc": "Compare duas rotas com a tarifa inicial, o peso adicional, as taxas e os descontos."
+    },
+    "discount-calculator": {
+      "title": "Calculadora de descontos",
+      "desc": "Encontre o código do destino e estime o desconto de 20% sobre os custos de envio elegíveis."
+    },
+    "consolidation-calculator": {
+      "title": "Envio conjunto ou separado",
+      "desc": "Compare o peso cobrado e o custo total de enviar dois volumes separadamente ou em uma só caixa."
+    },
+    "repacking-calculator": {
+      "title": "Troca de embalagem",
+      "desc": "Compare o peso cobrado antes e depois de trocar a caixa."
+    },
+    "volumetric-weight": {
+      "title": "Peso volumétrico",
+      "desc": "Calcule o peso a partir das dimensões externas e do divisor da transportadora."
+    },
+    "chargeable-weight": {
+      "title": "Peso cobrado",
+      "desc": "Arredonde para cima o maior entre o peso real e o volumétrico, conforme a faixa de cobrança."
+    },
+    "cbm-calculator": {
+      "title": "Calculadora de volume (CBM)",
+      "desc": "Calcule o volume total de caixas idênticas em metros cúbicos."
+    },
+    "unit-converter": {
+      "title": "Conversor de unidades",
+      "desc": "Converta peso, comprimento e volume entre os sistemas métrico e imperial."
+    }
+  },
+  "destination": "Destino",
+  "fee": "Custo de envio elegível",
+  "afterDiscount": "Após o desconto",
+  "saved": "Economia",
+  "copy": "Copiar código",
+  "how": "Como usar",
+  "length": "Comprimento",
+  "width": "Largura",
+  "height": "Altura",
+  "divisor": "Divisor volumétrico",
+  "actual": "Peso real",
+  "rounding": "Intervalo de arredondamento para cima",
+  "none": "Sem arredondamento",
+  "weight": "Peso",
+  "box": "Caixa",
+  "separate": "Envios separados",
+  "merged": "Envio conjunto",
+  "before": "Antes",
+  "after": "Depois",
+  "reduction": "Redução do peso cobrado",
+  "volume": "Volume",
+  "count": "Número de caixas idênticas",
+  "total": "Total",
+  "unit": "Unidade",
+  "quote": "Cotação",
+  "service": "Taxa de consolidação",
+  "difference": "Diferença",
+  "optional": "Para comparar custos, preencha os quatro valores. Não inclua a taxa de consolidação na cotação conjunta. Use 0 se for grátis.",
+  "kg": "Quilogramas",
+  "lb": "Libras",
+  "oz": "Onças",
+  "g": "Gramas",
+  "in": "Polegadas",
+  "cm": "Centímetros",
+  "ft": "Pés",
+  "m": "Metros",
+  "m3": "Metros cúbicos",
+  "ft3": "Pés cúbicos",
+  "litre": "Litros",
+  "sample": "Substitua os exemplos pelos dados reais.",
+  "invalid": "Verifique o valor",
+  "integer": "Número inteiro",
+  "decimals": "Até duas casas decimais",
+  "discountNote": "O desconto vale apenas para os custos elegíveis. Confira taxas extras, limites e condições ao pagar.",
+  "rule": "Para cada caixa, arredonde para cima o maior entre o peso real e o volumétrico conforme as regras da transportadora.",
+  "mergeNote": "O peso real conjunto é A + B, sem alteração no peso da embalagem. Uma diferença positiva favorece o envio conjunto e uma negativa, os envios separados.",
+  "repackNote": "Inclua a embalagem e meça as dimensões externas. A redução é relativa ao peso cobrado original. Um valor negativo indica aumento.",
+  "unitNote": "As conversões são independentes. A onça é uma unidade de peso, não uma onça líquida.",
+  "noscript": "Ative o JavaScript para calcular.",
+  "cbmNote": "Use as dimensões externas. O cálculo exclui os espaços entre caixas e os paletes."
+}

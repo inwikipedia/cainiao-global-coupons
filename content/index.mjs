@@ -1,3 +1,7 @@
+import zhOriginals0 from './zh-originals-0.mjs';
+import zhOriginals5 from './zh-originals-5.mjs';
+import zhOriginals10 from './zh-originals-10.mjs';
+import zhOriginals15 from './zh-originals-15.mjs';
 import zhUnboxing from './zh-unboxing.mjs';
 import zhCompare from './zh-compare.mjs';
 import zhReverse from './zh-reverse.mjs';
@@ -23,7 +27,8 @@ export const ZH_GUIDES = withSources([
   ...zhReverse,
   ...zhTutorial,
   ...zhBlackfriday,
-  ...ZH_FESTIVALS
+  ...ZH_FESTIVALS,
+  ...zhOriginals0, ...zhOriginals5, ...zhOriginals10, ...zhOriginals15
 ]);
 export const EN_TRANSLATIONS = withSources([
   ...enUnboxing,

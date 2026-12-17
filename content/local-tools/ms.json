@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Alat penghantaran",
+      "desc": "Kira ukuran bungkusan, bandingkan kadar dan semak penjimatan dalam pelayar anda."
+    },
+    "shipping-calculator": {
+      "title": "Perbandingan kos penghantaran antarabangsa",
+      "desc": "Bandingkan dua laluan berdasarkan caj berat asas, berat tambahan, fi dan diskaun."
+    },
+    "discount-calculator": {
+      "title": "Kalkulator kod promo",
+      "desc": "Cari kod destinasi anda dan anggarkan diskaun 20% bagi caj penghantaran yang layak."
+    },
+    "consolidation-calculator": {
+      "title": "Penghantaran berasingan atau gabungan",
+      "desc": "Bandingkan berat bercaj dan jumlah kos menghantar dua kotak secara berasingan atau dalam satu kotak."
+    },
+    "repacking-calculator": {
+      "title": "Pembungkusan semula",
+      "desc": "Bandingkan berat bercaj sebelum dan selepas menukar kotak."
+    },
+    "volumetric-weight": {
+      "title": "Berat volumetrik",
+      "desc": "Kira berat berdasarkan ukuran luar kotak dan pembahagi syarikat penghantaran."
+    },
+    "chargeable-weight": {
+      "title": "Berat bercaj",
+      "desc": "Ambil nilai lebih tinggi antara berat sebenar dengan berat volumetrik dan bundarkan ke atas mengikut kadar."
+    },
+    "cbm-calculator": {
+      "title": "Kalkulator isi padu (CBM)",
+      "desc": "Kira jumlah isi padu kotak yang sama saiz dalam meter padu."
+    },
+    "unit-converter": {
+      "title": "Penukar unit",
+      "desc": "Tukar unit berat, panjang dan isi padu antara sistem metrik dengan sistem imperial."
+    }
+  },
+  "destination": "Destinasi",
+  "fee": "Caj penghantaran yang layak",
+  "afterDiscount": "Selepas diskaun",
+  "saved": "Penjimatan",
+  "copy": "Salin kod",
+  "how": "Cara penggunaan",
+  "length": "Panjang",
+  "width": "Lebar",
+  "height": "Tinggi",
+  "divisor": "Pembahagi volumetrik",
+  "actual": "Berat sebenar",
+  "rounding": "Bundarkan ke atas mengikut",
+  "none": "Tanpa pembundaran",
+  "weight": "Berat",
+  "box": "Kotak",
+  "separate": "Berasingan",
+  "merged": "Gabungan",
+  "before": "Sebelum",
+  "after": "Selepas",
+  "reduction": "Pengurangan berat bercaj",
+  "volume": "Isi padu",
+  "count": "Bilangan kotak sama saiz",
+  "total": "Jumlah",
+  "unit": "Unit",
+  "quote": "Sebut harga",
+  "service": "Fi penggabungan",
+  "difference": "Perbezaan",
+  "optional": "Untuk membandingkan harga, isi keempat-empat amaun. Asingkan fi penggabungan daripada sebut harga gabungan. Masukkan 0 jika percuma.",
+  "kg": "Kilogram",
+  "lb": "Paun",
+  "oz": "Auns",
+  "g": "Gram",
+  "in": "Inci",
+  "cm": "Sentimeter",
+  "ft": "Kaki",
+  "m": "Meter",
+  "m3": "Meter padu",
+  "ft3": "Kaki padu",
+  "litre": "Liter",
+  "sample": "Gantikan nilai contoh dengan data sebenar.",
+  "invalid": "Semak nilai",
+  "integer": "Nombor bulat",
+  "decimals": "Maksimum dua tempat perpuluhan",
+  "discountNote": "Diskaun hanya untuk caj yang layak. Semak caj tambahan, had dan syarat semasa pembayaran.",
+  "rule": "Bagi setiap kotak, ambil berat yang lebih tinggi antara berat sebenar dengan berat volumetrik dan bundarkan ke atas mengikut peraturan syarikat penghantaran.",
+  "mergeNote": "Berat sebenar gabungan ialah A + B tanpa perubahan berat pembungkus. Perbezaan positif bermakna penghantaran gabungan lebih murah, manakala nilai negatif memihak kepada penghantaran berasingan.",
+  "repackNote": "Sertakan berat pembungkus dan ukur bahagian luar kotak. Pengurangan dikira berdasarkan berat bercaj asal. Nilai negatif bermakna peningkatan.",
+  "unitNote": "Setiap ukuran ditukar secara berasingan. Auns ialah unit berat, bukan auns bendalir.",
+  "noscript": "Aktifkan JavaScript untuk membuat pengiraan.",
+  "cbmNote": "Gunakan ukuran luar kotak. Ruang antara kotak dan palet tidak dikira."
+}

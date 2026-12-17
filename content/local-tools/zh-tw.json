@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "集運工具中心",
+      "desc": "測量包裹、比較運費或估算折扣，所有計算都在瀏覽器內完成。"
+    },
+    "shipping-calculator": {
+      "title": "國際運費比價",
+      "desc": "比較兩條路線的首重、續重、附加費與折扣後總額。"
+    },
+    "discount-calculator": {
+      "title": "優惠碼試算",
+      "desc": "查詢收件地的優惠碼，試算符合資格的運費打八折後可省多少。"
+    },
+    "consolidation-calculator": {
+      "title": "合箱與分寄比價",
+      "desc": "比較兩箱分寄和合併成一箱的計費重量與總費用。"
+    },
+    "repacking-calculator": {
+      "title": "重新包裝試算",
+      "desc": "比較更換外箱前後的計費重量。"
+    },
+    "volumetric-weight": {
+      "title": "材積重量",
+      "desc": "依外箱尺寸與物流業者的材積除數換算重量。"
+    },
+    "chargeable-weight": {
+      "title": "計費重量",
+      "desc": "實重與材積重量取較大值，再依計費級距向上進位。"
+    },
+    "cbm-calculator": {
+      "title": "海運體積試算",
+      "desc": "計算一箱或多箱相同規格貨物的總立方公尺數。"
+    },
+    "unit-converter": {
+      "title": "單位換算",
+      "desc": "換算公制與英制的重量、長度和體積。"
+    }
+  },
+  "destination": "收件地",
+  "fee": "適用優惠的運費",
+  "afterDiscount": "折後運費",
+  "saved": "預估省下",
+  "copy": "複製優惠碼",
+  "how": "使用方式",
+  "length": "長",
+  "width": "寬",
+  "height": "高",
+  "divisor": "材積除數",
+  "actual": "實重",
+  "rounding": "向上進位級距",
+  "none": "不進位",
+  "weight": "重量",
+  "box": "外箱",
+  "separate": "分寄",
+  "merged": "合箱",
+  "before": "重包前",
+  "after": "重包後",
+  "reduction": "計費重量減少量",
+  "volume": "體積",
+  "count": "同規格箱數",
+  "total": "合計",
+  "unit": "單位",
+  "quote": "報價",
+  "service": "合箱服務費",
+  "difference": "差額",
+  "optional": "報價選填，請填寫四項金額。合箱報價不含服務費，免費請填 0。",
+  "kg": "公斤",
+  "lb": "磅",
+  "oz": "盎司",
+  "g": "公克",
+  "in": "英吋",
+  "cm": "公分",
+  "ft": "英呎",
+  "m": "公尺",
+  "m3": "立方公尺",
+  "ft3": "立方英呎",
+  "litre": "公升",
+  "sample": "請將範例數值改為實際資料。",
+  "invalid": "請檢查輸入值",
+  "integer": "整數",
+  "decimals": "最多兩位小數",
+  "discountNote": "僅適用於符合資格的運費，附加費、折扣上限及條件請以結帳頁為準。",
+  "rule": "每箱取實重和材積重量的較大值，依物流業者規定進位。",
+  "mergeNote": "合箱實重為 A 加 B，不計包材重量變化。差額為正表示合箱較省，為負表示分寄較省。",
+  "repackNote": "請計入包裝重量並量外箱尺寸。以原計費重量為基準，負值表示增加。",
+  "unitNote": "三種換算互相獨立。盎司為重量單位，並非液量盎司。",
+  "noscript": "請啟用 JavaScript 進行試算。",
+  "cbmNote": "請量外箱尺寸，不含箱間空隙或棧板。"
+}

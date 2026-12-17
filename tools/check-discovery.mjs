@@ -19,8 +19,9 @@ const toolSlugs = [
   'shipping-calculator', 'discount-calculator', 'volumetric-weight', 'chargeable-weight',
   'consolidation-calculator', 'repacking-calculator', 'cbm-calculator', 'unit-converter',
 ];
-export const toolPaths = ['/tools/', '/en/tools/'].flatMap(hub => [hub, ...toolSlugs.map(slug => hub + slug + '/')]);
-export const helpPaths = ['/help/', '/en/help/'].flatMap(hub => [hub, ...['tracking','problems','restrictions'].map(slug => hub + slug + '/')]);
+const roots = JSON.parse(readFileSync(new URL('../content/languages.json',import.meta.url),'utf8')).map(l=>l.path);
+export const toolPaths = roots.map(p=>p+'tools/').flatMap(hub => [hub, ...toolSlugs.map(slug => hub + slug + '/')]);
+export const helpPaths = roots.map(p=>p+'help/').flatMap(hub => [hub, ...['tracking','problems','restrictions'].map(slug => hub + slug + '/')]);
 export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', 'sitemap-tools.xml', 'sitemap-help.xml'];
 
 export function checkLocations(file, locations, base, errors) {

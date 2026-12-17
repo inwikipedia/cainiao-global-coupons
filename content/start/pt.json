@@ -1,0 +1,73 @@
+{
+  "title": "Envio consolidado da China: guia para iniciantes",
+  "h1": "Como consolidar e enviar encomendas da China, passo a passo",
+  "desc": "Planeje um envio consolidado da China: endereço do armazém, pré-cadastro dos pacotes, consolidação, peso cobrado, alfândega e entrega. Veja o que conferir na primeira compra.",
+  "lead": "O envio consolidado não é um serviço de entrega mais barato. É uma forma de reunir vários pacotes pequenos em um único envio internacional e ter mais controle sobre o peso pelo qual você paga.",
+  "takeaways": [
+    "Envie primeiro os pacotes para um armazém e depois reúna-os em um único envio internacional.",
+    "Em muitas rotas, o transportador cobra pelo maior dos dois pesos: o real ou o volumétrico.",
+    "Na primeira compra, escolha produtos de baixo valor, sem exigências especiais de transporte e que não precisem chegar com urgência."
+  ],
+  "sections": [
+    {
+      "h": "Como funciona a consolidação de pacotes",
+      "p": [
+        "Você faz compras em uma ou mais plataformas chinesas. Em vez de pedir a cada vendedor que envie os produtos para o exterior, você manda entregar tudo em um armazém. A equipe recebe, pesa e guarda cada pacote. Depois, você escolhe quais pacotes reunir e qual rota usar. Esse é o princípio do envio consolidado. Este guia explica como planejar o envio do início ao fim e controlar os custos.",
+        "A economia tem uma explicação simples: você paga menos vezes a tarifa da primeira faixa de peso, reduz o número de desembaraços aduaneiros separados e pode retirar embalagens antes do transporte internacional."
+      ]
+    },
+    {
+      "h": "As seis etapas",
+      "p": [
+        "A ordem das etapas faz diferença. Segui-las fora de ordem é a causa da maioria dos problemas no primeiro envio. Quando for usar o painel do armazém, siga também as instruções detalhadas para a primeira consolidação, desde o cadastro até a entrega."
+      ],
+      "ol": [
+        "Faça o cadastro e confira as rotas. Antes de comprar, confirme se há serviço para o seu destino, quais modalidades de envio estão disponíveis e quais itens são proibidos.",
+        "Obtenha o endereço do armazém. Ele inclui um código de cliente ou de pacote. Salve o endereço completo na plataforma de compras.",
+        "Faça o pedido e o pré-cadastro do pacote. Assim que o vendedor despachar a encomenda, informe no sistema do armazém o código de rastreamento do trecho dentro da China.",
+        "Confira o pacote na chegada ao armazém. Verifique a quantidade, o peso, as dimensões e o estado dos produtos. Informe qualquer divergência antes da consolidação.",
+        "Consolide os pacotes e pague. Escolha os pacotes, a rota e os serviços, como reforço da embalagem ou seguro. Confirme o peso que será cobrado.",
+        "Conclua o desembaraço aduaneiro e receba a encomenda. Se pedirem documentos, apresente-os. Antes de assinar o comprovante de entrega, examine a caixa por fora."
+      ]
+    },
+    {
+      "h": "Como se determina o peso cobrado",
+      "p": [
+        "A transportadora compara o peso real com o peso volumétrico (comprimento × largura × altura ÷ divisor) e cobra pelo maior deles. Para calcular o peso volumétrico, meça a caixa já embalada e aplique o divisor da sua rota. Produtos flexíveis e volumosos costumam ser cobrados pelo volume. Por isso, retirar caixas de sapatos e comprimir peças de tecido pode render uma economia maior do que procurar um cupom.",
+        "O divisor e as regras de arredondamento variam conforme a rota. Use o valor indicado na página da sua rota, não a fórmula de outra transportadora."
+      ]
+    },
+    {
+      "h": "O que enviar junto e o que separar",
+      "p": [
+        "Reúna pacotes com o mesmo destino, a mesma rota e prazos de entrega semelhantes. Envie separadamente os itens que excedem as dimensões permitidas, os produtos com exigências especiais de transporte e os de alto valor que precisam de seguro e rastreamento próprios.",
+        "Consolidar nem sempre sai mais barato. Se a caixa conjunta aumentar o peso volumétrico ou gerar uma taxa por excesso de tamanho, dois envios podem custar menos."
+      ]
+    },
+    {
+      "h": "O que conferir na primeira compra",
+      "p": [
+        "Escolha produtos baratos, que não sejam frágeis, não exijam condições especiais de transporte e possam esperar. Dois ou três pacotes bastam. Passe por todas as etapas uma vez, anote cada cobrança e só então aumente o volume dos pedidos.",
+        "Se ainda estiver em dúvida entre o envio direto e o consolidado, compare o custo total, não apenas a tarifa por quilo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "O envio consolidado é sempre mais barato?",
+      "a": "Não. A consolidação pode reduzir a cobrança repetida da primeira faixa de peso, mas o peso volumétrico, as taxas por excesso de tamanho e os custos de manuseio podem encarecer o envio em um único pacote."
+    },
+    {
+      "q": "Preciso fazer o pré-cadastro de cada pacote?",
+      "a": "Confira as instruções do armazém. Alguns pedidos podem aparecer automaticamente na sua conta. Para outros, a equipe pode precisar do código de rastreamento para associar o pacote à sua conta."
+    },
+    {
+      "q": "Quanto tempo leva o envio consolidado?",
+      "a": "Depende do processamento no armazém, da rota, dos horários dos voos ou das saídas dos navios e dos procedimentos alfandegários. Considere o número de dias informado uma estimativa, não uma promessa."
+    }
+  ],
+  "cta": {
+    "h": "Confira o código promocional do seu destino antes de enviar",
+    "p": "O código pode reduzir o custo do envio, mas só se for válido para a rota escolhida."
+  }
+}

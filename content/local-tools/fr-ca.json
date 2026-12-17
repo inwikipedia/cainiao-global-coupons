@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Outils d’expédition",
+      "desc": "Mesurez vos colis et comparez les tarifs et les économies dans votre navigateur."
+    },
+    "shipping-calculator": {
+      "title": "Comparateur de frais d’expédition",
+      "desc": "Comparez deux tarifs en tenant compte du poids de base, des tranches supplémentaires, des frais et des rabais."
+    },
+    "discount-calculator": {
+      "title": "Calculateur de rabais",
+      "desc": "Trouvez le code de votre destination et estimez le rabais de 20 % sur les frais admissibles."
+    },
+    "consolidation-calculator": {
+      "title": "Envois séparés ou groupés",
+      "desc": "Comparez le poids facturable et le coût total de deux colis expédiés séparément ou en un seul envoi."
+    },
+    "repacking-calculator": {
+      "title": "Réemballage",
+      "desc": "Comparez le poids facturable avant et après le changement de boîte."
+    },
+    "volumetric-weight": {
+      "title": "Poids volumétrique",
+      "desc": "Calculez le poids à partir des dimensions extérieures et du diviseur du transporteur."
+    },
+    "chargeable-weight": {
+      "title": "Poids facturable",
+      "desc": "Arrondissez au palier supérieur le plus élevé des poids réel et volumétrique."
+    },
+    "cbm-calculator": {
+      "title": "Volume en mètres cubes (CBM)",
+      "desc": "Calculez le volume total d’une ou de plusieurs boîtes identiques."
+    },
+    "unit-converter": {
+      "title": "Convertisseur d’unités",
+      "desc": "Convertissez le poids, la longueur et le volume entre les systèmes métrique et impérial."
+    }
+  },
+  "destination": "Destination",
+  "fee": "Frais admissibles",
+  "afterDiscount": "Après rabais",
+  "saved": "Économies",
+  "copy": "Copier le code",
+  "how": "Mode d’emploi",
+  "length": "Longueur",
+  "width": "Largeur",
+  "height": "Hauteur",
+  "divisor": "Diviseur volumétrique",
+  "actual": "Poids réel",
+  "rounding": "Arrondi au palier supérieur",
+  "none": "Sans arrondi",
+  "weight": "Poids",
+  "box": "Boîte",
+  "separate": "Envois séparés",
+  "merged": "Envoi groupé",
+  "before": "Avant",
+  "after": "Après",
+  "reduction": "Réduction du poids facturable",
+  "volume": "Volume",
+  "count": "Nombre de boîtes identiques",
+  "total": "Total",
+  "unit": "Unité",
+  "quote": "Tarif",
+  "service": "Frais de regroupement",
+  "difference": "Écart",
+  "optional": "Tarifs facultatifs : entrez les quatre montants. Excluez les frais de regroupement du tarif groupé. Inscrivez 0 si c’est gratuit.",
+  "kg": "Kilogrammes",
+  "lb": "Livres",
+  "oz": "Onces",
+  "g": "Grammes",
+  "in": "Pouces",
+  "cm": "Centimètres",
+  "ft": "Pieds",
+  "m": "Mètres",
+  "m3": "Mètres cubes",
+  "ft3": "Pieds cubes",
+  "litre": "Litres",
+  "sample": "Remplacez les exemples par vos données.",
+  "invalid": "Vérifiez la valeur",
+  "integer": "Nombre entier",
+  "decimals": "Deux décimales au maximum",
+  "discountNote": "Seuls les frais admissibles donnent droit au rabais. Vérifiez les suppléments, les limites et les conditions au paiement.",
+  "rule": "Pour chaque boîte, retenez le plus élevé des poids réel et volumétrique et arrondissez selon les règles du transporteur.",
+  "mergeNote": "Poids réel groupé : A + B, sans variation du poids de l’emballage. Un écart positif favorise l’envoi groupé, un écart négatif les envois séparés.",
+  "repackNote": "Incluez l’emballage et mesurez les dimensions extérieures. La réduction se calcule par rapport au poids facturable initial. Une valeur négative indique une hausse.",
+  "unitNote": "Les conversions sont indépendantes. L’once est une unité de poids, pas une once liquide.",
+  "noscript": "Activez JavaScript pour effectuer le calcul.",
+  "cbmNote": "Utilisez les dimensions extérieures, sans les espaces entre les boîtes ni les palettes."
+}

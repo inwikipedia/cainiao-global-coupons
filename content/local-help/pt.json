@@ -1,0 +1,80 @@
+{
+  "track": "Rastreio oficial da Cainiao",
+  "portal": "Serviço oficial de consolidação",
+  "search": "Filtrar por palavra-chave",
+  "clear": "Limpar",
+  "pages": {
+    "": {
+      "title": "Centro de ajuda para envios",
+      "desc": "Acompanhe a encomenda, resolva problemas de consolidação e verifique as restrições antes da compra."
+    },
+    "tracking": {
+      "title": "Estados do envio",
+      "desc": "Veja se o código de rastreio corresponde ao trajeto até ao armazém, ao transporte internacional ou à entrega local. Consulte a última atualização."
+    },
+    "problems": {
+      "title": "Problemas com envios consolidados",
+      "desc": "Tenha à mão o código de rastreio e uma captura de ecrã ao contactar a equipa responsável."
+    },
+    "restrictions": {
+      "title": "Artigos proibidos e sujeitos a restrições",
+      "desc": "Verifique as regras de importação no destino e as condições de aceitação da rota escolhida."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Recebido no armazém",
+        "A encomenda já consta da lista, mas ainda não seguiu para o exterior. Confira o pedido de consolidação e o prazo de armazenamento."
+      ],
+      [
+        "Entregue à transportadora",
+        "O avião ou navio pode ainda não ter partido. Use o código de rastreio internacional para consultar a próxima atualização."
+      ],
+      [
+        "Em processo de desalfandegamento",
+        "Verifique o email e as mensagens de texto. Confirme qualquer pedido de documentos com a transportadora antes de os enviar."
+      ],
+      [
+        "Em distribuição",
+        "Consulte o aviso de entrega com o código local. Se precisar de recolher a encomenda, confirme o local e o prazo."
+      ]
+    ],
+    "problems": [
+      [
+        "Entregue no armazém, mas não aparece na conta",
+        "Confira o endereço e o número de cliente. Peça a etiqueta de envio ao vendedor e envie-a ao armazém com o comprovativo de entrega."
+      ],
+      [
+        "Custo de envio acima do esperado",
+        "Compare o peso real com o volumétrico. Peça ao armazém para pesar e medir novamente a caixa."
+      ],
+      [
+        "Entrega confirmada, mas não recebi a encomenda",
+        "Verifique a portaria e o ponto de recolha. Peça à transportadora local uma prova de entrega."
+      ],
+      [
+        "Artigos em falta ou danificados",
+        "Fotografe a caixa e a etiqueta antes de abrir. Filme a abertura, guarde a embalagem e avise o serviço de apoio assim que possível."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Baterias de lítio e carregadores portáteis",
+        "Indique as especificações e se a bateria está instalada no aparelho. Confirme se a transportadora a aceita e como deve ser embalada."
+      ],
+      [
+        "Líquidos e aerossóis",
+        "Indique a composição, o tipo de recipiente e a capacidade de cada unidade. Verifique as restrições relativas a álcool e recipientes sob pressão."
+      ],
+      [
+        "Alimentos",
+        "Identifique a origem e os ingredientes, sobretudo carne e laticínios. Consulte as exigências sanitárias e de importação no destino."
+      ],
+      [
+        "Medicamentos e suplementos",
+        "Liste os princípios ativos e a quantidade. Pergunte à autoridade de saúde do destino se é necessária receita ou certificado."
+      ]
+    ]
+  }
+}

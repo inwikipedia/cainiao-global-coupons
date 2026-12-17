@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { starterSlug, starterEditions } from '../content/starters.mjs';
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
@@ -20,6 +21,7 @@ const fileFor = url => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
+const ARTICLE_COUNT = GUIDES.length + ZH_GUIDES.length + starterEditions.length;
 const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/languages.json'), 'utf8'));
 
 const joinAnd = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0];
@@ -97,7 +99,7 @@ export function validateSource({ guides, translations, originals, manifest, sour
   const destinationCodes = new Set(siteData.destinations.map(d => d.code));
 
   if (guides.length !== manifest.total) fail(`Expected ${manifest.total} guides, found ${guides.length}`);
-  if (translations.length !== manifest.translatedPairs) fail(`Expected ${manifest.translatedPairs} translations, found ${translations.length}`);
+  if (translations.length + originals.length !== manifest.translatedPairs) fail(`Expected ${manifest.translatedPairs} translations, found ${translations.length}`);
   if (originals.length !== manifest.englishOriginals) fail(`Expected ${manifest.englishOriginals} English originals, found ${originals.length}`);
 
   for (const g of guides) {
@@ -189,7 +191,7 @@ export function validateSource({ guides, translations, originals, manifest, sour
   }
 
   for (const original of originals) {
-    if (bySlug.get(original.slug)?.zh) fail(`English original unexpectedly has a Chinese pair: ${original.slug}`);
+    if (!bySlug.get(original.slug)?.zh) fail(`English original lacks Chinese translation: ${original.slug}`);
   }
 
   const urls = new Set();
@@ -215,7 +217,7 @@ export function validateSource({ guides, translations, originals, manifest, sour
     const remainder = errors.length > 80 ? `\n…and ${errors.length - 80} more` : '';
     throw new Error(`Source validation failed with ${errors.length} error(s):\n- ${errors.slice(0, 80).join('\n- ')}${remainder}`);
   }
-  return { guides: guides.length, translatedPairs: translations.length, englishOriginals: originals.length };
+  return { guides: guides.length, translatedPairs: translations.length + originals.length, englishOriginals: originals.length };
 }
 
 function read(url) {
@@ -255,10 +257,12 @@ function graphObjects(document) {
 
 function guideAlternates(g, bySlug) {
   const pair = bySlug.get(g.slug);
+  if (g.slug===starterSlug) return [...LOCALES.map(l=>({hreflang:l.hreflang,href:BASE+l.path+'guides/'+starterSlug+'/'})),{hreflang:'x-default',href:BASE+urlFor(pair.en)}];
   if (!pair?.zh || !pair?.en) return [];
   return [
     { hreflang: 'zh-CN', href: BASE + urlFor(pair.zh) },
     { hreflang: 'en', href: BASE + urlFor(pair.en) },
+    { hreflang:'zh-TW',href:BASE+'/zh-tw'+urlFor(pair.zh) },
     { hreflang: 'x-default', href: BASE + urlFor(pair.en) }
   ];
 }
@@ -297,7 +301,7 @@ function validateLinks(pages, errors) {
 
 function validateLanguageTabs(pages, bySlug, errors) {
   const guideByUrl = new Map(GUIDES.map(g => [urlFor(g), g]));
-  const hubPeers = { '/guides/': '/en/guides/', '/en/guides/': '/guides/' };
+  const hubs = new Map(LOCALES.map(l=>[l.path+'guides/',l.key]));
   for (const page of pages) {
     if (page.html.includes('id="lang-switch"')) errors.push(`Legacy language dropdown remains on ${page.url}`);
     const navigation = page.html.match(/<nav class="language-tabs"[^>]*>([\s\S]*?)<\/nav>/);
@@ -310,16 +314,16 @@ function validateLanguageTabs(pages, bySlug, errors) {
 
     const guide = guideByUrl.get(page.url);
     const homeLocale = LOCALES.find(locale => locale.path === page.url);
-    const currentKey = guide?.lang || (page.url === '/guides/' ? 'zh' : page.url === '/en/guides/' ? 'en' : homeLocale?.key);
-    const expectedTargets = new Map(LOCALES.map(locale => [locale.key, locale.path]));
+    const currentKey = guide?.lang || hubs.get(page.url) || homeLocale?.key;
+    const expectedTargets = new Map(LOCALES.map(locale => [locale.key, homeLocale ? locale.path : locale.path+'guides/']));
     if (guide) {
+      if (guide.slug===starterSlug) for (const l of LOCALES) expectedTargets.set(l.key,l.path+'guides/'+starterSlug+'/');
       expectedTargets.set(guide.lang, page.url);
+      expectedTargets.set('zh-tw',`/zh-tw/guides/${guide.slug}/`);
       const otherKey = guide.lang === 'en' ? 'zh' : 'en';
       const other = bySlug.get(guide.slug)?.[otherKey];
       expectedTargets.set(otherKey, other ? urlFor(other) : otherKey === 'en' ? '/en/guides/' : '/guides/');
-    } else if (hubPeers[page.url]) {
-      expectedTargets.set(currentKey, page.url);
-      expectedTargets.set(currentKey === 'en' ? 'zh' : 'en', hubPeers[page.url]);
+
     }
 
     tabs.forEach((tab, index) => {
@@ -390,7 +394,7 @@ export function validateRendered() {
       const expectedKeywords = [...new Set([g.keyword, ...(g.keywords || []), g.code].filter(Boolean))];
       if (JSON.stringify(article.keywords || []) !== JSON.stringify(expectedKeywords)) errors.push(`Wrong Article keywords on ${id}`);
       if (JSON.stringify(article.citation || []) !== JSON.stringify((g.sources || []).map(source => SOURCES[source].url))) errors.push(`Wrong Article citations on ${id}`);
-      const relation = g.lang === 'en' ? article.translationOf : article.workTranslation;
+      const relation = (g.lang === 'en') !== EN_ORIGINALS.some(o=>o.slug===g.slug) ? article.translationOf : article.workTranslation;
       if (other && relation?.['@id'] !== `${BASE + urlFor(other)}#article`) errors.push(`Wrong translation relation on ${id}`);
       if (!other && (article.translationOf || article.workTranslation)) errors.push(`Unexpected translation relation on ${id}`);
     }
@@ -398,20 +402,18 @@ export function validateRendered() {
     if (faq?.mainEntity?.length !== g.faq.length) errors.push(`FAQ schema mismatch on ${id}`);
   }
 
-  const hubAlternate = [
-    { hreflang: 'zh-CN', href: BASE + '/guides/' },
-    { hreflang: 'en', href: BASE + '/en/guides/' },
-    { hreflang: 'x-default', href: BASE + '/en/guides/' }
-  ];
-  for (const [language, url] of [['zh', '/guides/'], ['en', '/en/guides/']]) {
+  const hubAlternate = [...LOCALES.map(l=>({hreflang:l.hreflang,href:BASE+l.path+'guides/'})),
+    {hreflang:'x-default',href:BASE+'/en/guides/'}];
+  for (const {key:language,path:prefix,hreflang} of LOCALES) {
+    const url=prefix+'guides/';
     const expectedCount = MANIFEST.languages[language];
     const html = read(url);
     pages.push({ url, html });
-    if (!html.includes(`<html lang="${language === 'en' ? 'en' : 'zh-CN'}">`)) errors.push(`Wrong html lang on ${url}`);
+    if (!html.includes(`<html lang="${hreflang}"`)) errors.push(`Wrong html lang on ${url}`);
     if (!html.includes(`<link rel="canonical" href="${BASE + url}">`)) errors.push(`Wrong canonical on ${url}`);
     if (!html.includes(`<meta property="og:url" content="${BASE + url}">`)) errors.push(`Wrong OG URL on ${url}`);
     expectAlternates(html, hubAlternate, url, errors);
-    if (!html.includes(`<strong>${expectedCount}</strong>`)) errors.push(`Wrong guide count on ${url}`);
+    if (expectedCount && !html.includes(`<strong>${expectedCount}</strong>`)) errors.push(`Wrong guide count on ${url}`);
     for (const g of GUIDES.filter(item => item.lang === language)) {
       if (!html.includes(BASE + urlFor(g)) && !jsonLdIn(html, url, errors).some(document => JSON.stringify(document).includes(BASE + urlFor(g)))) errors.push(`Hub ItemList missing ${urlFor(g)}`);
     }
@@ -421,7 +423,7 @@ export function validateRendered() {
   for (const url of homePages) {
     const html = read(url);
     pages.push({ url, html });
-    if (!html.includes(`<strong>${MANIFEST.total}</strong>`)) errors.push(`Home guide count is not ${MANIFEST.total} on ${url}`);
+    if (!html.includes(`<strong>${ARTICLE_COUNT}</strong>`)) errors.push(`Home guide count is not ${MANIFEST.total} on ${url}`);
     if (!html.includes(`<strong>${MANIFEST.translatedPairs}</strong>`)) errors.push(`Incorrect guide pairs on ${url}`);
     for (const destination of SITE_DATA.destinations) {
       if (!html.includes(`data-copy="${destination.code}"`)) errors.push(`Home code missing ${destination.code} on ${url}`);
@@ -448,15 +450,16 @@ export function validateRendered() {
     if (file === 'sitemap.xml') continue;
     sitemapUrls.push(...locations);
     if (file === 'sitemap-guides.xml') {
-      const expectedGuideUrls = GUIDES.length + 2;
+      const expectedGuideUrls = ARTICLE_COUNT + LOCALES.length;
       if (locations.length !== expectedGuideUrls) errors.push(`Expected ${expectedGuideUrls} guide sitemap URLs, found ${locations.length}`);
       const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
       const withAlternates = entries.filter(entry => entry.includes('<xhtml:link'));
-      const expectedAlternates = EN_TRANSLATIONS.length * 2 + 2;
+      const expectedAlternates = MANIFEST.translatedPairs * 3 + LOCALES.length + starterEditions.length;
       if (withAlternates.length !== expectedAlternates) errors.push(`Expected ${expectedAlternates} sitemap entries with alternates, found ${withAlternates.length}`);
       const expectedByUrl = new Map([
-        [BASE + '/guides/', hubAlternate],
-        [BASE + '/en/guides/', hubAlternate],
+        ...LOCALES.map(l=>[BASE+l.path+'guides/',hubAlternate]),
+        ...starterEditions.map(g=>[BASE+g.url,guideAlternates(g,bySlug)]),
+        ...ZH_GUIDES.map(g=>[BASE+'/zh-tw'+urlFor(g),guideAlternates(g,bySlug)]),
         ...GUIDES.map(g => [BASE + urlFor(g), guideAlternates(g, bySlug)])
       ]);
       for (const entry of entries) {
@@ -468,20 +471,38 @@ export function validateRendered() {
       }
     }
   }
-  const expectedContentUrls = GUIDES.length + 2 + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length;
+  const expectedContentUrls = ARTICLE_COUNT + LOCALES.length + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length;
   if (new Set(sitemapUrls).size !== expectedContentUrls || sitemapUrls.length !== expectedContentUrls) errors.push(`Expected ${expectedContentUrls} unique sitewide URLs, found ${new Set(sitemapUrls).size}`);
   for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url)]) {
     if (!sitemapUrls.includes(expected)) errors.push(`Sitemap missing ${expected}`);
   }
 
   const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
-  if (!llms.includes(`${MANIFEST.total} in-depth guides (${MANIFEST.languages.zh} Chinese, ${MANIFEST.languages.en} English)`)) errors.push('llms.txt guide statistics are stale');
-  if (!llms.includes(`${MANIFEST.translatedPairs} translated Chinese–English pairs plus ${MANIFEST.englishOriginals} English-original guides`)) errors.push('llms.txt translation statistics are stale');
+  if (!llms.includes(`${ARTICLE_COUNT} guide pages (${MANIFEST.languages.zh} Simplified Chinese, ${MANIFEST.languages.en} English, ${MANIFEST.languages.zh} Traditional Chinese and ${starterEditions.length} other starter editions)`)) errors.push('llms.txt guide statistics are stale');
+  if (!llms.includes(`${MANIFEST.translatedPairs} Chinese–English pairs, including ${MANIFEST.englishOriginals} originally written in English`)) errors.push('llms.txt translation statistics are stale');
   for (const g of GUIDES) {
     if (!llms.includes(`](${BASE + urlFor(g)})`)) errors.push(`llms.txt missing ${urlFor(g)}`);
   }
 
   validateLanguageTabs(pages, bySlug, errors);
+  for (const g of ZH_GUIDES) {
+    const url='/zh-tw'+urlFor(g);
+    const html=read(url);
+    pages.push({url,html});
+    expectAlternates(html,guideAlternates(g,bySlug),url,errors);
+    const data=jsonLdIn(html,url,errors).flatMap(graphObjects);
+    const article=data.find(x=>x['@type']==='Article');
+    if (article?.url!==BASE+url || article.inLanguage!=='zh-TW' || !html.includes('<html lang="zh-TW">')) errors.push(`Invalid Traditional Chinese article ${url}`);
+    if (!llms.includes(`](${BASE+url})`)) errors.push(`Missing Traditional Chinese reference ${url}`);
+  }
+  for(const g of starterEditions) {
+    const {url,hreflang}=g;
+    const html=read(url);
+    pages.push({url,html});
+    expectAlternates(html,guideAlternates(g,bySlug),url,errors);
+    const article=jsonLdIn(html,url,errors).flatMap(graphObjects).find(item=>item['@type']==='Article');
+    if(article?.url!==BASE+url || article.inLanguage!==hreflang || !llms.includes(BASE+url)) errors.push(`Wrong localized starter ${url}`);
+  }
   for (const url of [...toolPaths, ...helpPaths]) {
     if (!fs.existsSync(fileFor(url))) {
       errors.push(`Missing rendered page ${url}`);
@@ -499,7 +520,7 @@ export function validateRendered() {
     const html = read(url);
     pages.push({url, html});
     if (!sitemapUrls.includes(BASE + url) || !llms.includes(`](${BASE+url})`)) errors.push(`Missing coupon index entry ${url}`);
-    for (const tag of [`<html lang="${lang}">`, `rel="canonical" href="${BASE+url}"`, `data-copy="${d.code}"`]) {
+    for (const tag of [`<html lang="${lang}"`, `rel="canonical" href="${BASE+url}"`, `data-copy="${d.code}"`]) {
       if (!html.includes(tag)) errors.push(`Missing ${tag} on ${url}`);
     }
     if (!jsonLdIn(html, url, errors).some(item=>item.url === BASE+url)) errors.push(`Missing WebPage URL on ${url}`);
@@ -517,7 +538,7 @@ export function validateRendered() {
     const remainder = errors.length > 100 ? `\n…and ${errors.length - 100} more` : '';
     throw new Error(`Rendered validation failed with ${errors.length} error(s):\n- ${errors.slice(0, 100).join('\n- ')}${remainder}`);
   }
-  return { articles: GUIDES.length, guideUrls: GUIDES.length + 2, contentUrls: expectedContentUrls, pagesChecked: pages.length };
+  return { articles: ARTICLE_COUNT, guideUrls: ARTICLE_COUNT + LOCALES.length, contentUrls: expectedContentUrls, pagesChecked: pages.length };
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

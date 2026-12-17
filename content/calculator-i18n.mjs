@@ -1,4 +1,7 @@
+import { extraForms } from './calculator-extra.mjs';
+
 const forms = {
+  ...extraForms,
   'zh-CN': {
     optional: '选填',
     route: '线路',
@@ -121,10 +124,20 @@ const forms = {
   },
 };
 
+// Regional tags share their language's form except where the writing system changes.
+const locales = new Map();
+for (const locale of Object.keys(forms)) {
+  const tag = locale.toLowerCase();
+  const language = tag.split('-')[0];
+  locales.set(tag, locale);
+  if (!locales.has(language)) locales.set(language, locale);
+}
+
 export function calculatorText(lang) {
-  const tag = String(lang).toLowerCase();
-  const locale = Object.keys(forms).find(key => key.toLowerCase() === tag)
-    ?? Object.keys(forms).find(key => key.split('-')[0] === tag.split('-')[0])
-    ?? 'zh-CN';
+  const tag = String(lang).trim().toLowerCase().replaceAll('_', '-');
+  const [language, scriptOrRegion] = tag.split('-');
+  let locale = locales.get(tag) ?? locales.get(language) ?? 'zh-CN';
+  if (language === 'zh' && ['hant', 'tw', 'hk', 'mo'].includes(scriptOrRegion)) locale = 'zh-TW';
+  if (language === 'pa' && ['arab', 'pk'].includes(scriptOrRegion)) locale = 'pa-Arab';
   return { locale, text: forms[locale] };
 }

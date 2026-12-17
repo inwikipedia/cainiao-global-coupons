@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Alat bantu pengiriman",
+      "desc": "Hitung ukuran paket, bandingkan ongkir dan cek penghematan langsung di peramban."
+    },
+    "shipping-calculator": {
+      "title": "Perbandingan ongkir internasional",
+      "desc": "Bandingkan dua rute dengan memperhitungkan tarif berat awal, berat tambahan, biaya lain, dan diskon."
+    },
+    "discount-calculator": {
+      "title": "Kalkulator kode promo",
+      "desc": "Cari kode tujuan dan perkirakan diskon 20% untuk ongkir yang memenuhi syarat."
+    },
+    "consolidation-calculator": {
+      "title": "Kirim terpisah atau digabung",
+      "desc": "Bandingkan berat yang ditagihkan dan total biaya pengiriman dua paket secara terpisah atau dalam satu kotak."
+    },
+    "repacking-calculator": {
+      "title": "Pengemasan ulang",
+      "desc": "Bandingkan berat yang ditagihkan sebelum dan sesudah mengganti kotak."
+    },
+    "volumetric-weight": {
+      "title": "Berat volumetrik",
+      "desc": "Hitung berat berdasarkan dimensi luar kotak dan faktor pembagi ekspedisi."
+    },
+    "chargeable-weight": {
+      "title": "Berat yang ditagihkan",
+      "desc": "Pilih yang lebih besar antara berat aktual dan volumetrik, lalu bulatkan ke atas sesuai tarif."
+    },
+    "cbm-calculator": {
+      "title": "Kalkulator volume (CBM)",
+      "desc": "Hitung total volume kotak berukuran sama dalam meter kubik."
+    },
+    "unit-converter": {
+      "title": "Konversi satuan",
+      "desc": "Konversi berat, panjang, dan volume antara sistem metrik dan imperial."
+    }
+  },
+  "destination": "Tujuan",
+  "fee": "Ongkir yang memenuhi syarat",
+  "afterDiscount": "Setelah diskon",
+  "saved": "Penghematan",
+  "copy": "Salin kode",
+  "how": "Cara pakai",
+  "length": "Panjang",
+  "width": "Lebar",
+  "height": "Tinggi",
+  "divisor": "Pembagi volumetrik",
+  "actual": "Berat aktual",
+  "rounding": "Pembulatan ke atas",
+  "none": "Tanpa pembulatan",
+  "weight": "Berat",
+  "box": "Kotak",
+  "separate": "Terpisah",
+  "merged": "Gabungan",
+  "before": "Sebelum",
+  "after": "Sesudah",
+  "reduction": "Penurunan berat yang ditagihkan",
+  "volume": "Volume",
+  "count": "Jumlah kotak berukuran sama",
+  "total": "Total",
+  "unit": "Satuan",
+  "quote": "Tarif",
+  "service": "Biaya penggabungan",
+  "difference": "Selisih",
+  "optional": "Untuk membandingkan biaya, isi keempat nominal. Tarif gabungan tidak termasuk biaya penggabungan. Masukkan 0 jika gratis.",
+  "kg": "Kilogram",
+  "lb": "Pound",
+  "oz": "Ounce",
+  "g": "Gram",
+  "in": "Inci",
+  "cm": "Sentimeter",
+  "ft": "Kaki",
+  "m": "Meter",
+  "m3": "Meter kubik",
+  "ft3": "Kaki kubik",
+  "litre": "Liter",
+  "sample": "Ganti angka contoh dengan data sebenarnya.",
+  "invalid": "Periksa nilai",
+  "integer": "Bilangan bulat",
+  "decimals": "Maksimal dua angka desimal",
+  "discountNote": "Diskon hanya berlaku untuk ongkir yang memenuhi syarat. Periksa biaya tambahan, batas diskon, dan ketentuan saat membayar.",
+  "rule": "Untuk setiap kotak, ambil nilai terbesar antara berat aktual dan volumetrik, lalu bulatkan ke atas sesuai aturan ekspedisi.",
+  "mergeNote": "Berat aktual gabungan adalah A + B tanpa perubahan berat kemasan. Selisih positif berarti lebih murah digabung, sedangkan selisih negatif berarti lebih murah dikirim terpisah.",
+  "repackNote": "Sertakan berat kemasan dan gunakan dimensi luar. Penurunan dihitung dari berat awal yang ditagihkan. Nilai negatif berarti kenaikan.",
+  "unitNote": "Setiap besaran dikonversi secara terpisah. Ounce (oz) di sini adalah satuan berat sekitar 28,35 g, bukan ons 100 g atau satuan cairan.",
+  "noscript": "Aktifkan JavaScript untuk menghitung.",
+  "cbmNote": "Gunakan dimensi luar kotak. Celah antarkotak dan palet tidak dihitung."
+}

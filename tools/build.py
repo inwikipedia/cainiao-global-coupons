@@ -21,6 +21,7 @@ LOCALES=[item['key'] for item in LANGUAGES]
 PATHS={item['key']:item['path'] for item in LANGUAGES}
 LANG={item['key']:item['hreflang'] for item in LANGUAGES}
 LABEL={item['key']:item['label'] for item in LANGUAGES}
+UI=json.loads((ROOT/'content/global-ui.json').read_text(encoding='utf-8'))
 QUICK=json.loads((ROOT/'content/quick-savings.json').read_text(encoding='utf-8'))
 
 def rtl(tag):
@@ -33,7 +34,7 @@ confirmation=D['code_verification']
 if (confirmation['source'],confirmation['status'],confirmation['validity']) != ('site_operator','verified','long_term') or confirmation['codes'] != {d['slug']:d['code'] for d in D['destinations']}:
  raise ValueError('Review publisher verification before changing destination codes.')
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
-GUIDE_COUNT=GUIDE_MANIFEST['total']
+GUIDE_COUNT=GUIDE_MANIFEST['total']+GUIDE_MANIFEST['languages']['zh']+len(list((ROOT/'content/start').glob('*.json')))
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
 ASSET_VER='20261217-v4'
 FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))
@@ -231,10 +232,13 @@ def build(locale):
  # Relative paths keep the site working both at a domain root and under a
  # hosting subpath such as https://user.github.io/repo/
  P='' if locale=='zh' else '../'
- home='./' if locale=='zh' else '../'
- def rel(l):return home if l=='zh' else P+PATHS[l].lstrip('/')
- guides='./guides/' if locale=='zh' else P+'en/guides/'
+ home='./'
+ def rel(l):return (P or './') if l=='zh' else P+PATHS[l].lstrip('/')
+ guides='./guides/'
+ ui=UI.get(locale)
+ if ui: t={**t,'nav_guides':ui['guides']}
  about={'zh':'<a href="/about/">关于本站</a>', 'en':'<a href="/en/about/">About cainiao集运</a>'}.get(locale,'')
+ if ui: about=f'<a href="{current}about/">{h(ui["about"])}</a>'
  store=D['app_store']
  store_region=markets[0].lower() if locale in QUICK else 'us'
  app_url=store['url'].replace('/us/app/',f'/{store_region}/app/')
@@ -245,17 +249,13 @@ def build(locale):
  tabs=''.join(language_link(l,'language-tab') for l in LOCALES)
  shortcuts=''.join(language_link(l,'locale-shortcut') for l in ([locale]+[key for key in LOCALES if key!=locale])[:12])
  menu=h(next(item['menu'] for item in LANGUAGES if item['key']==locale))
- local_links={'ja':('japan','クーポンの使い方'),'th':('thailand','วิธีใช้โค้ดส่วนลด'),'ru':('russia','Как применить промокод'),'fr-ca':('canada','Utiliser le code promo'),'ms':('malaysia','Cara menggunakan kod'),'zh-tw':('taiwan','優惠碼使用方式')}
  def card_url(c):
-  if locale in ('zh','en') or (locale in local_links and local_links[locale][0]==c['slug']):
-   return PATHS[locale]+'coupons/'+c['slug']+'/'
-  return PATHS[locale]+'#'+c['slug']
+  return current+'coupons/'+c['slug']+'/'
  def card_note(c):
-  if locale=='zh': return f'<a href="{h(card_url(c))}">{h(c["zh"])}优惠码使用指南 →</a>'
-  if locale=='en': return f'<a href="{h(card_url(c))}">{h(c["en"])} promo code guide →</a>'
-  if locale in local_links and c['slug']==local_links[locale][0]:
-   return f'<a href="{h(card_url(c))}">{local_links[locale][1]} →</a>'
-  return f'<a href="#how">{h(t["card_note"])} →</a>' if 'countries' in t else h(t['card_note'])
+  if locale=='zh': label=c['zh']+'优惠码使用指南'
+  elif locale=='en': label=c['en']+' promo code guide'
+  else: label=c[locale]+' · '+ui['how']
+  return f'<a href="{h(card_url(c))}">{h(label)} →</a>'
  def search_terms(c):
   names=[c[l] for l in LOCALES]+c['synonyms'].split()+[c['currency'], c['code']]
   return '|'.join(dict.fromkeys(names))
@@ -292,6 +292,9 @@ def build(locale):
  if not widget:
   tool_assets=f'<script defer src="{P}assets/shipping-math.js"></script><script defer src="{P}assets/quick-savings.js"></script>'
  tool_nav=f'<a class="nav-link st-nav" href="{PATHS[locale]}help/">{"帮助" if locale=="zh" else "Help"}</a><a class="nav-link st-nav" href="{PATHS[locale]}tools/">{"集运工具" if locale=="zh" else "Tools"}</a>' if widget else ''
+ if ui:
+  tool_nav=f'<a class="nav-link st-nav" href="{current}help/">{h(ui["help"])}</a><a class="nav-link st-nav" href="{current}tools/">{h(ui["tools"])}</a>'
+  tool_assets+=f'<link rel="stylesheet" href="{P}assets/site-search.css"><script defer src="{P}assets/search/{locale}.js"></script><script defer src="{P}assets/site-search.js"></script>'
  markup=f'''<!doctype html>
 <html lang="{LANG[locale]}"{direction}>
 <head>
@@ -341,7 +344,7 @@ def build(locale):
 </div>
 {widget or quick_savings(locale,t,destinations)}<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>
-{'<div class="wrap"><div data-site-search></div></div>' if widget else ''}
+<div class="wrap"><div data-site-search></div></div>
 {trust}
 <section class="section section-alt" id="codes"><div class="wrap"><div class="section-top"><div><div class="kicker">{h(t['kicker_codes'])}</div><h2>{h(t['codes_title'])}</h2><p class="desc">{h(t['codes_desc'])}</p></div>
 <label class="searchbox">{svg_search()}<span class="sr-only">{h(t['search'])}</span><input id="country-search" type="search" placeholder="{h(t['search'])}" autocomplete="off" spellcheck="false"></label></div>

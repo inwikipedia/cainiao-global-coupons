@@ -25,3 +25,7 @@ export function illustration(key) {
   return `<img class="parcel-art" width="320" height="210" alt="" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}">`;
 }
 export const searchAssets = '<link rel="stylesheet" href="/assets/site-search.css"><script defer src="/assets/search-index.js"></script><script defer src="/assets/site-search.js"></script>';
+
+export function searchAssetsFor(key) {
+  return ['zh','en'].includes(key) ? searchAssets : searchAssets.replace('search-index.js', `search/${key}.js`);
+}

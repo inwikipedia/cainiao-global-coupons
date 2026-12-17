@@ -1,7 +1,9 @@
 (() => {
-  const t = (zh, en) => document.documentElement.lang.startsWith('zh') ? zh : en;
+  const language = document.body.dataset.history;
+  const translations = language && JSON.parse(language);
+  const t = (zh, en, key) => translations ? translations[key] : document.documentElement.lang.startsWith('zh') ? zh : en;
   const prefix = 'shipping-tools:v1:';
-  const unavailable = t('浏览器本地存储不可用，仍可正常计算。', 'Browser storage is unavailable. You can still calculate.');
+  const unavailable = t('浏览器本地存储不可用，仍可正常计算。', 'Browser storage is unavailable. You can still calculate.', 'storage');
   const element = (tag, text = '') => {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -18,12 +20,14 @@
   }
 
   function remember(select) {
+    const requested = new URLSearchParams(location.search).get('to');
+    const chosen = [...select.options].find(o=>o.dataset.guide?.endsWith(`/coupons/${requested}/`));
     const key = prefix + 'destination';
     const row = element('div');
     row.className = 'th-destination';
     const status = element('span');
     status.setAttribute('role', 'status');
-    const clear = button(t('清除记忆', 'Forget destination'), () => {
+    const clear = button(t('清除记忆', 'Forget destination', 'clear'), () => {
       try {
         localStorage.removeItem(key);
         show('');
@@ -36,8 +40,8 @@
 
     function show(value) {
       const option = [...select.options].find(item => item.value === value);
-      status.textContent = option ? t('常用目的地：', 'Remembered: ') + option.textContent
-        : t('选择后将在此浏览器记住目的地。', 'Your next selection will be remembered in this browser.');
+      status.textContent = option ? t('常用目的地：', 'Remembered: ', 'choose') + ' ' + option.textContent
+        : translations ? '' : t('选择后将在此浏览器记住目的地。', 'Your next selection will be remembered in this browser.', 'local');
       clear.hidden = !option;
       return option;
     }
@@ -53,7 +57,8 @@
         status.textContent = unavailable;
       }
     }
-    load(true);
+    load(!chosen);
+    if (chosen) { select.value = chosen.value; refresh(select); }
     select.addEventListener('change', () => {
       try {
         localStorage.setItem(key, select.value);
@@ -88,13 +93,13 @@
     const panel = element('section');
     panel.className = 'th-history';
     const header = element('div');
-    const save = button(t('保存本次计算', 'Save calculation'), add);
-    header.append(element('h2', t('最近计算', 'Recent calculations')), save);
+    const save = button(t('保存本次计算', 'Save calculation', 'save'), add);
+    header.append(element('h2', t('最近计算', 'Recent calculations', 'history')), save);
     const status = element('div');
     status.setAttribute('role', 'status');
     const list = element('ol');
     panel.append(header, element('p', t('仅保存在此浏览器，每个工具最多 5 条。恢复会替换当前输入。',
-      'Saved only in this browser, up to 5 per tool. Restoring replaces current inputs.')), status, list);
+      'Saved only in this browser, up to 5 per tool. Restoring replaces current inputs.', 'local')), status, list);
     form.after(panel);
 
     // Validate saved values against current constraints without touching the live form.
@@ -137,7 +142,7 @@
       for (const field of fields) field.value = entry.values[field.name];
       refresh(fields[0]);
       if (form.dataset.mcReady === 'true') form.requestSubmit();
-      status.textContent = t('已恢复并重新计算。', 'Restored and recalculated.');
+      status.textContent = t('已恢复并重新计算。', 'Restored and recalculated.', 'restore');
       fields[0].focus();
     }
     function render(entries) {
@@ -146,9 +151,9 @@
         const row = element('li');
         const info = element('div', summary(entry.values));
         info.append(element('small', date.format(entry.time)));
-        row.append(info, button(t('恢复', 'Restore'), () => restore(entry)),
-          button(t('删除', 'Delete'), () => {
-            update(items => items.filter(item => item.time !== entry.time), t('已删除。', 'Deleted.'));
+        row.append(info, button(t('恢复', 'Restore', 'restore'), () => restore(entry)),
+          button(t('删除', 'Delete', 'remove'), () => {
+            update(items => items.filter(item => item.time !== entry.time), t('已删除。', 'Deleted.', 'remove'));
             save.focus();
           }));
         list.append(row);
@@ -169,7 +174,7 @@
     function add() {
       const invalid = fields.find(field => !field.validity.valid);
       if (invalid) {
-        status.textContent = t('请先检查输入。', 'Check your inputs before saving.');
+        status.textContent = translations ? invalid.validationMessage : t('请先检查输入。', 'Check your inputs before saving.');
         invalid.reportValidity();
         return;
       }
@@ -177,7 +182,7 @@
       const entry = { time: Date.now(), values };
       if (!valid(entry)) return;
       update(items => [entry, ...items.filter(item => !fields.every(f => item.values[f.name] === values[f.name]))].slice(0, 5),
-        t('已保存。', 'Saved.'));
+        t('已保存。', 'Saved.', 'saved'));
     }
     update();
     window.addEventListener('storage', event => {

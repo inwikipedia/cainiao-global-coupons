@@ -1,0 +1,80 @@
+{
+  "track": "Suivi officiel de Cainiao",
+  "portal": "Service officiel de regroupement",
+  "search": "Filtrer les conseils par mot-clé",
+  "clear": "Effacer",
+  "pages": {
+    "": {
+      "title": "Centre d’aide à l’expédition",
+      "desc": "Suivez un colis, réglez un problème de regroupement ou vérifiez les restrictions avant l’achat."
+    },
+    "tracking": {
+      "title": "Comprendre le suivi d’un colis",
+      "desc": "Repérez le dernier statut et vérifiez si le numéro correspond au trajet vers l’entrepôt, au transport international ou à la livraison locale."
+    },
+    "problems": {
+      "title": "Problèmes de regroupement de colis",
+      "desc": "Préparez votre numéro de suivi et une capture d’écran avant de joindre le service concerné."
+    },
+    "restrictions": {
+      "title": "Articles interdits ou réglementés",
+      "desc": "Vérifiez les règles d’importation à destination et les conditions du transporteur pour le trajet choisi."
+    }
+  },
+  "items": {
+    "tracking": [
+      [
+        "Reçu à l’entrepôt",
+        "Le colis est enregistré, mais pas encore expédié à l’étranger. Vérifiez la demande de regroupement et la date limite d’entreposage."
+      ],
+      [
+        "Remis au transporteur",
+        "L’avion ou le navire n’est pas nécessairement parti. Utilisez le numéro de suivi international pour la suite."
+      ],
+      [
+        "Dédouanement en cours",
+        "Vérifiez vos courriels et textos. Confirmez toute demande de documents auprès du transporteur avant d’y répondre."
+      ],
+      [
+        "En cours de livraison",
+        "Consultez l’avis du transporteur local avec le numéro de suivi local. Vérifiez le lieu et la date limite de ramassage."
+      ]
+    ],
+    "problems": [
+      [
+        "Livré à l’entrepôt, mais absent du compte",
+        "Vérifiez l’adresse et votre numéro de membre. Envoyez à l’entrepôt l’étiquette obtenue du vendeur et la preuve de livraison."
+      ],
+      [
+        "Frais d’expédition inattendus",
+        "Comparez le poids réel au poids volumétrique. Demandez à l’entrepôt de peser le colis de nouveau et de mesurer la boîte."
+      ],
+      [
+        "Colis marqué comme livré, mais introuvable",
+        "Vérifiez auprès du concierge et au point de ramassage. Demandez ensuite une preuve de livraison au transporteur local."
+      ],
+      [
+        "Articles endommagés ou manquants",
+        "Photographiez la boîte et l’étiquette avant d’ouvrir le colis. Filmez le déballage, gardez l’emballage et avisez rapidement le service à la clientèle."
+      ]
+    ],
+    "restrictions": [
+      [
+        "Piles au lithium et batteries externes",
+        "Précisez les caractéristiques de la batterie et si elle est intégrée à un appareil. Faites confirmer les conditions de transport et d’emballage."
+      ],
+      [
+        "Liquides et aérosols",
+        "Indiquez les ingrédients, le volume par contenant et le type de contenant. Vérifiez les restrictions sur l’alcool et les produits sous pression."
+      ],
+      [
+        "Aliments",
+        "Relevez l’origine et les ingrédients, surtout la viande et les produits laitiers. Vérifiez les exigences sanitaires et d’importation à destination."
+      ],
+      [
+        "Médicaments et suppléments",
+        "Notez les ingrédients actifs et la quantité. Demandez aux autorités du lieu de destination si une ordonnance ou un certificat est nécessaire."
+      ]
+    ]
+  }
+}

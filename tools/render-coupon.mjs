@@ -1,3 +1,5 @@
+import { copyFor, direction } from '../content/global.mjs';
+import { localeFor } from '../content/language-menu.mjs';
 import { languageMenu } from '../content/language-menu.mjs';
 import { articleArt } from './article-art.mjs';
 import { fontHead } from '../content/fonts.mjs';
@@ -24,7 +26,7 @@ const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
 export function shippingDiscount(site, lang) {
   const off = site.code_verification.discountPercent;
   const labels = site.shippingDiscountLabels;
-  return (labels[lang] ?? labels[lang.split('-')[0]])
+  return (labels[lang] ?? labels[lang.split('-')[0]] ?? copyFor(lang).discount)
     .replace('{off}', off).replace('{rate}', (100 - off) / 10);
 }
 
@@ -51,7 +53,7 @@ export function localizedLinks(page, pages) {
 export function appDownload(site,lang,d,esc) {
   const {url,storefronts,labels} = site.app_store;
   const locale = lang.toLowerCase();
-  const label = labels[locale] ?? labels[locale.split('-')[0]];
+  const label = labels[locale] ?? labels[locale.split('-')[0]] ?? copyFor(lang).app;
   const store = d ? storefronts[d.slug] : 'us';
   const href = store === 'tw'
     ? url.replace('/us/app/cainiao-easier-consolidation/',`/tw/app/cainiao-${encodeURIComponent('讓集運更簡單')}/`)
@@ -75,7 +77,9 @@ export function renderCoupon(page, pages, site, esc) {
   const base = site.site_url.replace(/\/+$/, '');
   const brand = site.site_name;
   const canonical = base + url;
-  const home = {'zh-CN':'/', 'zh-TW':'/zh-tw/', 'ms-MY':'/ms/', 'fr-CA':'/fr-ca/', 'ja-JP':'/ja/', 'ru-RU':'/ru/', 'th-TH':'/th/'}[lang] ?? '/en/';
+  const {path:home,key} = localeFor(lang);
+  const local = copyFor(lang);
+  const ui=local?.ui;
   const en = lang.startsWith('en-');
   const zh = lang === 'zh-CN';
   const faq = zh && page.landing ? countryFaq(d, esc) : {schema:'',html:''};
@@ -84,11 +88,11 @@ export function renderCoupon(page, pages, site, esc) {
   const peers = pages.filter(p => p.d === d && (tool ? p.slug === page.slug : p.landing));
   const alternates = localizedLinks(page,pages).map(p => `<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('\n');
   const links = (items, otherMarkets=false) => items.map(p=>{
-    const label = otherMarkets ? (en ? `${p.d.en} shipping codes` : `${p.d.zh}集运优惠码`) : p.title;
+    const label = otherMarkets ? (ui ? p.d[key] : en ? `${p.d.en} shipping codes` : `${p.d.zh}集运优惠码`) : p.title;
     return `<a href="${p.url}">${esc(label)}</a>`;
   }).join('');
   const related = pages.filter(p=>p.d === d && p.lang === lang && p !== page);
-  const destinations = pages.filter(p=>p.landing && (zh ? p.lang===lang : p.lang.startsWith('en-')) && p.d!==d);
+  const destinations = pages.filter(p=>p.landing && localeFor(p.lang).key===key && p.d!==d);
   const crumbs = [{url:home,title:brand}, ...(page.landing ? [] : [root]), page];
   const breadcrumb = { '@type':'BreadcrumbList', itemListElement:crumbs.map((p,i)=>({
     '@type':'ListItem', position:i+1, name:p.title, item:base+p.url
@@ -102,9 +106,9 @@ export function renderCoupon(page, pages, site, esc) {
     about:{'@type':'Thing',name:`Cainiao · ${d.en} · ${d.code}`},
     ...(tool ? { mainEntity:{'@type':'WebApplication',name:title,url:canonical,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',inLanguage:lang} } : {})
   };
-  const about = zh ? '<a href="/about/">优惠码来源与纠错</a>' : '<a href="/en/about/" lang="en">Sources &amp; corrections</a>';
+  const about = ui ? `<a href="${home}about/">${ui.about}</a><a href="${home}guides/">${ui.guides}</a>` : zh ? '<a href="/about/">优惠码来源与纠错</a>' : '<a href="/en/about/" lang="en">Sources &amp; corrections</a>';
   return `<!doctype html>
-<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="${lang}"${direction(lang)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(brand)}</title><meta name="description" content="${esc(schema.description)}">
 <meta name="theme-color" content="#046efe">
 <link rel="canonical" href="${canonical}">${alternates}
@@ -124,14 +128,14 @@ ${fontHead(lang)}
 <nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a></nav>
 ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
-<header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d.en)} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
+<header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d[key])} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
 <article>${html}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
 ${faq.html}</main><footer class="directory-footer">
-${zh||en?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
+${destinations.length?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
-<p class="independent-note">${esc(identityNote(lang))}</p>
+<p class="independent-note">${esc(local?.footer ?? identityNote(lang))}</p>
 </footer><div id="toast" class="toast" role="status"></div></body></html>\n`;
 }

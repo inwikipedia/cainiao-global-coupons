@@ -80,3 +80,35 @@ test('every language has a local inline flag',()=>{
     assert.match(rule,/data:image\/webp;base64,UklGR/);
   }
 });
+
+test('localized indexes include all same-language pages with exact destinations',()=>{
+  const all=sitemapFiles.flatMap(urls);
+  for(const {key,path,hreflang} of locales.slice(2)) {
+    const index=JSON.parse(read(`/assets/search/${key}.js`).trim().slice('window.CainiaoLocalSearch='.length,-1));
+    assert.deepEqual(index.pages.map(p=>p.href).sort(),all.filter(url=>url.startsWith(path)&&url!==path).sort(),key);
+    assert.ok(index.pages.every(item=>item.title && item.locale===hreflang));
+    for (const d of site.destinations) {
+      const landing=path+'coupons/'+d.slug+'/';
+      assert.equal(index.pages.find(p=>p.href===landing)?.code,d.code);
+      const calculator=html(landing+'shipping-calculator/');
+      assert.ok(calculator.includes(`value="${d.currency}"`));
+      assert.ok(calculator.includes(`data-copy="${d.code}"`));
+    }
+  }
+});
+
+test('the 36 primary routes and starter guide always switch directly to their translation',()=>{
+  const relative=urls('sitemap-tools.xml').concat(urls('sitemap-help.xml')).filter(p=>/^\/(tools|help)\//.test(p));
+  relative.push('/','/about/','/guides/','/guides/china-consolidation-shipping-guide/');
+  for (const d of site.destinations) relative.push(`/coupons/${d.slug}/`,`/coupons/${d.slug}/shipping-calculator/`);
+  assert.equal(relative.length,37);
+  for (const l of locales) for(const suffix of relative){
+    const url=l.path+suffix.slice(1), page=html(url);
+    const links=[...page.matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)"/g)];
+    for(const [,link,tag] of links) {
+      const target=locales.find(item=>item.hreflang===tag);
+      assert.equal(new URL(link,site.site_url+url).pathname,target.path+suffix.slice(1),url+' '+tag);
+    }
+    if (['ar','ur'].includes(l.key)) assert.match(page,/<html lang="(ar|ur)" dir="rtl">/);
+  }
+});

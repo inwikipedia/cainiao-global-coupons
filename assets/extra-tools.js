@@ -66,6 +66,7 @@
       costs.forEach((node, i) => { node.textContent = ready ? `CNY ${(totals[i] / 100).toFixed(2)}` : '—'; });
       if (!invalid) return '';
       const label = invalid.parentElement.firstChild.textContent;
+      if (!['zh','en'].includes(form.lang)) return `${label}: ${invalid.validationMessage}`;
       return zh ? `${label}：请输入 0 至 ${invalid.max} 之间的金额，最多两位小数。`
         : `${label}: enter an amount from 0 to ${invalid.max} with up to two decimal places.`;
     }
@@ -76,6 +77,7 @@
       for (const field of fields) {
         if (!field.validity.valid) {
           const label = field.parentElement.firstChild.textContent;
+          if (!['zh','en'].includes(form.lang)) { message ||= `${label}: ${field.validationMessage}`; continue; }
           const kind = field.step === '1' ? (zh ? '整数' : 'an integer') : (zh ? '数值' : 'a number');
           message ||= zh ? `${label}：请输入 ${field.min} 至 ${field.max} 之间的${kind}。`
             : `${label}: enter ${kind} from ${field.min} to ${field.max}.`;

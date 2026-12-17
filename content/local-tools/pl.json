@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Narzędzia do wysyłki",
+      "desc": "Oblicz parametry paczki, porównaj ceny i sprawdź oszczędności w przeglądarce."
+    },
+    "shipping-calculator": {
+      "title": "Porównanie kosztów wysyłki międzynarodowej",
+      "desc": "Porównaj dwie trasy z uwzględnieniem opłaty podstawowej, dopłat za wagę, innych opłat i rabatów."
+    },
+    "discount-calculator": {
+      "title": "Kalkulator rabatu",
+      "desc": "Znajdź kod dla kraju docelowego i oblicz rabat 20% od kosztów wysyłki objętych promocją."
+    },
+    "consolidation-calculator": {
+      "title": "Wysyłka razem czy osobno",
+      "desc": "Porównaj wagę rozliczeniową i koszt wysyłki dwóch paczek osobno lub w jednym kartonie."
+    },
+    "repacking-calculator": {
+      "title": "Przepakowanie",
+      "desc": "Porównaj wagę rozliczeniową przed zmianą kartonu i po niej."
+    },
+    "volumetric-weight": {
+      "title": "Waga gabarytowa",
+      "desc": "Oblicz wagę na podstawie wymiarów zewnętrznych i dzielnika przewoźnika."
+    },
+    "chargeable-weight": {
+      "title": "Waga rozliczeniowa",
+      "desc": "Wybierz większą z wag rzeczywistej i gabarytowej i zaokrąglij ją w górę zgodnie z taryfą."
+    },
+    "cbm-calculator": {
+      "title": "Kalkulator objętości (CBM)",
+      "desc": "Oblicz łączną objętość jednakowych kartonów w metrach sześciennych."
+    },
+    "unit-converter": {
+      "title": "Przelicznik jednostek",
+      "desc": "Przeliczaj masę, długość i objętość między systemem metrycznym a imperialnym."
+    }
+  },
+  "destination": "Kraj docelowy",
+  "fee": "Koszt wysyłki objęty promocją",
+  "afterDiscount": "Po rabacie",
+  "saved": "Oszczędność",
+  "copy": "Kopiuj kod",
+  "how": "Jak użyć kodu",
+  "length": "Długość",
+  "width": "Szerokość",
+  "height": "Wysokość",
+  "divisor": "Dzielnik gabarytowy",
+  "actual": "Waga rzeczywista",
+  "rounding": "Krok zaokrąglenia w górę",
+  "none": "Bez zaokrąglania",
+  "weight": "Masa",
+  "box": "Karton",
+  "separate": "Osobno",
+  "merged": "Razem",
+  "before": "Przed zmianą",
+  "after": "Po zmianie",
+  "reduction": "Spadek wagi rozliczeniowej",
+  "volume": "Objętość",
+  "count": "Liczba jednakowych kartonów",
+  "total": "Łącznie",
+  "unit": "Jednostka",
+  "quote": "Wycena",
+  "service": "Opłata za połączenie",
+  "difference": "Różnica",
+  "optional": "Aby porównać koszty, podaj cztery kwoty. Wycena wspólnej wysyłki nie powinna zawierać opłaty za połączenie. Wpisz 0, jeśli nie ma opłaty.",
+  "kg": "Kilogramy",
+  "lb": "Funty",
+  "oz": "Uncje",
+  "g": "Gramy",
+  "in": "Cale",
+  "cm": "Centymetry",
+  "ft": "Stopy",
+  "m": "Metry",
+  "m3": "Metry sześcienne",
+  "ft3": "Stopy sześcienne",
+  "litre": "Litry",
+  "sample": "Zastąp przykładowe wartości własnymi danymi.",
+  "invalid": "Sprawdź wartość",
+  "integer": "Liczba całkowita",
+  "decimals": "Maksymalnie dwa miejsca po przecinku",
+  "discountNote": "Rabat dotyczy tylko kosztów objętych promocją. Przy płatności sprawdź dopłaty, limity i warunki.",
+  "rule": "Dla każdego kartonu zaokrąglij większą z wag rzeczywistej i gabarytowej w górę zgodnie z zasadami przewoźnika.",
+  "mergeNote": "Łączna waga rzeczywista to A + B bez zmiany wagi opakowania. Dodatnia różnica oznacza, że taniej wysłać razem, a ujemna – osobno.",
+  "repackNote": "Uwzględnij opakowanie i wymiary zewnętrzne. Spadek liczony jest względem pierwotnej wagi rozliczeniowej. Wartość ujemna oznacza wzrost.",
+  "unitNote": "Każda wielkość jest przeliczana osobno. Uncja oznacza jednostkę masy, a nie objętości.",
+  "noscript": "Włącz JavaScript, aby wykonać obliczenia.",
+  "cbmNote": "Podaj wymiary zewnętrzne. Objętość nie obejmuje odstępów między kartonami ani palet."
+}

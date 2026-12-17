@@ -16,3 +16,8 @@ header .article-art{float:right;max-width:29%;height:auto;margin:0 0 14px 20px}
 header .coupon{clear:both}
 @media(max-width:540px){header .article-art{max-width:33%;margin:0 0 10px 10px}header h1{clear:both}}
 .locale-menu .language-tabs a:first-child{margin:0}.locale-menu .language-tabs a{text-decoration:none}
+[dir=rtl] .coupon code {direction:ltr;unicode-bidi:isolate}
+[dir=rtl] header .article-art {float:left;margin:0 20px 14px 0}
+[dir=rtl] .brand {direction:ltr;margin-inline:0 auto}
+main header .coupon button {white-space:normal;overflow-wrap:anywhere}
+main article summary {cursor:pointer;color:var(--brand-dark);font-weight:650;padding-block:8px}

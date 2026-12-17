@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "": {
+      "title": "Mga tool sa pagpapadala",
+      "desc": "Kuwentahin ang sukat ng pakete, ihambing ang mga singil at tingnan ang matitipid sa browser mo."
+    },
+    "shipping-calculator": {
+      "title": "Paghahambing ng singil sa padala sa ibang bansa",
+      "desc": "Ihambing ang dalawang ruta batay sa singil sa unang timbang, dagdag na timbang, iba pang bayarin at diskuwento."
+    },
+    "discount-calculator": {
+      "title": "Kalkulador ng promo code",
+      "desc": "Hanapin ang code para sa destinasyon at tantiyahin ang 20% diskuwento sa sakop na singil sa pagpapadala."
+    },
+    "consolidation-calculator": {
+      "title": "Sabay o hiwalay na pagpapadala",
+      "desc": "Ihambing ang timbang na sisingilin at kabuuang gastos kapag magkahiwalay ang dalawang pakete o nasa iisang kahon."
+    },
+    "repacking-calculator": {
+      "title": "Pagpapalit ng balot",
+      "desc": "Ihambing ang timbang na sisingilin bago at pagkatapos magpalit ng kahon."
+    },
+    "volumetric-weight": {
+      "title": "Timbang batay sa laki",
+      "desc": "Kuwentahin ang timbang mula sa panlabas na sukat ng kahon at divisor ng courier."
+    },
+    "chargeable-weight": {
+      "title": "Timbang na sisingilin",
+      "desc": "Piliin ang mas mataas sa aktuwal na timbang at timbang batay sa laki, saka i-round up ayon sa taripa."
+    },
+    "cbm-calculator": {
+      "title": "Kalkulador ng volume (CBM)",
+      "desc": "Kuwentahin ang kabuuang volume ng magkakasinglaking kahon sa metro kubiko."
+    },
+    "unit-converter": {
+      "title": "Pagpapalit ng yunit",
+      "desc": "Magpalit ng yunit ng timbang, haba at volume sa sistemang metriko at imperyal."
+    }
+  },
+  "destination": "Destinasyon",
+  "fee": "Singil na sakop ng diskuwento",
+  "afterDiscount": "Pagkatapos ng diskuwento",
+  "saved": "Matitipid",
+  "copy": "Kopyahin ang code",
+  "how": "Paano gamitin",
+  "length": "Haba",
+  "width": "Lapad",
+  "height": "Taas",
+  "divisor": "Divisor ng volume",
+  "actual": "Aktuwal na timbang",
+  "rounding": "Hakbang ng pag-round up",
+  "none": "Walang pag-round up",
+  "weight": "Timbang",
+  "box": "Kahon",
+  "separate": "Hiwalay",
+  "merged": "Pinagsama",
+  "before": "Bago palitan",
+  "after": "Pagkatapos palitan",
+  "reduction": "Bawas sa timbang na sisingilin",
+  "volume": "Volume",
+  "count": "Bilang ng magkakasinglaking kahon",
+  "total": "Kabuuan",
+  "unit": "Yunit",
+  "quote": "Presyo",
+  "service": "Bayad sa pagsasama",
+  "difference": "Pagkakaiba",
+  "optional": "Para maghambing ng gastos, ilagay ang apat na halaga. Huwag isama ang bayad sa pagsasama sa presyo ng pinagsamang padala. Ilagay ang 0 kung libre.",
+  "kg": "Kilogramo",
+  "lb": "Libra",
+  "oz": "Onsa",
+  "g": "Gramo",
+  "in": "Pulgada",
+  "cm": "Sentimetro",
+  "ft": "Talampakan",
+  "m": "Metro",
+  "m3": "Metro kubiko",
+  "ft3": "Talampakang kubiko",
+  "litre": "Litro",
+  "sample": "Palitan ang mga halimbawa ng aktuwal na datos.",
+  "invalid": "Suriin ang halaga",
+  "integer": "Buong bilang",
+  "decimals": "Hanggang dalawang decimal",
+  "discountNote": "Sa sakop na singil lang ilalapat ang diskuwento. Tingnan ang dagdag na bayarin, limitasyon at kondisyon sa checkout.",
+  "rule": "Sa bawat kahon, i-round up ang mas mataas sa aktuwal na timbang at timbang batay sa laki ayon sa patakaran ng courier.",
+  "mergeNote": "Ang pinagsamang timbang ay A + B kung hindi magbabago ang bigat ng balot. Kung positibo ang pagkakaiba, mas mura ang pinagsama. Kung negatibo, mas mura ang hiwalay.",
+  "repackNote": "Isama ang bigat ng balot at sukatin ang labas ng kahon. Batay ang bawas sa orihinal na timbang na sisingilin. Ang negatibong halaga ay pagtaas.",
+  "unitNote": "Magkakahiwalay ang mga pagkukuwenta. Ang onsa rito ay para sa timbang, hindi sa dami ng likido.",
+  "noscript": "I-on ang JavaScript para makapagkalkula.",
+  "cbmNote": "Gamitin ang panlabas na sukat. Hindi kasama ang pagitan ng mga kahon o ang mga paleta."
+}
