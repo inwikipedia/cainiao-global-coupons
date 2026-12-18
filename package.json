@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build-all.mjs",
     "build:pages": "node tools/build-all.mjs --no-card",
-    "check": "node tools/validate-guides.mjs && node tools/audit-geo.mjs && node --test tools/test-calculator.mjs tools/test-more-calculators.mjs tools/test-shipping-math.mjs tools/test-agent-search.mjs tools/test-destination-search.mjs tools/test-discovery.mjs tools/test-static-content.mjs tools/test-global.mjs && npm run check:coverage",
+    "check": "node tools/validate-guides.mjs && node tools/audit-geo.mjs && node --test tools/test-calculator.mjs tools/test-more-calculators.mjs tools/test-shipping-math.mjs tools/test-agent-search.mjs tools/test-destination-search.mjs tools/test-discovery.mjs tools/test-static-content.mjs tools/test-global.mjs && npm run check:phase2",
     "check:phase1": "node tools/audit-coverage.mjs --phase=1",
     "check:phase2": "node tools/audit-coverage.mjs --phase=2",
     "check:full": "node tools/audit-coverage.mjs --full",
