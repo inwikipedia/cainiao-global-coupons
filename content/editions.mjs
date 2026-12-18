@@ -7,6 +7,27 @@ import { starterEditions, starterSlug } from './starters.mjs';
 export const uiLibrary=JSON.parse(readFileSync(new URL('./library-ui.json',import.meta.url),'utf8'));
 const originals = new Map(english.map(g=>[g.slug,g]));
 const folder=new URL('./editions/',import.meta.url);
+// Festival tables have distinct local and English name columns. Translation
+// units deduplicate identical labels and skip Chinese-only cells, so restore
+// each column's role from the original row without changing edition hashes.
+function localizeCalendar(source, text) {
+  const normalize = s => s.normalize('NFKC').replaceAll('’', "'").trim();
+  source.sections.forEach(({table}, index) => {
+    if (table?.head[2] !== 'English name') return;
+    const target = text.sections[index].table;
+    target.englishColumn = 2;
+    table.rows.forEach(([, name, englishName], i) => {
+      const row = target.rows[i];
+      const label = /\p{Script=Han}/u.test(name) ? row[2] : row[1];
+      // Existing editions use both “local (English)” and “English (local)”.
+      const pair = label.match(/^(.+?)\s*[(（]([^()（）]+)[)）]$/u);
+      row[1] = pair && normalize(pair[2]) === normalize(englishName) ? pair[1].trim()
+        : pair && normalize(pair[1]) === normalize(englishName) ? pair[2].trim() : label;
+      row[2] = englishName;
+    });
+  });
+}
+
 export function readEditions() {
   const result=[...starterEditions];
   if (!existsSync(folder)) return result;
@@ -21,6 +42,7 @@ export function readEditions() {
       if(!original||slug===starterSlug) throw Error(`Unexpected article ${file}`);
       const {hash,lines}=JSON.parse(readFileSync(new URL(`${l.key}/${file}`,folder),'utf8'));
       const text=assemble(original,lines,hash,l.key);
+      localizeCalendar(original,text);
       result.push({...l,slug,text,url:l.path+'guides/'+slug+'/'});
     }
   }

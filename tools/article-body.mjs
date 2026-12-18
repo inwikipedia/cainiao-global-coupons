@@ -27,11 +27,11 @@ export function renderArticleBody(g, key, ui, esc, resolveGuide, after='', figur
     return `<${tag}>${items.map(item => `<li>${inline(item)}</li>`).join('')}</${tag}>`;
   }
 
-  function table({ caption, head, rows }) {
+  function table({ caption, head, rows, englishColumn }) {
     const columns = head.map(cell => `<th scope="col">${inline(cell)}</th>`).join('');
     const body = rows.map(row => `<tr>${row.map((cell, i) => i === 0
       ? `<th scope="row">${inline(cell)}</th>`
-      : `<td>${inline(cell)}</td>`).join('')}</tr>`).join('\n');
+      : `<td${i === englishColumn ? ' lang="en" dir="ltr"' : ''}>${inline(cell)}</td>`).join('')}</tr>`).join('\n');
     return `<div class="data-table-wrap" tabindex="0"><table class="data-table">${caption ? `<caption>${inline(caption)}</caption>` : ''}<thead><tr>${columns}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 

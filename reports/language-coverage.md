@@ -1,9 +1,9 @@
 # 静态页面语言覆盖矩阵
 
-语言 24 · 本地 index.html 3446 · sitemap 唯一路径 3446 · 一致性错误 0 · 全量缺译 898
+语言 24 · 本地 index.html 3593 · sitemap 唯一路径 3593 · 一致性错误 0 · 全量缺译 751
 
 - 核心：864 / 864，缺 0。
-- 长篇指南：2006 / 2904，缺 898。
+- 长篇指南：2153 / 2904，缺 751。
 - 国家专题：576 / 576，缺 0。
 
 覆盖 = 本地同路径有独立静态页，且通过语言、标题、正文与重复内容检查。语言入口、备用链接和 sitemap 声明不产生覆盖。
@@ -15,7 +15,7 @@
 | 阶段 | 语言 | 已覆盖 | 应有 | 缺译 |
 | --- | --- | --- | --- | --- |
 | 1 | zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms | 1629 | 1629 | 0 |
-| 2 | ta, pa, vi, fil, ar, ko, pt, ur | 1129 | 1448 | 319 |
+| 2 | ta, pa, vi, fil, ar, ko, pt, ur | 1276 | 1448 | 172 |
 | 3 | pl, ro, bn, hi, id, my, km | 688 | 1267 | 579 |
 
 阶段验收包含此前所有阶段；任一阶段均检查全站链接、核心页面及国家专题。
@@ -33,14 +33,14 @@
 | zh-tw · 繁體中文 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
 | es · Español | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
 | ms · Bahasa Melayu | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
-| ta · தமிழ் | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 63 / 58 | 24 / 0 |
-| pa · ਪੰਜਾਬੀ | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 82 / 39 | 24 / 0 |
-| vi · Tiếng Việt | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 81 / 40 | 24 / 0 |
-| fil · Filipino | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 81 / 40 | 24 / 0 |
-| ar · العربية | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 76 / 45 | 24 / 0 |
-| ko · 한국어 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 81 / 40 | 24 / 0 |
+| ta · தமிழ் | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 84 / 37 | 24 / 0 |
+| pa · ਪੰਜਾਬੀ | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 103 / 18 | 24 / 0 |
+| vi · Tiếng Việt | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 102 / 19 | 24 / 0 |
+| fil · Filipino | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 102 / 19 | 24 / 0 |
+| ar · العربية | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 97 / 24 | 24 / 0 |
+| ko · 한국어 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 102 / 19 | 24 / 0 |
 | pt · Português | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
-| ur · اردو | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 64 / 57 | 24 / 0 |
+| ur · اردو | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 85 / 36 | 24 / 0 |
 | pl · Polski | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 21 / 100 | 24 / 0 |
 | ro · Română | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
 | bn · বাংলা | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 1 / 120 | 24 / 0 |
@@ -98,23 +98,23 @@
 | `/guides/1688-wholesale-shopping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/618-shopping-guide/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/air-vs-sea-freight/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/annual-shopping-calendar-date-rules/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/annual-shopping-calendar-date-rules/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/australia-customs-and-duties/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/australia-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/australia-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/australia-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/avoid-fake-discounts/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/baby-products-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/best-things-to-buy-from-china/` | 13 / 11 | 全部，除 ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km | ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-category-picks/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-christmas-delivery-deadline/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-consolidation-schedule/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-cyber-monday-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-promo-code-checkout/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-shipping-budget/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-shopping-guide/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-spot-fake-deals/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-taobao-tmall-jd/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
-| `/guides/black-friday-vs-double-11/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/black-friday-category-picks/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-christmas-delivery-deadline/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-consolidation-schedule/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-cyber-monday-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-promo-code-checkout/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-shipping-budget/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-shopping-guide/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-spot-fake-deals/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-taobao-tmall-jd/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/black-friday-vs-double-11/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/cainiao-promo-codes-explained/` | 13 / 11 | 全部，除 ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km | ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
 | `/guides/cainiao-vs-4px/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/cainiao-vs-superbuy/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
@@ -123,7 +123,7 @@
 | `/guides/camping-gear-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/canada-customs-and-duties/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/canada-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/canada-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/canada-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/car-accessories-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/china-consolidation-shipping-guide/` | 24 / 0 | 全部 | — |
 | `/guides/china-shopping-sale-calendar/` | 13 / 11 | 全部，除 ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km | ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
@@ -143,18 +143,18 @@
 | `/guides/food-shipping-options/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/gaming-gear-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/get-warehouse-address/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/global-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/global-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/hanfu-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/high-value-categories-to-buy/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/home-gym-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/insurance-and-claims/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/japan-customs-and-duties/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/japan-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/japan-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/japan-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/kitchen-appliance-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/landed-cost-calculation/` | 13 / 11 | 全部，除 ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km | ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
 | `/guides/large-furniture-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/malaysia-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/malaysia-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/model-kits-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/official-consolidation-vs-forwarder/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/overseas-chinese-goods-list/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
@@ -175,12 +175,12 @@
 | `/guides/returns-and-refunds/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/reverse-shopping-beginners-guide/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/russia-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/russia-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/russia-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/sensitive-goods-channels/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/shipping-address-format/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/shipping-budget-worksheet/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/singapore-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/singapore-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/singapore-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/skincare-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/small-apartment-furniture-unboxing-vlog/` | 16 / 8 | 全部，除 ta, pa, ar, ur, bn, hi, my, km | ta, pa, ar, ur, bn, hi, my, km |
 | `/guides/small-parcel-vs-bulk-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
@@ -189,7 +189,7 @@
 | `/guides/stationery-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/storage-organizers-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/student-back-to-school-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/taiwan-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/taiwan-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/taobao-direct-vs-consolidation/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/taobao-home-goods-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/taobao-order-to-overseas/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
@@ -202,11 +202,11 @@
 | `/guides/taobao-shipping-to-us/` | 13 / 11 | 全部，除 ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km | ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
 | `/guides/tea-and-coffee-unboxing-vlog/` | 17 / 7 | 全部，除 ta, pa, ur, bn, hi, my, km | ta, pa, ur, bn, hi, my, km |
 | `/guides/thailand-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/thailand-shopping-festival-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/thailand-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/track-international-parcel/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/us-customs-and-duties/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/us-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/us-shopping-holiday-calendar/` | 12 / 12 | zh, en, ja, th, ru, fr-ca, zh-tw, es, ms, pt, ro, id | ta, pa, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
+| `/guides/us-shopping-holiday-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/use-promo-code-at-checkout/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/verify-destination-promo-code/` | 13 / 11 | 全部，除 ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km | ta, vi, fil, ar, ko, ur, pl, bn, hi, my, km |
 | `/guides/volumetric-weight-calculation/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |

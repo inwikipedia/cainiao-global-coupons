@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assemble, units } from '../content/segments.mjs';
+import { assemble, units, english } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { articles } from '../content/art/recipes.mjs';
 import { articleArt } from './article-art.mjs';
@@ -187,4 +187,25 @@ test('every translated worked example links to its own locale and uses an embedd
     assert.ok(path.startsWith(prefix+'tools/')||path===prefix+'help/tracking/',url);
   }
   for(const [slug,states] of examples) assert.equal(states.size,1,slug);
+});
+
+
+test('regional shopping calendars preserve every date and English event name in its original row',()=>{
+  const calendars=english.flatMap(g=>g.sections.filter(s=>s.table?.head[2]==='English name')
+    .map(s=>({slug:g.slug,rows:s.table.rows})));
+  assert.equal(calendars.length,9);
+  const published=new Set(urls('sitemap-guides.xml'));
+  for(const {slug,rows} of calendars) for(const {key,path} of locales.slice(2)) {
+    const url=path+'guides/'+slug+'/';
+    if(key==='zh-tw'||!published.has(url)) continue;
+    const matches=[...html(url).matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td lang="en" dir="ltr">([^<]+)<\/td>/g)];
+    assert.equal(matches.length,rows.length,url);
+    matches.forEach(([,date,label,en],i)=>{
+      const [originalDate,,originalName]=rows[i];
+      const digits=s=>s.normalize('NFKC').match(/[0-9]+/g) || [];
+      assert.deepEqual(digits(date.replaceAll('&#39;',"'")),digits(originalDate),url+' '+i);
+      assert.equal(en.replaceAll('&#39;',"'").replaceAll('&amp;','&'),originalName,url+' '+i);
+      if(key!=='ja') assert.doesNotMatch(label,/\p{Script=Han}/u,url+' '+i);
+    });
+  }
 });
