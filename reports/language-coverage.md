@@ -1,9 +1,9 @@
 # 静态页面语言覆盖矩阵
 
-语言 24 · 本地 index.html 3765 · sitemap 唯一路径 3765 · 一致性错误 0 · 全量缺译 579
+语言 24 · 本地 index.html 3865 · sitemap 唯一路径 3865 · 一致性错误 0 · 全量缺译 479
 
 - 核心：864 / 864，缺 0。
-- 长篇指南：2325 / 2904，缺 579。
+- 长篇指南：2425 / 2904，缺 479。
 - 国家专题：576 / 576，缺 0。
 
 覆盖 = 本地同路径有独立静态页，且通过语言、标题、正文与重复内容检查。语言入口、备用链接和 sitemap 声明不产生覆盖。
@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms | 1629 | 1629 | 0 |
 | 2 | ta, pa, vi, fil, ar, ko, pt, ur | 1448 | 1448 | 0 |
-| 3 | pl, ro, bn, hi, id, my, km | 688 | 1267 | 579 |
+| 3 | pl, ro, bn, hi, id, my, km | 788 | 1267 | 479 |
 
 阶段验收包含此前所有阶段；任一阶段均检查全站链接、核心页面及国家专题。
 
@@ -41,13 +41,13 @@
 | ko · 한국어 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
 | pt · Português | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
 | ur · اردو | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
-| pl · Polski | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 21 / 100 | 24 / 0 |
+| pl · Polski | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 41 / 80 | 24 / 0 |
 | ro · Română | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
-| bn · বাংলা | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 1 / 120 | 24 / 0 |
-| hi · हिन्दी | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 1 / 120 | 24 / 0 |
+| bn · বাংলা | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 21 / 100 | 24 / 0 |
+| hi · हिन्दी | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 21 / 100 | 24 / 0 |
 | id · Bahasa Indonesia | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 |
-| my · မြန်မာဘာသာ | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 1 / 120 | 24 / 0 |
-| km · ភាសាខ្មែរ | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 2 / 119 | 24 / 0 |
+| my · မြန်မာဘာသာ | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 21 / 100 | 24 / 0 |
+| km · ភាសាខ្មែរ | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 22 / 99 | 24 / 0 |
 
 ## 核心（36）
 
@@ -127,27 +127,27 @@
 | `/guides/car-accessories-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/china-consolidation-shipping-guide/` | 24 / 0 | 全部 | — |
 | `/guides/china-shopping-sale-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/combine-parcels/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/combine-parcels/` | 24 / 0 | 全部 | — |
 | `/guides/consolidation-vs-direct-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/cosmetics-shipping-options/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/customs-documents/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/customs-documents/` | 24 / 0 | 全部 | — |
 | `/guides/customs-duties-basics/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/cycling-gear-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
-| `/guides/declare-sensitive-goods/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/delivery-and-signing/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/declare-sensitive-goods/` | 24 / 0 | 全部 | — |
+| `/guides/delivery-and-signing/` | 24 / 0 | 全部 | — |
 | `/guides/desk-setup-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/diy-craft-materials-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/double-11-shopping-guide/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/festival-decor-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
-| `/guides/first-consolidation-step-by-step/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/first-consolidation-step-by-step/` | 24 / 0 | 全部 | — |
 | `/guides/food-shipping-options/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/gaming-gear-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
-| `/guides/get-warehouse-address/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/get-warehouse-address/` | 24 / 0 | 全部 | — |
 | `/guides/global-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/hanfu-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/high-value-categories-to-buy/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/home-gym-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
-| `/guides/insurance-and-claims/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/insurance-and-claims/` | 24 / 0 | 全部 | — |
 | `/guides/japan-customs-and-duties/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/japan-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/japan-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
@@ -160,18 +160,18 @@
 | `/guides/overseas-chinese-goods-list/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/overseas-payment-methods/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/packing-hacks-volumetric-weight/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/parcel-arrival-notice/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/pay-shipping-fee/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/parcel-arrival-notice/` | 24 / 0 | 全部 | — |
+| `/guides/pay-shipping-fee/` | 24 / 0 | 全部 | — |
 | `/guides/pet-supplies-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/phone-accessories-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/pinduoduo-overseas-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/prohibited-items-china-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/prohibited-items-list/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/reduce-china-shipping-cost-promo-codes/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/register-and-verify-account/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/reinforced-packaging/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/remove-shoe-boxes-and-extra-weight/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/return-and-exchange-warehouse/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/register-and-verify-account/` | 24 / 0 | 全部 | — |
+| `/guides/reinforced-packaging/` | 24 / 0 | 全部 | — |
+| `/guides/remove-shoe-boxes-and-extra-weight/` | 24 / 0 | 全部 | — |
+| `/guides/return-and-exchange-warehouse/` | 24 / 0 | 全部 | — |
 | `/guides/returns-and-refunds/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/reverse-shopping-beginners-guide/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/russia-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
@@ -184,7 +184,7 @@
 | `/guides/skincare-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/small-apartment-furniture-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/small-parcel-vs-bulk-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/split-shipment-strategy/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/split-shipment-strategy/` | 24 / 0 | 全部 | — |
 | `/guides/spring-festival-shopping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/stationery-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/storage-organizers-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
@@ -203,18 +203,18 @@
 | `/guides/tea-and-coffee-unboxing-vlog/` | 20 / 4 | 全部，除 bn, hi, my, km | bn, hi, my, km |
 | `/guides/thailand-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/thailand-shopping-festival-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/track-international-parcel/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/track-international-parcel/` | 24 / 0 | 全部 | — |
 | `/guides/us-customs-and-duties/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/us-route-comparison/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
 | `/guides/us-shopping-holiday-calendar/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/use-promo-code-at-checkout/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/use-promo-code-at-checkout/` | 24 / 0 | 全部 | — |
 | `/guides/verify-destination-promo-code/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/volumetric-weight-calculation/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/volumetric-weight-calculation/` | 24 / 0 | 全部 | — |
 | `/guides/volumetric-weight-explained/` | 20 / 4 | 全部，除 pl, bn, hi, my | pl, bn, hi, my |
-| `/guides/warehouse-storage-overdue/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/weight-and-billing-rules/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/warehouse-storage-overdue/` | 24 / 0 | 全部 | — |
+| `/guides/weight-and-billing-rules/` | 24 / 0 | 全部 | — |
 | `/guides/weight-based-vs-volume-based/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
-| `/guides/what-is-consolidated-shipping/` | 19 / 5 | 全部，除 pl, bn, hi, my, km | pl, bn, hi, my, km |
+| `/guides/what-is-consolidated-shipping/` | 24 / 0 | 全部 | — |
 
 ## 国家专题（24）
 

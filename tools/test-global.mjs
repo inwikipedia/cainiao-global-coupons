@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import tutorials from '../content/en-tutorial.mjs';
 import { assemble, units, english } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { articles } from '../content/art/recipes.mjs';
@@ -121,6 +122,20 @@ test('core pages, country topics and starter guide always switch to the same top
       assert.equal(new URL(link,site.site_url+url).pathname,target.path+suffix.slice(1),url+' '+tag);
     }
     if (['ar','ur'].includes(l.key)) assert.match(page,/<html lang="(ar|ur)" dir="rtl">/);
+  }
+});
+
+test('all consolidation tutorials are published in every locale, without guide hub fallbacks',()=>{
+  const published = new Set(urls('sitemap-guides.xml'));
+  assert.equal(tutorials.length,20);
+  for (const {slug} of tutorials) {
+    const expected = locales.map(l=>l.path+'guides/'+slug+'/').sort();
+    for (const path of expected) {
+      assert.ok(published.has(path),path);
+      const targets = [...html(path).matchAll(/<a class="language-tab" href="([^"]+)"/g)]
+        .map(([,href])=>new URL(href,site.site_url+path).pathname);
+      assert.deepEqual(targets.sort(),expected,path);
+    }
   }
 });
 

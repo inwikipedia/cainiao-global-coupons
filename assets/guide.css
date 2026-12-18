@@ -189,3 +189,6 @@
 .guide-example figcaption {padding:14px 18px;line-height:1.7;font-size:14px;color:#384e6b}
 .guide-example a {color:var(--brand-dark);font-weight:650}
 @media(max-width:640px){.guide-hero .article-art{width:min(34%,144px);margin:0 0 8px 10px}.guide-hero h1{clear:both;letter-spacing:-.025em;overflow-wrap:anywhere}.hub-section-head .article-art{width:80px}.hub-section-head p{flex-basis:100%}}
+/* Leave room for stacked marks above and below Myanmar and Khmer letters. */
+html:is(:lang(my),:lang(km)) .guide-page :is(h1,h2,h3){line-height:1.65;letter-spacing:normal}
+@media(max-width:640px){html:is(:lang(my),:lang(km)) .guide-hero h1{font-size:26px}}
