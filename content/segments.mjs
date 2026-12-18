@@ -26,7 +26,8 @@ export function units(source) {
 }
 function tokens(value) {
   const placeholders=value.match(/\{\{[^{}]*\}\}/g) ?? [];
-  return [...placeholders,...codes.map(code=>value.split(code).length-1)].sort().join('|');
+  // Keep counts in destination order: swapping USONLY for CAONLY must fail.
+  return JSON.stringify([placeholders.sort(),codes.map(code=>value.split(code).length-1)]);
 }
 // Number tokens may move in a translation, and decimal punctuation can change.
 // Unit/brand abbreviations and internal template references are checked separately.
@@ -37,6 +38,10 @@ export function assemble(source, translations, hash, key) {
   if (hash!==expected || translations.length!==values.length) throw Error(`Stale or incomplete translation ${id}: ${translations.length}/${values.length}`);
   for (let i=0;i<values.length;i++) {
     const t=translations[i];
+    // Brand names and short table labels can legitimately match the source.
+    if(t===values[i] && (t.replace(/\{\{[^{}]+\}\}/g,'').match(/[a-z]+/gi) ?? []).length>=8) {
+      throw Error(`Untranslated English passage: ${id} segment ${i+1}`);
+    }
     if(typeof t==='string' && numbers(t)!==numbers(values[i])) throw Error(`Review numbers: ${id} segment ${i+1} (${numbers(t)} vs ${numbers(values[i])})`);
     if(typeof t!=='string'||!t.trim()||t.split('**').length!==values[i].split('**').length||/[\uFFFD]|<\/?[a-z]+\b[^>]*>/i.test(t)||tokens(t)!==tokens(values[i])) throw Error(`Review ${id} segment ${i+1}: ${t}`);
   }

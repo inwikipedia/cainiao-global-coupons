@@ -1,0 +1,33 @@
+{
+  "hash": "741a39e3f47b67b7",
+  "lines": [
+    "Gửi hàng từ Trung Quốc đến Mỹ (US): đường hàng không, đường biển và giao chặng cuối",
+    "Gửi hàng đến Hoa Kỳ: chọn mức tốc độ trước rồi chọn cách tính cước",
+    "So sánh tuyến hàng không, đường biển, chuyên biệt và bưu chính đến Mỹ (US) theo cách tính cước, hải quan, giao hàng và loại hàng, kể cả kiểm tra địa chỉ và mã.",
+    "Hoa Kỳ là thị trường giao hàng lớn với định dạng địa chỉ chi tiết và quy định hải quan thường xuyên thay đổi. Thời gian và cách tính cước mới là một nửa câu chuyện chọn tuyến; cách xử lý của hải quan và giao chặng cuối quyết định phần trải nghiệm còn lại.",
+    "Dùng đường hàng không hoặc chuyển phát nhanh cho kiện gọn cần gấp, đường biển cho lô cồng kềnh không gấp.",
+    "Địa chỉ Mỹ (US) cần tên bang viết tắt, mã ZIP và số căn hộ, kèm số điện thoại liên lạc được.",
+    "Quy định nhập khẩu hàng giá trị thấp đã thay đổi nhiều lần những năm gần đây; kiểm tra thông tin hiện hành từ CBP và hãng vận chuyển trước khi gửi.",
+    "Các loại tuyến phổ biến",
+    "Chuyển phát nhanh đường hàng không có thời gian ngắn hơn, tính cước theo kilôgam và áp dụng trọng lượng quy đổi, phù hợp với hàng nhỏ gọn hoặc giá trị cao. Đường biển và dịch vụ đường biển kèm giao hàng có đơn giá thấp hơn cho hàng cồng kềnh hoặc số lượng lớn nhưng thời gian dài hơn. Tuyến chuyên biệt kết hợp chặng chính và giao chặng cuối, nằm giữa các phương án trên. Kênh bưu chính phủ rộng nhưng khả năng theo dõi và thời gian vận chuyển dao động nhiều hơn.",
+    "Với các tuyến Trung Quốc đi Mỹ (USA), hãy xem thời gian dự kiến và giá hiện tại trên trang tuyến đã chọn thay vì ấn định số ngày cố định tại đây. {{guide:air-vs-sea-freight}} giải thích những đánh đổi giữa các phương thức vận chuyển. Chọn tuyến phù hợp nhóm sản phẩm và mức dịch vụ cần thiết trước khi so tổng tiền.",
+    "Trọng lượng tính cước và phụ phí",
+    "Đường hàng không thường tính trọng lượng quy đổi với hệ số chia tương đối nhỏ, còn đường biển có thể báo giá theo mét khối hoặc kilôgam kèm phí pallet, cảng và giao hàng. Một số điểm đến có thể bị tính phụ phí vùng xa. Vì thế không thể so riêng dòng cước cơ bản nếu chưa biết căn cứ tính cước và phí dịch vụ đi kèm.",
+    "Tra vùng giao xa theo mã ZIP và tính trọng lượng quy đổi từ thùng ngoài thực tế. {{guide:weight-based-vs-volume-based}} hướng dẫn tính lại tổng chi phí đầy đủ. Với nội thất, xem thêm {{guide:large-furniture-shipping}} để tính cả pallet và mức dịch vụ giao chặng cuối.",
+    "Thông quan",
+    "Quy định nhập khẩu hàng giá trị thấp của Mỹ (US) đã thay đổi nhiều lần những năm gần đây, nên ngưỡng miễn thuế cũ bạn nhớ không phải căn cứ đáng tin cho lô mới. Trước khi gửi, xem thông báo mới nhất của CBP hoặc hỏi hãng cách tuyến hiện tại xử lý hải quan và thuế.",
+    "Đảm bảo giá trị khai báo khớp với chứng từ thanh toán và liệt kê riêng từng sản phẩm nếu có nhiều món. {{guide:us-customs-and-duties}} nêu các mục kiểm tra riêng cho nơi đến này. Tên hàng, số lượng và giá trị chính xác giúp đánh giá phương thức thông quan có phù hợp với lô hàng thực tế của bạn không.",
+    "Địa chỉ và giao chặng cuối",
+    "Chặng cuối có thể do USPS, UPS, FedEx hoặc hãng khu vực đảm nhận. Ghi rõ tên bang viết tắt, mã ZIP, ZIP+4 nếu biết và số căn hộ hoặc số đơn vị. Địa chỉ đầy đủ đặc biệt quan trọng khi nhãn quốc tế được chuyển sang mạng lưới giao hàng nội địa.",
+    "Nếu người nhận thường xuyên vắng nhà dài ngày, cân nhắc điểm nhận hàng hoặc ủy quyền ký nhận khi dịch vụ hỗ trợ. Kiện để trước cửa theo ủy quyền thường không được bồi thường nếu mất, nên cân nhắc vị trí giao và giá trị sản phẩm trước khi chọn.",
+    "Sáu mục cần kiểm tra khi chọn tuyến",
+    "Lần lượt xem thời gian vận chuyển, trọng lượng tính cước, phương thức thông quan, phạm vi giao hàng, bảo vệ theo giá trị khai báo và tổng chi phí. Kiểm tra đủ sáu mục trước khi đặt dịch vụ vận chuyển quốc tế và lưu thông tin tuyến dùng để tính toán.",
+    "Với tuyến đi Mỹ (US), nhập mã vận chuyển USONLY vào ô mã ưu đãi khi thanh toán. Kiểm tra tổng tiền có giảm không trước khi trả. Mã này dành cho điểm đến Hoa Kỳ, không thay đổi hạn chế sản phẩm, cách xử lý của hải quan hay quy tắc tính cước của tuyến đã chọn.",
+    "Giao đến Mỹ (US) nhanh nhất mất bao lâu?",
+    "Tùy tuyến đã chọn, chỗ trống trên chuyến bay và thông quan. Tránh lên kế hoạch cứng nhắc chỉ dựa vào số ngày quảng cáo và dành thời gian dự phòng cho lô hàng.",
+    "Đồ nội thất lớn có đáng gửi đường biển không?",
+    "Với đồ lớn, đường biển thường rẻ hơn đường hàng không nhưng lượng tối thiểu, pallet và phí giao hàng đều quan trọng. Xin báo giá trọn lô cho đúng địa chỉ.",
+    "Hải quan Mỹ (US) có yêu cầu mã số thuế (ID) không?",
+    "Lô cá nhân và thương mại có yêu cầu khác nhau. Làm theo yêu cầu hiện hành của hãng và quy định CBP áp dụng cho loại lô hàng đó."
+  ]
+}

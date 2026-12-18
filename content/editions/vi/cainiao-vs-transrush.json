@@ -1,0 +1,33 @@
+{
+  "hash": "7e8bab72453e14ab",
+  "lines": [
+    "Cainiao và TransRush: dịch vụ chuyển tiếp lâu năm và tích hợp nền tảng",
+    "Cainiao và TransRush: cân nhắc giữa thao tác thuận tiện và lựa chọn tuyến linh hoạt",
+    "So sánh Cainiao và TransRush về xử lý tại kho, gom hàng, lựa chọn tuyến, tính cước, hỗ trợ sau bán hàng và các bước gửi thử lần đầu.",
+    "TransRush là tên tuổi lâu năm trong lĩnh vực mua sắm ở nước ngoài và chuyển tiếp bưu kiện, còn Cainiao phát triển dựa trên hệ thống đơn hàng của nền tảng. Một bên giống công cụ chuyển tiếp hơn, bên kia giống hạ tầng logistics kết nối với nền tảng mua sắm hơn.",
+    "Nếu ưu tiên đồng bộ đơn trên nền tảng và theo dõi tập trung, Cainiao thuận tiện hơn.",
+    "Nếu ưu tiên gom hàng từ nhiều nền tảng và lựa chọn tuyến, dịch vụ chuyển tiếp bên thứ ba có thể linh hoạt hơn.",
+    "Lần đầu gửi, dùng một kiện giá trị thấp để thử khâu nhập kho và xem bộ phận chăm sóc khách hàng phản hồi ra sao.",
+    "Quy trình thao tác khác nhau thế nào?",
+    "Dịch vụ gom hàng của nền tảng thường cho phép truy cập từ trang đơn hàng và tự động chuyển một số thông tin khai báo trước sang. Dịch vụ chuyển tiếp bên thứ ba thường yêu cầu bạn tự nhập mã vận đơn nội địa, thông tin sản phẩm và giá trị khai báo. Như vậy bạn phải thao tác nhiều bước hơn nhưng cũng tự do hơn khi sắp xếp lô hàng.",
+    "Nếu thường mua trên nhiều nền tảng, bạn có thể dùng cách khai báo trước thủ công làm quy trình tiếp nhận chung cho tất cả. Nếu chỉ mua trên Taobao, chuyển dữ liệu tự động thường đỡ tốn công hơn. Người mới có thể xem toàn bộ trình tự tại {{guide:first-consolidation-step-by-step}} trước khi quyết định quy trình nào dễ hiểu hơn.",
+    "Xử lý tại kho và gom hàng",
+    "Khi so sánh các kho, hãy chú ý tốc độ nhập kho, có ảnh hay không, có thể bỏ bao bì để giảm trọng lượng lúc gộp kiện không, thời gian lưu kho miễn phí, phí lưu kho quá hạn và phản hồi của bộ phận chăm sóc khách hàng. Những chi tiết vận hành này ảnh hưởng trực tiếp đến trải nghiệm hằng ngày hơn lời quảng cáo chung về thời gian vận chuyển.",
+    "Cũng nên xem kho nhận diện kiện thế nào và hiển thị xác nhận gì sau khi từng kiện đến. Các câu hỏi thực tế trong {{guide:combine-parcels}} rất hữu ích ở đây: bạn cần biết những kiện nào gộp được, đóng gói lại làm thay đổi điều gì và khi nào xem được trọng lượng gửi cuối cùng.",
+    "Tuyến và hạn chế",
+    "Dịch vụ chuyển tiếp bên thứ ba có thể cung cấp nhiều cách kết hợp tuyến hơn, nhất là với hàng nhạy cảm, hàng cồng kềnh và dịch vụ tiết kiệm. Dịch vụ của nền tảng thường có tuyến chuẩn hóa hơn và nêu rõ các hạn chế hơn. Dù chọn cách nào, bạn vẫn cần đối chiếu sản phẩm với kênh vận chuyển.",
+    "Liệt kê nhóm sản phẩm và quốc gia đến trước khi hỏi tuyến nào nhận hàng. Nếu có liên quan, ghi thêm chi tiết về pin, chất lỏng, kích thước hoặc chất liệu. Chỉ xem danh sách tuyến không đủ để biết chính xác món của bạn có được gửi không, còn tên nhóm hàng chung chung có thể che mất một hạn chế quan trọng.",
+    "So sánh các khoản phí",
+    "Đưa cước mức cân đầu tiên, đơn giá cân tiếp theo, quy tắc quy đổi thể tích, phí gom hàng, phí gia cố, bảo vệ theo giá trị khai báo và phí lưu kho quá hạn vào cùng một bảng so sánh. Đừng quyết định chỉ dựa trên một con số chi phí mỗi kilôgam.",
+    "Nếu thông tin hiện có chưa rõ, hãy xin cả hai bên báo giá cùng một lô. Cung cấp cùng nơi đến, kích thước, trọng lượng, nhóm hàng và yêu cầu dịch vụ. Sau đó so trọng lượng tính cước và từng khoản bổ sung, không chỉ cước cơ bản. Nhờ vậy bạn có căn cứ cụ thể để chọn Cainiao hay TransRush thay vì phỏng đoán.",
+    "Hỗ trợ sau bán hàng và trách nhiệm",
+    "Một đơn vị chuyển tiếp lâu năm có thể có quy trình hoàn thiện nhưng bộ phận chăm sóc khách hàng vẫn có thể phản hồi chậm vào cao điểm. Dịch vụ của nền tảng có đầu mối tập trung, nhưng vẫn phải căn cứ vào điều khoản áp dụng để xác định trách nhiệm. Với cả hai mô hình, tên tuổi quen thuộc không thay thế được quy trình bồi thường rõ ràng.",
+    "Giữ mọi hồ sơ và xác định khâu chịu trách nhiệm theo thứ tự: nhập kho, gộp kiện, xuất kho, thông quan và giao chặng cuối. Ảnh chụp màn hình, ảnh hàng và mốc thời gian giúp phân biệt lỗi của người bán với lỗi của kho hoặc hãng vận chuyển, để bạn gửi yêu cầu bồi thường đúng nơi với đúng bằng chứng.",
+    "TransRush có phù hợp với người mới không?",
+    "Quy trình không quá khó nhưng cần khai báo trước thủ công và chọn tuyến. Người mới nên đọc hướng dẫn thao tác trước rồi thử quy trình với một kiện giá trị thấp.",
+    "Cainiao có gộp được kiện từ nhiều nền tảng không?",
+    "Tùy dịch vụ và tài khoản cụ thể. Dịch vụ gom hàng của nền tảng thường ưu tiên đơn trên chính nền tảng đó, còn kiện từ bên ngoài có thể bị hạn chế.",
+    "Đơn vị chuyển tiếp lâu năm có nhất thiết ổn định hơn không?",
+    "Không nhất thiết. Độ ổn định tùy tuyến, năng lực mùa cao điểm và quy trình hỗ trợ. Hãy dùng thông tin tuyến hiện tại và một lô gửi thử nhỏ để đánh giá dịch vụ theo nhu cầu của bạn."
+  ]
+}

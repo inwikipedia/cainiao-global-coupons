@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { assemble, units } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { articles } from '../content/art/recipes.mjs';
 import { articleArt } from './article-art.mjs';
@@ -9,6 +10,15 @@ const read = path => readFileSync(new URL('..'+path,import.meta.url),'utf8');
 const site = JSON.parse(read('/site-data.json'));
 const html = url => read(url+'index.html');
 const urls = file => [...read('/'+file).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+
+test('translated guides keep the exact destination codes and do not reuse English passages',()=>{
+  const source={slug:'sample',lead:'Use USONLY for a shipment going to the United States.',title:'Cainiao'};
+  const {values,hash}=units(source);
+  const translate=lead=>assemble(source,['Cainiao',lead],hash,'es');
+  assert.equal(translate('Para envíos a Estados Unidos, usa USONLY.').title,'Cainiao');
+  assert.throws(()=>translate('Para envíos a Estados Unidos, usa CAONLY.'),/Review es\/sample segment 2/);
+  assert.throws(()=>translate(values[1]),/Untranslated English passage/);
+});
 
 test('V3 language groups, destinations, RTL, canonical and home alternates',()=>{
   const phases = ['zh-CN en ja th ru fr-CA zh-TW es ms','ta pa vi fil ar ko pt ur','pl ro bn hi id my km'];
