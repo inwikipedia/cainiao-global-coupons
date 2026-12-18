@@ -688,7 +688,7 @@ function renderLocalHub({key,path:rootPath,hreflang:lang}) {
 <main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${rootPath}">${esc(u.home)}</a><h1>${esc(u.guides)}</h1><p>${esc(start.lead)}</p><a class="start-link" href="${url+starterSlug}/">${esc(start.title)} →</a></div>${illustration('guides')}</div></div>
 <div class="wrap local-guide"><div data-site-search></div><h2>${esc(u.steps)}</h2><ol>${cards}</ol>
 <h2>${esc(u.choose)}</h2><div class="local-markets">${markets}</div>
-${library}<h2>${esc(u.library)}</h2><p>${esc(u.guideNote)}</p><div class="local-markets"><a hreflang="en" lang="en" href="/en/guides/">English · ${MANIFEST.languages.en}</a><a hreflang="zh-CN" lang="zh-CN" href="/guides/">简体中文 · ${MANIFEST.languages.zh}</a></div>
+${library}
 </div></main><footer class="wrap tools-end"><a href="${rootPath}about/">${esc(u.about)}</a><div>${appDownload(SITE_DATA,lang,null,esc)}</div></footer></body></html>\n`;
   writeFileIfChanged(path.join(ROOT,url,'index.html'),html);
 }

@@ -1,9 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import comparisons from '../content/en-compare.mjs';
-import shopping from '../content/en-reverse.mjs';
-import tutorials from '../content/en-tutorial.mjs';
 import { assemble, units, english } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { articles } from '../content/art/recipes.mjs';
@@ -56,6 +53,8 @@ test('language menus on all public pages link to real destinations and mark the 
     assert.match(markup,/locale-menu\.js/);
     const links=[...markup.matchAll(/<a class="language-tab" href="([^"]+)"[^>]+>/g)];
     assert.equal(links.length,24,path);
+    const tags = links.map(([tag])=>tag.match(/hreflang="([^"]+)"/)?.[1]);
+    assert.deepEqual(tags.sort(),locales.map(l=>l.hreflang).sort(),path);
     for(const [,href] of shortcuts) assert.ok(links.some(link=>link[1]===href),path);
     assert.equal(links.filter(([tag])=>tag.includes('aria-current="page"')).length,1,path);
     for(const [tag,href] of links){
@@ -127,19 +126,11 @@ test('core pages, country topics and starter guide always switch to the same top
   }
 });
 
-test('tutorials, comparisons and overseas shopping guides have direct links in every locale',()=>{
-  const published = new Set(urls('sitemap-guides.xml'));
-  const slugs = new Set([...tutorials,...comparisons,...shopping].map(g=>g.slug));
-  assert.equal(slugs.size,60);
-  for (const slug of slugs) {
-    const expected = locales.map(l=>l.path+'guides/'+slug+'/').sort();
-    for (const path of expected) {
-      assert.ok(published.has(path),path);
-      const targets = [...html(path).matchAll(/<a class="language-tab" href="([^"]+)"/g)]
-        .map(([,href])=>new URL(href,site.site_url+path).pathname);
-      assert.deepEqual(targets.sort(),expected,path);
-    }
-  }
+test('every locale publishes all 121 guide topics with no missing or extra entries',()=>{
+  const expected = locales.flatMap(l=>english.map(g=>l.path+'guides/'+g.slug+'/'));
+  const actual = urls('sitemap-guides.xml').filter(url=>!url.endsWith('/guides/'));
+  assert.equal(expected.length,24*121);
+  assert.deepEqual(actual.sort(),expected.sort());
 });
 
 test('all published guide translations preserve article sections, questions, table rows and direct language peers',()=>{
@@ -169,7 +160,7 @@ test('all published guide translations preserve article sections, questions, tab
       for (const [,href,lang] of page.matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)"/g)) {
         const locale=locales.find(l=>l.hreflang===lang);
         const target=locale.path+'guides/'+slug+'/';
-        assert.equal(new URL(href,site.site_url+url).pathname,paths.has(target)?target:locale.path+'guides/',url+' '+lang);
+        assert.equal(new URL(href,site.site_url+url).pathname,target,url+' '+lang);
       }
     }
   }

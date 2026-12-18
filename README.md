@@ -1,6 +1,6 @@
 # cainiao集运 — Cainiao Shipping Promo Code Guide
 
-Static shipping directory with 24 localized editions covering ten destinations. All 121 guide topics are available in the 17 phase 1 and phase 2 languages. The starter guide is available in every language. No backend, database, paid service or runtime build is required.
+Static shipping directory in 24 languages covering ten destinations. Each language has 36 core pages, 24 market topics and 121 guides, for a total of 4,344 pages. No backend, database, paid service or runtime build is required.
 
 > **Scope:** Independent directory of long-term codes verified by the site operator. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
@@ -8,7 +8,7 @@ The five sitemaps contain 24 homepages, all translated articles and their 24 hub
 
 ## V3 language coverage and illustrations
 
-All 24 languages cover 36 core routes, 24 market topics, the beginner’s guide, 20 shipping tutorials, 18 comparisons and 22 overseas shopping guides. `npm run check` includes `npm run check:phase2`, which requires all 3,077 pages in the first two groups and site-wide consistency. `npm run check:full` additionally requires full coverage of all 121 guide topics in each locale. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. See [per-route coverage](reports/language-coverage.md) for outstanding translations. `npm run check:coverage` verifies files, local links and sitemap membership; it does not certify linguistic accuracy. Only real translations are used in article-level hreflang.
+`npm run check` includes `npm run check:full` and requires all 4,344 pages. The language menu links directly to the same topic in every language. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. `npm run check:coverage` updates the [per-route coverage report](reports/language-coverage.md) and checks files, links and sitemap membership. These checks do not replace native-language review.
 
 Artwork is generated from `content/art/recipes.mjs` and the vendored Tabler outlines (see `THIRD_PARTY_NOTICES.md`). `tools/article-art.mjs` builds standalone data URIs; `tools/guide-diagram.mjs` supplies worked examples. No client icon runtime or remote images are required.
 
