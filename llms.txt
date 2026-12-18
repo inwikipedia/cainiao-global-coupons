@@ -5,7 +5,7 @@
 ## Site facts
 
 - 10 destination-specific promo codes
-- 1593 guide pages (121 Simplified Chinese, 121 English, 121 Traditional Chinese and 1230 other localized articles)
+- 1608 guide pages (121 Simplified Chinese, 121 English, 121 Traditional Chinese and 1245 other localized articles)
 - 121 Chinese–English pairs, including 20 originally written in English; 121 Traditional Chinese editions
 - 24 homepage languages (zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms, ta, pa, vi, fil, ar, ko, pt, ur, pl, ro, bn, hi, id, my, km); full guide library in Chinese and English
 - No sign-up, no payment and no order processing on this site
@@ -1145,7 +1145,7 @@
 - မြန်မာဘာသာ: https://cainiao-coupons.biggemedtech.com/my/ · [Guides](https://cainiao-coupons.biggemedtech.com/my/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/my/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/my/help/)
 - ភាសាខ្មែរ: https://cainiao-coupons.biggemedtech.com/km/ · [Guides](https://cainiao-coupons.biggemedtech.com/km/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/km/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/km/help/)
 
-## Guide library (1593 articles)
+## Guide library (1608 articles)
 
 - Chinese index: https://cainiao-coupons.biggemedtech.com/guides/
 - English index: https://cainiao-coupons.biggemedtech.com/en/guides/
@@ -1554,13 +1554,21 @@
 - [Panduan pemula untuk pengiriman gabungan dari Tiongkok](https://cainiao-coupons.biggemedtech.com/id/guides/china-consolidation-shipping-guide/)
 - [တရုတ်နိုင်ငံမှ ပါဆယ်ပေါင်းပို့နည်း အစပြုသူများအတွက် လမ်းညွှန်](https://cainiao-coupons.biggemedtech.com/my/guides/china-consolidation-shipping-guide/)
 - [ការដឹកជញ្ជូនកញ្ចប់រួមពីប្រទេសចិន៖ មគ្គុទ្ទេសក៍សម្រាប់អ្នកចាប់ផ្តើម](https://cainiao-coupons.biggemedtech.com/km/guides/china-consolidation-shipping-guide/)
+- [سكربت فيديو فتح منتجات الأطفال: الشهادات والتفاصيل](https://cainiao-coupons.biggemedtech.com/ar/guides/baby-products-unboxing-vlog/)
 - [سيناريو فتح معدات التخييم: الوزن والطي والتركيب في الموقع](https://cainiao-coupons.biggemedtech.com/ar/guides/camping-gear-unboxing-vlog/)
+- [سكربت فيديو فتح إكسسوارات السيارات: الملاءمة والتركيب](https://cainiao-coupons.biggemedtech.com/ar/guides/car-accessories-unboxing-vlog/)
+- [سكربت فتح أجهزة الألعاب الطرفية: زمن الاستجابة والإحساس والبرمجيات](https://cainiao-coupons.biggemedtech.com/ar/guides/gaming-gear-unboxing-vlog/)
 - [سيناريو فتح صندوق الهانفو: القماش والتفصيل والملاءمة](https://cainiao-coupons.biggemedtech.com/ar/guides/hanfu-unboxing-vlog/)
+- [سكربت فيديو فتح معدات الجيم المنزلي: المساحة والضوضاء والقدرة الاستيعابية](https://cainiao-coupons.biggemedtech.com/ar/guides/home-gym-unboxing-vlog/)
 - [سيناريو فتح صندوق جهاز مطبخ: الجهد والقابس والاختبارات](https://cainiao-coupons.biggemedtech.com/ar/guides/kitchen-appliance-unboxing-vlog/)
+- [سكربت فيديو فتح نماذج التجميع: الإطارات والتفاصيل والتجميع](https://cainiao-coupons.biggemedtech.com/ar/guides/model-kits-unboxing-vlog/)
 - [سيناريو فتح صندوق مستلزمات الحيوانات الأليفة: دع حيوانك يختبرها](https://cainiao-coupons.biggemedtech.com/ar/guides/pet-supplies-unboxing-vlog/)
 - [سيناريو فتح صندوق إكسسوارات الهاتف: كيف تجعل القطع الصغيرة مفيدة للمشاهد؟](https://cainiao-coupons.biggemedtech.com/ar/guides/phone-accessories-unboxing-vlog/)
+- [سكربت فيديو فتح منتجات العناية بالبشرة: المكونات والملمس والاستخدام عبر الوقت](https://cainiao-coupons.biggemedtech.com/ar/guides/skincare-unboxing-vlog/)
 - [سيناريو فتح صندوق قرطاسية: وازن بين أصوات ASMR والاختبارات المفيدة](https://cainiao-coupons.biggemedtech.com/ar/guides/stationery-unboxing-vlog/)
+- [سكربت فيديو فتح منظمات التخزين: اجعل المقارنة قبل وبعد هي عامل الجذب](https://cainiao-coupons.biggemedtech.com/ar/guides/storage-organizers-unboxing-vlog/)
 - [سيناريو فتح صندوق أدوات منزلية: 8 لقطات لفيديو عفوي](https://cainiao-coupons.biggemedtech.com/ar/guides/taobao-home-goods-unboxing-vlog/)
+- [سكربت فتح معدات الشاي والقهوة: الصوت والملمس وتدفق الماء](https://cainiao-coupons.biggemedtech.com/ar/guides/tea-and-coffee-unboxing-vlog/)
 - [Compras en 1688 para pequeños negocios: muestras, mínimos y envío](https://cainiao-coupons.biggemedtech.com/es/guides/1688-sourcing-small-business/)
 - [Compras al por mayor en 1688 desde el extranjero: cantidades mínimas de pedido, inspección y pedidos pequeños de prueba](https://cainiao-coupons.biggemedtech.com/es/guides/1688-wholesale-shopping/)
 - [Festival de compras 618: cómo aprovechar las ofertas de mitad de año si compras desde el extranjero](https://cainiao-coupons.biggemedtech.com/es/guides/618-shopping-guide/)
@@ -2217,6 +2225,7 @@
 - [ਪਹਿਲੀ ਵਾਰ ਪਾਰਸਲ ਇਕੱਠੇ ਕਰਕੇ ਭੇਜਣਾ: ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਤੋਂ ਲੈ ਕੇ ਪਾਰਸਲ ਮਿਲਣ ਤੱਕ ਦਾ ਹਰ ਕਦਮ](https://cainiao-coupons.biggemedtech.com/pa/guides/first-consolidation-step-by-step/)
 - [ਪਾਰਸਲ ਇਕੱਠੇ ਕਰਕੇ ਭੇਜਣ ਵਾਲੇ ਗੋਦਾਮ ਦਾ ਪਤਾ ਕਿਵੇਂ ਭਰੀਏ: ਕੋਡ, ਪਾਰਸਲ ਲੈਣ ਵਾਲੇ ਅਤੇ ਗ਼ਲਤੀਆਂ](https://cainiao-coupons.biggemedtech.com/pa/guides/get-warehouse-address/)
 - [ਪਾਰਸਲ ਇਕੱਠੇ ਕਰਕੇ ਭੇਜਣ ਲਈ ਢੋਆ-ਢੁਆਈ ਦਾ ਬੀਮਾ ਤੇ ਮੁਆਵਜ਼ੇ ਦੇ ਦਾਅਵੇ: ਬੀਮੇ ਦੇ ਘੇਰੇ ਵਿੱਚ ਆਉਂਦੇ ਨੁਕਸਾਨ, ਹੱਦਾਂ ਤੇ ਸਬੂਤ](https://cainiao-coupons.biggemedtech.com/pa/guides/insurance-and-claims/)
+- [ਰਸੋਈ ਦੇ ਉਪਕਰਨਾਂ ਦੀ ਅਨਬਾਕਸਿੰਗ ਵੀਡੀਓ ਸਕ੍ਰਿਪਟ: ਵੋਲਟੇਜ, ਪਲੱਗ ਅਤੇ ਜਾਂਚਾਂ](https://cainiao-coupons.biggemedtech.com/pa/guides/kitchen-appliance-unboxing-vlog/)
 - [ਚੀਨ ਤੋਂ ਖ਼ਰੀਦੇ ਸਾਮਾਨ ਦੀ ਘਰ ਪਹੁੰਚਣ ਤੱਕ ਦੀ ਕੁੱਲ ਲਾਗਤ ਕਿਵੇਂ ਗਿਣੀਏ](https://cainiao-coupons.biggemedtech.com/pa/guides/landed-cost-calculation/)
 - [ਪੈਕਿੰਗ ਦੇ ਤਰੀਕੇ ਜਿਨ੍ਹਾਂ ਨਾਲ ਆਕਾਰ ਤੋਂ ਗਿਣਿਆ ਭਾਰ ਘਟ ਸਕਦਾ ਹੈ](https://cainiao-coupons.biggemedtech.com/pa/guides/packing-hacks-volumetric-weight/)
 - [ਗੋਦਾਮ ਆਉਣ ਵਾਲੇ ਪਾਰਸਲ ਦੀ ਅਗਾਊਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਪ੍ਰਾਪਤੀ ਵੇਲੇ ਜਾਂਚ: ਪਾਰਸਲ ਨੂੰ ਲਾਵਾਰਸ ਕਰਾਰ ਦਿੱਤੇ ਜਾਣ ਤੋਂ ਬਚਾਓ](https://cainiao-coupons.biggemedtech.com/pa/guides/parcel-arrival-notice/)
@@ -2228,6 +2237,7 @@
 - [ਭੇਜਣ ਵੇਲੇ ਭਾਰ ਘਟਾਉਣ ਲਈ ਪੈਕਿੰਗ ਹਟਾਉਣੀ: ਜੁੱਤੀਆਂ ਦੇ ਡੱਬੇ, ਤੋਹਫ਼ਿਆਂ ਦੇ ਡੱਬੇ ਤੇ ਖਾਲੀ ਥਾਂ ਭਰਨ ਵਾਲਾ ਸਾਮਾਨ](https://cainiao-coupons.biggemedtech.com/pa/guides/remove-shoe-boxes-and-extra-weight/)
 - [ਪਾਰਸਲ ਇਕੱਠੇ ਕਰਕੇ ਭੇਜਣਾ: ਬਰਾਮਦ ਤੋਂ ਪਹਿਲਾਂ ਗੋਦਾਮ ਤੋਂ ਸਾਮਾਨ ਵਾਪਸ ਭੇਜੋ](https://cainiao-coupons.biggemedtech.com/pa/guides/return-and-exchange-warehouse/)
 - [ਇਕੱਠੇ ਕੀਤੇ ਪਾਰਸਲਾਂ ਦੀ ਖੇਪ ਨੂੰ ਦੋ ਪਾਰਸਲਾਂ ਵਿੱਚ ਕਦੋਂ ਵੰਡਣਾ ਚਾਹੀਦਾ ਹੈ](https://cainiao-coupons.biggemedtech.com/pa/guides/split-shipment-strategy/)
+- [ਘਰੇਲੂ ਸਮਾਨ ਦੀ ਅਨਬਾਕਸਿੰਗ ਵੀਲਾਗ: ਅਸਲੀ ਵੀਡੀਓ ਲਈ 8 ਸ਼ਾਟ](https://cainiao-coupons.biggemedtech.com/pa/guides/taobao-home-goods-unboxing-vlog/)
 - [Taobao ਤੋਂ ਆਸਟ੍ਰੇਲੀਆ: ਕੁਆਰੰਟੀਨ, GST ਅਤੇ ਡਿਲਿਵਰੀ](https://cainiao-coupons.biggemedtech.com/pa/guides/taobao-shipping-to-australia/)
 - [Taobao ਤੋਂ ਕੈਨੇਡਾ: ਡਾਕ ਅਤੇ ਕੋਰੀਅਰ ਰਾਹੀਂ ਕਸਟਮ ਕਲੀਅਰੈਂਸ ਦੀ ਤੁਲਨਾ](https://cainiao-coupons.biggemedtech.com/pa/guides/taobao-shipping-to-canada/)
 - [Taobao ਤੋਂ ਜਪਾਨ: ਪਤਾ, ਕਸਟਮ ਅਤੇ ਖਾਣੇ ਦੇ ਨਿਯਮ](https://cainiao-coupons.biggemedtech.com/pa/guides/taobao-shipping-to-japan/)
@@ -2623,6 +2633,8 @@
 - [Тарифы объединённой доставки: фактический и объёмный вес, базовые ставки](https://cainiao-coupons.biggemedtech.com/ru/guides/weight-and-billing-rules/)
 - [Оплата по весу или объёму: какой способ расчёта подходит вашему грузу?](https://cainiao-coupons.biggemedtech.com/ru/guides/weight-based-vs-volume-based/)
 - [Что такое объединённая доставка: как объединяют посылки, считают стоимость и когда это выгодно](https://cainiao-coupons.biggemedtech.com/ru/guides/what-is-consolidated-shipping/)
+- [சமையலறை சாதன அன்பாக்சிங் காணொளி ஸ்கிரிப்ட்: மின்னழுத்தம், செருகிகள் மற்றும் சோதனைகள்](https://cainiao-coupons.biggemedtech.com/ta/guides/kitchen-appliance-unboxing-vlog/)
+- [வீட்டுப் பொருட்கள் அன்பாக்சிங் வ்லாக் ஸ்கிரிப்ட்: இயல்பான காணொளிக்கான 8 காட்சிகள்](https://cainiao-coupons.biggemedtech.com/ta/guides/taobao-home-goods-unboxing-vlog/)
 - [หาสินค้าจาก 1688 สำหรับธุรกิจเล็ก: ตัวอย่าง ขั้นต่ำ และการขนส่ง](https://cainiao-coupons.biggemedtech.com/th/guides/1688-sourcing-small-business/)
 - [ซื้อส่งจาก 1688 ในต่างประเทศ: ยอดขั้นต่ำ การตรวจสินค้า และออร์เดอร์ทดลองเล็ก ๆ](https://cainiao-coupons.biggemedtech.com/th/guides/1688-wholesale-shopping/)
 - [เทศกาลช้อป 618: ซื้อช่วงลดราคากลางปีอย่างไรให้คุ้มเมื่ออยู่ต่างประเทศ](https://cainiao-coupons.biggemedtech.com/th/guides/618-shopping-guide/)
@@ -2743,6 +2755,9 @@
 - [การคิดค่ารวมส่งพัสดุ: น้ำหนักจริง น้ำหนักปริมาตร และอัตราเริ่มต้น](https://cainiao-coupons.biggemedtech.com/th/guides/weight-and-billing-rules/)
 - [คิดค่าส่งตามน้ำหนักหรือตามปริมาตร แบบไหนเหมาะกับสินค้าของคุณ?](https://cainiao-coupons.biggemedtech.com/th/guides/weight-based-vs-volume-based/)
 - [การรวมส่งพัสดุคืออะไร? วิธีรวมกล่อง คิดค่าขนส่ง และเลือกใช้ให้เหมาะ](https://cainiao-coupons.biggemedtech.com/th/guides/what-is-consolidated-shipping/)
+- [باورچی خانے کے آلات کی ان باکسنگ ویڈیو اسکرپٹ: وولٹیج، پلگ اور ٹیسٹ](https://cainiao-coupons.biggemedtech.com/ur/guides/kitchen-appliance-unboxing-vlog/)
+- [فون ایکسیسریز ان باکسنگ اسکرپٹ: چھوٹی اشیا کو معلوماتی بنائیں](https://cainiao-coupons.biggemedtech.com/ur/guides/phone-accessories-unboxing-vlog/)
+- [گھریلو سامان کی ان باکسنگ ولاگ اسکرپٹ: ایک مستند ویڈیو کے لیے 8 مناظر](https://cainiao-coupons.biggemedtech.com/ur/guides/taobao-home-goods-unboxing-vlog/)
 - [Kịch bản video mở hộp đồ trẻ em: chứng nhận và chi tiết](https://cainiao-coupons.biggemedtech.com/vi/guides/baby-products-unboxing-vlog/)
 - [Kịch bản mở hộp đồ cắm trại: trọng lượng, đóng gói và dựng trại thực địa](https://cainiao-coupons.biggemedtech.com/vi/guides/camping-gear-unboxing-vlog/)
 - [Kịch bản video mở hộp phụ kiện ô tô: độ vừa khít và lắp đặt](https://cainiao-coupons.biggemedtech.com/vi/guides/car-accessories-unboxing-vlog/)
