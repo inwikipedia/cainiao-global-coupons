@@ -146,3 +146,35 @@ test('all published guide translations preserve article sections, questions, tab
     }
   }
 });
+
+test('localized guide directories list every available article in that language',()=>{
+  const all=urls('sitemap-guides.xml');
+  for(const {path,key} of locales.slice(2)){
+    const hub=path+'guides/';
+    const expected=all.filter(url=>url.startsWith(hub)&&url!==hub).sort();
+    const sectionLinks=[...html(hub).matchAll(/<div class="local-library">([\s\S]*?)<\/div>/g)]
+      .flatMap(([,links])=>[...links.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]));
+    assert.deepEqual(sectionLinks.sort(),expected,key);
+  }
+});
+
+test('every translated worked example links to its own locale and uses an embedded SVG',()=>{
+  const articles=urls('sitemap-guides.xml').filter(url=>!url.endsWith('/guides/'));
+  const examples=new Map();
+  for (const url of articles) {
+    const [prefix,slug]=url.split('guides/');
+    const figure=html(url).match(/<figure class="guide-example">([\s\S]+?)<\/figure>/)?.[1];
+    if(!examples.has(slug)) examples.set(slug,new Set());
+    examples.get(slug).add(Boolean(figure));
+    if(!figure) continue;
+    const src=figure.match(/src="data:image\/svg\+xml;base64,([^"]+)"/)?.[1];
+    assert.ok(src,url);
+    const svg=Buffer.from(src,'base64').toString();
+    assert.match(svg,/^<svg .*<\/svg>$/s,url);
+    assert.doesNotMatch(svg,/undefined|<script|href=|<image|\uFFFD/,url);
+    const href=figure.match(/href="([^"]+)"/)?.[1];
+    const path=new URL(href,site.site_url+url).pathname;
+    assert.ok(path.startsWith(prefix+'tools/')||path===prefix+'help/tracking/',url);
+  }
+  for(const [slug,states] of examples) assert.equal(states.size,1,slug);
+});

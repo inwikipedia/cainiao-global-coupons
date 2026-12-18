@@ -161,7 +161,7 @@ function links(path, html, language, relative, reject) {
       }
     } else if (peer.language.key !== language.key) {
       const local = route(language,peer.relative);
-      if (!declared || (corePaths.includes(peer.relative) && files.has(local))) {
+      if (!declared || files.has(local)) {
         fail(path, `跨语言内部链接: ${href}（本地路径 ${local}）`);
       }
     }

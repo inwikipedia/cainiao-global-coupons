@@ -38,7 +38,7 @@ export function assemble(source, translations, hash, key) {
   for (let i=0;i<values.length;i++) {
     const t=translations[i];
     if(typeof t==='string' && numbers(t)!==numbers(values[i])) throw Error(`Review numbers: ${id} segment ${i+1} (${numbers(t)} vs ${numbers(values[i])})`);
-    if(typeof t!=='string'||!t.trim()||t.split('**').length%2===0||/[\uFFFD]|<\/?[a-z]+\b[^>]*>/i.test(t)||tokens(t)!==tokens(values[i])) throw Error(`Review ${id} segment ${i+1}: ${t}`);
+    if(typeof t!=='string'||!t.trim()||t.split('**').length!==values[i].split('**').length||/[\uFFFD]|<\/?[a-z]+\b[^>]*>/i.test(t)||tokens(t)!==tokens(values[i])) throw Error(`Review ${id} segment ${i+1}: ${t}`);
   }
   return JSON.parse(JSON.stringify(shape),(_,v)=>Number.isInteger(v?.index) ? translations[v.index] : v);
 }
