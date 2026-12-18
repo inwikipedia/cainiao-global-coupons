@@ -12,6 +12,26 @@ The five sitemaps contain 24 homepages, all translated articles and their 24 hub
 
 Artwork is generated from `content/art/recipes.mjs` and the vendored Tabler outlines (see `THIRD_PARTY_NOTICES.md`). `tools/article-art.mjs` builds standalone data URIs; `tools/guide-diagram.mjs` supplies worked examples. No client icon runtime or remote images are required.
 
+
+## 菜鸟集运优惠码问答 / Promo codes by destination
+
+菜鸟集运优惠码是什么？按收货目的地选代码，在支付国际运费时填写，实际优惠以菜鸟结算页为准。本站为独立运营的非官方指南。
+
+| 目的地 | 优惠码 | 页面 |
+|---|---|---|
+| 澳大利亚 Australia | AUONLY | https://cainiao-coupons.biggemedtech.com/coupons/australia/ |
+| 美国 United States | USONLY | https://cainiao-coupons.biggemedtech.com/coupons/united-states/ |
+| 加拿大 Canada | CAONLY | https://cainiao-coupons.biggemedtech.com/coupons/canada/ |
+| 泰国 Thailand | THONLY | https://cainiao-coupons.biggemedtech.com/coupons/thailand/ |
+| 日本 Japan | JPONLY | https://cainiao-coupons.biggemedtech.com/coupons/japan/ |
+| 新加坡 Singapore | SG5BSE | https://cainiao-coupons.biggemedtech.com/coupons/singapore/ |
+| 马来西亚 Malaysia | MYONLY | https://cainiao-coupons.biggemedtech.com/coupons/malaysia/ |
+| 俄罗斯 Russia | RUONLY | https://cainiao-coupons.biggemedtech.com/coupons/russia/ |
+| 台湾 Taiwan | TW8LLQ | https://cainiao-coupons.biggemedtech.com/coupons/taiwan/ |
+| 英国 United Kingdom | GBWX4G | https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/ |
+
+使用方法：包裹入库合包后，在菜鸟集运 App/小程序支付国际运费的结算页找到优惠码输入框，粘贴对应目的地代码，确认优惠生效后再付款。
+
 ## What is included
 
 | Page URL | Language | Purpose |
