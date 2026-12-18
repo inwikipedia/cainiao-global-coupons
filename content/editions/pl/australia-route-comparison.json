@@ -1,0 +1,33 @@
+{
+  "hash": "5582cb2167c4cedc",
+  "lines": [
+    "Wysyłka z Chin do Australii: czas przewozu, kwarantanna i doręczenie",
+    "Wysyłka do Australii: przepisy kwarantannowe mogą być większą przeszkodą niż koszt przewozu",
+    "Porównaj trasy lotnicze, morskie i specjalistyczne do Australii. Uwzględnij bezpieczeństwo biologiczne, GST, dostawy do odległych rejonów, format adresu i rodzaj ładunku.",
+    "Wysyłka z Chin do Australii może być kosztowna, a kontrole bezpieczeństwa biologicznego są rygorystyczne. Zanim porównasz ceny tras, ustal, czy towary mogą zostać wwiezione do kraju. Niska wycena przewozu nie pomoże, jeśli żywność, materiał roślinny lub drewniane przedmioty nie przejdą kontroli kwarantannowej.",
+    "W przypadku żywności, wyrobów drewnianych i nasion najpierw sprawdź wymogi bezpieczeństwa biologicznego.",
+    "Dostawa do odległego rejonu może znacznie podnieść koszty, więc oceniaj trasę na podstawie dokładnego kodu pocztowego.",
+    "Transport lotniczy sprawdza się przy niewielkich paczkach, a morski przy dużych przedmiotach, ale ten drugi trwa dłużej.",
+    "Rodzaje tras",
+    "Transport lotniczy i trasy ekspresowe sprawdzają się przy niewielkich, pilnych lub cennych przesyłkach. Fracht morski nadaje się do mebli, dużych przedmiotów i partii towaru, pod warunkiem że uwzględniono obsługę portową i dostawę do miejsca docelowego. Trasy specjalistyczne łączą przewóz na głównym odcinku z końcowym doręczeniem. Pod względem ceny i czasu są rozwiązaniem pośrednim.",
+    "Ludność Australii skupia się w dużych miastach, gdzie sieci doręczeń działają stosunkowo bezpośrednio. Dostawa do odległych miejsc może kosztować więcej lub trwać dłużej. Zamiast traktować cały kraj jako jedną strefę, porównaj rzeczywisty zasięg według kodu pocztowego. Podstawy wyboru środka transportu omawia {{guide:air-vs-sea-freight}}.",
+    "Kwarantanna i towary zakazane",
+    "Australijskie wymogi bezpieczeństwa biologicznego są rygorystyczne. Żywność, herbata, wyroby z drewna i bambusa, nasiona, ziemia i produkty pochodzenia zwierzęcego mogą zostać skontrolowane, poddane zabiegom zabezpieczającym lub zniszczone. Wynik zależy od przedmiotu i obowiązujących warunków importu, dlatego przed zakupem sprawdź zarówno materiały, jak i składniki.",
+    "Dokładnie podaj materiały i przeznaczenie zamiast ogólnego opisu typu „rękodzieło” czy „artykuły domowe”. We wstępnej weryfikacji pomoże {{guide:prohibited-items-list}}, a składniki i termin przydatności żywności omawia {{guide:food-shipping-options}}. Precyzyjne zgłoszenia pozwalają służbom bezpieczeństwa biologicznego ocenić rzeczywistą zawartość paczki.",
+    "GST i pozostałe opłaty",
+    "Podatek GST może dotyczyć również importowanych towarów o niskiej wartości, zależnie od sposobu poboru przyjętego przez platformę lub przewoźnika. Cło zależy od kategorii i wartości produktu. Ustal, kto pobiera GST, kto przekazuje dane importowe i czy za odprawę trzeba dopłacić poza wyceną przewozu.",
+    "Zamiast stosować do nowego zamówienia dawny próg znany z wcześniejszych zakupów, sprawdź aktualne informacje ATO, ABF i przewoźnika. Kontrole dla tego kierunku porządkuje {{guide:australia-customs-and-duties}}. Zachowaj dane produktów i płatności, aby deklarowane wartości zgadzały się z ewentualnymi dokumentami uzupełniającymi.",
+    "Adres i doręczenie",
+    "Podaj skrót nazwy stanu, czterocyfrowy kod pocztowy, nazwę ulicy, numer budynku i numer lokalu. Na podstawie kodu pocztowego sprawdź, czy adres leży w odległym rejonie i czy na wybranej trasie obowiązuje dopłata.",
+    "Numer mieszkania lub lokalu jest niezbędny. Jego pominięcie może uniemożliwić doręczenie lub spowodować zwrot. Ustal, czy recepcja budynku przyjmuje paczki międzynarodowe, i sprawdź, czy przewoźnik będzie mógł się dodzwonić po wskazówki dotyczące dostawy.",
+    "Jak wybrać trasę?",
+    "Zwykłą odzież, artykuły papiernicze i niewielkie przedmioty domowe wysyłaj samolotem lub trasą specjalistyczną. Przy meblach i sprzęcie do ćwiczeń rozważ transport morski. W przypadku żywności najpierw ustal, czy spełnia wymogi kwarantannowe, a dopiero potem oceniaj koszty przewozu i sposoby pakowania.",
+    "Dla Australii wpisz kod wysyłkowy AUONLY w polu kodu promocyjnego przy finalizacji zamówienia. Przed zapłatą sprawdź, czy łączna kwota się zmniejszyła. Rabat na przewóz rozliczaj oddzielnie od wykazanych w zamówieniu kwot GST, kosztów zabiegów kwarantannowych i opłat za dostawę w kraju docelowym.",
+    "Czy każda paczka do Australii przechodzi kwarantannę?",
+    "Nie każdy produkt budzi takie same obawy, ale żywność, produkty pochodzenia zwierzęcego i roślinnego oraz wyroby drewniane stwarzają większe ryzyko biologiczne. Zgłoś je dokładnie, a służby kwarantannowe ustalą, jakie działania są potrzebne.",
+    "Jak sprawdzić dostawę do odległego rejonu Australii?",
+    "Wpisz kod pocztowy na stronie przewoźnika lub poczty albo zapytaj bezpośrednio obsługę klienta. Dopłaty za odległe rejony mogą być znaczne i powinny znaleźć się w wycenie.",
+    "Czy transport morski mebli jest opłacalny?",
+    "Duże przedmioty zwykle taniej przewieźć statkiem niż samolotem, ale dolicz przygotowanie palet, doręczenie i opłaty celne. Porównaj pełne wyceny, nie tylko stawkę za sam przewóz morski."
+  ]
+}

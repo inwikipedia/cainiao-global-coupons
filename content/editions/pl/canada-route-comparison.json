@@ -1,0 +1,33 @@
+{
+  "hash": "65ca8cf89016eaa9",
+  "lines": [
+    "Wysyłka z Chin do Kanady: poczta, kurier i różnice w podatkach",
+    "Wysyłka do Kanady: wybór trybu odprawy wpływa na przebieg dostawy",
+    "Porównaj odprawę pocztową i kurierską przesyłek do Kanady, czas przewozu lotniczego i morskiego, cło i podatki, dostawę do odległych rejonów oraz sposób zapisu adresu.",
+    "Przy wysyłce z Chin do Kanady duże znaczenie ma tryb odprawy. Poczta i komercyjne firmy kurierskie różnią się sposobem obsługi formalności celnych, opłatami za usługi i metodami powiadamiania. Jeśli porównasz tylko koszt przewozu, możesz pominąć opłatę za pośrednictwo celne.",
+    "Zanim porównasz stawki przewozowe, zapytaj, jak przebiega odprawa i czy przewoźnik wykłada kwotę podatków z góry.",
+    "Poczta może być tańsza, ale czas przewozu jest bardziej zmienny. Komercyjni kurierzy są szybsi i mogą pobierać opłaty za usługi.",
+    "W adresie podaj skrót nazwy prowincji, kod pocztowy złożony z liter i cyfr oraz numer lokalu.",
+    "Czym różnią się przesyłki pocztowe i kurierskie?",
+    "Przesyłki pocztowe zazwyczaj przechodzą odprawę zgodnie z procedurami Canada Post, a sposób informowania o podatkach jest stosunkowo prosty. Komercyjne firmy kurierskie mają własne działy odpraw i częściej same podejmują kontakt, ale mogą pobierać opłaty za pośrednictwo celne lub wyłożenie należności. Zapytaj, kto odprawia przesyłkę i które opłaty są naliczane oddzielnie od przewozu.",
+    "W rezultacie całkowity koszt dostarczenia tej samej paczki może się wyraźnie różnić zależnie od kanału. Porównuj łącznie przewóz, cło, podatki i opłaty za usługi. Informacje o Kanadzie w {{guide:canada-customs-and-duties}} pomogą odróżnić należności urzędowe od opłat pobieranych przez firmę dostarczającą paczkę.",
+    "Czas przewozu i naliczanie opłat",
+    "Transport lotniczy i przesyłki ekspresowe sprawdzają się przy niewielkich lub pilnych paczkach. Transport morski nadaje się do dużych przedmiotów, mebli i większych partii. Podstawą rozliczenia jest zwykle większa z dwóch wag: rzeczywistej i gabarytowej. W transporcie morskim można też spotkać stawki za metr sześcienny. Sprawdź wzór dla konkretnej trasy, zamiast zakładać, że rodzaj transportu przesądza o wszystkich opłatach.",
+    "Warunki dostawy na wschodnim i zachodnim wybrzeżu Kanady są różne, a w odległych rejonach mogą obowiązywać dopłaty. W {{guide:air-vs-sea-freight}} znajdziesz wyjaśnienie wpływu opłat minimalnych i stałych. Przy każdej wycenie podaj te same wymiary i pełny kod pocztowy miejsca docelowego, aby móc porównać koszty doręczenia na różnych trasach.",
+    "Cło, podatki i opłaty za obsługę odprawy",
+    "Od przesyłki mogą zostać naliczone cło, GST/HST i opłata za obsługę odprawy. Zależy to od towaru, wartości, kanału wysyłki i decyzji urzędu celnego. Rozdziel te kwoty: podatek i prowizja firmy kurierskiej za pośrednictwo to różne opłaty trafiające do różnych odbiorców.",
+    "Nie podajemy tu stałego progu zwolnienia z cła. Sprawdź aktualne informacje CBSA i wyjaśnienia przewoźnika dotyczące wybranej usługi. Podaj dokładne opisy i wartości produktów oraz zachowaj dowody zamówienia i płatności, by w razie pytań o wycenę móc odpowiedzieć bez zmiany zgłoszenia.",
+    "Adres i szczegóły dostawy",
+    "Podaj skrót nazwy prowincji, miasto, kod pocztowy złożony z liter i cyfr, ulicę, numer domu i numer lokalu. Błędny format kodu pocztowego może zakłócić sortowanie, nawet jeśli ulica i numer domu są poprawne. Przed opłaceniem przewozu międzynarodowego sprawdź cały adres.",
+    "Jeżeli paczkę ma odebrać recepcja budynku mieszkalnego, potwierdź, że przyjmuje przesyłki międzynarodowe i zna numer lokalu odbiorcy. W {{guide:shipping-address-format}} opisano, jak zachować czytelny zapis danych osobowych, ulicy i numeru lokalu przy kopiowaniu adresu do zlecenia magazynowego.",
+    "Jak wybrać trasę",
+    "Dla zwykłych małych paczek wybierz przewóz lotniczy lub trasę specjalistyczną, dla dużych przedmiotów transport morski, a dla cennych towarów komercyjną usługę ze śledzeniem i ochroną do zadeklarowanej wartości. Zanim uznasz jeden kanał za tańszy, uwzględnij w porównaniu opłaty za obsługę odprawy.",
+    "Przy wysyłce do Kanady wpisz kod na przewóz CAONLY w polu kodu promocyjnego na stronie płatności. Przed zapłatą sprawdź, czy suma spadła. Zastosuj kod przed dokonaniem płatności, a następnie zachowaj podsumowanie transakcji razem z dokumentami przesyłki. Kod na przewóz nie zastępuje cła, GST/HST ani osobno wyszczególnionej opłaty za obsługę odprawy.",
+    "Co jest tańsze przy wysyłce do Kanady: poczta czy kurier?",
+    "Sama stawka za przewóz o tym nie przesądza. Komercyjne firmy kurierskie mogą doliczyć opłatę za obsługę odprawy. Przed porównaniem zsumuj przewóz, cło, podatki i opłaty za usługi.",
+    "Ile podatku płaci się od przesyłki do Kanady?",
+    "Zależy to od kategorii produktu, wartości i kanału wysyłki. Sprawdź zasady CBSA lub zapytaj przewoźnika, zamiast zakładać, że dawny próg zwolnienia z cła nadal obowiązuje.",
+    "Co się stanie, jeśli kanadyjski kod pocztowy jest błędny?",
+    "Może to spowodować błędy sortowania, opóźnienie lub zwrot paczki. Przed złożeniem zlecenia wysyłki zweryfikuj kod narzędziami adresowymi Canada Post."
+  ]
+}

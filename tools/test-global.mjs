@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import comparisons from '../content/en-compare.mjs';
+import shopping from '../content/en-reverse.mjs';
 import tutorials from '../content/en-tutorial.mjs';
 import { assemble, units, english } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
@@ -125,10 +127,11 @@ test('core pages, country topics and starter guide always switch to the same top
   }
 });
 
-test('all consolidation tutorials are published in every locale, without guide hub fallbacks',()=>{
+test('tutorials, comparisons and overseas shopping guides have direct links in every locale',()=>{
   const published = new Set(urls('sitemap-guides.xml'));
-  assert.equal(tutorials.length,20);
-  for (const {slug} of tutorials) {
+  const slugs = new Set([...tutorials,...comparisons,...shopping].map(g=>g.slug));
+  assert.equal(slugs.size,60);
+  for (const slug of slugs) {
     const expected = locales.map(l=>l.path+'guides/'+slug+'/').sort();
     for (const path of expected) {
       assert.ok(published.has(path),path);

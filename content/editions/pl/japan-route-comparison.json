@@ -1,0 +1,33 @@
+{
+  "hash": "22d00b434a19e59a",
+  "lines": [
+    "Wysyłka z Chin do Japonii: czas przewozu, adresy i ocena przesyłki przez urząd celny",
+    "Wysyłka do Japonii: dokładny adres jest równie ważny jak zgłoszenie celne",
+    "Porównaj trasy lotnicze, morskie i specjalistyczne do Japonii. Sprawdź zapis adresu, procedury celne, ograniczenia dotyczące żywności i leków, dostawę oraz pakowanie.",
+    "Przy wysyłce z Chin do Japonii atutem jest dobrze rozwinięta lokalna infrastruktura logistyczna, ale poprawność adresu i zgłoszenia celnego pozostaje kluczowa. Samo pominięcie nazwy budynku może uniemożliwić doręczenie, nawet jeśli numer domu jest prawidłowy. Wybierając trasę, uwzględnij więc zarówno koszt przewozu, jak i jakość danych.",
+    "Japoński adres powinien zawierać nazwę prefektury, gminy i dzielnicy, numer domu, nazwę budynku oraz numer lokalu.",
+    "Import żywności, leków i kosmetyków podlega ograniczeniom. Najpierw sprawdź zasady japońskiego Ministerstwa Zdrowia, Pracy i Opieki Społecznej.",
+    "Transport lotniczy sprawdza się przy niewielkich, pilnych paczkach, a morski przy dużych przedmiotach i większych partiach towaru.",
+    "Rodzaje tras i doręczenie lokalne",
+    "Przewóz lotniczy i usługi ekspresowe zapewniają bardziej przewidywalny czas transportu niewielkich paczek, gadżetów związanych z anime i odzieży. Transport morski nadaje się do mebli, dużych przedmiotów i większych partii. Trwa dłużej, ale koszt jednostkowy jest niższy. Porównaj całą drogę od przyjęcia do magazynu po doręczenie lokalne.",
+    "Ostatni odcinek obsługują zwykle przewoźnicy tacy jak Sagawa, Yamato i Japan Post. Mimo wysokiej jakości lokalnych usług doręczeniowych dokładny adres jest niezbędny. W {{guide:air-vs-sea-freight}} wyjaśniono, kiedy sprawdza się każdy rodzaj transportu i jak opłaty stałe wpływają na wycenę dużych przesyłek.",
+    "Zapisz pełny adres w japońskim formacie",
+    "Wpisz dane w następującej kolejności: kod pocztowy, prefektura, gmina, dzielnica i numer domu, nazwa budynku, a na końcu numer lokalu. Nie pomijaj nazwy budynku ani numeru lokalu, bo sam numer domu może nie wystarczyć przewoźnikowi do doręczenia przesyłki.",
+    "Podaj czynny numer telefonu. Niektóre firmy umawiają się przed przyjazdem. Wskazówki z {{guide:shipping-address-format}} pomogą zachować właściwą kolejność przy przenoszeniu adresu odbiorcy do zlecenia międzynarodowego. Sprawdź zarówno końcową etykietę, jak i wpis zapisany w książce adresowej.",
+    "Cło i podatki",
+    "Przywóz na własny użytek może podlegać cłu i podatkowi konsumpcyjnemu, zależnie od produktu, wartości i ilości. Żywność, leki i kosmetyki podlegają też odrębnym regulacjom. Podaj dokładną nazwę produktu zamiast grupować wszystko pod ogólnym określeniem „towar”.",
+    "Duża liczba sztuk tego samego artykułu może zostać uznana za import handlowy. Zachowaj dokumentację zamówienia i płatności, aby w razie pytań móc potwierdzić wartość i cel zakupu. W {{guide:japan-customs-and-duties}} zebrano kwestie do sprawdzenia dla Japonii, w tym różnicę między przyjęciem do przewozu a zezwoleniem na import.",
+    "Pakowanie i wymiary",
+    "W japońskich domach przejścia bywają wąskie. Przed zamówieniem dużych mebli sprawdź szerokość drzwi i całą drogę wnoszenia. Zmierz produkt i jego ostateczne opakowanie, a następnie porównaj wymiary z wielkością windy, miejscem na zakrętach klatki schodowej i docelowym pomieszczeniem.",
+    "Ogranicz wymiary opakowania, by zmniejszyć wagę gabarytową, ale pozostaw odpowiednią amortyzację wokół kruchych rzeczy. Dla instrumentów i innych cennych przedmiotów wybierz ochronę do zadeklarowanej wartości, która obejmuje daną kategorię. Przy zakupach wielkogabarytowych w {{guide:large-furniture-shipping}} znajdziesz więcej o dostępie do lokalu, paletach i wariantach dostawy.",
+    "Jak wybrać trasę",
+    "Dla małych, pilnych paczek wybierz transport lotniczy, a dla dużych przedmiotów morski. Przed wysłaniem żywności lub leków potwierdź zgodność z przepisami. Porównując koszty, uwzględnij wymagania dotyczące specjalistycznej obsługi, zamiast wybierać trasę wyłącznie na podstawie reklamowanej stawki.",
+    "Przy wysyłce do Japonii wpisz kod na przewóz JPONLY w polu kodu promocyjnego na stronie płatności. Przed zapłatą sprawdź, czy łączna kwota spadła. Oprócz rabatu na przewóz osobno sprawdź poprawki adresu, opłaty importowe i opcjonalną ochronę przesyłki.",
+    "Czy w japońskim adresie trzeba podać nazwę budynku?",
+    "Tak. Sam numer domu bez nazwy budynku i numeru lokalu może nie wystarczyć firmie doręczającej do ustalenia właściwego miejsca i dostarczenia paczki.",
+    "Ile trwa odprawa celna w Japonii?",
+    "Zależy to od towaru i wymaganych kontroli. Zwykłe paczki prywatne często przechodzą odprawę szybciej, natomiast żywność, leki i podobne produkty podlegające szczególnym regulacjom mogą wymagać więcej czasu.",
+    "Co jest ważne przy wysyłaniu mebli do Japonii drogą morską?",
+    "Sprawdź szerokość drzwi, klatkę schodową, drogę wnoszenia i wymagania montażowe. W japońskich domach miejsca bywa niewiele, więc przed zamówieniem mebli zmierz przejścia."
+  ]
+}

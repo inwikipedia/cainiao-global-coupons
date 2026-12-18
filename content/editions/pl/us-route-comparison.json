@@ -1,0 +1,33 @@
+{
+  "hash": "741a39e3f47b67b7",
+  "lines": [
+    "Wysyłka z Chin do Stanów Zjednoczonych (US): transport lotniczy, morski i doręczenie na ostatnim odcinku",
+    "Wysyłka do Stanów Zjednoczonych: najpierw wybierz tempo dostawy, potem sposób rozliczenia",
+    "Porównaj trasy lotnicze, morskie, specjalistyczne i pocztowe do Stanów Zjednoczonych (US) pod kątem rozliczeń, odprawy, doręczenia i rodzaju ładunku. Sprawdź też adres i kod.",
+    "Stany Zjednoczone to duży rynek usług dostawczych ze szczegółowymi zasadami adresowania i często zmieniającymi się przepisami celnymi. Czas przewozu i rozliczenie to dopiero połowa kwestii przy wyborze trasy. O reszcie decydują procedury celne i doręczenie na ostatnim odcinku.",
+    "Małe, pilne paczki wysyłaj samolotem lub przesyłką ekspresową, a duże, mniej pilne ładunki drogą morską.",
+    "W adresie w Stanach Zjednoczonych (US) podaj skrót nazwy stanu, kod ZIP i numer mieszkania, a także telefon, pod którym można się dodzwonić do odbiorcy.",
+    "Przepisy dotyczące importu towarów o niskiej wartości zmieniały się w ostatnich latach wielokrotnie. Przed nadaniem sprawdź aktualne informacje CBP i przewoźnika.",
+    "Najczęstsze rodzaje tras",
+    "Ekspres lotniczy jest szybszy, rozliczany za kilogram i uwzględnia wagę gabarytową, dlatego dobrze sprawdza się przy niewielkich lub cennych towarach. Fracht morski i usługi łączące go z doręczeniem mają niższe koszty jednostkowe przy dużych gabarytach lub partiach, ale trwają dłużej. Trasy specjalistyczne łączą przewóz na głównym odcinku z doręczeniem końcowym i stanowią rozwiązanie pośrednie. Poczta ma szeroki zasięg, lecz czas przewozu i zakres śledzenia są bardziej zróżnicowane.",
+    "Dla przesyłek z Chin do USA sprawdzaj aktualne stawki i szacowany czas na stronie wybranej trasy, zamiast przyjmować stałą liczbę dni. Zalety i ograniczenia poszczególnych metod omawia {{guide:air-vs-sea-freight}}. Przed porównaniem łącznych kosztów dopasuj trasę do kategorii produktu i potrzebnego zakresu usług.",
+    "Waga rozliczeniowa i dopłaty",
+    "W transporcie lotniczym do obliczania wagi gabarytowej stosuje się zwykle stosunkowo mały dzielnik. Fracht morski bywa wyceniany za metr sześcienny lub kilogram, z opłatami za paletę, obsługę portową i doręczenie. Niektóre miejsca docelowe podlegają dopłatom za odległy rejon. Dlatego do porównania podstawowych stawek trzeba znać także wymiary przyjęte do rozliczenia i opłaty dodatkowe.",
+    "Sprawdź na podstawie kodu ZIP, czy adres leży w odległym rejonie, i oblicz wagę gabarytową z rzeczywistych wymiarów kartonów zewnętrznych. Sposób odtworzenia pełnej kwoty pokazuje {{guide:weight-based-vs-volume-based}}. Przy meblach zajrzyj też do {{guide:large-furniture-shipping}}, aby uwzględnić palety i zakres końcowej dostawy.",
+    "Odprawa celna",
+    "W ostatnich latach przepisy dotyczące importu towarów o niskiej wartości do Stanów Zjednoczonych (US) zmieniały się kilkakrotnie. Nie opieraj nowej wysyłki na zapamiętanym dawnym progu zwolnienia z cła. Przed nadaniem sprawdź najnowsze komunikaty CBP lub zapytaj przewoźnika, jak obecnie przebiega odprawa i rozliczenie podatków na tej trasie.",
+    "Deklarowane wartości powinny być zgodne z dowodami płatności. Jeśli wysyłasz kilka produktów, wymień je osobno. Listę kontroli dla tego kierunku zawiera {{guide:us-customs-and-duties}}. Dokładne nazwy, ilości i wartości pomagają ocenić sposób odprawy pod kątem faktycznej zawartości przesyłki.",
+    "Adres i doręczenie na ostatnim odcinku",
+    "Za doręczenie może odpowiadać USPS, UPS, FedEx lub przewoźnik regionalny. Wyraźnie wpisz skrót nazwy stanu, kod ZIP, rozszerzenie ZIP+4, jeśli je znasz, oraz numer mieszkania lub lokalu. Kompletny adres jest szczególnie ważny, gdy dane z etykiety międzynarodowej trafiają do krajowej sieci doręczeń.",
+    "Jeśli odbiorcy często długo nie ma w domu, rozważ punkt odbioru lub upoważnienie do pokwitowania przesyłki, o ile usługa to umożliwia. Zaginięcie paczki pozostawionej za zgodą odbiorcy pod drzwiami zwykle nie podlega odszkodowaniu. Przy wyborze uwzględnij więc miejsce dostawy i wartość towaru.",
+    "Sześć punktów do sprawdzenia przy wyborze trasy",
+    "Sprawdź czas przewozu, wagę rozliczeniową, sposób odprawy, zasięg dostawy, ochronę do zadeklarowanej wartości i koszt całkowity. Zanim zlecisz wysyłkę międzynarodową, sprawdź wszystkie sześć punktów i zapisz parametry trasy użyte w obliczeniach.",
+    "W przypadku trasy do Stanów Zjednoczonych (US) wpisz kod wysyłkowy USONLY w polu kodu promocyjnego przy finalizacji zamówienia. Przed zapłatą sprawdź, czy kwota spadła. Kod dotyczy dostaw do Stanów Zjednoczonych. Nie zmienia ograniczeń dotyczących produktów, procedur celnych ani zasad rozliczania wybranej trasy.",
+    "Jak szybko przesyłka może dotrzeć do Stanów Zjednoczonych (US)?",
+    "Zależy to od wybranej trasy, dostępności miejsca w samolotach i odprawy celnej. Nie układaj sztywnego planu wyłącznie na podstawie reklamowanej liczby dni. Zostaw zapas czasu na dostawę.",
+    "Czy duże meble warto wysyłać drogą morską?",
+    "Przy dużych przedmiotach transport morski jest zwykle tańszy od lotniczego, ale znaczenie mają minimalna ilość, palety i koszty doręczenia. Poproś o pełną wycenę wysyłki pod konkretny adres.",
+    "Czy służby celne Stanów Zjednoczonych (US) wymagają numeru identyfikacji podatkowej (ID)?",
+    "Wymagania dla przesyłek prywatnych i handlowych są różne. Zastosuj się do aktualnego wezwania przewoźnika i przepisów CBP właściwych dla rodzaju przesyłki."
+  ]
+}

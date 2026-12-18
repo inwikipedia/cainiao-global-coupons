@@ -1,0 +1,33 @@
+{
+  "hash": "5b6ffac37027f755",
+  "lines": [
+    "Wysyłka z Chin do Singapuru: szybkie trasy, gęsta sieć doręczeń i GST",
+    "Wysyłka do Singapuru: odległość jest niewielka, ale GST i szczegóły adresu nadal mają znaczenie",
+    "Porównaj koszty i czas transportu lotniczego i morskiego do Singapuru. Sprawdź zasady GST, towary zabronione, sześciocyfrowe kody pocztowe i warunki doręczenia.",
+    "Częste połączenia lotnicze i stosunkowo niewielka odległość między Chinami a Singapurem sprawiają, że transport lotniczy często wypada korzystnie pod względem czasu przewozu. Przed nadaniem nadal trzeba sprawdzić GST od importu, listy towarów zabronionych i kontrolowanych oraz format adresu.",
+    "W przypadku niewielkich paczek rozważ w pierwszej kolejności transport lotniczy, bo wtedy jego przewaga czasowa jest najbardziej przydatna.",
+    "Import może wiązać się z GST. Sposób poboru podatku sprawdź w aktualnych informacjach Singapore Customs i przewoźnika.",
+    "Kody pocztowe w Singapurze mają 6 cyfr. Wyraźnie podaj zarówno numer budynku przy ulicy, jak i numer lokalu.",
+    "Rodzaje tras",
+    "Transport lotniczy i trasy specjalistyczne sprawdzają się przy większości niewielkich paczek i zapewniają krótszy czas przewozu. Transport morski nadaje się do dużych mebli i przesyłek zbiorczych. Koszt jednostkowy jest niższy, ale cały proces trwa dłużej. Przed wyborem porównaj wagę lub objętość rozliczeniową i pełny zakres doręczenia w miejscu docelowym.",
+    "Gęsta lokalna sieć doręczeń w Singapurze może działać sprawnie, jeśli dane adresowe są kompletne. Nie zrekompensuje jednak braku numeru lokalu ani błędnego kodu pocztowego. W {{guide:air-vs-sea-freight}} znajdziesz podstawowe porównanie małych i dużych przesyłek oraz sposobów naliczania opłat.",
+    "GST i opłaty importowe",
+    "Singapur nakłada GST na importowane towary, a zasady dotyczące towarów o niskiej wartości zmieniły się w ostatnich latach. To, czy GST jest pobierany z góry i kto przekazuje wymagane informacje, zależy od ustaleń platformy i przewoźnika dla wybranej trasy.",
+    "Przed finalizacją zamówienia sprawdź aktualne informacje Singapore Customs i przewoźnika. Zadbaj o zgodność danych zamówienia i płatności z zadeklarowaną wartością. W {{guide:customs-documents}} opisano, jak uporządkować opisy produktów, ilości i faktury, aby informacje o transporcie, poborze podatku i odprawie dotyczyły tej samej przesyłki.",
+    "Towary zabronione i podlegające kontroli",
+    "Import gumy do żucia, tytoniu, niektórych artykułów spożywczych, leków i urządzeń podlegających kontroli jest ograniczony. Podróbki markowych produktów wiążą się z wysokim ryzykiem naruszenia przepisów. Ustal, czy produkt można sprowadzić, zanim wybierzesz sposób transportu, a nie dopiero po przyjęciu paczki do magazynu.",
+    "Odszukaj konkretny produkt na listach towarów zabronionych i kontrolowanych publikowanych przez Singapore Customs. W przypadku kosmetyków, żywności i innych kategorii wymagających specjalnego traktowania {{guide:sensitive-goods-channels}} wyjaśnia, dlaczego przyjęcie do przewozu i zezwolenie na import w kraju docelowym należy sprawdzać osobno. Podaj w deklaracji rzeczywisty produkt oraz jego skład lub parametry.",
+    "Adres i doręczenie",
+    "Wpisz 6-cyfrowy kod pocztowy i podaj oznaczenie bloku lub budynku, numer posesji przy ulicy oraz numer lokalu. W przypadku osiedla mieszkaniowego lub apartamentowca zapytaj, czy recepcja odbiera paczki w imieniu adresata i jak go o tym powiadamia.",
+    "W niektórych rejonach lub budynkach dostawy są możliwe tylko w określonych godzinach, więc wcześniej ustal z odbiorcą zasady dostępu. Wskazówki w {{guide:shipping-address-format}} pomogą wpisać dane lokalu i budynku we właściwe pola. Podaj działający numer telefonu, aby przewoźnik mógł wyjaśnić ewentualne problemy z wejściem.",
+    "Jak wybrać trasę",
+    "Małe paczki wysyłaj samolotem, a duże przedmioty drogą morską. Przed wysyłką żywności i leków potwierdź zgodność z przepisami. Porównaj pełne koszty po uwzględnieniu wagi gabarytowej lub opłaty za minimalną objętość. W wycenie odróżnij pobierany podatek od podstawowej opłaty za przewóz.",
+    "W przypadku Singapuru wpisz kod wysyłkowy SG5BSE w polu kodu promocyjnego przy kasie. Przed zapłatą sprawdź, czy suma spadła. Niezależnie od rabatu sprawdź osobno dostępność wybranej trasy dla danego towaru, sposób rozliczenia GST i pełny adres dostawy.",
+    "Czy przesyłki do Singapuru podlegają GST?",
+    "Importowane towary zasadniczo podlegają GST, a sposób poboru zależy od platformy i przewoźnika. Sprawdź aktualne informacje Singapore Customs dla danej transakcji i trasy.",
+    "Ile cyfr ma singapurski kod pocztowy?",
+    "Sześć. Błędny kod może zakłócić sortowanie i doręczenie, więc sprawdź go razem z oznaczeniem bloku i numerem lokalu.",
+    "Czy można wysyłać żywność do Singapuru?",
+    "Niektóre produkty spożywcze można wysłać, ale mięso, owoce morza i nabiał podlegają większym ograniczeniom. Sprawdź zarówno wymagania Singapore Food Agency, jak i zasady przyjmowania przesyłek na danej trasie."
+  ]
+}
