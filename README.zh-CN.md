@@ -22,6 +22,16 @@
 - `content/zh-originals-*.mjs` 是 20 篇英文原创的简中译文。繁体通过 `tools/traditional.mjs` 使用 OpenCC 在本地构建，保留品牌、代码、引用与图片。`content/start/` 是其余 21 种语言的完整入门指南。
 - 不按语言批量克隆其他文章。语言菜单会回到对应语言指南目录；只有真实同主题版本才互列到文章 hreflang 中。新增语言文本上线前仍需母语编辑审校。
 
+### 分阶段验收
+
+按 `content/languages.json` 中的 `phase` 分组，每次运行 `npm run build:pages`、`npm run check`，再运行本阶段命令。阶段验收累计覆盖前面的阶段，不把只有入口的页面当作全文。
+
+| 命令 | 验收范围 | 目标页面数 |
+|---|---|---:|
+| `npm run check:phase1` | 核心 9 种语言 | 1,629 |
+| `npm run check:phase2` | 核心和储备共 17 种语言 | 3,077 |
+| `npm run check:full` | 全部 24 种语言 | 4,344 |
+
 ### 添加完整文章译文
 
 1. `node tools/edition.mjs list` 查看英文稿编号、slug 和去重后的文本段数。`node tools/edition.mjs read 105` 按顺序导出英文稿。每行译一条，保留代码、数字、`{{guide:...}}` 及其他占位符。

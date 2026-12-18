@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const read = file => JSON.parse(readFileSync(new URL(`../content/${file}.json`, import.meta.url), 'utf8'));
 const languages = new Map(read('languages').filter(({key}) => key !== 'zh' && key !== 'en').map(item => [item.key, item]));
 const translations = new Map();
-function dictionary(lang) {
+export function dictionary(lang) {
   if (!languages.has(lang)) throw new RangeError(`Unknown tool locale: ${lang}`);
   if (!translations.has(lang)) translations.set(lang, read(`local-tools/${lang}`));
   return translations.get(lang);

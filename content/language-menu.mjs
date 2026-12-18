@@ -4,7 +4,8 @@ export const locales = JSON.parse(readFileSync(new URL('./languages.json',import
 // Regional pages use the matching base language. Prefer the translated peer,
 // otherwise link to a real landing page, never to a fabricated translation.
 export function localeFor(tag) {
-  return locales.find(l=>l.hreflang===tag) ?? locales.find(l=>l.key===tag.split('-')[0]);
+  const normalized=tag.toLowerCase();
+  return locales.find(l=>l.hreflang.toLowerCase()===normalized || l.key===normalized) ?? locales.find(l=>l.key===normalized.split('-')[0]);
 }
 export function languageMenu(language, peers, esc, relative = path=>path) {
   const current = localeFor(language);

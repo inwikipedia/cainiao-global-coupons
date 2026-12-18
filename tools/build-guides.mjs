@@ -649,7 +649,7 @@ function renderEdition({key,path:prefix,hreflang:lang,slug,url,text:g}) {
   const after=`${sources}<section class="faq-block"><h2>${esc(t.faq_title)}</h2><div class="faq-list">${g.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>
 <h2>${esc(library.related)}</h2><div class="local-markets">${related}</div>`;
   const codeRows=SITE_DATA.destinations.map(d=>[d[key],d.code]);
-  const body=renderArticleBody({...g,slug},key,{...u,...library,codeRows},esc,resolveGuide,after);
+  const body=renderArticleBody({...g,slug},key,{...u,...library,codeRows},esc,resolveGuide,after,diagram({slug,lang:key}));
   const codes=SITE_DATA.destinations.map(d=>`<div class="cs-item"><a class="cs-name" href="${prefix}coupons/${d.slug}/">${esc(d[key])}</a><code class="cs-code" dir="ltr">${d.code}</code><button type="button" class="copy cs-copy" data-copy="${d.code}">${esc(t.copy)}</button></div>`).join('');
   const html=`${head({lang,title:g.title,desc:g.desc,canonical,ogType:'article',from:url,alternates:alternatesFor(original),extraLd:ld,extraHead:'<link rel="stylesheet" href="/assets/tools.css">'})}
 <body class="guide-page" data-copied="${esc(t.copied)}" data-copy-failed="${esc(t.copy_failed)}"><div class="topline"></div>

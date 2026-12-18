@@ -1,4 +1,4 @@
-// node tools/audit-coverage.mjs [--strict] — offline, no build or network access.
+// node tools/audit-coverage.mjs [--strict | --phase=1 | --phase=2 | --full] — offline, no build or network access.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,12 @@ const languages = JSON.parse(read('content/languages.json'));
 const site = JSON.parse(read('site-data.json'));
 const origin = new URL(site.site_url).origin;
 const keys = languages.map(l => l.key);
+const args = process.argv.slice(2);
+if (args.some(arg=>!/^(--strict|--full|--phase=[123])$/.test(arg)) || args.length>1) {
+  throw Error('Expected one option: --strict, --phase=1, --phase=2, --phase=3 or --full');
+}
+const phase = args[0]?.startsWith('--phase=') ? Number(args[0].slice(-1)) : null;
+
 const prefixes = [...languages].sort((a,b) => b.path.length - a.path.length);
 const errors = new Set();
 const fail = (where, message) => errors.add(`${where} — ${message}`);
@@ -242,7 +248,16 @@ function counts(language, paths) {
   const n = paths.filter(p=>covered(language,p)).length;
   return `${n} / ${paths.length-n}`;
 }
-lines.push('## 各语言覆盖','');
+const phases = [1,2,3].map(number=>{
+  const group = languages.filter(l=>l.phase===number);
+  const total = all.length*group.length;
+  const complete = group.reduce((n,l)=>n+all.filter(p=>covered(l,p)).length,0);
+  return {number,group,total,complete,missing:total-complete};
+});
+lines.push('## 分阶段验收','');
+header('阶段','语言','已覆盖','应有','缺译');
+for(const p of phases) row(p.number, p.group.map(l=>l.hreflang).join(', '), p.complete, p.total, p.missing);
+lines.push('', '阶段验收包含此前所有阶段；任一阶段均检查全站链接、核心页面及国家专题。', '', '## 各语言覆盖','');
 const groups = [...core,...layers];
 header('语言',...groups.map(([name,paths])=>`${name} (${paths.length})`));
 for (const l of languages) row(`${l.key} · ${l.label}`,...groups.map(([,paths])=>counts(l,paths)));
@@ -269,7 +284,14 @@ const report = lines.join('\n')+'\n';
 if (!existsSync(file) || readFileSync(file,'utf8').replaceAll('\r\n','\n') !== report) writeFileSync(file,report,'utf8');
 console.log(`reports/language-coverage.md — ${lines[2]}`);
 if (process.argv.includes('--full') && missing) { console.error(`${missing} missing editions`); process.exitCode=1; }
-if ((process.argv.includes('--strict') || process.argv.includes('--full')) && errors.size) {
+if (phase) {
+  const target=phases.filter(p=>p.number<=phase);
+  const total=target.reduce((sum,p)=>sum+p.total,0);
+  const missingInScope=target.reduce((sum,p)=>sum+p.missing,0);
+  console.log(`Through phase ${phase}: ${total-missingInScope}/${total}, missing ${missingInScope}`);
+  if (missingInScope || target.some(p=>!p.group.length)) process.exitCode=1;
+}
+if (args.length && errors.size) {
   for (const message of errors) console.error(message);
   process.exitCode = 1;
 }

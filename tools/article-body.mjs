@@ -1,5 +1,5 @@
 // The caller supplies translated copy and expands all tokens except guide links.
-export function renderArticleBody(g, key, ui, esc, resolveGuide, after='') {
+export function renderArticleBody(g, key, ui, esc, resolveGuide, after='', figure='') {
   const targets = new Map();
   function guide(slug) {
     if (!targets.has(slug)) {
@@ -59,7 +59,7 @@ export function renderArticleBody(g, key, ui, esc, resolveGuide, after='') {
   const takeaways = g.takeaways?.length ? `<div class="takeaways">${list('ul', g.takeaways)}</div>` : '';
   return `<div class="wrap guide-layout" lang="${esc(key)}" dir="${key === 'ar' || key === 'ur' ? 'rtl' : 'ltr'}">
 <nav class="toc"><ol>${toc.join('\n')}</ol></nav>
-<div class="guide-body">${takeaways}
+<div class="guide-body">${takeaways}${figure}
 <div class="prose">${sections.join('\n')}</div>${after}
 </div>
 </div>`;
