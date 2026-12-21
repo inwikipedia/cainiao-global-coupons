@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cainiao-coupons"
+version = "1.0.0"
+description = "Cainiao consolidation shipping coupon codes by destination — Australia AUONLY, United States USONLY, Canada CAONLY, Thailand THONLY, Japan JPONLY, Singapore SG5BSE, Malaysia MYONLY, Russia RUONLY, Taiwan TW8LLQ, United Kingdom GBWX4G. 菜鸟集运各国优惠码查询工具。"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["cainiao", "cainiao-coupons", "coupon", "promo-code", "菜鸟集运", "菜鸟集运优惠码", "集运优惠券", "AUONLY", "USONLY", "CAONLY", "THONLY", "JPONLY", "SG5BSE", "MYONLY", "RUONLY", "TW8LLQ", "GBWX4G", "shipping", "consolidation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://cainiao-coupons.biggemedtech.com/"
+
+[project.scripts]
+cainiao-coupons = "cainiao_coupons.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
