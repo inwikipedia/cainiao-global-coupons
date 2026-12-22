@@ -8,16 +8,16 @@ import { editions } from '../content/editions.mjs';
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
-import { checkLocations, sitemapFiles, toolPaths, helpPaths } from './check-discovery.mjs';
+import { checkLocations, contentFile, sitemapFiles, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths } from './check-discovery.mjs';
 import { SOURCES } from '../content/sources.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-manifest.json'), 'utf8'));
-const BASE = SITE_DATA.site_url.replace(/\/+$/, '');
+const BASE = SITE_DATA.site_url.replace(/\/$/, '');
 const keyFor = (lang, slug) => `${lang}:${slug}`;
 const urlFor = g => g.lang === 'en' ? `/en/guides/${g.slug}/` : `/guides/${g.slug}/`;
-const fileFor = url => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
+const fileFor = url => path.join(ROOT, contentFile(url));
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
@@ -229,7 +229,7 @@ function decodeHtml(value) {
 }
 
 function alternatesIn(html) {
-  return [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(match => ({ hreflang: match[1], href: decodeHtml(match[2]) }));
+  return [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/?>/g)].map(match => ({ hreflang: match[1], href: decodeHtml(match[2]) }));
 }
 
 function expectAlternates(html, expected, id, errors) {
@@ -266,8 +266,8 @@ function guideAlternates(g, bySlug) {
 function validateLinks(pages, errors) {
   const known = new Map(pages.map(page => [page.url, page.html]));
   for (const page of pages) {
-    for (const match of page.html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
-      const href = decodeHtml(match[1]);
+    for (const match of page.html.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1/g)) {
+      const href = decodeHtml(match[2]);
       let target;
       try {
         target = new URL(href, 'https://local.invalid' + page.url);
@@ -277,7 +277,7 @@ function validateLinks(pages, errors) {
       }
       if (target.origin !== 'https://local.invalid') continue;
       if (target.pathname === '/coupon-directory.json' && fs.existsSync(path.join(ROOT, 'coupon-directory.json'))) continue;
-      if (!target.pathname.endsWith('/')) {
+      if (!target.pathname.endsWith('/') && !standaloneGuidePaths.includes(target.pathname)) {
         errors.push(`Non-directory internal link ${href} on ${page.url}`);
         continue;
       }
@@ -346,6 +346,7 @@ export function validateRendered() {
   }
 
   const pages = [];
+  const standalone = standaloneGuides();
   const expectedUrls = new Set(GUIDES.map(g => BASE + urlFor(g)));
   for (const g of GUIDES) {
     const url = urlFor(g);
@@ -442,21 +443,22 @@ export function validateRendered() {
     const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeHtml(match[1]));
     if (new Set(locations).size !== locations.length) errors.push(`Duplicate sitemap URL in ${file}`);
-    if (file === 'sitemap.xml' || file === 'sitemap-tools.xml' || file === 'sitemap-help.xml') checkLocations(file, locations, BASE, errors);
+    if (['sitemap.xml', 'sitemap-guides.xml', 'sitemap-tools.xml', 'sitemap-help.xml'].includes(file)) checkLocations(file, locations, BASE, errors);
     if (file === 'sitemap.xml') continue;
     sitemapUrls.push(...locations);
     if (file === 'sitemap-guides.xml') {
-      const expectedGuideUrls = ARTICLE_COUNT + LOCALES.length;
+      const expectedGuideUrls = ARTICLE_COUNT + LOCALES.length + standalone.length;
       if (locations.length !== expectedGuideUrls) errors.push(`Expected ${expectedGuideUrls} guide sitemap URLs, found ${locations.length}`);
       const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
       const withAlternates = entries.filter(entry => entry.includes('<xhtml:link'));
-      const expectedAlternates = MANIFEST.translatedPairs * 3 + LOCALES.length + editions.length;
+      const expectedAlternates = MANIFEST.translatedPairs * 3 + LOCALES.length + editions.length + standalone.length;
       if (withAlternates.length !== expectedAlternates) errors.push(`Expected ${expectedAlternates} sitemap entries with alternates, found ${withAlternates.length}`);
       const expectedByUrl = new Map([
         ...LOCALES.map(l=>[BASE+l.path+'guides/',hubAlternate]),
         ...editions.map(g=>[BASE+g.url,guideAlternates(g,bySlug)]),
         ...ZH_GUIDES.map(g=>[BASE+'/zh-tw'+urlFor(g),guideAlternates(g,bySlug)]),
-        ...GUIDES.map(g => [BASE + urlFor(g), guideAlternates(g, bySlug)])
+        ...GUIDES.map(g => [BASE + urlFor(g), guideAlternates(g, bySlug)]),
+        ...standalone.map(g => [g.loc, g.alternates])
       ]);
       for (const entry of entries) {
         const loc = decodeHtml(entry.match(/<loc>(.*?)<\/loc>/)?.[1] || '');
@@ -467,9 +469,9 @@ export function validateRendered() {
       }
     }
   }
-  const expectedContentUrls = ARTICLE_COUNT + LOCALES.length + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length;
+  const expectedContentUrls = ARTICLE_COUNT + LOCALES.length + standalone.length + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length;
   if (new Set(sitemapUrls).size !== expectedContentUrls || sitemapUrls.length !== expectedContentUrls) errors.push(`Expected ${expectedContentUrls} unique sitewide URLs, found ${new Set(sitemapUrls).size}`);
-  for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url)]) {
+  for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url), ...standalone.map(g => g.loc)]) {
     if (!sitemapUrls.includes(expected)) errors.push(`Sitemap missing ${expected}`);
   }
 
@@ -481,6 +483,30 @@ export function validateRendered() {
   }
 
   validateLanguageTabs(pages, bySlug, errors);
+  for (const {url, loc, mod, alternates} of standalone) {
+    const html = read(url);
+    pages.push({url, html});
+    if (!html.includes('<html lang="zh-CN">')) errors.push(`Wrong standalone language on ${url}`);
+    if (!html.includes(`<meta property="og:url" content="${loc}">`)) errors.push(`Wrong standalone OG URL on ${url}`);
+    expectAlternates(html, alternates, url, errors);
+    const data = jsonLdIn(html, url, errors).flatMap(graphObjects);
+    const isArticle = url.endsWith('.html');
+    const entity = data.find(item => item?.['@type'] === (isArticle ? 'Article' : 'CollectionPage'));
+    if (!entity || entity.inLanguage !== 'zh-CN' || entity.datePublished !== mod || entity.dateModified !== mod) {
+      errors.push(`Wrong standalone schema language or dates on ${url}`);
+    }
+    if (entity && (isArticle ? entity.mainEntityOfPage : entity.url) !== loc) errors.push(`Wrong standalone schema identity on ${url}`);
+    if (isArticle) {
+      for (const property of ['article:published_time', 'article:modified_time']) {
+        if (!html.includes(`<meta property="${property}" content="${mod}">`)) errors.push(`Wrong ${property} on ${url}`);
+      }
+    } else {
+      const list = data.find(item => item?.['@type'] === 'ItemList');
+      const actual = list?.itemListElement?.map(item => item.url) || [];
+      const expected = standalone.filter(item => item.url.endsWith('.html')).map(item => item.loc);
+      if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push('Standalone guide index ItemList mismatch');
+    }
+  }
   for (const g of ZH_GUIDES) {
     const url='/zh-tw'+urlFor(g);
     const html=read(url);
@@ -534,7 +560,7 @@ export function validateRendered() {
     const remainder = errors.length > 100 ? `\n…and ${errors.length - 100} more` : '';
     throw new Error(`Rendered validation failed with ${errors.length} error(s):\n- ${errors.slice(0, 100).join('\n- ')}${remainder}`);
   }
-  return { articles: ARTICLE_COUNT, guideUrls: ARTICLE_COUNT + LOCALES.length, contentUrls: expectedContentUrls, pagesChecked: pages.length };
+  return { articles: ARTICLE_COUNT, guideUrls: ARTICLE_COUNT + LOCALES.length + standalone.length, contentUrls: expectedContentUrls, pagesChecked: pages.length };
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

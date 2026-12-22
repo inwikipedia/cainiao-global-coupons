@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Check the generated site as a crawler would, without importing any page generator.
 import fs from 'node:fs';
-import { checkLocations } from './check-discovery.mjs';
+import { checkLocations, contentFile } from './check-discovery.mjs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -34,7 +34,7 @@ for (const map of sitemaps) {
     assert(modified.length===1 && validDate(modified[0]?.[1]),`Missing or invalid lastmod: ${location}`);
   }
   const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  if (['/sitemap-tools.xml','/sitemap-help.xml'].includes(map.pathname)) checkLocations(map.pathname.slice(1), locations, base, errors);
+  if (['/sitemap-guides.xml','/sitemap-tools.xml','/sitemap-help.xml'].includes(map.pathname)) checkLocations(map.pathname.slice(1), locations, base, errors);
   for (const location of locations) {
     const u = new URL(location);
     assert(u.origin===base && u.href===base+u.pathname && !paths.has(u.pathname),`Invalid or duplicate ${u}`);
@@ -46,7 +46,7 @@ for(const file of ['llms.txt','coupons.xml','coupon-directory.json']) assert(!st
 const titles = new Map(), descriptions = new Map(), edges = new Map(), languages = new Map();
 const assets = new Set();
 for (const url of paths) {
-  const html = read(url+'index.html');
+  const html = read(contentFile(url));
   assert(!staleStatus.test(html),`Old code status in ${url}`);
   for (const [kind, re, pool] of [
     ['title', /<title>(.*?)<\/title>/g, titles],
@@ -109,8 +109,8 @@ for (const url of paths) {
   }
   languages.set(url,alt);
   const links = new Set();
-  for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
-    const target = new URL(m[1],base+url);
+  for (const m of html.matchAll(/<a\s[^>]*?href=(["'])(.*?)\1/g)) {
+    const target = new URL(m[2],base+url);
     if (target.origin===base) links.add(target.pathname);
   }
   edges.set(url,links);
@@ -212,7 +212,7 @@ if (process.argv.includes('--live')) {
   // these tags, never scripts, crawler directives, titles or canonical links.
   function normalize(buffer,file) {
     const text = buffer.toString().replaceAll('\r\n','\n');
-    if (!file.endsWith('/')) return text;
+    if (!file.endsWith('/') && !file.endsWith('.html')) return text;
     return text.replace(/<meta name="agent:(?:instructions|endpoint|method|documentation)" content="[^"]*">/g,'');
   }
   async function check(file) {
@@ -222,7 +222,7 @@ if (process.argv.includes('--live')) {
     if (r.status!==200 || r.redirected) throw Error(`HTTP ${r.status}, final URL ${r.url}`);
     if (/noindex|nosnippet|nofollow/i.test(r.headers.get('x-robots-tag')||'')) throw Error('X-Robots-Tag');
     const remote = Buffer.from(await r.arrayBuffer());
-    const local = fs.readFileSync(path.join(root,file,file.endsWith('/')?'index.html':''));
+    const local = fs.readFileSync(path.join(root,contentFile(file)));
     if (!remote.equals(local) && (file.endsWith('.png') || normalize(remote,file)!==normalize(local,file))) throw Error('content differs');
   }
   let index=0;

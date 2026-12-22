@@ -38,6 +38,7 @@ import { articleArt } from './article-art.mjs';
 import { diagram } from './guide-diagram.mjs';
 import { buildTools } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
+import { standaloneGuides } from './check-discovery.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
@@ -605,7 +606,7 @@ ${illustration('guides')}<span class="pillar-badge">${isEn ? 'Guide library' : '
 <div class="hub-stats"><div class="hub-stat"><strong>${MANIFEST.translatedPairs}</strong><span>${isEn ? 'bilingual guide pairs' : '中英对照指南'}</span></div><div class="hub-stat"><strong>${list.length}</strong><span>${isEn ? 'in-depth guides' : '篇实操指南'}</span></div><div class="hub-stat"><strong>${DEST_COUNT}</strong><span>${isEn ? 'destinations' : '个目的国家'}</span></div><div class="hub-stat"><strong>0</strong><span>${isEn ? 'sign-ups required' : '注册门槛'}</span></div></div>
 </div></section>
 <div class="wrap"><div data-site-search></div>
-<nav class="guide-actions"><a href="${isEn?'/en':''}/tools/">${isEn?'Shipping tools':'集运工具'} →</a><a href="${isEn?'/en':''}/help/">${isEn?'Shipping help':'集运帮助'} →</a></nav>
+<nav class="guide-actions"><a href="${isEn?'/en':''}/tools/">${isEn?'Shipping tools':'集运工具'} →</a><a href="${isEn?'/en':''}/help/">${isEn?'Shipping help':'集运帮助'} →</a>${isEn?'':'<a href="/zh-guides/">中文专题指南 →</a>'}</nav>
 <nav class="hub-nav" aria-label="${isEn ? 'Jump to section' : '跳转到分类'}" style="margin-top:34px">${pillars.map(p => `<a href="#${p}">${esc(topics[p][isEn ? 1 : 0])}</a>`).join('')}<a href="#codes">${isEn ? 'Promo codes' : '优惠码速查'}</a></nav>
 ${sections}
 <div class="hub-note"><strong>${isEn ? 'How to use this library.' : '怎么用这个指南库。'}</strong> ${isEn
@@ -699,7 +700,8 @@ function writeSitemap() {
     ...LOCALES.map(l=>({loc:BASE+l.path+'guides/',mod:TODAY,alternates:hubAlternates()})),
     ...editions.map(g=>({loc:BASE+g.url,mod:TODAY,alternates:alternatesFor(g)})),
     ...GUIDES.filter(g=>g.lang==='zh').map(g=>({loc:BASE+'/zh-tw'+urlFor(g),mod:TODAY,alternates:alternatesFor(g)})),
-    ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: articleDates(g).updated, alternates: alternatesFor(g) }))
+    ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: articleDates(g).updated, alternates: alternatesFor(g) })),
+    ...standaloneGuides()
   ];
   const body = urls.map(u => {
     const links = u.alternates.map(a => `<xhtml:link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}"/>`).join('');

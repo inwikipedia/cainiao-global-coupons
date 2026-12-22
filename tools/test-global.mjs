@@ -5,11 +5,12 @@ import { assemble, units, english } from '../content/segments.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { articles } from '../content/art/recipes.mjs';
 import { articleArt } from './article-art.mjs';
-import { sitemapFiles } from './check-discovery.mjs';
+import { contentFile, sitemapFiles, standaloneGuidePaths } from './check-discovery.mjs';
 const read = path => readFileSync(new URL('..'+path,import.meta.url),'utf8');
 const site = JSON.parse(read('/site-data.json'));
-const html = url => read(url+'index.html');
+const html = url => read('/'+contentFile(url));
 const urls = file => [...read('/'+file).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+const generatedGuideUrls = () => urls('sitemap-guides.xml').filter(path=>!standaloneGuidePaths.includes(path));
 
 test('translated guides keep the exact destination codes and do not reuse English passages',()=>{
   const source={slug:'sample',lead:'Use USONLY for a shipment going to the United States.',title:'Cainiao'};
@@ -43,10 +44,25 @@ test('V3 language groups, destinations, RTL, canonical and home alternates',()=>
   }
 });
 
-test('language menus on all public pages link to real destinations and mark the current URL',()=>{
+test('language navigation on all public pages uses real destinations and accurate language markers',()=>{
   const all = new Set(sitemapFiles.flatMap(urls));
   for(const path of all){
     const markup=html(path);
+    if(standaloneGuidePaths.includes(path)) {
+      assert.match(markup,/<html lang="zh-CN">/,path);
+      assert.equal([...markup.matchAll(/<a\b[^>]*class=(["'])language-tab\1/g)].length,0,path);
+      const shortcuts=[...markup.matchAll(/<a\b[^>]*class=(["'])locale-shortcut\1[^>]*>/g)].map(([tag])=>tag);
+      if(path==='/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html') assert.equal(shortcuts.length,1,path);
+      for(const tag of shortcuts) {
+        const href=tag.match(/\bhref=(["'])(.*?)\1/)?.[2];
+        const hreflang=tag.match(/\bhreflang=(["'])(.*?)\1/)?.[2];
+        const lang=tag.match(/\blang=(["'])(.*?)\1/)?.[2];
+        assert.ok(href && hreflang && lang,path);
+        assert.equal(hreflang,lang,path);
+        assert.ok(all.has(new URL(href,site.site_url+path).pathname),path);
+      }
+      continue;
+    }
     const shortcuts=[...markup.matchAll(/<a class="locale-shortcut" href="([^"]+)"[^>]+>/g)];
     assert.ok(shortcuts.length>1 && shortcuts[0][0].includes('aria-current="page"'),path);
     assert.match(markup,/locale-flags\.css/);
@@ -68,7 +84,7 @@ test('language menus on all public pages link to real destinations and mark the 
 test('every article and coupon has matching embedded art, with reuse only across translations and destination pages',()=>{
   const unique = new Set();
   const seen = new Set();
-  for(const path of urls('sitemap-guides.xml').filter(path=>!path.endsWith('/guides/'))){
+  for(const path of generatedGuideUrls().filter(path=>!path.endsWith('/guides/'))){
     const slug=path.split('/').at(-2);
     const art=articleArt(slug);
     assert.ok(html(path).includes(art),path);
@@ -126,15 +142,15 @@ test('core pages, country topics and starter guide always switch to the same top
   }
 });
 
-test('every locale publishes all 121 guide topics with no missing or extra entries',()=>{
+test('every locale publishes all 121 generated guide topics with no missing or extra entries',()=>{
   const expected = locales.flatMap(l=>english.map(g=>l.path+'guides/'+g.slug+'/'));
-  const actual = urls('sitemap-guides.xml').filter(url=>!url.endsWith('/guides/'));
+  const actual = generatedGuideUrls().filter(url=>!url.endsWith('/guides/'));
   assert.equal(expected.length,24*121);
   assert.deepEqual(actual.sort(),expected.sort());
 });
 
-test('all published guide translations preserve article sections, questions, table rows and direct language peers',()=>{
-  const all=urls('sitemap-guides.xml').filter(url=>!url.endsWith('/guides/'));
+test('all generated guide translations preserve article sections, questions, table rows and direct language peers',()=>{
+  const all=generatedGuideUrls().filter(url=>!url.endsWith('/guides/'));
   const groups=new Map();
   for(const url of all){
     const slug=url.split('/').at(-2);
@@ -178,7 +194,7 @@ test('localized guide directories list every available article in that language'
 });
 
 test('every translated worked example links to its own locale and uses an embedded SVG',()=>{
-  const articles=urls('sitemap-guides.xml').filter(url=>!url.endsWith('/guides/'));
+  const articles=generatedGuideUrls().filter(url=>!url.endsWith('/guides/'));
   const examples=new Map();
   for (const url of articles) {
     const [prefix,slug]=url.split('guides/');

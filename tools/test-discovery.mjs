@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkDiscovery, checkLocations, inspect, page, policy, products, toolPaths, helpPaths } from './check-discovery.mjs';
+import { checkDiscovery, checkLocations, contentFile, inspect, page, policy, products, standaloneGuidePaths, toolPaths, helpPaths } from './check-discovery.mjs';
 
 const { destinations, site_url } = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const { code } = destinations.find(d => d.slug === 'malaysia');
@@ -96,14 +96,17 @@ test('redirects are not followed; blocking, challenges and errors stop the batch
   assert.equal(blocked[0].ok, false);
 });
 
-test('sitemap index and bilingual tools require exact URLs, not just counts', () => {
+test('sitemap index, tools, help and standalone guides require exact URLs, not just counts', () => {
   const maps = ['home', 'guides', 'coupons', 'tools', 'help'].map(name => `${site_url}/sitemap-${name}.xml`);
   const urls = toolPaths.map(path => site_url + path);
   for (const hub of ['/tools/', '/en/tools/']) {
     assert.ok(toolPaths.includes(hub));
     assert.equal(toolPaths.filter(path => path.startsWith(hub)).length, 9);
   }
-  for (const [file, expected] of [['sitemap.xml', maps], ['sitemap-tools.xml', urls], ['sitemap-help.xml', helpPaths.map(path => site_url + path)]]) {
+  for (const [file, expected] of [
+    ['sitemap.xml', maps], ['sitemap-tools.xml', urls], ['sitemap-help.xml', helpPaths.map(path => site_url + path)],
+    ['sitemap-guides.xml', standaloneGuidePaths.map(path => site_url + path)],
+  ]) {
     const check = entries => {
       const errors = [];
       checkLocations(file, entries, site_url, errors);
@@ -117,6 +120,11 @@ test('sitemap index and bilingual tools require exact URLs, not just counts', ()
     assert.ok(check(replaceLast(expected.at(-1) + '?bad')).length);
     assert.ok(check(replaceLast(expected.at(-1).replace(site_url, 'https://example.invalid'))).length);
   }
+});
+
+test('content files support directory URLs and registered standalone HTML', () => {
+  assert.equal(contentFile('/zh-guides/'), 'zh-guides/index.html');
+  assert.equal(contentFile('/zh-guides/australia-auonly-volumetric-weight-guide.html'), 'zh-guides/australia-auonly-volumetric-weight-guide.html');
 });
 
 test('tool robots restrictions fail discovery even when the coupon is accessible', async () => {

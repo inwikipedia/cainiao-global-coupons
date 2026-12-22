@@ -1,10 +1,10 @@
 # cainiao集运 — 菜鸟集运优惠码与指南库（静态版）
 
-网站使用纯静态 HTML、CSS 和 JavaScript。**24 种语言各有 181 页**，包括 36 个核心页、24 个国家专题和 121 篇长篇指南，共享十个目的地和优惠码数据。每个页面都可直接切换到其他语言的同一主题。详见[语言覆盖矩阵](reports/language-coverage.md)。
+网站使用纯静态 HTML、CSS 和 JavaScript。**24 种语言各有 181 个生成页面**，包括 36 个核心页、24 个国家专题和 121 篇长篇指南，共享十个目的地和优惠码数据；另有 6 个独立维护的简体中文专题指南（1 个索引和 5 篇文章），全站共 4,350 个内容页。每个生成页面都可直接切换到其他语言的同一主题，独立指南只声明实际存在的简中版本。详见[语言覆盖矩阵](reports/language-coverage.md)。
 
 **站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，运营方已核验所有目的地优惠码长期有效，核验记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
-站点地图索引 `sitemap.xml`：首页 24 页，指南 2,928 页（含 24 个指南中心），工具 216 页，帮助 96 页，优惠与关于 1,080 页（240 个国家优惠码页、240 个地区计算器、576 个专题和 24 个关于页），共 4,344 页。
+站点地图索引 `sitemap.xml`：首页 24 页，指南 2,934 页（24 个指南中心、2,904 个生成指南和 6 个独立中文指南），工具 216 页，帮助 96 页，优惠与关于 1,080 页（240 个国家优惠码页、240 个地区计算器、576 个专题和 24 个关于页），共 4,350 页。
 
 ### V3.0 语言与市场
 
@@ -28,9 +28,9 @@
 
 | 命令 | 验收范围 | 目标页面数 |
 |---|---|---:|
-| `npm run check:phase1` | 核心 9 种语言 | 1,629 |
-| `npm run check:phase2` | 核心和储备共 17 种语言 | 3,077 |
-| `npm run check:full` | 全部 24 种语言 | 4,344 |
+| `npm run check:phase1` | 核心 9 种语言及独立中文指南 | 1,635 |
+| `npm run check:phase2` | 核心和储备共 17 种语言及独立中文指南 | 3,083 |
+| `npm run check:full` | 全部 24 种语言及独立中文指南 | 4,350 |
 
 ### 添加完整文章译文
 
@@ -50,7 +50,7 @@
 
 ### 1. 配置域名
 
-当前仓库已在 `site-data.json` 中配置为 `https://cainiao-coupons.biggemedtech.com`，`canonical`、`hreflang`、分享链接、三个站点地图和 `llms.txt` 都使用该域名。如需更换，在项目文件夹打开 PowerShell 执行（需要 Python 3）：
+当前仓库已在 `site-data.json` 中配置为 `https://cainiao-coupons.biggemedtech.com`，`canonical`、`hreflang`、分享链接、站点地图和 `llms.txt` 都使用该域名。如需更换，在项目文件夹打开 PowerShell 执行（需要 Python 3）：
 
 ```powershell
 python tools/set_domain.py https://deals.example.com
@@ -81,7 +81,7 @@ git push -u origin master
 4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
 5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
 6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查24 个语言首页、`/guides/`、`/en/guides/`、`/sitemap.xml` 、`/sitemap-guides.xml` 、`/sitemap-coupons.xml` 和 `/sitemap-tools.xml`，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
+7. 正式域名上线后，检查 24 个语言首页、`/guides/`、`/en/guides/`、`/zh-guides/`、根 `sitemap.xml` 及其五个子地图，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
 
 以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 
@@ -97,7 +97,7 @@ git push -u origin master
 - 修改指南：编辑 `content/` 下对应模块，先运行 `node tools/validate-guides.mjs --source-only`，再运行生成器和完整验证。文章总数与各分类基线位于 `content/guide-manifest.json`；增删文章时需同步更新该文件、相关链接和中心页文案。
 - `tools/build.py` 负责24 个首页、`sitemap.xml` 和 `robots.txt`；`tools/build-guides.mjs` 负责指南页、24 个指南中心、`sitemap-guides.xml`、`llms.txt` 和 robots 中的指南站点地图声明。`build.py` 不会覆盖 `llms.txt`。
 - **静态资源缓存版本号：** 每次修改 `style.css` 或 `guide.css`，必须同步调大 `tools/build.py` 和 `tools/build-guides.mjs` 中的 `ASSET_VER` 再重新生成。页面会输出 `*.css?v=版本号`，让浏览器和 Cloudflare 获取新样式。
-- 可以直接修改生成的 HTML，但重新生成会覆盖手工编辑；应将修改同步到内容源或模板。
+- 生成器输出的 HTML 会在重建时被覆盖，应将修改同步到内容源或模板。`zh-guides/` 的 6 个页面是独立维护的静态内容，不属于原多语言生成器输出，可直接编辑对应 HTML，并保留现有 URL、真实修订日期和披露内容。
 - 可选本地预览：在仓库根目录执行 `python -m http.server 8080`，浏览器打开 `http://localhost:8080/`。
 
 ## 项目目录
@@ -114,6 +114,7 @@ guides/index.html           # 中文指南中心，121 篇
 guides/<slug>/              # 121 篇中文文章
 en/guides/index.html        # 英文指南中心，121 篇
 en/guides/<slug>/           # 101 篇英文译文 + 20 篇英文原创
+zh-guides/                  # 独立简中专题索引及 5 篇 .html 文章
 content/
   zh-unboxing.mjs           # 20 篇中文开箱 VLOG 脚本
   zh-compare.mjs            # 18 篇中文集运对比
@@ -131,8 +132,9 @@ content/
   sources.mjs               # 已核查官方来源与文章映射
   guide-manifest.json       # 总数、语言数和分类数
 assets/guide.css            # 指南页、表格、目录、译文切换与来源样式
-sitemap.xml                 # 24 个语言首页
-sitemap-guides.xml          # 24 个指南中心 + 对应语言实际译文
+sitemap.xml                 # 站点地图索引，引用 5 个子地图
+sitemap-home.xml            # 24 个语言首页
+sitemap-guides.xml          # 24 个指南中心 + 2,904 个生成指南 + 6 个独立中文指南
 robots.txt                  # 搜索爬虫规则
 llms.txt                    # AI 可读的站点摘要和完整指南索引
 _headers                    # 静态 HTTP 响应头
@@ -176,7 +178,7 @@ git diff --check
 
 源数据检查覆盖 242/121/121/121/20 数量、各分类数量、同语言 slug 唯一、121 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖所有文章、24 个中心、24 个首页、canonical、OG、唯一 H1、每页完整24 语言菜单 及当前语言状态、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：全部已生成 URL 进入对应 sitemap，且所有指南都在 `llms.txt` 中。
+生成物检查覆盖所有文章、24 个中心、24 个首页和 6 个独立中文指南，以及 canonical、OG、唯一 H1、原生成页面的完整 24 语言菜单及当前语言状态、独立页面的实际语言链接、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：全部内容 URL 进入对应 sitemap，且所有原生成指南都在 `llms.txt` 中。
 
 
 ## GEO / SEO 的边界

@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { helpPaths, toolPaths } from './check-discovery.mjs';
+import { contentFile, helpPaths, standaloneGuidePaths, toolPaths } from './check-discovery.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
@@ -54,19 +54,22 @@ function topics(countries, slugs) {
 topics(['australia','canada','singapore','united-kingdom','united-states'], ['redemption','routes','troubleshooting']);
 topics(['japan','russia','taiwan','thailand'], ['shipping-guide']);
 topics(['malaysia'], ['tutorial','myonly','sea-freight','troubleshooting','december-2026']);
-const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['国家专题',specials.sort()]]);
-for (const [name, expected] of [['核心',36],['长篇指南',121],['国家专题',24]]) {
+const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['国家专题',specials.sort()], ['独立中文指南',standaloneGuidePaths]]);
+const languagesForLayer = name => name === '独立中文指南' ? languages.filter(l => l.key === 'zh') : languages;
+for (const [name, expected] of [['核心',36],['长篇指南',121],['国家专题',24],['独立中文指南',6]]) {
   if (new Set(layers.get(name)).size !== expected) fail(name, `基准路径数应为 ${expected}`);
 }
 
 const files = new Set();
 const maps = new Set();
+const standaloneFiles = new Set(standaloneGuidePaths.filter(path => path.endsWith('.html')).map(path => path.slice(1)));
 function scan(dir = '') {
   for (const entry of readdirSync(join(root, dir), {withFileTypes:true})) {
     const file = dir + entry.name;
     if (entry.isDirectory() && !['.git','node_modules','reports'].includes(entry.name)) scan(file + '/');
     if (!entry.isFile()) continue;
     if (entry.name === 'index.html') files.add('/' + dir);
+    if (standaloneFiles.has(file)) files.add('/' + file);
     if (/^sitemap.*\.xml$/i.test(entry.name)) maps.add(file);
   }
 }
@@ -104,7 +107,7 @@ for (const path of files) if (!registered.has(path)) fail(path, '本地孤立页
 const known = new Set([...layers.values()].flat());
 const extra = unique([...files,...registered.keys()].map(p => split(p).relative).filter(p => !known.has(p)));
 if (extra.length) layers.set('未分类',extra);
-for (const path of extra) fail(path, '未列入三层基准的相对路径');
+for (const path of extra) fail(path, '未列入页面分类基准的相对路径');
 
 // The project emits static HTML with quoted attributes. Keep link checks separate
 // from prose: destination tabs, hidden menus and script data are not translations.
@@ -141,8 +144,15 @@ function links(path, html, language, relative, reject) {
       continue;
     }
     let target = url.pathname.replace(/\/index\.html$/, '/');
-    if (/\/[^/]+\.[^/]+$/.test(target) && !target.endsWith('.html')) continue;
-    if (!target.endsWith('/')) target += '/';
+    if (target.endsWith('.html')) {
+      if (!standaloneFiles.has(target.slice(1))) {
+        fail(path, `未登记的 HTML 链接: ${href}`);
+        continue;
+      }
+    } else {
+      if (/\/[^/]+\.[^/]+$/.test(target)) continue;
+      if (!target.endsWith('/')) target += '/';
+    }
     if (!files.has(target)) { fail(path, `本地链接缺页: ${href}`); continue; }
     if (url.hash.length > 1 && !url.hash.startsWith('#:~:')) fragments.push([path,target,url.hash.slice(1)]);
     const peer = split(target);
@@ -171,7 +181,7 @@ function links(path, html, language, relative, reject) {
 for (const path of [...files].sort()) {
   const {language,relative} = split(path);
   const key = language.key;
-  const html = read(path.slice(1)+'index.html').replace(/<!--[\s\S]*?-->|<(script|style|svg|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const html = read(contentFile(path)).replace(/<!--[\s\S]*?-->|<(script|style|svg|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
   const main = html.match(/<main\b([^>]*)>([\s\S]*?)<\/main>/i);
   const body = (main?.[2] ?? '').replace(/<(nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
     .replace(/<a\b[^>]*\shreflang\s*=[^>]*>[\s\S]*?<\/a>/gi,' ');
@@ -216,9 +226,9 @@ for (const [path,target,hash] of fragments) {
 }
 
 // Detect copied fallback bodies even with a translated heading or changed lang.
-for (const paths of layers.values()) for (const relative of paths) {
+for (const [name, paths] of layers) for (const relative of paths) {
   const seen = new Map();
-  for (const language of languages) {
+  for (const language of languagesForLayer(name)) {
     const path = route(language,relative);
     const page = pages.get(path);
     if (!page?.valid) continue;
@@ -233,15 +243,20 @@ for (const language of languages) for (const path of [...corePaths,...specials])
   if (!covered(language,path)) fail(route(language,path),'核心或国家专题缺失或正文无效');
 }
 
-const countKnown = paths => languages.reduce((n,l)=>n+paths.filter(p=>covered(l,p)).length,0);
-const all = [...layers.values()].flat();
-const missing = all.length * languages.length - countKnown(all);
+const countKnown = (paths, scope) => scope.reduce((n,l)=>n+paths.filter(p=>covered(l,p)).length,0);
+const layerStats = [...layers].map(([name, paths]) => {
+  const scope = languagesForLayer(name);
+  const total = paths.length * scope.length;
+  const complete = countKnown(paths, scope);
+  return {name, paths, scope, total, complete, missing:total-complete};
+});
+const missing = layerStats.reduce((sum,layer)=>sum+layer.missing,0);
 const lines = ['# 静态页面语言覆盖矩阵','',
-  `语言 ${keys.length} · 本地 index.html ${files.size} · sitemap 唯一路径 ${registered.size} · 一致性错误 ${errors.size} · 全量缺译 ${missing}`,'',
-  ...[...layers].map(([name,paths])=>`- ${name}：${countKnown(paths)} / ${paths.length*languages.length}，缺 ${paths.length*languages.length-countKnown(paths)}。`),'',
+  `语言 ${keys.length} · 本地内容页 ${files.size} · sitemap 唯一路径 ${registered.size} · 一致性错误 ${errors.size} · 全量缺译 ${missing}`,'',
+  ...layerStats.map(layer=>`- ${layer.name}：${layer.complete} / ${layer.total}，缺 ${layer.missing}。`),'',
   '覆盖 = 本地同路径有独立静态页，且通过语言、标题、正文与重复内容检查。语言入口、备用链接和 sitemap 声明不产生覆盖。',
   '按语言前缀归一化；根目录为简中。文字脚本和同主题正文查重为启发式检查，不能证明翻译质量。登记与链接问题另列，不改变正文覆盖数。',
-  '表格为 **已覆盖 / 缺失**。长篇和国家专题按全部语言展示差距，未翻译的页面即使有语言菜单也计为缺失。strict 检查核心页、国家专题和一致性错误；--full 同时检查全部缺译。',''];
+  '表格为 **已覆盖 / 缺失**。长篇和国家专题按全部语言展示差距，独立中文指南仅按简体中文验收；未翻译的页面即使有语言菜单也计为缺失。strict 检查核心页、国家专题和一致性错误；--full 同时检查全部缺译。',''];
 function row(...cells) { lines.push('| '+cells.map(s=>String(s).replaceAll('|','\\|').replace(/[\r\n]/g,' ')).join(' | ')+' |'); }
 function header(...cells) { row(...cells); row(...cells.map(()=>'---')); }
 function counts(language, paths) {
@@ -250,8 +265,14 @@ function counts(language, paths) {
 }
 const phases = [1,2,3].map(number=>{
   const group = languages.filter(l=>l.phase===number);
-  const total = all.length*group.length;
-  const complete = group.reduce((n,l)=>n+all.filter(p=>covered(l,p)).length,0);
+  const stats = layerStats.map(({paths,scope}) => {
+    const phased = scope.filter(l=>l.phase===number);
+    const total = paths.length * phased.length;
+    const complete = countKnown(paths, phased);
+    return {total,complete};
+  });
+  const total = stats.reduce((sum,item)=>sum+item.total,0);
+  const complete = stats.reduce((sum,item)=>sum+item.complete,0);
   return {number,group,total,complete,missing:total-complete};
 });
 lines.push('## 分阶段验收','');
@@ -260,18 +281,20 @@ for(const p of phases) row(p.number, p.group.map(l=>l.hreflang).join(', '), p.co
 lines.push('', '阶段验收包含此前所有阶段；任一阶段均检查全站链接、核心页面及国家专题。', '', '## 各语言覆盖','');
 const groups = [...core,...layers];
 header('语言',...groups.map(([name,paths])=>`${name} (${paths.length})`));
-for (const l of languages) row(`${l.key} · ${l.label}`,...groups.map(([,paths])=>counts(l,paths)));
+for (const l of languages) row(`${l.key} · ${l.label}`,...groups.map(([name,paths])=>languagesForLayer(name).includes(l) ? counts(l,paths) : '—'));
 function list(selected) {
   if (!selected.length) return '—';
   if (selected.length === keys.length) return '全部';
   return selected.length > keys.length/2 ? '全部，除 '+keys.filter(k=>!selected.includes(k)).join(', ') : selected.join(', ');
 }
 for (const [name,paths] of layers) {
+  const scope = languagesForLayer(name);
+  const scopeKeys = scope.map(l=>l.key);
   lines.push('',`## ${name}（${paths.length}）`,'');
   header('相对路径','已覆盖 / 缺失','实际语言','缺失语言');
   for (const p of paths) {
-    const present = languages.filter(l=>covered(l,p)).map(l=>l.key);
-    const absent = keys.filter(k=>!present.includes(k));
+    const present = scope.filter(l=>covered(l,p)).map(l=>l.key);
+    const absent = scopeKeys.filter(k=>!present.includes(k));
     row('`'+p+'`',`${present.length} / ${absent.length}`,list(present),list(absent));
   }
 }

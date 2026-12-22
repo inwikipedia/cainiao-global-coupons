@@ -24,7 +24,41 @@ export const toolPaths = roots.map(p=>p+'tools/').flatMap(hub => [hub, ...toolSl
 export const helpPaths = roots.map(p=>p+'help/').flatMap(hub => [hub, ...['tracking','problems','restrictions'].map(slug => hub + slug + '/')]);
 export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', 'sitemap-tools.xml', 'sitemap-help.xml'];
 
+// Independently maintained Simplified Chinese articles keep their published .html URLs.
+export const standaloneGuidePaths = [
+  '/zh-guides/',
+  '/zh-guides/cainiao-coupon-codes-all-destinations.html',
+  '/zh-guides/australia-auonly-volumetric-weight-guide.html',
+  '/zh-guides/usa-usonly-address-customs-checklist.html',
+  '/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html',
+  '/zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html',
+];
+export const contentFile = path => path.slice(1) + (path.endsWith('/') ? 'index.html' : '');
+
+export function standaloneGuides() {
+  return standaloneGuidePaths.map(path => {
+    const html = readFileSync(new URL('../' + contentFile(path), import.meta.url), 'utf8');
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const mod = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
+    const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/?>/g)]
+      .map(([,hreflang,href]) => ({hreflang,href}));
+    if (canonical !== origin + path || !mod || alternates.length !== 1 ||
+        alternates[0].hreflang !== 'zh-CN' || alternates[0].href !== canonical) {
+      throw new Error(`Check standalone guide canonical, modified date and self alternate: ${path}`);
+    }
+    return {url:path,loc:canonical,mod,alternates};
+  });
+}
+
 export function checkLocations(file, locations, base, errors) {
+  if (file === 'sitemap-guides.xml') {
+    for (const path of standaloneGuidePaths) {
+      const location = base + path;
+      const count = locations.filter(value => value === location).length;
+      if (count !== 1) errors.push(`Expected exactly one ${location} in ${file}, found ${count}`);
+    }
+    return;
+  }
   const paths = file === 'sitemap.xml' ? sitemapFiles.map(name => '/' + name) : file === 'sitemap-help.xml' ? helpPaths : toolPaths;
   if (locations.length !== paths.length) errors.push(`Expected ${paths.length} locations in ${file}, found ${locations.length}`);
   for (const path of paths) {
