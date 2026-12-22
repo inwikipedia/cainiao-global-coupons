@@ -208,12 +208,16 @@ if (errors.length) throw Error(`${errors.length} checks failed:\n`+errors.slice(
 if (process.argv.includes('--live')) {
   const files = ['/robots.txt','/llms.txt', feed, rssPath, rootMap, ...sitemaps.map(u=>u.pathname), ...assets, ...paths];
   const version = process.env.RELEASE_ID;
-  // Cloudflare Search for Agents adds four head tags to public HTML. Strip only
-  // these tags, never scripts, crawler directives, titles or canonical links.
+  // Cloudflare Search for Agents adds four head tags, and Cloudflare Fonts
+  // rewrites Google Fonts links into inline CSS. Strip only these deterministic
+  // transformations, never scripts, directives, titles or canonical links.
   function normalize(buffer,file) {
     const text = buffer.toString().replaceAll('\r\n','\n');
     if (!file.endsWith('/') && !file.endsWith('.html')) return text;
-    return text.replace(/<meta name="agent:(?:instructions|endpoint|method|documentation)" content="[^"]*">/g,'');
+    return text
+      .replace(/<meta name="agent:(?:instructions|endpoint|method|documentation)" content="[^"]*">/g,'')
+      .replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com"[^>]*>\s*<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/[^>]*>\s*/g,'')
+      .replace(/\s*<style type="text\/css">@font-face[\s\S]*?<\/style>\s*/g,'');
   }
   async function check(file) {
     const plain = base+file;
