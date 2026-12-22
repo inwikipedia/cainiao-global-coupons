@@ -54,7 +54,7 @@ T={
  'nav_codes':'查看优惠码','nav_guides':'指南库','nav_how':'使用步骤','overline':f'{N} 个目的地 · 优惠码速查','hero_a':'菜鸟集运','hero_b':'优惠码','hero_c':'按目的地查询',
  'benefit1':f'{N} 个目的地','benefit2':'一键复制','benefit3':'无需注册','cta_codes':'查看各国优惠码','cta_how':'如何使用',
  'trust_aria':'站点数据','stat_pairs':'中英对照指南','stat_dest':'目的地','stat_guides':'实操指南','stat_langs':'语言版本',
- 'ticket_code_label':'示例','kicker_codes':'目的地 / 优惠码','codes_title':'选择你要寄往的国家','codes_desc':'代码区分目的地，建议原样复制。此页面不要求提供订单号、手机号或登录凭据。',
+ 'ticket_code_label':'示例','kicker_codes':'目的地 / 优惠码','codes_title':'你要寄往的国家/地区','codes_desc':'代码区分目的地，建议原样复制。此页面不要求提供订单号、手机号或登录凭据。',
  'search':'搜索国家或优惠码','code_label':'运费优惠码','copy':'复制','card_note':'目的地专属代码 · 一键复制','nothing':'没有找到对应国家或优惠码。',
  'kicker_how':'使用指南','how_title':'如何使用优惠码','how_desc':'按以下四步在菜鸟集运结算流程中使用目的地优惠码。',
  'steps':[('打开菜鸟官方集运服务','访问菜鸟官方集运信息页面或在正规应用商店打开菜鸟 App。'),('选择收货目的地','确认目的国家、包裹合单及可用运输线路。'),('填写匹配的优惠码','如果结算页提供“优惠码 / Promo Code”输入框，粘贴对应代码并应用。'),('付款前核对优惠','确认系统是否接受代码，并检查运费折扣、附加费用和最终应付金额。')],
@@ -229,6 +229,7 @@ def build(locale):
   region=D['app_store']['storefronts'][d['slug']].upper()
   return markets.index(region) if region in markets else len(markets)
  destinations=sorted(D['destinations'],key=rank) if locale in QUICK else D['destinations']
+ if locale=='zh': destinations=[{**d,'zh':'台湾地区'} if d['slug']=='taiwan' else d for d in destinations]
  # Relative paths keep the site working both at a domain root and under a
  # hosting subpath such as https://user.github.io/repo/
  P='' if locale=='zh' else '../'
@@ -318,6 +319,7 @@ def build(locale):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{h(t['title'])}"><meta name="twitter:description" content="{h(t['description'])}">
 <meta name="twitter:image" content="{h(BASE+'/assets/social-card.png')}">
+<meta name="twitter:image:alt" content="{h(SITE_NAME)} — {h(t['codes_title'])}">
 <link rel="icon" href="{P}{h(ICON.lstrip('/'))}" type="image/x-icon" sizes="32x32">
 <link rel="apple-touch-icon" href="{P}{h(LOGO.lstrip('/'))}">
 {font_head(LANG[locale])}

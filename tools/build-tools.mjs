@@ -66,13 +66,35 @@ function buildDirectory(section, pages, site, esc, write) {
     const u = local?.ui;
     const localized = local && (help ? helpText(lang) : toolText(lang));
     const history = u && Object.fromEntries(['save','history','restore','remove','local','saved','clear','storage','choose'].map(k=>[k,u[k]]));
-    const list = pages.map(([slug,zh,en,cnDesc,enDesc]) => ({slug,title:localized ? esc(localized[slug].title) : t(zh,en),desc:localized ? esc(localized[slug].desc) : t(cnDesc,enDesc),path:url(lang,slug)}));
+    const list = pages.map(([slug,zh,en,cnDesc,enDesc]) => {
+      const rawTitle = localized ? localized[slug].title : t(zh,en);
+      const rawDesc = localized ? localized[slug].desc : t(cnDesc,enDesc);
+      return {slug,title:esc(rawTitle),desc:esc(rawDesc),rawTitle,rawDesc,path:url(lang,slug)};
+    });
     const hub = list[0];
     for (const page of list) {
       const {slug,title,desc,path} = page;
       const alternatives = peers(slug);
       const links = (tag, end) => alternatives.map(([code,link]) => `<${tag} rel="alternate" hreflang="${code}" href="${base+link}"${end}`).join('\n');
-      entries.push(`<url><loc>${base+path}</loc>${links('xhtml:link','/>')}</url>`);
+      entries.push(`<url><loc>${base+path}</loc><lastmod>${site.last_updated}</lastmod>${links('xhtml:link','/>')}</url>`);
+      const fullTitle = `${title}${local?' · '+esc(label):''} | ${esc(site.site_name)}`;
+      const image = base+'/assets/social-card.png';
+      const schema = !slug ? {
+        '@context':'https://schema.org','@type':'CollectionPage',name:page.rawTitle,description:page.rawDesc,url:base+path,inLanguage:locale,
+        mainEntity:{'@type':'ItemList',numberOfItems:list.length-1,itemListElement:list.slice(1).map((item,index)=>({
+          '@type':'ListItem',position:index+1,name:item.rawTitle,url:base+item.path
+        }))}
+      } : help ? {
+        '@context':'https://schema.org','@type':'WebPage',name:page.rawTitle,description:page.rawDesc,url:base+path,inLanguage:locale,
+        breadcrumb:{'@type':'BreadcrumbList',itemListElement:[hub,page].map((item,index)=>({
+          '@type':'ListItem',position:index+1,name:item.rawTitle,item:base+item.path
+        }))}
+      } : {
+        '@context':'https://schema.org','@type':'WebApplication',name:page.rawTitle,description:page.rawDesc,url:base+path,inLanguage:locale,
+        applicationCategory:'UtilitiesApplication',operatingSystem:'Web',browserRequirements:'Requires JavaScript',isAccessibleForFree:true,
+        isPartOf:{'@type':'CollectionPage',name:hub.rawTitle,url:base+hub.path}
+      };
+      const ld = JSON.stringify(schema).replaceAll('<','\\u003c');
       const group = (heading,items) => `<section><h2>${heading}</h2>${items.map(item=>`<a class="tool-row" href="${item.path}"><strong>${item.title}</strong><span>${item.desc}</span></a>`).join('\n')}</section>`;
       let body;
       if (help) {
@@ -91,15 +113,20 @@ function buildDirectory(section, pages, site, esc, write) {
       write(path+'index.html',`<!doctype html>
 <html lang="${locale}"${direction(locale)}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}${local?' · '+esc(label):''} | ${site.site_name}</title><meta name="description" content="${desc}">
+<title>${fullTitle}</title><meta name="description" content="${desc}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="${base+path}">
 ${links('link','>')}
-<meta property="og:site_name" content="${site.site_name}"><meta property="og:url" content="${base+path}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(site.site_name)}"><meta property="og:url" content="${base+path}">
+<meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${desc}"><meta property="og:locale" content="${locale.replace('-','_')}">
+<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.site_name)} — ${title}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${fullTitle}"><meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${esc(site.site_name)} — ${title}">
 <link rel="icon" href="${site.icon}"><link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tools.css">
 ${!slug ? searchAssetsFor(lang) : ''}
 ${help && local ? '<link rel="stylesheet" href="/assets/help-center.css">' : help ? '<link rel="stylesheet" href="/assets/help-center.css"><script defer src="/assets/help-center.js"></script>' : '<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script>'}
-${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}</head>
+${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}<script type="application/ld+json">${ld}</script></head>
 <body data-copied="${local?esc(local.copied):t('已复制：','Copied:')}" data-copy-failed="${local?esc(local.copy_failed):t('请手动复制：','Copy manually:')}"${history && !help && slug ? ` data-history="${esc(JSON.stringify(history))}"` : ''}>
 <div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${home(lang)}"><img src="${site.logo}" width="36" height="36" alt="">${site.site_name}</a>
 <a href="${home(lang)}${help?'tools':'help'}/">${help?(u?.tools ?? t('工具','Tools')):(u?.help ?? t('帮助','Help'))}</a><a href="${home(lang)}#codes">${u?.codes ?? t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${u?.guides ?? t('指南库','Guides')}</a></nav>${languageMenu(locale, versions(path.slice(home(lang).length)),esc)}</header>

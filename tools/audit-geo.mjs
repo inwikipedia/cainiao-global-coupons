@@ -10,6 +10,11 @@ const site = JSON.parse(read('site-data.json'));
 const base = site.site_url.replace(/\/$/,'');
 const errors = [];
 const assert = (condition, message) => { if (!condition) errors.push(message); };
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+  const date = new Date(value+'T00:00:00Z');
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0,10)===value;
+}
 const robots = read('robots.txt');
 assert(new URL(base).hostname === read('CNAME').trim(), 'CNAME and canonical domain differ');
 assert(/User-agent: \*\s+Allow: \//i.test(robots) && !/^Disallow:\s*\//im.test(robots),'Review crawler access');
@@ -22,7 +27,13 @@ const sitemaps = mapUrls.map(url=>new URL(url));
 const paths = new Set();
 for (const map of sitemaps) {
   assert(map.origin===base,`Foreign sitemap: ${map}`);
-  const locations = [...read(map.pathname).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+  const xml = read(map.pathname);
+  for (const [,entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1] || map.pathname;
+    const modified = [...entry.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)];
+    assert(modified.length===1 && validDate(modified[0]?.[1]),`Missing or invalid lastmod: ${location}`);
+  }
+  const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   if (['/sitemap-tools.xml','/sitemap-help.xml'].includes(map.pathname)) checkLocations(map.pathname.slice(1), locations, base, errors);
   for (const location of locations) {
     const u = new URL(location);
@@ -49,6 +60,29 @@ for (const url of paths) {
       assert(!pool.has(values[0]),`${url}: same ${kind} as ${pool.get(values[0])}`);
       pool.set(values[0],url);
     } else assert(values[0]===base+url,`${url}: ${kind} mismatch`);
+  }
+  for (const [kind, re, expected] of [
+    ['robots', /<meta name="robots" content="([^"]+)"/g, 'index,follow,max-image-preview:large,max-snippet:-1'],
+    ['og:image', /<meta property="og:image" content="([^"]+)"/g, base+'/assets/social-card.png'],
+    ['og:image:width', /<meta property="og:image:width" content="([^"]+)"/g, '1200'],
+    ['og:image:height', /<meta property="og:image:height" content="([^"]+)"/g, '630'],
+    ['og:image:alt', /<meta property="og:image:alt" content="([^"]+)"/g],
+    ['twitter:card', /<meta name="twitter:card" content="([^"]+)"/g, 'summary_large_image'],
+    ['twitter:image', /<meta name="twitter:image" content="([^"]+)"/g, base+'/assets/social-card.png'],
+    ['twitter:image:alt', /<meta name="twitter:image:alt" content="([^"]+)"/g]
+  ]) {
+    const values = [...html.matchAll(re)].map(m=>m[1]);
+    assert(values.length===1 && values[0] && (!expected || values[0]===expected),`${url}: expected one valid ${kind}`);
+  }
+  const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert(jsonLd.length>0,`Missing JSON-LD: ${url}`);
+  for (const [index,match] of jsonLd.entries()) {
+    try {
+      const value = JSON.parse(match[1]);
+      assert(value && typeof value==='object',`${url}: invalid JSON-LD value ${index+1}`);
+    } catch (error) {
+      errors.push(`${url}: invalid JSON-LD ${index+1}: ${error.message}`);
+    }
   }
   assert((html.match(/<h1[ >]/g)||[]).length===1,`H1 count: ${url}`);
   assert(new RegExp(`<title>[^<]*${site.site_name}[^<]*</title>`).test(html),`Missing brand in title: ${url}`);
@@ -92,6 +126,10 @@ for (const [url, alt] of languages) {
   }
 }
 for (const asset of assets) assert(fs.existsSync(path.join(root,asset)),`Missing ${asset}`);
+for (const {path:prefix} of JSON.parse(read('content/languages.json'))) {
+  const page = prefix+'about/';
+  assert(languages.get(page)?.get('x-default')==='/en/about/',`Missing international fallback: ${page}`);
+}
 const feed = '/coupon-directory.json';
 const directory = JSON.parse(read(feed));
 const rssPath = '/coupons.xml';
@@ -99,9 +137,9 @@ const rss = read(rssPath);
 const rssEntries = [...rss.matchAll(/<item xml:lang="([^"]+)">([\s\S]*?)<\/item>/g)];
 assert(rssEntries.length===directory.entries.reduce((count,e)=>count+Object.keys(e.pages).length,0), 'RSS item count');
 assert(read('llms.txt').includes(base+rssPath),'Missing RSS discovery in llms.txt');
-for (const file of ['sitemap-coupons.xml', 'sitemap-tools.xml', 'sitemap-help.xml']) for (const [,entry] of read(file).matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+for (const file of sitemaps.map(map=>map.pathname.slice(1))) for (const [,entry] of read(file).matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const page = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
-  const mapLinks = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)];
+  const mapLinks = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)];
   const headLinks = languages.get(page);
   assert(mapLinks.length===headLinks.size && mapLinks.every(([,lang,href])=>href===base+headLinks.get(lang)), `Language sitemap differs from HTML: ${page}`);
 }
@@ -112,8 +150,14 @@ function checkDiscount(html, expected, location) {
   assert([...discounts].some(([,text])=>text.includes(expected)),`Missing shipping discount (${expected}): ${location}`);
 }
 for (const {path:home} of JSON.parse(read('content/languages.json'))) {
-  const cards = [...read(home+'index.html').matchAll(/<article class="country-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  const html = read(home+'index.html');
+  const cards = [...html.matchAll(/<article class="country-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert(cards.length===site.destinations.length,`Unexpected country card count: ${home}`);
+  if (home==='/') {
+    assert(html.includes('你要寄往的国家/地区'),'Missing updated Chinese destination heading');
+    const taiwan = cards.find(([,slug])=>slug==='taiwan');
+    assert(taiwan?.[2].includes('台湾地区'),'Missing updated Taiwan region label');
+  }
   for (const [,slug,card] of cards) checkDiscount(card,home==='/'?'8折':'20',home+'#'+slug);
 }
 assert(directory.entries.length===site.destinations.length && read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');

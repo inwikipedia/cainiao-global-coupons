@@ -33,9 +33,10 @@ export function renderAbout(page, pages, site, base, esc) {
   return `<!doctype html>
 <html lang="${page.lang}"${direction(page.lang)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title><meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${url}">${pages.map(p=>`<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('')}
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="${url}">${pages.map(p=>`<link rel="alternate" hreflang="${p.lang}" href="${base+p.url}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}/en/about/">
 <meta name="theme-color" content="#046efe"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.description)}"><meta property="og:image" content="${base}/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(brand)} — ${esc(page.title)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${esc(brand)}"><meta property="og:locale" content="${u?page.lang.replace('-','_'):en?'en_US':'zh_CN'}"><meta property="og:locale:alternate" content="${en?'zh_CN':'en_US'}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(page.title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${base}/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(page.title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${base}/assets/social-card.png"><meta name="twitter:image:alt" content="${esc(brand)} — ${esc(page.title)}">
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">${fontHead(page.lang)}
 <link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css?v=20261217-v4"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v4">
 <script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main>

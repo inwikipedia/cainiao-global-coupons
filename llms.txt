@@ -4078,7 +4078,7 @@
 ## Reference and scope
 
 - Official Cainiao consolidated shipping information: https://shipping.conso.cainiao.com/
-- Guide directory updated: 2026-12-17
+- Guide directory updated: 2026-12-22
 - No purchases, payments or shipping orders are processed on this site.
 
 ## 各目的地优惠码问答

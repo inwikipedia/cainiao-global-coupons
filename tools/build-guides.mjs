@@ -223,6 +223,7 @@ ${otherLocale}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)} | ${esc(SITE_NAME)}">
 <meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(img)}">
+<meta name="twitter:image:alt" content="${esc(SITE_NAME)} — ${esc(title)}">
 ${published ? `<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${modified}">\n` : ''}<link rel="icon" href="${esc(icon)}" type="image/x-icon" sizes="32x32">
 <link rel="apple-touch-icon" href="${esc(logo)}">
 ${fontHead(lang)}
@@ -716,9 +717,9 @@ function writeCoupons() {
     writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderAbout(page, about, SITE_DATA, BASE, esc));
   }
   const urls = [...coupons,...about].map(p => {
-    const alternates = p.d ? localizedLinks(p,coupons) : about;
+    const alternates = p.d ? localizedLinks(p,coupons) : [...about,{lang:'x-default',url:'/en/about/'}];
     const tags = alternates.map(({lang,url}) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(BASE+url)}"/>`).join('');
-    return `<url><loc>${esc(BASE+p.url)}</loc>${tags}</url>`;
+    return `<url><loc>${esc(BASE+p.url)}</loc><lastmod>${SITE_DATA.last_updated}</lastmod>${tags}</url>`;
   }).join('\n');
   writeFileIfChanged(path.join(ROOT, 'sitemap-coupons.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
