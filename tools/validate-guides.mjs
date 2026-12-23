@@ -10,6 +10,7 @@ import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
 import { checkLocations, contentFile, sitemapFiles, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths } from './check-discovery.mjs';
 import { SOURCES } from '../content/sources.mjs';
+import { loadArticleSchedule, scheduledDate } from './article-schedule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
@@ -23,6 +24,7 @@ const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'"
 const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
 const ARTICLE_COUNT = GUIDES.length + ZH_GUIDES.length + editions.length;
 const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/languages.json'), 'utf8'));
+const ARTICLE_SCHEDULE = loadArticleSchedule();
 
 const joinAnd = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0];
 const joinOr = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items[0];
@@ -255,6 +257,20 @@ function graphObjects(document) {
   return document?.['@graph'] || [document];
 }
 
+function expectArticleDates(html, url, date, article, errors) {
+  if (article?.datePublished !== date || article?.dateModified !== date) {
+    errors.push(`Wrong Article publication dates on ${url}; expected ${date}`);
+  }
+  for (const property of ['article:published_time', 'article:modified_time']) {
+    if (!html.includes(`<meta property="${property}" content="${date}">`)) {
+      errors.push(`Wrong ${property} on ${url}; expected ${date}`);
+    }
+  }
+  const visible = html.match(/<div class="guide-meta"[^>]*>([\s\S]*?)<\/div>/)?.[1] ||
+    html.match(/更新日期[：:]\s*\d{4}-\d{2}-\d{2}/)?.[0];
+  if (!visible?.includes(date)) errors.push(`Wrong visible publication date on ${url}; expected ${date}`);
+}
+
 function guideAlternates(g, bySlug) {
   const pair = bySlug.get(g.slug);
 
@@ -395,6 +411,7 @@ export function validateRendered() {
       if (other && relation?.['@id'] !== `${BASE + urlFor(other)}#article`) errors.push(`Wrong translation relation on ${id}`);
       if (!other && (article.translationOf || article.workTranslation)) errors.push(`Unexpected translation relation on ${id}`);
     }
+    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors);
     const faq = jsonLdIn(html, id, errors).flatMap(graphObjects).find(item => item?.['@type'] === 'FAQPage');
     if (faq?.mainEntity?.length !== g.faq.length) errors.push(`FAQ schema mismatch on ${id}`);
   }
@@ -466,6 +483,9 @@ export function validateRendered() {
           .map(match => `${match[1]}=${decodeHtml(match[2])}`).sort();
         const expected = (expectedByUrl.get(loc) || []).map(item => `${item.hreflang}=${item.href}`).sort();
         if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push(`Sitemap alternate mismatch on ${loc || 'entry without loc'}`);
+        const date = loc.startsWith(BASE) ? ARTICLE_SCHEDULE[contentFile(loc.slice(BASE.length))] : null;
+        const lastmod = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+        if (date && lastmod !== date) errors.push(`Sitemap date mismatch on ${loc}; expected ${date}`);
       }
     }
   }
@@ -497,9 +517,7 @@ export function validateRendered() {
     }
     if (entity && (isArticle ? entity.mainEntityOfPage : entity.url) !== loc) errors.push(`Wrong standalone schema identity on ${url}`);
     if (isArticle) {
-      for (const property of ['article:published_time', 'article:modified_time']) {
-        if (!html.includes(`<meta property="${property}" content="${mod}">`)) errors.push(`Wrong ${property} on ${url}`);
-      }
+      expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), entity, errors);
     } else {
       const list = data.find(item => item?.['@type'] === 'ItemList');
       const actual = list?.itemListElement?.map(item => item.url) || [];
@@ -515,6 +533,7 @@ export function validateRendered() {
     const data=jsonLdIn(html,url,errors).flatMap(graphObjects);
     const article=data.find(x=>x['@type']==='Article');
     if (article?.url!==BASE+url || article.inLanguage!=='zh-TW' || !html.includes('<html lang="zh-TW">')) errors.push(`Invalid Traditional Chinese article ${url}`);
+    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors);
     if (!llms.includes(`](${BASE+url})`)) errors.push(`Missing Traditional Chinese reference ${url}`);
   }
   for(const g of editions) {
@@ -524,6 +543,7 @@ export function validateRendered() {
     expectAlternates(html,guideAlternates(g,bySlug),url,errors);
     const article=jsonLdIn(html,url,errors).flatMap(graphObjects).find(item=>item['@type']==='Article');
     if(article?.url!==BASE+url || article.inLanguage!==hreflang || !llms.includes(BASE+url)) errors.push(`Wrong localized guide ${url}`);
+    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors);
   }
   for (const url of [...toolPaths, ...helpPaths]) {
     if (!fs.existsSync(fileFor(url))) {

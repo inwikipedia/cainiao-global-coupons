@@ -39,6 +39,7 @@ import { diagram } from './guide-diagram.mjs';
 import { buildTools } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
 import { standaloneGuides } from './check-discovery.mjs';
+import { loadArticleSchedule, scheduledDate, syncStandaloneGuideDates } from './article-schedule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
@@ -56,13 +57,10 @@ const SITE_NAME = SITE_DATA.site_name;
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-manifest.json'), 'utf8'));
 const TODAY = SITE_DATA.last_updated;
 const ARTICLE_COUNT = GUIDES.length + MANIFEST.languages.zh + editions.length;
-const history = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guide-dates.json'), 'utf8'));
+const ARTICLE_SCHEDULE = loadArticleSchedule();
 function articleDates(g) {
-  const [first, edit] = history[urlFor(g)] ?? [];
-  const published = g.published ?? first;
-  const updated = [published, edit, g.updated].filter(Boolean).sort().at(-1);
-  if (!published || updated < published) throw new Error(`Check editorial dates for ${urlFor(g)}`);
-  return {published, updated};
+  const published = scheduledDate(urlFor(g), ARTICLE_SCHEDULE);
+  return {published, updated: published};
 }
 // Bump whenever assets/*.css changes so Cloudflare/browser caches fetch the new file.
 const ASSET_VER = '20261217-v4';
@@ -633,9 +631,10 @@ function renderEdition({key,path:prefix,hreflang:lang,slug,url,text:g}) {
   const library=uiLibrary[key];
   const references=sourceObjects(original);
   const id=BASE+urlFor(original)+'#article';
+  const published=scheduledDate(url,ARTICLE_SCHEDULE);
   const ld=jsonLd({'@context':'https://schema.org','@graph':[
     {'@type':'Article','@id':canonical+'#article',url:canonical,inLanguage:lang,headline:g.h1,description:g.desc,
-      translationOf:{'@id':id},citation:references.map(s=>s.url),datePublished:TODAY},
+      translationOf:{'@id':id},citation:references.map(s=>s.url),datePublished:published,dateModified:published},
     {'@type':'FAQPage',inLanguage:lang,mainEntity:g.faq.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},
     ...(g.howto?[{'@type':'HowTo',inLanguage:lang,name:g.howto.name,description:g.howto.description,
       step:g.howto.steps.map((step,i)=>({'@type':'HowToStep',position:i+1,...step}))}]:[])
@@ -653,10 +652,10 @@ function renderEdition({key,path:prefix,hreflang:lang,slug,url,text:g}) {
   const codeRows=SITE_DATA.destinations.map(d=>[d[key],d.code]);
   const body=renderArticleBody({...g,slug},key,{...u,...library,codeRows},esc,resolveGuide,after,diagram({slug,lang:key}));
   const codes=SITE_DATA.destinations.map(d=>`<div class="cs-item"><a class="cs-name" href="${prefix}coupons/${d.slug}/">${esc(d[key])}</a><code class="cs-code" dir="ltr">${d.code}</code><button type="button" class="copy cs-copy" data-copy="${d.code}">${esc(t.copy)}</button></div>`).join('');
-  const html=`${head({lang,title:g.title,desc:g.desc,canonical,ogType:'article',from:url,alternates:alternatesFor(original),extraLd:ld,extraHead:'<link rel="stylesheet" href="/assets/tools.css">'})}
+  const html=`${head({lang,title:g.title,desc:g.desc,canonical,ogType:'article',published,modified:published,from:url,alternates:alternatesFor(original),extraLd:ld,extraHead:'<link rel="stylesheet" href="/assets/tools.css">'})}
 <body class="guide-page" data-copied="${esc(t.copied)}" data-copy-failed="${esc(t.copy_failed)}"><div class="topline"></div>
 <header class="wrap"><nav class="tools-top"><a class="brand" href="${prefix}"><img src="${SITE_DATA.logo}" alt="" width="36" height="36">${SITE_NAME}</a><a href="${prefix}tools/">${esc(u.tools)}</a><a href="${prefix}help/">${esc(u.help)}</a><a href="${prefix}guides/">${esc(u.guides)}</a></nav>${languageMenu(lang,[...versions('guides/'),...articlePeers(slug)],esc)}</header>
-<main><article><div class="guide-hero"><div class="wrap"><a href="${prefix}guides/">${esc(u.guides)}</a>${articleArt(slug)}<h1>${esc(g.h1)}</h1><p class="guide-lead">${esc(g.lead)}</p></div></div>
+<main><article><div class="guide-hero"><div class="wrap"><a href="${prefix}guides/">${esc(u.guides)}</a>${articleArt(slug)}<h1>${esc(g.h1)}</h1><p class="guide-lead">${esc(g.lead)}</p><div class="guide-meta"><span>${esc(library.updated)} <time datetime="${published}" dir="ltr">${published}</time></span></div></div></div>
 ${body}</article>
 <section class="code-strip" id="codes"><div class="wrap"><h2>${esc(g.cta?.h||u.codes)}</h2><p class="cs-note">${esc(g.cta?.p||u.method)}</p><div class="cs-grid">${codes}</div></div></section></main>
 <footer class="wrap tools-end"><a href="${prefix}about/">${esc(u.about)}</a><div>${appDownload(SITE_DATA,lang,null,esc)}</div></footer><div class="toast" id="toast" role="status"></div></body></html>\n`;
@@ -698,8 +697,8 @@ ${library}
 function writeSitemap() {
   const urls = [
     ...LOCALES.map(l=>({loc:BASE+l.path+'guides/',mod:TODAY,alternates:hubAlternates()})),
-    ...editions.map(g=>({loc:BASE+g.url,mod:TODAY,alternates:alternatesFor(g)})),
-    ...GUIDES.filter(g=>g.lang==='zh').map(g=>({loc:BASE+'/zh-tw'+urlFor(g),mod:TODAY,alternates:alternatesFor(g)})),
+    ...editions.map(g=>({loc:BASE+g.url,mod:scheduledDate(g.url,ARTICLE_SCHEDULE),alternates:alternatesFor(g)})),
+    ...GUIDES.filter(g=>g.lang==='zh').map(g=>{const url='/zh-tw'+urlFor(g);return {loc:BASE+url,mod:scheduledDate(url,ARTICLE_SCHEDULE),alternates:alternatesFor(g)};}),
     ...GUIDES.map(g => ({ loc: BASE + urlFor(g), mod: articleDates(g).updated, alternates: alternatesFor(g) })),
     ...standaloneGuides()
   ];
@@ -884,6 +883,7 @@ buildSearch(SITE_DATA, GUIDES, (file, data) => writeFileIfChanged(path.join(ROOT
 buildTools(SITE_DATA, esc, (file, html) => writeFileIfChanged(path.join(ROOT, file), html));
 writeDirectory();
 writeFeed();
+syncStandaloneGuideDates(ARTICLE_SCHEDULE, writeFileIfChanged);
 writeSitemap();
 writeLlms();
 
