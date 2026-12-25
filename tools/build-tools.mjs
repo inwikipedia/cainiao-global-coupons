@@ -1,3 +1,4 @@
+import { siteNavigation, siteNavigationStyles } from './site-navigation.mjs';
 import { toolReadingPaths } from './reading-paths.mjs';
 import { modifiedAt } from './page-dates.mjs';
 import { topicLinks, publisher } from './topic-links.mjs';
@@ -162,10 +163,9 @@ ${links('link','>')}
 <link rel="icon" href="${site.icon}"><link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tools.css">
 ${!slug ? searchAssetsFor(lang) : ''}
 ${help && local ? '<link rel="stylesheet" href="/assets/help-center.css">' : help ? '<link rel="stylesheet" href="/assets/help-center.css"><script defer src="/assets/help-center.js"></script>' : '<script defer src="/assets/shipping-math.js"></script><script defer src="/assets/app.js"></script>'}
-${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}<script type="application/ld+json">${ld}</script></head>
+${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><script defer src="/assets/tool-history.js"></script>' : ''}<script type="application/ld+json">${ld}</script>${siteNavigationStyles(path)}</head>
 <body data-copied="${local?esc(local.copied):t('已复制：','Copied:')}" data-copy-failed="${local?esc(local.copy_failed):t('请手动复制：','Copy manually:')}"${history && !help && slug ? ` data-history="${esc(JSON.stringify(history))}"` : ''}>
-<div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${home(lang)}"><img src="${site.logo}" width="36" height="36" alt="">${site.site_name}</a>
-<a href="${home(lang)}${help?'tools':'help'}/">${help?(u?.tools ?? t('工具','Tools')):(u?.help ?? t('帮助','Help'))}</a><a href="${home(lang)}#codes">${u?.codes ?? t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${u?.guides ?? t('指南库','Guides')}</a></nav>${languageMenu(locale, versions(path.slice(home(lang).length)),esc)}</header>
+<div class="topline"></div><header class="wrap">${siteNavigation(path, locale)}${languageMenu(locale, versions(path.slice(home(lang).length)),esc)}</header>
 <main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:(u?.home ?? t('首页','Home'))}</a>
 <h1>${title}</h1><p>${desc}</p></div>${illustration(slug || section)}</div></div><div class="wrap">${!slug ? '<div data-site-search></div>' : ''}${body}</div></main>
 <footer class="wrap tools-end"><div>${local?.footer ?? t('使用报价试算，付款前请核对结算明细。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>

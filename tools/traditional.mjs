@@ -1,5 +1,6 @@
 import { posix as path } from 'node:path';
 import { Converter } from 'opencc-js/cn2t';
+import { siteNavigation, siteNavigationBlock } from './site-navigation.mjs';
 
 const convert = Converter({ from: 'cn', to: 'twp' });
 const brand = 'cainiao集运';
@@ -132,7 +133,9 @@ export function traditionalArticle(html, slug, base, menu, dates) {
     const cn = `<a class="translation-link" href="${from}" hreflang="zh-CN" lang="zh-CN">阅读本文简体中文版 <span aria-hidden="true">→</span></a>`;
     body = body.replace(/<a class="translation-link"[^>]*hreflang="en"[^>]*>[\s\S]*?<\/a>/, en => `${en}\n${cn}`);
   }
-  const page=before.replace(tokens, tokenForTW) + menu + body;
+  const header = before.replace(tokens, tokenForTW)
+    .replace(siteNavigationBlock, () => siteNavigation(to, 'zh-TW'));
+  const page=header + menu + body;
   if (!dates) return page;
   return page.replace(/(<meta property="article:published_time" content=")[-0-9]+/g,`$1${dates.published}`)
     .replace(/(<meta property="article:modified_time" content=")[-0-9]+/g,`$1${dates.updated}`)

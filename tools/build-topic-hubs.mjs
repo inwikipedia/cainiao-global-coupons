@@ -1,3 +1,4 @@
+import { siteNavigation } from './site-navigation.mjs';
 import {campaignList,campaignModified} from './campaign-display.mjs';
 import { hubs, topicLinks, topicSlugs, publisher } from './topic-links.mjs';
 import { locales, languageMenu } from '../content/language-menu.mjs';
@@ -62,7 +63,7 @@ export function buildTopicHubs({site, coupons, base, head, esc, jsonLd, guideFor
       const extraHead=searchAssetsFor(key)+'<link rel="stylesheet" href="/assets/tools.css"><link rel="stylesheet" href="/assets/topic-hubs.css">';
       const html=`${head({lang,title,desc,canonical,ogType:'website',from:url,alternates,extraLd,extraHead})}
 <body class="guide-page"><div class="topline"></div>
-<header class="wrap"><nav class="tools-top"><a class="brand" href="${prefix}"><img src="${site.logo}" alt="" width="36" height="36">${esc(site.site_name)}</a>${link('#codes',ui.codes)}${link('tools/',ui.tools)}${link('guides/',ui.guides)}${link('help/',ui.help)}</nav>${languageMenu(lang,peers,esc)}</header>
+<header class="wrap">${siteNavigation(url, lang)}${languageMenu(lang,peers,esc)}</header>
 <main><div class="tools-intro"><div class="wrap intro-layout"><div>${link('',ui.home)}<h1>${esc(title)}</h1><p>${esc(desc)}</p></div>${illustration(hero[slug])}</div></div>
 <div class="wrap topic-body"><nav class="hub-nav" aria-label="${esc(ui.guides)}">${topicLinks(key,prefix,esc,slug)}</nav>${body}<div data-site-search></div></div></main>
 <footer class="wrap tools-end">${link('about/',ui.about)}<div>${appDownload(site,lang,null,esc)}</div></footer></body></html>\n`;

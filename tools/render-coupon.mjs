@@ -1,3 +1,4 @@
+import { siteNavigation, siteNavigationStyles } from './site-navigation.mjs';
 import { marketImportDecision } from './market-import-decision.mjs';
 import { canadaImportCheck } from './canada-import-check.mjs';
 import { canadaReadingPaths } from './reading-paths.mjs';
@@ -133,9 +134,8 @@ export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">
 ${fontHead(lang)}
 <link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css?v=20261217-v4"><link rel="stylesheet" href="/assets/coupons.css?v=20261225-v2">
-<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script>${faq.schema}</head>
-<body data-copied="${copied}" data-copy-failed="${failed}"><main>
-<nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a></nav>
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script>${faq.schema}${siteNavigationStyles(url)}</head>
+<body data-copied="${copied}" data-copy-failed="${failed}"><div class="site-navigation-header">${siteNavigation(url, lang)}</div><main>
 ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
 <header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d[key])} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>

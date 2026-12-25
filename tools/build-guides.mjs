@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { siteNavigation, siteNavigationStyles } from './site-navigation.mjs';
 import {feedLabel,writeArticleFeeds} from './article-feeds.mjs';
 import {checkoutImage} from './checkout-image.mjs';
 import { validateVerification, directoryEvidence } from './code-verification.mjs';
@@ -48,7 +49,7 @@ import { buildTopicHubs } from './build-topic-hubs.mjs';
 import { buildTools } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
 import { standaloneGuides } from './check-discovery.mjs';
-import { loadArticleSchedule, scheduledDate, syncStandaloneGuideDates } from './article-schedule.mjs';
+import { loadArticleSchedule, scheduledDate, syncStandaloneGuides } from './article-schedule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
@@ -249,6 +250,7 @@ ${fontHead(lang)}
 <link rel="stylesheet" href="${esc(guideCss)}">
 ${extraHead}<script type="application/ld+json">${extraLd}</script>
 <script src="${esc(relLink(from, '/assets/app.js'))}" defer></script>
+${siteNavigationStyles(from)}
 </head>`;
 }
 
@@ -262,19 +264,11 @@ function languageTabs(from, lang, peerUrl = null) {
 }
 
 function nav(from, lang, otherGuide = null) {
-  const home = relLink(from, lang === 'en' ? '/en/' : '/');
-  const codes = relLink(from, lang === 'en' ? '/en/' : '/') + '#codes';
-  const hub = relLink(from, lang === 'en' ? '/en/guides/' : '/guides/');
   const peerUrl = otherGuide
     ? urlFor(otherGuide)
     : from === '/guides/' ? '/en/guides/' : from === '/en/guides/' ? '/guides/' : null;
-  const label = lang === 'en'
-    ? { codes: 'Promo codes', guides: 'Guides', how: 'How it works' }
-    : { codes: '优惠码', guides: '指南库', how: '使用步骤' };
   return `<div class="topline"></div>
-<header class="wrap"><nav class="nav" aria-label="${lang === 'en' ? 'Main navigation' : '主导航'}">
-<a class="brand" href="${home}"><img class="brand-logo" src="${esc(relLink(from, SITE_DATA.logo))}" width="38" height="38" alt=""><span class="brand-name">${esc(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
-<div class="nav-right"><a class="nav-link" href="${codes}">${label.codes}</a><a class="nav-link is-active" href="${hub}">${label.guides}</a><a class="nav-link" href="${home}#how">${label.how}</a></div></nav>
+<header class="wrap">${siteNavigation(from, lang)}
 ${languageTabs(from, lang, peerUrl)}</header>`;
 }
 
@@ -680,7 +674,7 @@ function renderEdition({key,path:prefix,hreflang:lang,slug,url,text:g}) {
   const codes=(slug===directoryGuide ? SITE_DATA.destinations : market ? [market] : []).map(d=>`<div class="cs-item"><a class="cs-name" href="${prefix}coupons/${d.slug}/">${esc(d[key])}</a><code class="cs-code" dir="ltr">${d.code}</code><button type="button" class="copy cs-copy" data-copy="${d.code}">${esc(t.copy)}</button></div>`).join('');
   const html=`${head({lang,title:g.title,desc:g.desc,canonical,ogType:'article',published,modified:updated,from:url,alternates:alternatesFor(original),extraLd:ld,extraHead:'<link rel="stylesheet" href="/assets/tools.css">'})}
 <body class="guide-page" data-copied="${esc(t.copied)}" data-copy-failed="${esc(t.copy_failed)}"><div class="topline"></div>
-<header class="wrap"><nav class="tools-top"><a class="brand" href="${prefix}"><img src="${SITE_DATA.logo}" alt="" width="36" height="36">${SITE_NAME}</a><a href="${prefix}tools/">${esc(u.tools)}</a><a href="${prefix}help/">${esc(u.help)}</a><a href="${prefix}guides/">${esc(u.guides)}</a></nav>${languageMenu(lang,[...versions('guides/'),...articlePeers(slug)],esc)}</header>
+<header class="wrap">${siteNavigation(url, lang)}${languageMenu(lang,[...versions('guides/'),...articlePeers(slug)],esc)}</header>
 <main><article><div class="guide-hero"><div class="wrap"><a href="${prefix}guides/">${esc(u.guides)}</a>${articleArt(slug)}<h1>${esc(g.h1)}</h1><p class="guide-lead">${esc(g.lead)}</p><div class="guide-meta"><span>${esc(library.updated)} <time datetime="${updated}" dir="ltr">${updated}</time></span></div></div></div>
 ${body}</article>
 <div class="wrap"><nav class="hub-nav" aria-label="${esc(u.guides)}">${topicLinks(key,prefix,esc)}</nav></div>
@@ -713,7 +707,7 @@ function renderLocalHub({key,path:rootPath,hreflang:lang}) {
   const library=categories.map(({id,label,rows})=>`<section id="${id}" tabindex="-1" aria-labelledby="${id}-title"><h2 id="${id}-title">${label}</h2><div class="local-library">${rows.map(e=>`<a href="${e.url}">${esc(e.title)}</a>`).join('')}</div></section>`).join('');
   const ld=jsonLd({'@context':'https://schema.org','@type':'CollectionPage',publisher:publisher(SITE_DATA),dateModified:modifiedAt(url),name:title,description:desc,url:canonical,inLanguage:lang,mainEntity:{'@type':'ItemList',itemListElement:localEntries.map((e,i)=>({'@type':'ListItem',position:i+1,name:e.title,url:BASE+e.url}))}});
   const html=`${head({lang,title,desc,canonical,ogType:'website',from:url,alternates:hubAlternates(),extraLd:ld,extraHead:feedHead(key,rootPath)+searchAssetsFor(key)+'<link rel="stylesheet" href="/assets/tools.css">'})}
-<body class="guide-page"><div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${rootPath}"><img alt="" width="36" height="36" src="${SITE_DATA.logo}">${SITE_NAME}</a><a href="${rootPath}tools/">${esc(u.tools)}</a><a href="${rootPath}help/">${esc(u.help)}</a><a href="${rootPath}#codes">${esc(u.codes)}</a></nav>${languageMenu(lang,versions('guides/'),esc)}</header>
+<body class="guide-page"><div class="topline"></div><header class="wrap">${siteNavigation(url, lang)}${languageMenu(lang,versions('guides/'),esc)}</header>
 <main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${rootPath}">${esc(u.home)}</a><h1>${esc(u.guides)}</h1><p>${esc(start.lead)}</p><a class="start-link" href="${url+starterSlug}/">${esc(start.title)} →</a></div>${illustration('guides')}</div></div>
 <div class="wrap local-guide"><div data-site-search></div>
 <nav class="hub-nav" aria-label="${esc(u.guides)}">${shortcuts}</nav>
@@ -942,7 +936,7 @@ buildTools(SITE_DATA, esc, write, guideFor);
 buildTopicHubs({site:SITE_DATA, coupons, base:BASE, head, esc, jsonLd, guideFor, write});
 writeDirectory();
 writeFeed();
-syncStandaloneGuideDates(writeFileIfChanged);
+syncStandaloneGuides(writeFileIfChanged);
 writeArticleFeeds({site:SITE_DATA,base:BASE,slugs:[...bySlug.keys()],guideFor,schedule:ARTICLE_SCHEDULE,esc,write});
 writeSitemap();
 writeLlms();

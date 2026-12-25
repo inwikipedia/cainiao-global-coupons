@@ -1,3 +1,4 @@
+import { siteNavigation, siteNavigationStyles } from '../tools/site-navigation.mjs';
 import { topicLinks } from '../tools/topic-links.mjs';
 import { modifiedAt } from '../tools/page-dates.mjs';
 import { localAbout, copyFor, direction } from './global.mjs';
@@ -58,8 +59,7 @@ export function renderAbout(page, pages, site, base, esc) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(page.title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${base}/assets/social-card.png"><meta name="twitter:image:alt" content="${esc(brand)} — ${esc(page.title)}">
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">${fontHead(page.lang)}
 <link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css?v=20261217-v4"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v4">
-<script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main>
-<nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a></nav>
+<script type="application/ld+json">${JSON.stringify(schema)}</script>${siteNavigationStyles(page.url)}</head><body><div class="site-navigation-header">${siteNavigation(page.url, page.lang)}</div><main>
 ${languageMenu(page.lang,pages,esc)}
 <header><h1>${esc(page.title)}</h1><p>${esc(page.description)}</p></header><article>${page.html}<h2 id="code-reviews">${esc(reviewLabels[key])}</h2><ul>${rows}</ul><p><a href="/coupon-directory.json" type="application/json">${u ? u.codes+' (JSON)' : en?'Destination code directory (JSON)':'目的地优惠码目录（JSON）'}</a></p></article>
 <nav class="links">${topicLinks(key,home,esc)}</nav>
