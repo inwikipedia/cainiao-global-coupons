@@ -482,3 +482,18 @@ test('Canada mail assessment guidance names country sources in all four reviewed
   }
   for(const path of ['/coupons/japan/','/fr-ca/coupons/canada/troubleshooting/']) assert.ok(!html(path).includes('id="canada-import-check"'),path);
 });
+
+test('nine destination import decisions link to the correct jurisdiction and Thailand cites VAT terminology',()=>{
+  const ids=['australia','united-states','japan','singapore','thailand','taiwan','malaysia','russia','united-kingdom'];
+  const hosts=['www.agriculture.gov.au','www.fda.gov','www.customs.go.jp','www.iras.gov.sg','www.customs.go.th','web.customs.gov.tw','mylvg.customs.gov.my','eec.eaeunion.org','www.gov.uk'];
+  for(const prefix of ['/','/en/','/zh-tw/']) for(let i=0;i<ids.length;i++){
+    const path=`${prefix}coupons/${ids[i]}/`;
+    const part=html(path).match(/<section id="import-decision">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(part?.includes(`href="https://${hosts[i]}/`),path);
+  }
+  for(const {path} of locales){
+    const page=html(`${path}guides/thailand-route-comparison/`);
+    assert.ok(page.includes('https://www.rd.go.th/english/6043.html'),path);
+    assert.doesNotMatch(page, /\bGST\b/);
+  }
+});

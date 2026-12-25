@@ -1,6 +1,6 @@
 # 来源复核队列
 
-基准日：2026-12-25（Asia/Shanghai）｜扫描 4432 页｜登记 37 项｜已过期 0，今日到期 0，临期 12，正常 25｜未引用 0 项
+基准日：2026-12-25（Asia/Shanghai）｜扫描 4432 页｜登记 38 项｜已过期 0，今日到期 0，临期 12，正常 26｜未引用 0 项
 
 到期日 = checked + 表列周期（自然日）。提前 7 天提醒，到期次日算过期。过期只警告。
 
@@ -27,7 +27,7 @@
 | 正常 | 新加坡 | 关税与进口税 | sg-customs-dutiable-goods | 2026-12-16 | 30 | 2027-01-15 | 21 | 48 |
 | 正常 | 新加坡 | 进口与清关 | sg-customs-import-overview | 2026-12-16 | 30 | 2027-01-15 | 21 | 72 |
 | 正常 | 新加坡 | 食品与检疫 | sg-sfa-food-import-requirements | 2026-12-16 | 30 | 2027-01-15 | 21 | 48 |
-| 正常 | 泰国 | 禁限运与产品监管 | th-customs-restricted-prohibited | 2026-12-16 | 30 | 2027-01-15 | 21 | 96 |
+| 正常 | 泰国 | 禁限运与产品监管 | th-customs-restricted-prohibited | 2026-12-16 | 30 | 2027-01-15 | 21 | 99 |
 | 正常 | 澳大利亚 | 食品与检疫 | au-daff-post | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
 | 正常 | 澳大利亚 | 食品与检疫 | au-daff-timber | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
 | 正常 | 加拿大 | 关税与进口税 | ca-cbsa-mail-courier-duty | 2026-12-25 | 30 | 2027-01-24 | 30 | 168 |
@@ -39,6 +39,7 @@
 | 正常 | 俄罗斯 | 进口与清关 | ru-eec-personal | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
 | 正常 | 新加坡 | 关税与进口税 | sg-iras-lvg | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
 | 正常 | 泰国 | 进口与清关 | th-customs-post | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
+| 正常 | 泰国 | 关税与进口税 | th-revenue-vat | 2026-12-25 | 30 | 2027-01-24 | 30 | 24 |
 | 正常 | 中国台湾 | 进口与清关 | tw-customs-consignee-authentication | 2026-12-25 | 30 | 2027-01-24 | 30 | 96 |
 | 正常 | 美国 | 进口与清关 | us-cbp-internet-purchases | 2026-12-25 | 30 | 2027-01-24 | 30 | 216 |
 | 正常 | 全球 | 集运服务 | cainiao-consolidation | 2026-11-30 | 60 | 2027-01-29 | 35 | 1709 |
@@ -1979,7 +1980,7 @@ Thai Customs Department · [泰国限制与禁止进出口物品](<https://www.c
 Restricted and Prohibited Items
 
 <details>
-<summary>引用页面：96</summary>
+<summary>引用页面：99</summary>
 
 ```text
 /ar/guides/prohibited-items-china-shipping/
@@ -1990,6 +1991,8 @@ Restricted and Prohibited Items
 /bn/guides/prohibited-items-list/
 /bn/guides/taobao-shipping-to-thailand/
 /bn/guides/thailand-route-comparison/
+/coupons/thailand/
+/en/coupons/thailand/
 /en/guides/prohibited-items-china-shipping/
 /en/guides/prohibited-items-list/
 /en/guides/taobao-shipping-to-thailand/
@@ -2074,6 +2077,7 @@ Restricted and Prohibited Items
 /vi/guides/prohibited-items-list/
 /vi/guides/taobao-shipping-to-thailand/
 /vi/guides/thailand-route-comparison/
+/zh-tw/coupons/thailand/
 /zh-tw/guides/prohibited-items-china-shipping/
 /zh-tw/guides/prohibited-items-list/
 /zh-tw/guides/taobao-shipping-to-thailand/
@@ -2979,6 +2983,44 @@ International postal clearance and collection documents
 /vi/coupons/thailand/shipping-calculator/
 /zh-tw/coupons/thailand/
 /zh-tw/coupons/thailand/shipping-calculator/
+```
+
+</details>
+
+### th-revenue-vat
+
+Revenue Department, Thailand · [泰国增值税：进口商品的申报与缴纳](<https://www.rd.go.th/english/6043.html>)
+
+Value Added Tax: filing and payment on imports
+
+<details>
+<summary>引用页面：24</summary>
+
+```text
+/ar/guides/thailand-route-comparison/
+/bn/guides/thailand-route-comparison/
+/en/guides/thailand-route-comparison/
+/es/guides/thailand-route-comparison/
+/fil/guides/thailand-route-comparison/
+/fr-ca/guides/thailand-route-comparison/
+/guides/thailand-route-comparison/
+/hi/guides/thailand-route-comparison/
+/id/guides/thailand-route-comparison/
+/ja/guides/thailand-route-comparison/
+/km/guides/thailand-route-comparison/
+/ko/guides/thailand-route-comparison/
+/ms/guides/thailand-route-comparison/
+/my/guides/thailand-route-comparison/
+/pa/guides/thailand-route-comparison/
+/pl/guides/thailand-route-comparison/
+/pt/guides/thailand-route-comparison/
+/ro/guides/thailand-route-comparison/
+/ru/guides/thailand-route-comparison/
+/ta/guides/thailand-route-comparison/
+/th/guides/thailand-route-comparison/
+/ur/guides/thailand-route-comparison/
+/vi/guides/thailand-route-comparison/
+/zh-tw/guides/thailand-route-comparison/
 ```
 
 </details>

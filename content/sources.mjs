@@ -211,6 +211,12 @@ export const SOURCES = {
     title: { zh: '泰国限制与禁止进出口物品', en: 'Restricted and Prohibited Items' },
     checked: '2026-12-16'
   },
+  'th-revenue-vat': {
+    url: 'https://www.rd.go.th/english/6043.html',
+    publisher: 'Revenue Department, Thailand',
+    title: { zh: '泰国增值税：进口商品的申报与缴纳', en: 'Value Added Tax: filing and payment on imports' },
+    checked: '2026-12-25'
+  },
   'tw-customs-consignee-authentication': {
     url: 'https://web.customs.gov.tw/multiplehtml/3150',
     publisher: '财政部关务署 / Customs Administration, Ministry of Finance, Taiwan',
@@ -310,7 +316,7 @@ export const GUIDE_SOURCES = {
     'sg-customs-controlled-prohibited',
     'sg-sfa-private-food'
   ],
-  'thailand-route-comparison': ['th-customs-postal-import', 'th-customs-restricted-prohibited'],
+  'thailand-route-comparison': ['th-customs-postal-import', 'th-customs-restricted-prohibited', 'th-revenue-vat'],
   'china-consolidation-shipping-guide': ['cainiao-consolidation'],
   'taobao-shipping-to-us': [
     'us-cbp-internet-purchases',

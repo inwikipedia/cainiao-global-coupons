@@ -17,7 +17,7 @@ const policies = [
   ['邮政地址', 90, 'upu-addressing-solutions'],
   ['航空危险品', 30, 'iata-batteries'],
   ['进口与清关', 30, 'th-customs-post ru-eec-personal us-cbp-internet-purchases us-cbp-ecommerce au-abf-importing ca-cbsa-importing-by-mail sg-customs-import-overview th-customs-postal-import tw-customs-consignee-authentication my-customs-portal'],
-  ['关税与进口税', 30, 'gb-hmrc-parcels my-rmcd-lvg sg-iras-lvg ca-cbsa-mail-courier-duty ca-cra-import-tax jp-customs-low-value-imports sg-customs-dutiable-goods'],
+  ['关税与进口税', 30, 'gb-hmrc-parcels my-rmcd-lvg sg-iras-lvg ca-cbsa-mail-courier-duty ca-cra-import-tax jp-customs-low-value-imports sg-customs-dutiable-goods th-revenue-vat'],
   ['禁限运与产品监管', 30, 'us-fda-personal-importation ca-cbsa-restricted-goods jp-customs-prohibited-goods sg-customs-controlled-prohibited sg-hsa-cosmetic-products th-customs-restricted-prohibited'],
   ['食品与检疫', 30, 'au-daff-post au-daff-timber us-fda-food-imports ca-cfia-personal-food ca-cfia-food-imports jp-mhlw-imported-food jp-maff-animal-products sg-sfa-food-import-requirements sg-sfa-private-food']
 ];

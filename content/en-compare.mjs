@@ -1060,7 +1060,7 @@ export default [
     lead: 'China to Thailand shipping routes compete aggressively on price, but a low headline rate does not necessarily create the lowest total. Import charges, remote delivery and clearance documents all affect the final cost and delivery experience.',
     takeaways: [
       'Use air freight or a specialist route for compact parcels and sea freight for large items.',
-      'Import duty and GST depend on category and value, and declarations must reflect the real transaction.',
+      'Import duty and VAT depend on category and value, and declarations must reflect the real transaction.',
       'Thai address order and the postcode should follow local formatting conventions.'
     ],
     sections: [
