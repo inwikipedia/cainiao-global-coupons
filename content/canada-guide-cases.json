@@ -1,0 +1,44 @@
+{
+  "canada-customs-and-duties": {
+    "zh": {
+      "heading": "已预付进口费用，为什么还要补款？",
+      "decision": "先确认预付款和结算单对应同一运单，再看预付款能抵扣哪些项目。把进口税费和清关代办费分开核对，别把账单总额当成待付余额。",
+      "example": "假设寄往加拿大的包裹已预付 30 CAD，承运商确认这笔钱只抵扣进口税费。结算单列明进口税费 34 CAD，另有未付的清关代办费 8 CAD。税费差额为 34 − 30 = 4 CAD，合计还需支付 4 + 8 = 12 CAD。",
+      "proof": "用预付收据上的运单号查找结算明细。若没有 30 CAD 的抵扣记录，请承运商提供预付款入账凭据和更新后的应付余额。"
+    },
+    "en": {
+      "heading": "Why is there a balance after I prepaid import charges?",
+      "decision": "Check that the prepayment and final invoice refer to the same tracking number, then confirm which charges the credit covers. Review duties and taxes separately from brokerage fees so you don’t mistake the invoice total for the balance due.",
+      "example": "Suppose you prepaid CAD 30 for a parcel going to Canada and the carrier confirms that the credit covers only duties and taxes. The invoice lists CAD 34 in duties and taxes and an unpaid CAD 8 brokerage fee. The difference is CAD 34 − CAD 30 = CAD 4, leaving CAD 4 + CAD 8 = CAD 12 to pay.",
+      "proof": "Use the tracking number on your prepayment receipt to find the itemized invoice. If the CAD 30 credit is missing, ask the carrier for proof that the payment was applied and an updated balance."
+    }
+  },
+  "canada-route-comparison": {
+    "zh": {
+      "heading": "错过截单后，运输天数更短的线路还更快吗？",
+      "decision": "从包裹备好当天算起，把等下一班发运的时间也算进去。两条线路都按送达加拿大收件地址比较，不要把抵达口岸当成送达。",
+      "example": "假设包裹今天已备好，以下均按自然日计算。线路 A 已截单，要等 5 天才发运，发运后预计 6 天送到家，共 5 + 6 = 11 天。线路 B 等 1 天发运，发运后预计 8 天送到家，共 1 + 8 = 9 天。若优先考虑到货时间，按这组估算选 B，预计早 2 天。",
+      "proof": "对照仓库的备货完成记录和两条线路的班次表，核对截单时区、下一班发运日期，以及报价单上的时效是否包含末端派送。"
+    },
+    "en": {
+      "heading": "Is the shorter transit time still faster after a missed cutoff?",
+      "decision": "Count from the day the parcel is ready, including the wait for the next departure. Compare both routes through delivery to the Canadian address, not just arrival at the port of entry.",
+      "example": "Suppose the parcel is ready today and all times are in calendar days. The cutoff for route A has passed, so the wait is 5 days, followed by an estimated 6 days to the door: 5 + 6 = 11 days. Route B leaves in 1 day and takes an estimated 8 days to the door: 1 + 8 = 9 days. If timing matters most, choose B on these estimates. It could arrive 2 days earlier.",
+      "proof": "Compare the warehouse’s ready-to-ship timestamp with both departure schedules. Check the cutoff time zone, the next departure date and whether the quoted transit times include final delivery."
+    }
+  },
+  "taobao-shipping-to-canada": {
+    "zh": {
+      "heading": "淘宝订单都显示已发货，可以合包寄往加拿大了吗？",
+      "decision": "按卖家实际发出的运单逐票核对入库记录。一个订单可能拆成多个包裹，订单数和入库包裹数相同，也不能说明货已到齐。",
+      "example": "假设你有 3 笔淘宝订单，第一笔拆成 2 个包裹，其余各发 1 个，运单号各不相同。应到包裹为 2 + 1 + 1 = 4 个。仓库已匹配其中 3 个运单号，仍有 4 − 3 = 1 个包裹未确认入库。若想一次寄齐，先查清这票包裹的去向再提交合包。",
+      "proof": "将淘宝订单物流详情中的运单号与仓库入库清单逐一勾对。若缺少的运单已显示签收，把运单号和签收截图交给仓库查件。"
+    },
+    "en": {
+      "heading": "All my Taobao orders show as shipped. Can I consolidate them for Canada?",
+      "decision": "Match each seller’s tracking numbers to the warehouse intake records. A seller may split an order into several parcels, so matching order and parcel counts don’t prove that everything has arrived.",
+      "example": "Suppose you placed 3 Taobao orders. The first ships in 2 parcels and the others in 1 each, all with distinct tracking numbers. You expect 2 + 1 + 1 = 4 parcels. The warehouse has matched 3 of those tracking numbers, leaving 4 − 3 = 1 parcel unaccounted for. If you want everything shipped together, locate that parcel before requesting consolidation.",
+      "proof": "Check each tracking number in your Taobao order details against the warehouse intake list. If tracking shows the missing parcel as delivered, send the warehouse the tracking number and a screenshot of the delivery confirmation so it can investigate."
+    }
+  }
+}

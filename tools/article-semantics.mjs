@@ -105,8 +105,10 @@ export function caseStudy(g, study, esc, resolveTitle) {
   const en=g.lang==='en';
   const prefix=en?'/en/':'/';
   if(!heading || !decision || !example || !proof || !labels[tool] || !guide || guide===g.slug) throw Error(`Incomplete case for ${g.slug}`);
-  const toolLabel=labels[tool][en?1:0];
+  const regional=study.market && tool==='shipping-calculator';
+  const toolPath=regional?`coupons/${study.market}/shipping-calculator`:`tools/${tool}`;
+  const toolLabel=regional?(en?'Canada shipping calculator':'加拿大运费计算器'):labels[tool][en?1:0];
   return `<section class="callout tip" aria-labelledby="worked-case"><h2 id="worked-case">${esc(heading)}</h2>
 <p>${esc(decision)}</p><p><strong>${en?'Worked example: ':'计算示例：'}</strong>${esc(example)}</p>
-<p>${esc(proof)}</p><p><a href="${prefix}tools/${tool}/">${esc(toolLabel)}</a> · <a href="${prefix}guides/${guide}/">${esc(resolveTitle(guide))}</a></p></section>`;
+<p>${esc(proof)}</p><p><a href="${prefix}${toolPath}/">${esc(toolLabel)}</a> · <a href="${prefix}guides/${guide}/">${esc(resolveTitle(guide))}</a></p></section>`;
 }

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 // Editorial examples are separate from the source segments used by existing translations.
 export const checkoutCases = {
   'use-promo-code-at-checkout': {
@@ -42,7 +43,19 @@ export const checkoutCases = {
   }
 };
 
+const canadaCases=JSON.parse(readFileSync(new URL('./canada-guide-cases.json',import.meta.url),'utf8'));
+const canadaSteps={
+  'canada-customs-and-duties':'landed-cost-calculation',
+  'canada-route-comparison':'air-vs-sea-freight',
+  'taobao-shipping-to-canada':'parcel-arrival-notice'
+};
+
 export function caseFor(g) {
+  if (canadaCases[g.slug]) return {
+    ...canadaCases[g.slug][g.lang],guide:canadaSteps[g.slug],
+    tool:g.slug==='taobao-shipping-to-canada'?'consolidation-calculator':'shipping-calculator',
+    market:'canada'
+  };
   const record=checkoutCases[g.slug];
   if(!record) return null;
   const [heading,decision,example,proof]=record[g.lang];

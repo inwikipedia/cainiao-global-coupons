@@ -415,3 +415,20 @@ test('checkout examples link to their own tool and next guide in all three editi
     assert.ok(block.includes('<strong>'),path);
   }
 });
+
+test('Canadian decision cases: matching bilingual inputs, localized warehouse and cost links',()=>{
+  const records=JSON.parse(read('/content/canada-guide-cases.json'));
+  assert.equal(Object.keys(records).length,3);
+  for (const [slug,{zh,en}] of Object.entries(records)) {
+    const numbers=s=>s.match(/\d+/g).sort();
+    assert.deepEqual(numbers(zh.example),numbers(en.example),slug);
+    for(const prefix of ['/','/en/','/zh-tw/']){
+      const url=prefix+'guides/'+slug+'/';
+      const block=html(url).split('id="worked-case"')[1]?.split('</section>')[0];
+      assert.ok(block,url);
+      assert.deepEqual(numbers(block.split('</strong>')[1].split('</p>')[0]),numbers(zh.example),url);
+      const route=slug.startsWith('taobao-')?'tools/consolidation-calculator/':'coupons/canada/shipping-calculator/';
+      assert.ok(block.includes(`href="${prefix}${route}"`),url);
+    }
+  }
+});
