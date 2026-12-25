@@ -87,8 +87,8 @@ function writeFileIfChanged(file, content) {
 
 const PILLARS = {
   unboxing: {
-    zh: '好物开箱', en: 'Unboxing',
-    zhDesc: '可直接照着拍的开箱 VLOG 脚本、选品清单与打包细节。',
+    zh: '商品集运与开箱', en: 'Unboxing',
+    zhDesc: '按商品选择包装、比较运费，并在签收时记录内件状态。',
     enDesc: 'Unboxing scripts, product lists and packing notes.'
   },
   compare: {
@@ -504,7 +504,7 @@ ${translation ? `<a class="translation-link" href="${relLink(url, urlFor(transla
 <div class="wrap guide-layout">
 ${tocHtml(g,study)}
 <div class="guide-body">
-${g.pillar === 'unboxing' ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by cainiao集运.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
+${g.pillar === 'unboxing' && !g.shippingTool ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by cainiao集运.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
 ${takeaways}
 ${diagram(g)}
 <div class="prose">
@@ -567,7 +567,7 @@ function renderHub(lang) {
   const isEn = lang === 'en';
   const title = isEn
     ? 'China Shipping Guides: Consolidation, Promo Codes & Costs'
-    : '菜鸟集运指南库｜反向海淘、集运教程、开箱脚本与线路对比';
+    : '菜鸟集运指南库｜反向海淘、集运教程、商品包装与线路对比';
   const desc = isEn
     ? 'Practical Taobao, 1688 and Pinduoduo international shipping guides covering parcel consolidation, volumetric weight, customs, landed cost, Black Friday, global holiday sales calendars, unboxing scripts and destination promo codes.'
     : `整理反向海淘、集运使用教程、集运公司对比、好物开箱脚本与全球节日促销日历，覆盖${SITE_DATA.destinations.map(d => d.zh).join('、')}等 ${DEST_COUNT} 条线路的实操细节。`;

@@ -40,6 +40,7 @@ const actions = {
   'declare-sensitive-goods': [1,'restrictions'], 'track-international-parcel': [1,'tracking'],
 };
 const labels = {
+  'cbm-calculator':['海运体积计算器','CBM calculator'],
   'consolidation-calculator':['合箱计算器','Consolidation calculator'], 'repacking-calculator':['重新包装计算器','Repacking calculator'],
   'chargeable-weight':['计费重计算器','Chargeable weight calculator'], 'volumetric-weight':['体积重计算器','Volumetric weight calculator'],
   'discount-calculator':['运费优惠计算器','Shipping discount calculator'], 'shipping-calculator':['运费计算器','Shipping calculator'],
@@ -69,6 +70,7 @@ export function sectionLinks({g, key, prefix, market, sources, resolveGuide, esc
     add(section,root+'shipping-calculator/',`${market[key]} · ${label('shipping-calculator')}`);
     add(g.sections.length,root,`${market[key]} · ${codes}`);
   }
+  if (g.shippingTool) add(1,`${prefix}tools/${g.shippingTool}/`,label(g.shippingTool));
   if (actions[g.slug]) {
     const [section,id]=actions[g.slug];
     const help = id==='restrictions' || id==='tracking';

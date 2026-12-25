@@ -1441,26 +1441,26 @@
 
 ### Unboxing
 
-- [淘宝家居好物开箱 VLOG 脚本：8 个镜头拍出真实感](https://cainiao-coupons.biggemedtech.com/guides/taobao-home-goods-unboxing-vlog/): 淘宝家居好物开箱 VLOG 拍摄脚本：开场钩子、8 个镜头、选品清单、集运到货细节与发布文案，适合海外家居博主。
+- [淘宝家居集运：陶瓷餐盘和桌布能放同一箱吗？](https://cainiao-coupons.biggemedtech.com/guides/taobao-home-goods-unboxing-vlog/): 陶瓷餐盘和桌布一起寄，先确认易碎品能否承运，再算加固后合寄是否仍有价格优势。收货从外箱撞角拍到盘沿缺口，保留对应包装。
 - [厨房小家电开箱 VLOG 脚本：电压、插头与实测](https://cainiao-coupons.biggemedtech.com/guides/kitchen-appliance-unboxing-vlog/): 厨房小家电开箱 VLOG 脚本：电压插头核对、8 个镜头、实测项目、集运加固细节与发布文案，适合海外厨房博主。
-- [手机配件开箱 VLOG 脚本：小件怎么拍出信息量](https://cainiao-coupons.biggemedtech.com/guides/phone-accessories-unboxing-vlog/): 手机配件开箱 VLOG 脚本：壳膜、充电、支架的对比拍法，8 个镜头、集运合单细节与发布文案。
-- [汉服开箱 VLOG 脚本：面料、版型与上身效果](https://cainiao-coupons.biggemedtech.com/guides/hanfu-unboxing-vlog/): 汉服开箱 VLOG 脚本：面料、刺绣、版型、配饰的拍摄顺序，8 个镜头、集运防皱细节与发布文案。
-- [宠物用品开箱 VLOG 脚本：让宠物自己“测评”](https://cainiao-coupons.biggemedtech.com/guides/pet-supplies-unboxing-vlog/): 宠物用品开箱 VLOG 脚本：玩具、窝、牵引、零食的拍法，8 个镜头、宠物反应捕捉与集运细节。
+- [手机配件集运：钢化膜和手机壳合寄值得吗？](https://cainiao-coupons.biggemedtech.com/guides/phone-accessories-unboxing-vlog/): 手机壳和钢化膜合寄前，先算硬质保护盒会不会让小包跨过首重档。按机型分袋，收货时在撕膜前核对孔位、边角裂纹和配件数量。
+- [汉服集运：马面裙和发冠怎么装才不压褶、不勾丝？](https://cainiao-coupons.biggemedtech.com/guides/hanfu-unboxing-vlog/): 马面裙顺褶折叠，发冠单独固定，先量能保留硬盒的最小箱高，再判断是否值得换箱。到货在熨烫和试穿前拍清压痕、勾丝和饰件状态。
+- [宠物用品集运：软窝可以压缩，硬底板怎么办？](https://cainiao-coupons.biggemedtech.com/guides/pet-supplies-unboxing-vlog/): 带支撑圈的宠物窝不能只看压缩袋尺寸。比较拆下底板前后的整箱计费重，判断换箱是否有效，并在开箱时记录回弹和支撑件变形。
 - [文具手帐开箱 VLOG 脚本：ASMR 与实用信息兼顾](https://cainiao-coupons.biggemedtech.com/guides/stationery-unboxing-vlog/): 文具手帐开箱 VLOG 脚本：纸张、墨水、胶带、本册的拍摄与测试，8 个镜头、ASMR 收音与集运细节。
-- [露营装备开箱 VLOG 脚本：重量、收纳与实战](https://cainiao-coupons.biggemedtech.com/guides/camping-gear-unboxing-vlog/): 露营装备开箱 VLOG 脚本：帐篷、桌椅、炉具的重量与收纳测试，8 个镜头、集运大件细节与发布文案。
-- [家用健身器材开箱 VLOG 脚本：占地、噪音与承重](https://cainiao-coupons.biggemedtech.com/guides/home-gym-unboxing-vlog/): 家用健身器材开箱 VLOG 脚本：哑铃、划船机、引体架的占地与噪音测试，8 个镜头、集运大件细节与安全提示。
+- [露营装备集运：帐杆和帐篷分开装能避开超长费吗？](https://cainiao-coupons.biggemedtech.com/guides/camping-gear-unboxing-vlog/): 用折叠帐杆加端盖后的长度核对线路报价，比较整套承运与长件另寄的总价。到货逐节检查杆端、接头和帐布，记录穿刺位置。
+- [家用健身器材集运：配重片装一箱还是分两箱？](https://cainiao-coupons.biggemedtech.com/guides/home-gym-unboxing-vlog/): 配重片分箱要把护角、隔板和箱体重量算进去。按单箱上限校验分装方案，分别计算进位后的计费重，收货时按箱号核对片数和破损。
 - [母婴用品开箱 VLOG 脚本：安全认证与细节](https://cainiao-coupons.biggemedtech.com/guides/baby-products-unboxing-vlog/): 母婴用品开箱 VLOG 脚本：材质、认证、尺寸与清洁的拍摄重点，8 个镜头、集运卫生细节与安全提示。
 - [美妆护肤开箱 VLOG 脚本：成分、肤感与真实测试](https://cainiao-coupons.biggemedtech.com/guides/skincare-unboxing-vlog/): 美妆护肤开箱 VLOG 脚本：成分表、质地、上脸测试与空瓶记录的拍法，8 个镜头、集运液体限制与合规提示。
-- [收纳用品开箱 VLOG 脚本：前后对比最抓人](https://cainiao-coupons.biggemedtech.com/guides/storage-organizers-unboxing-vlog/): 收纳用品开箱 VLOG 脚本：抽屉、衣柜、厨房的整理前后对比拍法，8 个镜头、尺寸测量与集运减重细节。
+- [收纳用品集运：套叠收纳箱能省多少海运体积？](https://cainiao-coupons.biggemedtech.com/guides/storage-organizers-unboxing-vlog/): 收纳箱套叠后，每加一只只增加一段高度，箱盖却要另算。按封箱外尺寸复算海运立方数，再查最低计费体积，开箱逐层检查卡扣和裂口。
 - [茶具咖啡器具开箱 VLOG 脚本：声音、手感与出水](https://cainiao-coupons.biggemedtech.com/guides/tea-and-coffee-unboxing-vlog/): 茶具咖啡器具开箱 VLOG 脚本：壶、杯、滤杯的收音与出水测试，8 个镜头、易碎品集运加固与发布文案。
-- [电竞外设开箱 VLOG 脚本：延迟、手感与驱动](https://cainiao-coupons.biggemedtech.com/guides/gaming-gear-unboxing-vlog/): 电竞外设开箱 VLOG 脚本：键盘、鼠标、耳机的按键、延迟与驱动测试，8 个镜头、集运含电池细节与发布文案。
-- [汽车用品开箱 VLOG 脚本：车型适配与安装](https://cainiao-coupons.biggemedtech.com/guides/car-accessories-unboxing-vlog/): 汽车用品开箱 VLOG 脚本：脚垫、支架、清洁用品的适配与安装，8 个镜头、集运体积与安全提示。
-- [模型玩具开箱 VLOG 脚本：板件、细节与拼装](https://cainiao-coupons.biggemedtech.com/guides/model-kits-unboxing-vlog/): 模型玩具开箱 VLOG 脚本：板件、水口、贴纸与拼装的拍摄顺序，8 个镜头、集运防压细节与发布文案。
+- [电竞外设集运：无线鼠标和机械键盘该不该合箱？](https://cainiao-coupons.biggemedtech.com/guides/gaming-gear-unboxing-vlog/): 无线鼠标和有线机械键盘合寄，先确认电池信息与线路接收条件，再把分寄运费和合箱费放在一起算。到货按序列号核对接收器与按键。
+- [汽车配件集运：长饰条加护角后会超长吗？](https://cainiao-coupons.biggemedtech.com/guides/car-accessories-unboxing-vlog/): 寄汽车车门饰条前，按加护角后的外箱长度筛选线路，再按整箱尺寸计算体积重。收货先核对左右件号，安装前拍清弯折和卡扣断口。
+- [拼装模型集运：保留原盒加护角会多算多少重量？](https://cainiao-coupons.biggemedtech.com/guides/model-kits-unboxing-vlog/): 模型原盒外再加保护箱，计费重可能跨档。按加固后的长宽高算出差额，收货先拍盒角和封膜，再对照说明书核对板件编号与断件。
 - [节庆装饰开箱 VLOG 脚本：氛围感与复用性](https://cainiao-coupons.biggemedtech.com/guides/festival-decor-unboxing-vlog/): 节庆装饰开箱 VLOG 脚本：春节、中秋、圣诞装饰的布景拍法，8 个镜头、时效与集运防压细节。
 - [小户型家具开箱 VLOG 脚本：尺寸、组装与动线](https://cainiao-coupons.biggemedtech.com/guides/small-apartment-furniture-unboxing-vlog/): 小户型家具开箱 VLOG 脚本：尺寸测量、组装、动线与收纳的拍法，8 个镜头、集运大件细节与安全提示。
-- [骑行装备开箱 VLOG 脚本：重量、贴合与安全](https://cainiao-coupons.biggemedtech.com/guides/cycling-gear-unboxing-vlog/): 骑行装备开箱 VLOG 脚本：头盔、码表、灯、骑行服的重量与贴合测试，8 个镜头、含电池集运细节与安全提示。
-- [手工 DIY 材料开箱 VLOG 脚本：材料、工具与成品](https://cainiao-coupons.biggemedtech.com/guides/diy-craft-materials-unboxing-vlog/): 手工 DIY 材料开箱 VLOG 脚本：黏土、树脂、编织、拼豆的材料与工具拍法，8 个镜头、集运液体限制与安全提示。
-- [桌面改造开箱 VLOG 脚本：线材、灯光与效率](https://cainiao-coupons.biggemedtech.com/guides/desk-setup-unboxing-vlog/): 桌面改造开箱 VLOG 脚本：显示器支架、理线、灯光、收纳的拍法，8 个镜头、集运体积与发布文案。
+- [骑行装备集运：头盔和金属脚踏怎样分隔寄送？](https://cainiao-coupons.biggemedtech.com/guides/cycling-gear-unboxing-vlog/): 头盔要避免硬物集中挤压，脚踏轴端需要固定。比较独立分箱与隔舱合箱的总费用，收货时记录外箱受力点、盔壳和内衬异常。
+- [手工材料集运：纸卡和珠子怎么装，胶水能否同寄？](https://cainiao-coupons.biggemedtech.com/guides/diy-craft-materials-unboxing-vlog/): 纸卡怕折，散珠怕漏，胶水还要单独确认能否承运。用两种打包报价比较分寄与合包，到货时按色号、袋数和受损位置留证。
+- [桌面改造配件集运：长线槽和支架要不要分箱？](https://cainiao-coupons.biggemedtech.com/guides/desk-setup-unboxing-vlog/): 长线槽决定箱长，显示器支架底座决定箱宽。用长条箱和方箱的外尺寸算出合箱多占的空间，收货再核对槽体直线度、夹具和螺丝。
 - [Home Goods Unboxing Vlog Script: 8 Shots for an Authentic Video](https://cainiao-coupons.biggemedtech.com/en/guides/taobao-home-goods-unboxing-vlog/): A home goods unboxing vlog script with a hook, 8 shots, product picks, consolidated-shipping details and publish-ready copy.
 - [Kitchen Appliance Unboxing Video Script: Voltage, Plugs and Tests](https://cainiao-coupons.biggemedtech.com/en/guides/kitchen-appliance-unboxing-vlog/): A kitchen appliance unboxing video script covering voltage and plugs, 8 shots, practical tests, reinforced shipping and publishing copy.
 - [Phone Accessories Unboxing Script: Make Small Items Informative](https://cainiao-coupons.biggemedtech.com/en/guides/phone-accessories-unboxing-vlog/): A phone accessories unboxing script for cases, screen protectors, chargers and stands, with 8 shots, comparisons and consolidation tips.
@@ -1484,26 +1484,26 @@
 
 ### 繁體中文
 
-- [淘寶家居好物開箱 VLOG 指令碼：8 個鏡頭拍出真實感](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/taobao-home-goods-unboxing-vlog/)
+- [淘寶家居集運：陶瓷餐盤和桌布能放同一箱嗎？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/taobao-home-goods-unboxing-vlog/)
 - [廚房小家電開箱 VLOG 指令碼：電壓、插頭與實測](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/kitchen-appliance-unboxing-vlog/)
-- [手機配件開箱 VLOG 指令碼：小件怎麼拍出資訊量](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/phone-accessories-unboxing-vlog/)
-- [漢服開箱 VLOG 指令碼：面料、版型與上身效果](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/hanfu-unboxing-vlog/)
-- [寵物用品開箱 VLOG 指令碼：讓寵物自己“測評”](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/pet-supplies-unboxing-vlog/)
+- [手機配件集運：鋼化膜和手機殼合寄值得嗎？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/phone-accessories-unboxing-vlog/)
+- [漢服集運：馬面裙和發冠怎麼裝才不壓褶、不勾絲？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/hanfu-unboxing-vlog/)
+- [寵物用品集運：軟窩可以壓縮，硬底板怎麼辦？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/pet-supplies-unboxing-vlog/)
 - [文具手帳開箱 VLOG 指令碼：ASMR 與實用資訊兼顧](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/stationery-unboxing-vlog/)
-- [露營裝備開箱 VLOG 指令碼：重量、收納與實戰](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/camping-gear-unboxing-vlog/)
-- [家用健身器材開箱 VLOG 指令碼：佔地、噪音與承重](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/home-gym-unboxing-vlog/)
+- [露營裝備集運：帳杆和帳篷分開裝能避開超長費嗎？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/camping-gear-unboxing-vlog/)
+- [家用健身器材集運：配重片裝一箱還是分兩箱？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/home-gym-unboxing-vlog/)
 - [母嬰用品開箱 VLOG 指令碼：安全認證與細節](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/baby-products-unboxing-vlog/)
 - [美妝護膚開箱 VLOG 指令碼：成分、膚感與真實測試](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/skincare-unboxing-vlog/)
-- [收納用品開箱 VLOG 指令碼：前後對比最抓人](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/storage-organizers-unboxing-vlog/)
+- [收納用品集運：套疊收納箱能省多少海運體積？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/storage-organizers-unboxing-vlog/)
 - [茶具咖啡器具開箱 VLOG 指令碼：聲音、手感與出水](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/tea-and-coffee-unboxing-vlog/)
-- [電競外設開箱 VLOG 指令碼：延遲、手感與驅動](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/gaming-gear-unboxing-vlog/)
-- [汽車用品開箱 VLOG 指令碼：車型適配與安裝](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/car-accessories-unboxing-vlog/)
-- [模型玩具開箱 VLOG 指令碼：板件、細節與拼裝](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/model-kits-unboxing-vlog/)
+- [電競外設集運：無線滑鼠和機械鍵盤該不該合箱？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/gaming-gear-unboxing-vlog/)
+- [汽車配件集運：長飾條加護角後會超長嗎？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/car-accessories-unboxing-vlog/)
+- [拼裝模型集運：保留原盒加護角會多算多少重量？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/model-kits-unboxing-vlog/)
 - [節慶裝飾開箱 VLOG 指令碼：氛圍感與複用性](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/festival-decor-unboxing-vlog/)
 - [小戶型傢俱開箱 VLOG 指令碼：尺寸、組裝與動線](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/small-apartment-furniture-unboxing-vlog/)
-- [騎行裝備開箱 VLOG 指令碼：重量、貼合與安全](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/cycling-gear-unboxing-vlog/)
-- [手工 DIY 材料開箱 VLOG 指令碼：材料、工具與成品](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/diy-craft-materials-unboxing-vlog/)
-- [桌面改造開箱 VLOG 指令碼：線材、燈光與效率](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/desk-setup-unboxing-vlog/)
+- [騎行裝備集運：頭盔和金屬腳踏怎樣分隔寄送？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/cycling-gear-unboxing-vlog/)
+- [手工材料集運：紙卡和珠子怎麼裝，膠水能否同寄？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/diy-craft-materials-unboxing-vlog/)
+- [桌面改造配件集運：長線槽和支架要不要分箱？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/desk-setup-unboxing-vlog/)
 - [菜鳥集運 vs 4PX 遞四方：怎麼選、比什麼](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/cainiao-vs-4px/)
 - [菜鳥集運 vs 燕文物流：平臺型與專線型怎麼比](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/cainiao-vs-yanwen/)
 - [菜鳥集運 vs 轉運四方：老牌轉運與平臺整合](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/cainiao-vs-transrush/)

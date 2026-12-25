@@ -432,3 +432,20 @@ test('Canadian decision cases: matching bilingual inputs, localized warehouse an
     }
   }
 });
+
+test('13 shipping cases keep both Chinese URLs, evidence, section anchors and local calculators',()=>{
+  const cases=Object.entries(JSON.parse(read('/content/shipping-cases-zh.json')));
+  assert.equal(cases.length,13);
+  assert.equal(new Set(cases.map(([,item])=>item.heading)).size,13);
+  for(const [slug,item] of cases){
+    const path=`/guides/${slug}/`;
+    for(const prefix of ['', '/zh-tw']){
+      const page=html(prefix+path);
+      assert.equal(page.match(/<h1>/g)?.length,1,slug);
+      for(let i=1;i<=6;i++) assert.ok(page.includes(`id="s${i}"`),slug);
+      assert.ok(page.split('id="s2"')[0].includes(`href="${prefix}/tools/${item.tool}/"`),slug);
+      if(!prefix) for(const text of [item.h1,item.example,item.proof,item.packingFaq.q]) assert.ok(page.includes(text),slug+': '+text);
+    }
+    assert.ok(!html('/en'+path).includes(item.h1),slug);
+  }
+});

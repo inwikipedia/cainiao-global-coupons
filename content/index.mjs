@@ -1,3 +1,4 @@
+import {shippingGuide} from './shipping-guide.mjs';
 import zhOriginals0 from './zh-originals-0.mjs';
 import zhOriginals5 from './zh-originals-5.mjs';
 import zhOriginals10 from './zh-originals-10.mjs';
@@ -22,7 +23,7 @@ const withSources = (guides) => guides.map(guide => ({
 }));
 
 export const ZH_GUIDES = withSources([
-  ...zhUnboxing,
+  ...zhUnboxing.map(shippingGuide),
   ...zhCompare,
   ...zhReverse,
   ...zhTutorial,
