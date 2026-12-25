@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>菜鸟集运 · 本地运营工作台</title>
+<link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script>
+</head>
+<body><aside class="sidebar"><a class="brand" href="#overview">CN<span>运营工作台<small>LOCAL WORKSPACE</small></span></a><nav aria-label="主导航">
+<a href="#overview" data-route="overview">01 <span>工作总览</span></a><a href="#research" data-route="research">02 <span>竞品研究</span></a><a href="#pages" data-route="pages">03 <span>页面优化</span></a><a href="#network" data-route="network">04 <span>联网与 AI 监测</span></a><a href="#tasks" data-route="tasks">05 <span>任务与日历</span></a><a href="#settings" data-route="settings">06 <span>模型与工具设置</span></a><a href="#pilot" data-route="pilot">07 <span>试点验收 · 高级</span></a></nav><div class="sidebar-note">仅本地运行<br>草稿须人工确认<br>没有部署或发布入口</div></aside>
+<header class="mast"><div class="shell mast-inner"><!-- workspace identity --><div><span class="kicker">菜鸟集运</span><h1 id="viewTitle">工作总览</h1></div><span class="local">LOCAL · 未部署</span></div></header>
+<main class="shell">
+<p id="message" role="status" aria-live="polite"></p>
+<section class="view" data-view="overview"><div class="intro"><span class="eyebrow">OPERATIONS OVERVIEW</span><h2>从真实证据，到可审阅的改进</h2><p>研究、优化、验证各自独立；每次执行都有记录，不把排队任务当成已完成成果。</p></div><div class="metric-grid"><article><span>市场 × 语言</span><strong id="ovTotal">240</strong><small>10 个市场 · 24 种语言</small></article><article><span>已有来源覆盖</span><strong id="ovObserved">—</strong><small>只计实际来源观察</small></article><article><span>待补研究组合</span><strong id="ovGaps">—</strong><small>排队不等于已研究</small></article><article><span>待执行监测任务</span><strong id="ovQueued">—</strong><small>开启模型运行后按限额执行</small></article></div><div class="overview-grid"><section class="panel"><h2>推荐工作流程</h2><ol class="workflow"><li><a href="#settings">配置模型与搜索工具</a><p>先测试连接，再手动开启有限额的运行。</p></li><li><a href="#research">整理竞品证据</a><p>按市场、语言筛选来源；缺口研究到监测中心排队。</p></li><li><a href="#pages">选择页面生成优化草稿</a><p>逐页查看依据、差异和版本，确认后才写入本地。</p></li><li><a href="#network">复测并比较历史</a><p>区分 API 回答、消费端真实会话与 HTTP 检查。</p></li></ol></section><section class="panel"><h2>执行状态</h2><p id="ovAgent">读取配置状态…</p><a class="button-link" href="#settings">管理模型与额度 →</a><hr><h3>运行边界</h3><p>本地进程关闭后，定时任务停止。重启后模型运行默认关闭；需重新授权本次额度。</p><p>API 原始回答不等于 ChatGPT、豆包等消费端真实推荐，平台会话仍单独留档。</p></section></div></section><section class="view" data-view="settings" hidden><div class="intro"><span class="eyebrow">AGENT CONFIGURATION</span><h2>模型负责推理，工具负责取证</h2><p>支持兼容 Chat Completions 的第三方接口；无需安装或登录 Codex。研究模式需要模型支持 function tool calls。</p></div><form id="providerForm" class="panel config-grid"><label>模型 API Base URL<input id="apiBase" type="url" placeholder="https://your-provider.example/v1" required><small>填到版本路径，不包含 /chat/completions</small></label><label>模型 ID<input id="apiModel" required placeholder="填写服务商提供的 model ID"></label><label>模型 API Key<input id="apiKey" type="password" autocomplete="new-password" placeholder="留空保留现有密钥"><small id="keyStatus">未保存密钥</small><span><input id="clearApiKey" type="checkbox"> 清除已保存模型密钥</span></label><label>搜索服务 Base URL<input id="searchBase" type="url" placeholder="http://127.0.0.1:8080"><small>SearXNG 实例，需启用 JSON 搜索；自动附加 /search</small></label><label>搜索服务 Bearer Key（可选）<input id="searchKey" type="password" autocomplete="new-password"><small id="searchKeyStatus">未保存密钥</small><span><input id="clearSearchKey" type="checkbox"> 清除已保存搜索密钥</span></label><div class="config-grid"><label>每次运行任务上限<input id="maxTasks" type="number" min="1" max="100" value="10" required></label><label>每任务 Agent 步数<input id="maxSteps" type="number" min="1" max="6" value="4" required></label></div><div class="config-wide"><p class="warning">密钥保存在当前 Windows 用户的本地状态目录（明文，不进入仓库、不回显）。页面内容、操作要求和搜索结果会发送到你配置的服务商。配置保存会关闭模型执行；连接测试也可能产生少量 API 费用。</p><button class="primary" type="submit">保存配置 · 不启动</button> <button id="testProvider" type="button">测试已保存连接</button></div></form><section class="panel execution-panel"><h2>本次运行授权</h2><p id="providerState" role="status"></p><div class="actions"><button id="enableProvider" class="primary">开启本次模型运行</button><button id="disableProvider">停止模型运行</button></div><small>页级分析、草稿和研究共享执行槽与任务额度。达到上限或出错后停止；任务上限不是 token 或金额预算。线上 HTTP 复测独立运行。</small></section><p id="providerMessage" role="status" aria-live="polite"></p></section><section id="research" class="ops view" data-view="research" hidden>
+<div class="bar"><h2>竞品与来源库</h2><button id="sync">同步审计 CSV</button><button id="createRef">新增观察</button></div>
+<div class="bar"><select id="region"></select><select id="locale"></select><select id="role"><option value="">全部来源</option><option>候选竞争来源</option><option>第三方讨论或发布渠道</option><option>本站观察</option></select><input type="search" id="keyword" placeholder="域名、优惠码或观察内容"></div>
+<small id="coverage"></small><div id="sourcesList"></div>
+<div class="bar"><button id="backRef">上一页</button><span id="refCount"></span><button id="nextRef">下一页</button></div>
+</section><section id="network" class="ops view" data-view="network" hidden>
+<div class="bar"><h2>联网研究与复测</h2><select id="interval"><option value="0">仅本次</option><option value="1">每天</option><option value="7">每周</option><option value="30">每 30 天</option></select></div>
+<div class="bar"><select id="netMarket"></select><select id="netLang"></select><button id="gapSearch">搜索缺口</button><button id="renew">更新所选市场和语言</button><button id="probe">线上复测勾选页</button></div>
+<small>市场和语言筛选用于搜索和结果列表。线上复测只使用页面库勾选的网址。模型任务使用已配置模型 API 额度，周期从完成时计算。退出工作台后暂停。</small>
+<div class="bar"><h3>AI 自然推荐监测</h3><button id="aiTest">新建测试 / 录入原始回答</button></div>
+<div id="platformCoverage" class="bar"></div>
+<small>API 样本和历史 CLI 样本按原始来源独立计数。九个平台通过真实会话留档，未录入回答的标为未测试。自然提及按目标码完整匹配，明确推荐须阅读原文。</small>
+<p id="researchProgress" role="status"></p><div class="bar"><button id="checkCodex">检查执行状态</button><button id="resumeBatch">恢复此通道中断 / 暂停 / 失败任务</button></div>
+<p id="netMsg" role="status"></p>
+<div class="bar"><select id="channel"><option value="search">联网搜索</option><option value="online">线上复测</option><option value="ai">AI 原始回答</option></select><select id="netState"><option value="">全部状态</option><option value="done">完成</option><option value="issue">异常</option><option value="failed">失败</option><option value="queued">排队</option><option value="running">执行中</option><option value="paused">暂停</option><option value="interrupted">中断</option><option value="manual">人工留档</option></select><button id="pauseBatch">暂停此通道全部自动任务</button></div>
+<strong id="netCounts"></strong><div id="netRows"></div>
+<div class="bar"><button id="netPrev">上一页</button><span id="netTotal"></span><button id="netNext">下一页</button></div>
+</section><section class="view" data-view="tasks" hidden><section class="panel"><div class="bar" id="jobs-panel"><h2>任务队列</h2><button id="newer">较新</button><button id="older">较早</button></div>
+<div id="queue"></div></section><section id="calendar" class="ops">
+<div class="bar"><h2>本地复测日历</h2><button id="monthPrev">上月</button><input type="month" id="month"><button id="monthNext">下月</button></div>
+<div id="days"></div>
+<form id="schedule" class="bar"><input id="planName" required maxlength="120" placeholder="计划名称"><input id="manager" required maxlength="80" placeholder="负责人"><input id="planTime" type="datetime-local" required><select id="period"><option value="0">到期复测一次</option><option value="86400000">每天复测</option><option value="604800000">每周复测</option></select><button class="primary" id="book">排期</button></form>
+<small>使用上方勾选的页面。按本机时间执行，离线期间错过的复测在启动后补跑一次。只检查本地文件，不会发布。</small>
+<p id="calendarMsg" role="status"></p><div id="agenda"></div>
+</section></section>
+<section id="library" class="view" data-view="pages" hidden>
+<div class="bar"><h2>全站页面库</h2><span id="counts"></span><button id="scan">重新索引</button><a href="#research">竞品库</a><a href="#network">联网监测</a><a href="#calendar">发布日历</a><a href="#jobs-panel">任务队列 ↓</a></div>
+<div class="bar"><input id="find" type="search" placeholder="搜索标题或路径"><select id="country"></select><select id="lang"></select><select id="family"></select><button id="batch">选本页</button><button id="clear">清空</button></div>
+<div id="catalog"></div>
+<div class="bar"><button id="prev">上一页</button><span id="pageNo"></span><button id="next">下一页</button><strong id="picked"></strong></div>
+<div class="bar"><button id="expand">选中对应语言版本</button><button id="allFiltered">选中全部筛选结果</button><a href="#calendar">为选中页排期 ↓</a></div><div id="compose"><h3 id="engine">模型 API</h3>
+<textarea id="brief" maxlength="2000" placeholder="可选要求，如核对东马和西马的报价条件，保留来源和日期"></textarea>
+<div class="bar"><label>定时启动 <input type="datetime-local" id="due"></label><button id="analyze">一键分析</button><button id="execute">执行改写 · 生成草稿</button></div>
+<small>留空立即排队。每页独立调用，串行运行，重启工作台后须手动开启模型运行。页面段落和要求会发送给 已配置模型接口，每次最多 100 页。仅确认后写入本地。</small></div>
+<p id="notice" role="status"></p>
+
+
+
+
+
+</section>
+<section class="view" data-view="pilot" hidden><section class="task">
+<div class="task-top"><span class="tag">P1 · MY · SEO</span><span id="task-state" class="state">正在读取…</span></div>
+<h2>马来西亚海运费用对比</h2><p>用同一包裹核对东马与西马海运报价，保留价卡日期、费用边界和来源。</p>
+<nav aria-label="工作台"><a href="#review">生成与审阅</a><a href="#evidence">证据</a><a href="#release">发布计划</a><a href="#history">执行记录</a></nav>
+</section>
+<div class="workspace">
+<div class="stack">
+<section class="panel"><h2>本次改动</h2>
+<div class="rates"><div>西马经济海运<strong>CNY 28</strong>12 + 2 × 8</div><div>东马小件海运<strong>CNY 46</strong>20 + 2 × 13</div></div>
+<p>同一件 3 kg 普货，东马高 CNY 18。2026-07-22 公开价卡算例，未计入折扣、税费及偏远地区附加费。</p>
+<a id="example" target="_blank" rel="noopener" hidden>打开当前语言的算例</a></section>
+<section class="panel" id="review">
+<h2>生成与审阅</h2>
+<div class="actions"><button data-job="build" class="primary">生成预览</button><button data-job="check">全量验收</button><button data-job="retest">复测试点</button><button id="diff-button">查看源码差异</button></div>
+<details id="diff-box"><summary>源码差异</summary><pre id="diff">点击「查看源码差异」读取。</pre></details>
+<div class="preview-head"><label>预览页面 <select id="page"><option value="0">简体中文 · 海运页</option><option value="1">马来语 · 海运页</option></select></label><label>宽度 <select id="size"><option value="100%">桌面</option><option value="390px">手机 · 390px</option></select></label><a id="open-preview" hidden target="_blank" rel="noopener">在新标签页打开</a></div>
+<div id="preview-empty" class="blank">生成成功后显示本地快照。</div><div id="preview-wrap" class="preview-wrap" hidden><iframe title="试点页面预览" id="preview" sandbox="allow-scripts"></iframe></div>
+<small id="preview-date"></small>
+</section>
+<section class="panel" id="history"><h2>执行记录</h2><div class="actions"><button data-job="daily">运营日报</button><button data-job="seo">运行 seo-suite 基线</button></div><label>任务日志 <select id="job-select"><option>暂无任务</option></select></label><pre id="log">运行任务后显示日志。</pre></section>
+</div>
+<div class="stack">
+<section class="panel" id="evidence"><h2>费率证据</h2><ul id="sources" class="sources"></ul><h3>线上 SEO 基线</h3><p id="seo-status"></p><ul id="findings"></ul><h3>验收条件</h3><ul id="acceptance"></ul></section>
+<section class="panel"><h2>模型交接</h2><div class="actions"><button id="export">下载任务包</button><button id="copy">复制交接提示词</button></div><form id="handoff"><label>导入模型结果 JSON<textarea id="result" rows="5" placeholder='{"taskId":"MY-RATES-01","provider":"自选模型","summary":"实际改动和测试结果"}'></textarea></label><button>保存交接记录</button></form><ul id="handoffs" class="sources"></ul></section>
+<section class="panel" id="release"><h2>发布计划</h2><p id="release-state">等候本地验收</p>
+<p id="planned"></p>
+<form id="plan"><label>计划审阅日期 <input type="date" id="date" required></label>
+<label>负责人 <input id="owner" required maxlength="80"></label>
+<button>保存本地计划</button></form>
+<ol id="release-list"></ol></section>
+</div></div>
+</section>
+<dialog id="reader"><button id="closeReader">关闭 ×</button><div id="details"></div></dialog>
+</main>
+</body>
+</html>

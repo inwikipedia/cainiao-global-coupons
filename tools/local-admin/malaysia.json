@@ -1,0 +1,24 @@
+{
+  "id": "MY-RATES-01",
+  "title": "马来西亚海运：补齐东马和西马费用对比",
+  "market": "MY",
+  "priority": "P1",
+  "pages": ["/coupons/malaysia/sea-freight/", "/ms/coupons/malaysia/sea-freight/"],
+  "sources": ["content/malaysia-rates.mjs", "tools/render-coupon.mjs", "content/page-dates.json"],
+  "evidence": [
+    { "title": "Cainiao Malaysia · 地区价卡", "url": "https://www.cainiao.my/", "checked": "2026-12-25", "note": "公开价卡标注 2026-07-22。1–10 kg 海运经济（西马）首公斤 CNY 12、续重 CNY 8；东马海运小件首公斤 CNY 20、续重 CNY 13。" },
+    { "title": "CainiaoHelp · 马来西亚费用对照", "url": "https://cainiaohelp.com/zh-hant/cainiao-promo-code-malaysia.html", "checked": "2026-12-25", "note": "独立参考页呈现分地区首续重；报道的优惠码及折扣不纳入本次费用算例。" },
+    { "title": "菜鸟官方价卡入口", "url": "https://ys.cainiao.com/wow/z/fa/default/q5jarz4ga7", "checked": "2026-12-25", "note": "确认马来西亚价卡入口。价格数字以能读取的公开页面作证据，结算资格与当前成交价仍须在 App 核对。" }
+  ],
+  "acceptance": [
+    "在现有简中与马来文海运页加入同一 3 kg 普货算例，外箱 20 × 20 × 20 cm。",
+    "分列西马 CNY 28 与东马 CNY 46，显示算式、公开价卡日期、复核日期和报价边界。",
+    "保留优惠码、使用条件、canonical、互返语言链接与原有页面；通过 npm run check。",
+    "本地复测源码与生成页。发布后用正式 URL 和相同包裹条件复查运费和地区资格。"
+  ],
+  "release": [
+    "D0 · 审阅双语预览、价卡日期、算式和费用排除项。确认后再提交并发布。",
+    "发布后 · 核对正式站两页、价卡链接、移动布局、canonical 和发布提交。",
+    "D+7 · 重开两份公开价卡，核对 3 kg 条件及报价；记录差异和下次复核日期。"
+  ]
+}

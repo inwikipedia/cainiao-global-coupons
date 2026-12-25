@@ -1,3 +1,4 @@
+import { malaysiaRates } from '../content/malaysia-rates.mjs';
 import { siteNavigation, siteNavigationStyles } from './site-navigation.mjs';
 import { marketImportDecision } from './market-import-decision.mjs';
 import { canadaImportCheck } from './canada-import-check.mjs';
@@ -98,6 +99,7 @@ export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
     body+=canadaPanel(page,esc);
     if(!example) body+=next;
   } else body+=canadaPanel(page,esc);
+  body+=malaysiaRates(page,key);
   body+=canadaImportCheck(page,key,esc);
   body+=marketImportDecision(page,key,esc);
   if (d.slug==='canada') body+=canadaReadingPaths(page.landing?'':page.slug,key,home,guideFor,esc);

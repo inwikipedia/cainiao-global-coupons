@@ -1,0 +1,1972 @@
+{
+  "generatedAt": "2026-12-25T14:44:20.501Z",
+  "scope": "本机工作台队列快照，不是研究完成报告",
+  "counts": [
+    {
+      "kind": "ai",
+      "status": "done",
+      "count": 1
+    },
+    {
+      "kind": "online",
+      "status": "done",
+      "count": 241
+    },
+    {
+      "kind": "search",
+      "status": "done",
+      "count": 2
+    },
+    {
+      "kind": "search",
+      "status": "queued",
+      "count": 214
+    }
+  ],
+  "tasks": [
+    {
+      "id": 108,
+      "market": "AU",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao أستراليا كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823301,
+      "status": "queued"
+    },
+    {
+      "id": 168,
+      "market": "AU",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao অস্ট্রেলিয়া শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823392,
+      "status": "queued"
+    },
+    {
+      "id": 49,
+      "market": "AU",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Australia código descuento envío",
+      "period": 604800000,
+      "due": 1798209823205,
+      "status": "queued"
+    },
+    {
+      "id": 98,
+      "market": "AU",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Australia diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823272,
+      "status": "queued"
+    },
+    {
+      "id": 31,
+      "market": "AU",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Australie code promo livraison",
+      "period": 604800000,
+      "due": 1798209823159,
+      "status": "queued"
+    },
+    {
+      "id": 178,
+      "market": "AU",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao ऑस्ट्रेलिया शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823436,
+      "status": "queued"
+    },
+    {
+      "id": 188,
+      "market": "AU",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Australia kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823448,
+      "status": "queued"
+    },
+    {
+      "id": 4,
+      "market": "AU",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao オーストラリア 国際送料 クーポン",
+      "period": 0,
+      "due": null,
+      "status": "done"
+    },
+    {
+      "id": 208,
+      "market": "AU",
+      "lang": "km",
+      "prompt": "Cainiao Taobao អូស្ត្រាលី លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823473,
+      "status": "queued"
+    },
+    {
+      "id": 118,
+      "market": "AU",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 오스트레일리아 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823326,
+      "status": "queued"
+    },
+    {
+      "id": 59,
+      "market": "AU",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Australia kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823219,
+      "status": "queued"
+    },
+    {
+      "id": 198,
+      "market": "AU",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ဩစတြေးလျ ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823461,
+      "status": "queued"
+    },
+    {
+      "id": 78,
+      "market": "AU",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਆਸਟ੍ਰੇਲੀਆ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823246,
+      "status": "queued"
+    },
+    {
+      "id": 148,
+      "market": "AU",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Australia kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823366,
+      "status": "queued"
+    },
+    {
+      "id": 128,
+      "market": "AU",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Austrália cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823340,
+      "status": "queued"
+    },
+    {
+      "id": 158,
+      "market": "AU",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Australia cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823380,
+      "status": "queued"
+    },
+    {
+      "id": 22,
+      "market": "AU",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Австралия промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823148,
+      "status": "queued"
+    },
+    {
+      "id": 68,
+      "market": "AU",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao ஆஸ்திரேலியா கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823233,
+      "status": "queued"
+    },
+    {
+      "id": 13,
+      "market": "AU",
+      "lang": "th",
+      "prompt": "Cainiao Taobao ออสเตรเลีย โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823137,
+      "status": "queued"
+    },
+    {
+      "id": 138,
+      "market": "AU",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao آسٹریلیا شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823353,
+      "status": "queued"
+    },
+    {
+      "id": 88,
+      "market": "AU",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Australia mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823259,
+      "status": "queued"
+    },
+    {
+      "id": 40,
+      "market": "AU",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 澳洲 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823171,
+      "status": "queued"
+    },
+    {
+      "id": 109,
+      "market": "CA",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao كندا كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823313,
+      "status": "queued"
+    },
+    {
+      "id": 169,
+      "market": "CA",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao কানাডা শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823410,
+      "status": "queued"
+    },
+    {
+      "id": 50,
+      "market": "CA",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Canadá código descuento envío",
+      "period": 604800000,
+      "due": 1798209823207,
+      "status": "queued"
+    },
+    {
+      "id": 99,
+      "market": "CA",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Canada diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823274,
+      "status": "queued"
+    },
+    {
+      "id": 179,
+      "market": "CA",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao कनाडा शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823437,
+      "status": "queued"
+    },
+    {
+      "id": 189,
+      "market": "CA",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Kanada kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823449,
+      "status": "queued"
+    },
+    {
+      "id": 5,
+      "market": "CA",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao カナダ 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823127,
+      "status": "queued"
+    },
+    {
+      "id": 209,
+      "market": "CA",
+      "lang": "km",
+      "prompt": "Cainiao Taobao កាណាដា លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823475,
+      "status": "queued"
+    },
+    {
+      "id": 119,
+      "market": "CA",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 캐나다 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823327,
+      "status": "queued"
+    },
+    {
+      "id": 60,
+      "market": "CA",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Kanada kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823221,
+      "status": "queued"
+    },
+    {
+      "id": 199,
+      "market": "CA",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ကနေဒါ ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823462,
+      "status": "queued"
+    },
+    {
+      "id": 79,
+      "market": "CA",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਕੈਨੇਡਾ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823247,
+      "status": "queued"
+    },
+    {
+      "id": 149,
+      "market": "CA",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Kanada kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823367,
+      "status": "queued"
+    },
+    {
+      "id": 129,
+      "market": "CA",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Canadá cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823341,
+      "status": "queued"
+    },
+    {
+      "id": 159,
+      "market": "CA",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Canada cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823381,
+      "status": "queued"
+    },
+    {
+      "id": 23,
+      "market": "CA",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Канада промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823150,
+      "status": "queued"
+    },
+    {
+      "id": 69,
+      "market": "CA",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao கனடா கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823234,
+      "status": "queued"
+    },
+    {
+      "id": 14,
+      "market": "CA",
+      "lang": "th",
+      "prompt": "Cainiao Taobao แคนาดา โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823138,
+      "status": "queued"
+    },
+    {
+      "id": 139,
+      "market": "CA",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao کینیڈا شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823354,
+      "status": "queued"
+    },
+    {
+      "id": 89,
+      "market": "CA",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Canada mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823261,
+      "status": "queued"
+    },
+    {
+      "id": 41,
+      "market": "CA",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 加拿大 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823172,
+      "status": "queued"
+    },
+    {
+      "id": 117,
+      "market": "GB",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao المملكة المتحدة كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823325,
+      "status": "queued"
+    },
+    {
+      "id": 177,
+      "market": "GB",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao যুক্তরাজ্য শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823435,
+      "status": "queued"
+    },
+    {
+      "id": 58,
+      "market": "GB",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Reino Unido código descuento envío",
+      "period": 604800000,
+      "due": 1798209823218,
+      "status": "queued"
+    },
+    {
+      "id": 107,
+      "market": "GB",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao United Kingdom diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823284,
+      "status": "queued"
+    },
+    {
+      "id": 39,
+      "market": "GB",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Royaume-Uni code promo livraison",
+      "period": 604800000,
+      "due": 1798209823170,
+      "status": "queued"
+    },
+    {
+      "id": 187,
+      "market": "GB",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao यूनाइटेड किंगडम शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823447,
+      "status": "queued"
+    },
+    {
+      "id": 197,
+      "market": "GB",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Inggris Raya kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823459,
+      "status": "queued"
+    },
+    {
+      "id": 12,
+      "market": "GB",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao イギリス 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823136,
+      "status": "queued"
+    },
+    {
+      "id": 217,
+      "market": "GB",
+      "lang": "km",
+      "prompt": "Cainiao Taobao ចក្រភព​អង់គ្លេស លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823484,
+      "status": "queued"
+    },
+    {
+      "id": 127,
+      "market": "GB",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 영국 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823338,
+      "status": "queued"
+    },
+    {
+      "id": 67,
+      "market": "GB",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao United Kingdom kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823231,
+      "status": "queued"
+    },
+    {
+      "id": 207,
+      "market": "GB",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ယူနိုက်တက်ကင်းဒမ်း ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823472,
+      "status": "queued"
+    },
+    {
+      "id": 87,
+      "market": "GB",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਯੂਨਾਈਟਡ ਕਿੰਗਡਮ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823258,
+      "status": "queued"
+    },
+    {
+      "id": 157,
+      "market": "GB",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Wielka Brytania kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823378,
+      "status": "queued"
+    },
+    {
+      "id": 137,
+      "market": "GB",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Reino Unido cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823352,
+      "status": "queued"
+    },
+    {
+      "id": 167,
+      "market": "GB",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Regatul Unit cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823391,
+      "status": "queued"
+    },
+    {
+      "id": 30,
+      "market": "GB",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Великобритания промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823157,
+      "status": "queued"
+    },
+    {
+      "id": 77,
+      "market": "GB",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao யுனைடெட் கிங்டம் கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823245,
+      "status": "queued"
+    },
+    {
+      "id": 21,
+      "market": "GB",
+      "lang": "th",
+      "prompt": "Cainiao Taobao สหราชอาณาจักร โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823147,
+      "status": "queued"
+    },
+    {
+      "id": 147,
+      "market": "GB",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao سلطنت متحدہ شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823365,
+      "status": "queued"
+    },
+    {
+      "id": 97,
+      "market": "GB",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Vương quốc Anh mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823271,
+      "status": "queued"
+    },
+    {
+      "id": 48,
+      "market": "GB",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 英國 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823204,
+      "status": "queued"
+    },
+    {
+      "id": 110,
+      "market": "JP",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao اليابان كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823315,
+      "status": "queued"
+    },
+    {
+      "id": 170,
+      "market": "JP",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao জাপান শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823425,
+      "status": "queued"
+    },
+    {
+      "id": 51,
+      "market": "JP",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Japón código descuento envío",
+      "period": 604800000,
+      "due": 1798209823208,
+      "status": "queued"
+    },
+    {
+      "id": 100,
+      "market": "JP",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Japan diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823275,
+      "status": "queued"
+    },
+    {
+      "id": 32,
+      "market": "JP",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Japon code promo livraison",
+      "period": 604800000,
+      "due": 1798209823160,
+      "status": "queued"
+    },
+    {
+      "id": 180,
+      "market": "JP",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao जापान शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823438,
+      "status": "queued"
+    },
+    {
+      "id": 190,
+      "market": "JP",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Jepang kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823450,
+      "status": "queued"
+    },
+    {
+      "id": 210,
+      "market": "JP",
+      "lang": "km",
+      "prompt": "Cainiao Taobao ជប៉ុន លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823476,
+      "status": "queued"
+    },
+    {
+      "id": 120,
+      "market": "JP",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 일본 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823328,
+      "status": "queued"
+    },
+    {
+      "id": 61,
+      "market": "JP",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Jepun kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823222,
+      "status": "queued"
+    },
+    {
+      "id": 200,
+      "market": "JP",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ဂျပန် ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823463,
+      "status": "queued"
+    },
+    {
+      "id": 80,
+      "market": "JP",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਜਪਾਨ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823249,
+      "status": "queued"
+    },
+    {
+      "id": 150,
+      "market": "JP",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Japonia kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823369,
+      "status": "queued"
+    },
+    {
+      "id": 130,
+      "market": "JP",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Japão cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823343,
+      "status": "queued"
+    },
+    {
+      "id": 160,
+      "market": "JP",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Japonia cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823382,
+      "status": "queued"
+    },
+    {
+      "id": 24,
+      "market": "JP",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Япония промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823151,
+      "status": "queued"
+    },
+    {
+      "id": 70,
+      "market": "JP",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao ஜப்பான் கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823235,
+      "status": "queued"
+    },
+    {
+      "id": 15,
+      "market": "JP",
+      "lang": "th",
+      "prompt": "Cainiao Taobao ญี่ปุ่น โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823140,
+      "status": "queued"
+    },
+    {
+      "id": 140,
+      "market": "JP",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao جاپان شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823356,
+      "status": "queued"
+    },
+    {
+      "id": 90,
+      "market": "JP",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Nhật Bản mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823262,
+      "status": "queued"
+    },
+    {
+      "id": 42,
+      "market": "JP",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 日本 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823173,
+      "status": "queued"
+    },
+    {
+      "id": 111,
+      "market": "MY",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao ماليزيا كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823316,
+      "status": "queued"
+    },
+    {
+      "id": 171,
+      "market": "MY",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao মালয়েশিয়া শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823427,
+      "status": "queued"
+    },
+    {
+      "id": 52,
+      "market": "MY",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Malasia código descuento envío",
+      "period": 604800000,
+      "due": 1798209823210,
+      "status": "queued"
+    },
+    {
+      "id": 101,
+      "market": "MY",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Malaysia diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823276,
+      "status": "queued"
+    },
+    {
+      "id": 33,
+      "market": "MY",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Malaisie code promo livraison",
+      "period": 604800000,
+      "due": 1798209823162,
+      "status": "queued"
+    },
+    {
+      "id": 181,
+      "market": "MY",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao मलेशिया शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823439,
+      "status": "queued"
+    },
+    {
+      "id": 191,
+      "market": "MY",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Malaysia kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823452,
+      "status": "queued"
+    },
+    {
+      "id": 6,
+      "market": "MY",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao マレーシア 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823128,
+      "status": "queued"
+    },
+    {
+      "id": 211,
+      "market": "MY",
+      "lang": "km",
+      "prompt": "Cainiao Taobao ម៉ាឡេស៊ី លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823477,
+      "status": "queued"
+    },
+    {
+      "id": 121,
+      "market": "MY",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 말레이시아 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823330,
+      "status": "queued"
+    },
+    {
+      "id": 201,
+      "market": "MY",
+      "lang": "my",
+      "prompt": "Cainiao Taobao မလေးရှား ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823465,
+      "status": "queued"
+    },
+    {
+      "id": 81,
+      "market": "MY",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਮਲੇਸ਼ੀਆ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823250,
+      "status": "queued"
+    },
+    {
+      "id": 151,
+      "market": "MY",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Malezja kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823370,
+      "status": "queued"
+    },
+    {
+      "id": 131,
+      "market": "MY",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Malásia cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823344,
+      "status": "queued"
+    },
+    {
+      "id": 161,
+      "market": "MY",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Malaysia cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823383,
+      "status": "queued"
+    },
+    {
+      "id": 25,
+      "market": "MY",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Малайзия промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823152,
+      "status": "queued"
+    },
+    {
+      "id": 71,
+      "market": "MY",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao மலேசியா கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823236,
+      "status": "queued"
+    },
+    {
+      "id": 16,
+      "market": "MY",
+      "lang": "th",
+      "prompt": "Cainiao Taobao มาเลเซีย โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823141,
+      "status": "queued"
+    },
+    {
+      "id": 141,
+      "market": "MY",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao ملائشیا شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823357,
+      "status": "queued"
+    },
+    {
+      "id": 91,
+      "market": "MY",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Malaysia mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823263,
+      "status": "queued"
+    },
+    {
+      "id": 43,
+      "market": "MY",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 馬來西亞 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823175,
+      "status": "queued"
+    },
+    {
+      "id": 112,
+      "market": "RU",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao روسيا كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823317,
+      "status": "queued"
+    },
+    {
+      "id": 172,
+      "market": "RU",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao রাশিয়া শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823428,
+      "status": "queued"
+    },
+    {
+      "id": 53,
+      "market": "RU",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Rusia código descuento envío",
+      "period": 604800000,
+      "due": 1798209823211,
+      "status": "queued"
+    },
+    {
+      "id": 102,
+      "market": "RU",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Russia diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823278,
+      "status": "queued"
+    },
+    {
+      "id": 34,
+      "market": "RU",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Russie code promo livraison",
+      "period": 604800000,
+      "due": 1798209823163,
+      "status": "queued"
+    },
+    {
+      "id": 182,
+      "market": "RU",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao रूस शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823441,
+      "status": "queued"
+    },
+    {
+      "id": 192,
+      "market": "RU",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Rusia kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823453,
+      "status": "queued"
+    },
+    {
+      "id": 7,
+      "market": "RU",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao ロシア 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823130,
+      "status": "queued"
+    },
+    {
+      "id": 212,
+      "market": "RU",
+      "lang": "km",
+      "prompt": "Cainiao Taobao រុស្ស៊ី លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823478,
+      "status": "queued"
+    },
+    {
+      "id": 122,
+      "market": "RU",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 러시아 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823331,
+      "status": "queued"
+    },
+    {
+      "id": 62,
+      "market": "RU",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Rusia kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823223,
+      "status": "queued"
+    },
+    {
+      "id": 202,
+      "market": "RU",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ရုရှား ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823466,
+      "status": "queued"
+    },
+    {
+      "id": 82,
+      "market": "RU",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਰੂਸ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823251,
+      "status": "queued"
+    },
+    {
+      "id": 152,
+      "market": "RU",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Rosja kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823371,
+      "status": "queued"
+    },
+    {
+      "id": 132,
+      "market": "RU",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Rússia cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823345,
+      "status": "queued"
+    },
+    {
+      "id": 162,
+      "market": "RU",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Rusia cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823384,
+      "status": "queued"
+    },
+    {
+      "id": 72,
+      "market": "RU",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao ரஷ்யா கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823238,
+      "status": "queued"
+    },
+    {
+      "id": 17,
+      "market": "RU",
+      "lang": "th",
+      "prompt": "Cainiao Taobao รัสเซีย โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823142,
+      "status": "queued"
+    },
+    {
+      "id": 142,
+      "market": "RU",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao روس شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823358,
+      "status": "queued"
+    },
+    {
+      "id": 92,
+      "market": "RU",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Nga mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823265,
+      "status": "queued"
+    },
+    {
+      "id": 2,
+      "market": "RU",
+      "lang": "zh",
+      "prompt": "Cainiao Taobao 俄罗斯 菜鸟集运 运费优惠码",
+      "period": 604800000,
+      "due": 1798209823125,
+      "status": "queued"
+    },
+    {
+      "id": 44,
+      "market": "RU",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 俄羅斯 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823176,
+      "status": "queued"
+    },
+    {
+      "id": 113,
+      "market": "SG",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao سنغافورة كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823319,
+      "status": "queued"
+    },
+    {
+      "id": 173,
+      "market": "SG",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao সিঙ্গাপুর শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823430,
+      "status": "queued"
+    },
+    {
+      "id": 54,
+      "market": "SG",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Singapur código descuento envío",
+      "period": 604800000,
+      "due": 1798209823213,
+      "status": "queued"
+    },
+    {
+      "id": 103,
+      "market": "SG",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Singapore diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823279,
+      "status": "queued"
+    },
+    {
+      "id": 35,
+      "market": "SG",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Singapour code promo livraison",
+      "period": 604800000,
+      "due": 1798209823165,
+      "status": "queued"
+    },
+    {
+      "id": 183,
+      "market": "SG",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao सिंगापुर शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823442,
+      "status": "queued"
+    },
+    {
+      "id": 193,
+      "market": "SG",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Singapura kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823454,
+      "status": "queued"
+    },
+    {
+      "id": 8,
+      "market": "SG",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao シンガポール 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823131,
+      "status": "queued"
+    },
+    {
+      "id": 213,
+      "market": "SG",
+      "lang": "km",
+      "prompt": "Cainiao Taobao សិង្ហបុរី លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823479,
+      "status": "queued"
+    },
+    {
+      "id": 123,
+      "market": "SG",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 싱가포르 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823333,
+      "status": "queued"
+    },
+    {
+      "id": 63,
+      "market": "SG",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Singapura kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823225,
+      "status": "queued"
+    },
+    {
+      "id": 203,
+      "market": "SG",
+      "lang": "my",
+      "prompt": "Cainiao Taobao စင်္ကာပူ ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823467,
+      "status": "queued"
+    },
+    {
+      "id": 83,
+      "market": "SG",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਸਿੰਗਾਪੁਰ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823252,
+      "status": "queued"
+    },
+    {
+      "id": 153,
+      "market": "SG",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Singapur kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823373,
+      "status": "queued"
+    },
+    {
+      "id": 133,
+      "market": "SG",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Singapura cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823347,
+      "status": "queued"
+    },
+    {
+      "id": 163,
+      "market": "SG",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Singapore cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823386,
+      "status": "queued"
+    },
+    {
+      "id": 26,
+      "market": "SG",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Сингапур промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823153,
+      "status": "queued"
+    },
+    {
+      "id": 73,
+      "market": "SG",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao சிங்கப்பூர் கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823239,
+      "status": "queued"
+    },
+    {
+      "id": 18,
+      "market": "SG",
+      "lang": "th",
+      "prompt": "Cainiao Taobao สิงคโปร์ โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823144,
+      "status": "queued"
+    },
+    {
+      "id": 143,
+      "market": "SG",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao سنگاپور شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823360,
+      "status": "queued"
+    },
+    {
+      "id": 93,
+      "market": "SG",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Singapore mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823266,
+      "status": "queued"
+    },
+    {
+      "id": 45,
+      "market": "SG",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 新加坡 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823192,
+      "status": "queued"
+    },
+    {
+      "id": 115,
+      "market": "TH",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao تايلاند كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823322,
+      "status": "queued"
+    },
+    {
+      "id": 175,
+      "market": "TH",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao থাইল্যান্ড শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823432,
+      "status": "queued"
+    },
+    {
+      "id": 56,
+      "market": "TH",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Tailandia código descuento envío",
+      "period": 604800000,
+      "due": 1798209823216,
+      "status": "queued"
+    },
+    {
+      "id": 105,
+      "market": "TH",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Thailand diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823282,
+      "status": "queued"
+    },
+    {
+      "id": 37,
+      "market": "TH",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Thaïlande code promo livraison",
+      "period": 604800000,
+      "due": 1798209823167,
+      "status": "queued"
+    },
+    {
+      "id": 185,
+      "market": "TH",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao थाईलैंड शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823445,
+      "status": "queued"
+    },
+    {
+      "id": 195,
+      "market": "TH",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Thailand kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823456,
+      "status": "queued"
+    },
+    {
+      "id": 10,
+      "market": "TH",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao タイ 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823133,
+      "status": "queued"
+    },
+    {
+      "id": 215,
+      "market": "TH",
+      "lang": "km",
+      "prompt": "Cainiao Taobao ថៃ លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823481,
+      "status": "queued"
+    },
+    {
+      "id": 125,
+      "market": "TH",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 태국 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823335,
+      "status": "queued"
+    },
+    {
+      "id": 65,
+      "market": "TH",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Thailand kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823228,
+      "status": "queued"
+    },
+    {
+      "id": 205,
+      "market": "TH",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ထိုင်း ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823469,
+      "status": "queued"
+    },
+    {
+      "id": 85,
+      "market": "TH",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਥਾਈਲੈਂਡ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823255,
+      "status": "queued"
+    },
+    {
+      "id": 155,
+      "market": "TH",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Tajlandia kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823375,
+      "status": "queued"
+    },
+    {
+      "id": 135,
+      "market": "TH",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Tailândia cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823349,
+      "status": "queued"
+    },
+    {
+      "id": 165,
+      "market": "TH",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Thailanda cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823388,
+      "status": "queued"
+    },
+    {
+      "id": 28,
+      "market": "TH",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Таиланд промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823155,
+      "status": "queued"
+    },
+    {
+      "id": 75,
+      "market": "TH",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao தாய்லாந்து கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823242,
+      "status": "queued"
+    },
+    {
+      "id": 145,
+      "market": "TH",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao تھائی لینڈ شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823362,
+      "status": "queued"
+    },
+    {
+      "id": 95,
+      "market": "TH",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Thái Lan mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823268,
+      "status": "queued"
+    },
+    {
+      "id": 46,
+      "market": "TH",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 泰國 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823201,
+      "status": "queued"
+    },
+    {
+      "id": 114,
+      "market": "TW",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao تايوان كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823320,
+      "status": "queued"
+    },
+    {
+      "id": 174,
+      "market": "TW",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao তাইওয়ান শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823431,
+      "status": "queued"
+    },
+    {
+      "id": 3,
+      "market": "TW",
+      "lang": "en",
+      "prompt": "Cainiao Taobao Taiwan shipping promo code",
+      "period": 0,
+      "due": null,
+      "status": "done"
+    },
+    {
+      "id": 55,
+      "market": "TW",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Taiwán código descuento envío",
+      "period": 604800000,
+      "due": 1798209823214,
+      "status": "queued"
+    },
+    {
+      "id": 104,
+      "market": "TW",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Taiwan diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823281,
+      "status": "queued"
+    },
+    {
+      "id": 36,
+      "market": "TW",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao Taïwan code promo livraison",
+      "period": 604800000,
+      "due": 1798209823166,
+      "status": "queued"
+    },
+    {
+      "id": 184,
+      "market": "TW",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao ताइवान शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823444,
+      "status": "queued"
+    },
+    {
+      "id": 194,
+      "market": "TW",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Taiwan kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823455,
+      "status": "queued"
+    },
+    {
+      "id": 9,
+      "market": "TW",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao 台湾 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823132,
+      "status": "queued"
+    },
+    {
+      "id": 214,
+      "market": "TW",
+      "lang": "km",
+      "prompt": "Cainiao Taobao តៃវ៉ាន់ លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823480,
+      "status": "queued"
+    },
+    {
+      "id": 124,
+      "market": "TW",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 대만 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823334,
+      "status": "queued"
+    },
+    {
+      "id": 64,
+      "market": "TW",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Taiwan kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823226,
+      "status": "queued"
+    },
+    {
+      "id": 204,
+      "market": "TW",
+      "lang": "my",
+      "prompt": "Cainiao Taobao ထိုင်ဝမ် ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823468,
+      "status": "queued"
+    },
+    {
+      "id": 84,
+      "market": "TW",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਤਾਇਵਾਨ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823254,
+      "status": "queued"
+    },
+    {
+      "id": 154,
+      "market": "TW",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Tajwan kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823374,
+      "status": "queued"
+    },
+    {
+      "id": 134,
+      "market": "TW",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Taiwan cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823348,
+      "status": "queued"
+    },
+    {
+      "id": 164,
+      "market": "TW",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Taiwan cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823387,
+      "status": "queued"
+    },
+    {
+      "id": 27,
+      "market": "TW",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Тайвань промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823154,
+      "status": "queued"
+    },
+    {
+      "id": 74,
+      "market": "TW",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao தைவான் கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823240,
+      "status": "queued"
+    },
+    {
+      "id": 19,
+      "market": "TW",
+      "lang": "th",
+      "prompt": "Cainiao Taobao ไต้หวัน โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823145,
+      "status": "queued"
+    },
+    {
+      "id": 144,
+      "market": "TW",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao تائیوان شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823361,
+      "status": "queued"
+    },
+    {
+      "id": 94,
+      "market": "TW",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Đài Loan mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823267,
+      "status": "queued"
+    },
+    {
+      "id": 116,
+      "market": "US",
+      "lang": "ar",
+      "prompt": "Cainiao Taobao الولايات المتحدة كود خصم الشحن",
+      "period": 604800000,
+      "due": 1798209823323,
+      "status": "queued"
+    },
+    {
+      "id": 176,
+      "market": "US",
+      "lang": "bn",
+      "prompt": "Cainiao Taobao মার্কিন যুক্তরাষ্ট্র শিপিং ডিসকাউন্ট কোড",
+      "period": 604800000,
+      "due": 1798209823434,
+      "status": "queued"
+    },
+    {
+      "id": 57,
+      "market": "US",
+      "lang": "es",
+      "prompt": "Cainiao Taobao Estados Unidos código descuento envío",
+      "period": 604800000,
+      "due": 1798209823217,
+      "status": "queued"
+    },
+    {
+      "id": 106,
+      "market": "US",
+      "lang": "fil",
+      "prompt": "Cainiao Taobao Estados Unidos diskwento sa pagpapadala",
+      "period": 604800000,
+      "due": 1798209823283,
+      "status": "queued"
+    },
+    {
+      "id": 38,
+      "market": "US",
+      "lang": "fr-ca",
+      "prompt": "Cainiao Taobao États-Unis code promo livraison",
+      "period": 604800000,
+      "due": 1798209823168,
+      "status": "queued"
+    },
+    {
+      "id": 186,
+      "market": "US",
+      "lang": "hi",
+      "prompt": "Cainiao Taobao संयुक्त राज्य शिपिंग छूट कोड",
+      "period": 604800000,
+      "due": 1798209823446,
+      "status": "queued"
+    },
+    {
+      "id": 196,
+      "market": "US",
+      "lang": "id",
+      "prompt": "Cainiao Taobao Amerika Serikat kode diskon ongkir",
+      "period": 604800000,
+      "due": 1798209823458,
+      "status": "queued"
+    },
+    {
+      "id": 11,
+      "market": "US",
+      "lang": "ja",
+      "prompt": "Cainiao Taobao アメリカ合衆国 国際送料 クーポン",
+      "period": 604800000,
+      "due": 1798209823135,
+      "status": "queued"
+    },
+    {
+      "id": 216,
+      "market": "US",
+      "lang": "km",
+      "prompt": "Cainiao Taobao សហរដ្ឋអាមេរិក លេខកូដបញ្ចុះតម្លៃដឹកជញ្ជូន",
+      "period": 604800000,
+      "due": 1798209823483,
+      "status": "queued"
+    },
+    {
+      "id": 126,
+      "market": "US",
+      "lang": "ko",
+      "prompt": "Cainiao Taobao 미국 배송비 할인코드",
+      "period": 604800000,
+      "due": 1798209823337,
+      "status": "queued"
+    },
+    {
+      "id": 66,
+      "market": "US",
+      "lang": "ms",
+      "prompt": "Cainiao Taobao Amerika Syarikat kod diskaun penghantaran",
+      "period": 604800000,
+      "due": 1798209823229,
+      "status": "queued"
+    },
+    {
+      "id": 206,
+      "market": "US",
+      "lang": "my",
+      "prompt": "Cainiao Taobao အမေရိကန် ပြည်ထောင်စု ပို့ဆောင်ခ လျှော့စျေးကုဒ်",
+      "period": 604800000,
+      "due": 1798209823471,
+      "status": "queued"
+    },
+    {
+      "id": 86,
+      "market": "US",
+      "lang": "pa",
+      "prompt": "Cainiao Taobao ਸੰਯੁਕਤ ਰਾਜ ਸ਼ਿਪਿੰਗ ਛੂਟ ਕੋਡ",
+      "period": 604800000,
+      "due": 1798209823256,
+      "status": "queued"
+    },
+    {
+      "id": 156,
+      "market": "US",
+      "lang": "pl",
+      "prompt": "Cainiao Taobao Stany Zjednoczone kod rabatowy na wysyłkę",
+      "period": 604800000,
+      "due": 1798209823377,
+      "status": "queued"
+    },
+    {
+      "id": 136,
+      "market": "US",
+      "lang": "pt",
+      "prompt": "Cainiao Taobao Estados Unidos cupom de desconto no frete",
+      "period": 604800000,
+      "due": 1798209823351,
+      "status": "queued"
+    },
+    {
+      "id": 166,
+      "market": "US",
+      "lang": "ro",
+      "prompt": "Cainiao Taobao Statele Unite ale Americii cod reducere transport",
+      "period": 604800000,
+      "due": 1798209823389,
+      "status": "queued"
+    },
+    {
+      "id": 29,
+      "market": "US",
+      "lang": "ru",
+      "prompt": "Cainiao Taobao Соединенные Штаты промокод на доставку",
+      "period": 604800000,
+      "due": 1798209823156,
+      "status": "queued"
+    },
+    {
+      "id": 76,
+      "market": "US",
+      "lang": "ta",
+      "prompt": "Cainiao Taobao அமெரிக்கா கப்பல் கட்டண தள்ளுபடி குறியீடு",
+      "period": 604800000,
+      "due": 1798209823243,
+      "status": "queued"
+    },
+    {
+      "id": 20,
+      "market": "US",
+      "lang": "th",
+      "prompt": "Cainiao Taobao สหรัฐอเมริกา โค้ดส่วนลดค่าส่ง",
+      "period": 604800000,
+      "due": 1798209823146,
+      "status": "queued"
+    },
+    {
+      "id": 146,
+      "market": "US",
+      "lang": "ur",
+      "prompt": "Cainiao Taobao ریاست ہائے متحدہ امریکہ شپنگ ڈسکاؤنٹ کوڈ",
+      "period": 604800000,
+      "due": 1798209823364,
+      "status": "queued"
+    },
+    {
+      "id": 96,
+      "market": "US",
+      "lang": "vi",
+      "prompt": "Cainiao Taobao Hoa Kỳ mã giảm phí vận chuyển",
+      "period": 604800000,
+      "due": 1798209823270,
+      "status": "queued"
+    },
+    {
+      "id": 47,
+      "market": "US",
+      "lang": "zh-tw",
+      "prompt": "Cainiao Taobao 美國 菜鳥集運 運費優惠碼",
+      "period": 604800000,
+      "due": 1798209823203,
+      "status": "queued"
+    }
+  ]
+}

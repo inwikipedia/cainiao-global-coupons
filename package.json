@@ -5,6 +5,7 @@
   "type": "module",
   "description": "cainiao集运 static 24-language shipping promo code guide and localized guide library",
   "scripts": {
+    "admin": "node tools/local-admin/server.mjs",
     "build": "node tools/build-all.mjs",
     "daily:review": "node tools/daily-review.mjs",
     "daily:verify": "npm run build:pages && npm run check && npm run report:index-value",
@@ -32,7 +33,9 @@
     "check:source": "node tools/validate-guides.mjs --source-only",
     "check:live": "node tools/audit-geo.mjs --live",
     "check:search": "node tools/check-agent-search.mjs",
-    "check:discovery": "node tools/check-discovery.mjs --live"
+    "check:discovery": "node tools/check-discovery.mjs --live",
+    "admin:network": "node tools/local-admin/network.mjs",
+    "test:admin": "node --test tools/local-admin/*.test.mjs"
   },
   "engines": {
     "node": ">=18"

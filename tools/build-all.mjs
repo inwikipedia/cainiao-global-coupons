@@ -66,6 +66,7 @@ if (args.has('--images-only')) {
 }
 run('build.py (landing pages, sitemap)', python, ['tools/build.py']);
 run('build-guides.mjs (guide library)', process.execPath, ['tools/build-guides.mjs']);
+(await import('./editorial.mjs')).replay(ROOT);
 if (!SKIP_CARD) {
   run('make_social_card.py (preview image)', python, ['tools/make_social_card.py']);
 } else {
