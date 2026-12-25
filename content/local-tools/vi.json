@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Tính tiền giảm theo mã",
-      "desc": "Tìm mã theo điểm đến và ước tính mức giảm 20% cho phần cước đủ điều kiện."
+      "desc": "Tìm mã tham chiếu cho điểm đến và thử một phép tính giả định với mức giảm 20% cho phần cước đủ điều kiện. Đây không phải mức giảm cố định được bất kỳ mã tham chiếu nào cam kết; mức giảm thực tế, điều kiện áp dụng và tư cách tham gia phụ thuộc vào thông tin tại trang thanh toán của Cainiao."
     },
     "consolidation-calculator": {
       "title": "Gửi riêng hay gộp kiện",
@@ -80,7 +80,7 @@
   "invalid": "Kiểm tra giá trị",
   "integer": "Số nguyên",
   "decimals": "Tối đa hai chữ số thập phân",
-  "discountNote": "Chỉ giảm trên phần cước đủ điều kiện. Kiểm tra phụ phí, mức giảm tối đa và điều kiện khi thanh toán.",
+  "discountNote": "Đây là ví dụ toán học giả định giảm 20% cho phần phí đủ điều kiện, không phải mức giảm cố định được bất kỳ mã tham chiếu nào cam kết. Phụ phí không được tính; mức giảm thực tế, hạn mức, điều kiện áp dụng và tư cách tham gia được xác định theo trang thanh toán của Cainiao.",
   "rule": "Với mỗi thùng, lấy số lớn hơn giữa trọng lượng thực và trọng lượng quy đổi rồi làm tròn lên theo quy định của hãng.",
   "mergeNote": "Trọng lượng thực khi gộp là A + B, giả sử trọng lượng bao bì không đổi. Chênh lệch dương nghĩa là gộp rẻ hơn, âm nghĩa là gửi riêng rẻ hơn.",
   "repackNote": "Cân cả bao bì và đo kích thước ngoài. Mức giảm tính theo trọng lượng tính cước ban đầu. Giá trị âm nghĩa là tăng.",

@@ -1,8 +1,8 @@
 {
   "title": "Códigos promocionais para envios pela Cainiao",
-  "status": "Verificados · Longa duração",
-  "discount": "{off}% de desconto no envio",
-  "description": "O responsável pelo site verificou os {N} códigos promocionais dos destinos indicados. Confira o total antes de pagar na Cainiao.",
+  "status": "Reunidos por destino · Confira no pagamento",
+  "discount": "O desconto real depende da página de pagamento",
+  "description": "Este site reúne códigos promocionais para {N} destinos. Escolha o destino e experimente o código na página de pagamento da Cainiao. A disponibilidade, o valor mínimo, os descontos e os benefícios reais dependem da página de pagamento e das regras atuais da Cainiao.",
   "codes": "Códigos promocionais",
   "guides": "Guias (em inglês)",
   "how": "Como usar",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Qual é a validade dos códigos?",
-      "O responsável pelo site confirmou que os códigos são válidos a longo prazo."
+      "Consulte a disponibilidade e a validade dos códigos na página de pagamento e nas regras atuais da Cainiao."
     ],
     [
       "Posso acumular descontos?",

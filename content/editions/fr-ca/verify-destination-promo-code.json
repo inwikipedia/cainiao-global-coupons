@@ -1,5 +1,5 @@
 {
-  "hash": "23005a1684fa3678",
+  "hash": "1102dac48b70a7db",
   "lines": [
     "Comment bien appliquer un code promotionnel par destination avant de payer",
     "Liste de vérification à la caisse pour tester un code promotionnel de transport",
@@ -13,7 +13,7 @@
     "Conservez la soumission initiale pour la comparaison. Notez la devise, le mode de livraison et les offres déjà sélectionnées.",
     "La liste de vérification",
     "Faites ces vérifications dans l’ordre. Le guide {{guide:use-promo-code-at-checkout}} présente les étapes de base à la caisse. Si vous ne trouvez pas les conditions d’un service précis, considérez son admissibilité comme inconnue.",
-    "**Destination :** L’offre nomme-t-elle le pays de livraison? Ce répertoire indique AUONLY pour l’Australie et USONLY pour les États-Unis comme codes vérifiés pour une utilisation à long terme.",
+    "**Destination :** L’offre nomme-t-elle le pays de livraison? Ce répertoire présente AUONLY pour l’Australie et USONLY pour les États-Unis comme codes de référence recueillis par cainiao集运, à essayer à la caisse. Les rabais réels, les conditions d’utilisation et l’admissibilité sont ceux indiqués sur la page de paiement de Cainiao.",
     "**Mode d’acheminement :** Le mode d’expédition choisi est-il inclus dans la promotion? Certains codes excluent les services express, le transport maritime ou les liaisons pour marchandises sensibles.",
     "**Montant minimum :** Si l’offre prévoit un seuil, quels frais comptent pour l’atteindre? Vérifiez le sous-total admissible au lieu de supposer que toute la facture est admissible.",
     "**Compte :** La promotion est-elle réservée aux nouveaux utilisateurs, aux comptes vérifiés ou à certaines régions?",

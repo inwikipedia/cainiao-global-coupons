@@ -1,5 +1,5 @@
 {
-  "hash": "23005a1684fa3678",
+  "hash": "1102dac48b70a7db",
   "lines": [
     "Cara Menggunakan Kode Promo Sesuai Tujuan Pengiriman dengan Benar Sebelum Membayar",
     "Daftar periksa untuk menguji kode promo ongkos kirim saat checkout",
@@ -13,7 +13,7 @@
     "Simpan rincian estimasi biaya awal sebagai pembanding. Sertakan mata uang, metode pengiriman, dan promo apa pun yang sudah dipilih.",
     "Daftar periksa",
     "Lakukan pemeriksaan berikut secara berurutan. {{guide:use-promo-code-at-checkout}} menjelaskan langkah dasar penggunaan kode saat checkout. Jika Anda tidak dapat menemukan ketentuan untuk rute tertentu, anggap bahwa belum ada kepastian apakah promo berlaku untuk rute tersebut.",
-    "**Tujuan:** apakah promo mencantumkan negara tujuan pengiriman? Direktori ini mencantumkan AUONLY untuk Australia dan USONLY untuk Amerika Serikat sebagai kode jangka panjang yang telah diverifikasi.",
+    "**Tujuan:** apakah promo mencantumkan negara tujuan pengiriman? Situs independen dan tidak resmi ini mengumpulkan AUONLY untuk Australia dan USONLY untuk Amerika Serikat sebagai kode referensi yang dapat dicoba saat pembayaran. Diskon, ketentuan, dan kelayakan yang sebenarnya mengacu pada halaman pembayaran Cainiao.",
     "**Rute:** apakah metode pengiriman yang dipilih termasuk dalam promo? Beberapa kode tidak berlaku untuk rute pengiriman ekspres, pengiriman laut, atau pengiriman barang dengan pembatasan khusus.",
     "**Minimum transaksi:** jika promo menetapkan batas minimum, biaya apa saja yang diperhitungkan untuk memenuhi batas tersebut? Periksa subtotal biaya yang memenuhi syarat, jangan langsung menganggap seluruh nilai tagihan diperhitungkan.",
     "**Akun:** apakah promo hanya berlaku untuk pengguna baru, akun terverifikasi, atau wilayah tertentu?",

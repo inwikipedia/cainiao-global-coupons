@@ -27,7 +27,7 @@ export function localAbout(site,issues) {
   return otherLocales.map(({hreflang:lang,path})=>{
     const {ui,footer} = copyFor(lang);
     return {lang,url:path+'about/',title:`${ui.about} · ${site.site_name}`,description:`${ui.method} ${ui.privacy}`,
-      html:`<h2>${ui.codes}</h2><p>${site.code_verification.confirmedOn} · ${ui.method}</p><p>${footer}</p>
+      html:`<h2>${ui.codes}</h2><p>${site.code_verification.reviewedOn} · ${ui.method}</p><p>${footer}</p>
       <h2>${ui.tools}</h2><p>${ui.privacy}</p><p><a href="${path}tools/">${ui.tools}</a> · <a href="${site.official_info_url}">${ui.official}</a></p>
       <h2>${ui.report}</h2><p>${ui.corrections}</p><a href="${issues}">${ui.report} ↗</a>`};
   });

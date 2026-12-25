@@ -1,5 +1,5 @@
 {
-  "hash": "23005a1684fa3678",
+  "hash": "1102dac48b70a7db",
   "lines": [
     "Cum să aplici corect un cod promoțional pentru destinația ta înainte de plată",
     "Listă de verificare pentru testarea unui cod promoțional pentru transport la finalizarea comenzii",
@@ -13,7 +13,7 @@
     "Salvează oferta de preț inițială pentru comparație. Include moneda, metoda de livrare și eventualele oferte deja selectate.",
     "Lista de verificare",
     "Parcurge aceste verificări în ordine. {{guide:use-promo-code-at-checkout}} explică pașii de bază pentru aplicarea codului la finalizarea comenzii. Dacă nu găsești condițiile pentru o anumită rută, consideră că eligibilitatea ei este necunoscută.",
-    "**Destinație:** oferta menționează țara de livrare? În acest catalog, AUONLY pentru Australia și USONLY pentru SUA figurează drept coduri verificate, valabile pe termen lung.",
+    "**Destinație:** oferta menționează țara de livrare? În lista compilată de acest site independent și neoficial, AUONLY pentru Australia și USONLY pentru SUA sunt coduri de referință pe care le poți încerca la finalizarea comenzii. Reducerea efectivă, condițiile și eligibilitatea sunt stabilite de pagina de plată Cainiao.",
     "**Rută:** metoda de expediere selectată este inclusă în promoție? Unele coduri nu sunt valabile pentru rutele de transport expres, de transport maritim sau de transport al mărfurilor cu restricții speciale.",
     "**Valoarea minimă a comenzii:** dacă oferta prevede un prag minim, ce costuri se iau în calcul pentru atingerea lui? Verifică subtotalul eligibil, fără să presupui că se ia în calcul întreaga valoare a facturii.",
     "**Cont:** promoția este rezervată utilizatorilor noi, conturilor verificate sau anumitor regiuni?",

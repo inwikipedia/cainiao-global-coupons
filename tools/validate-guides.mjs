@@ -10,7 +10,7 @@ import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
 import { checkLocations, contentFile, sitemapFiles, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths } from './check-discovery.mjs';
 import { SOURCES } from '../content/sources.mjs';
-import { loadArticleSchedule, scheduledDate } from './article-schedule.mjs';
+import { loadArticleSchedule, scheduledDate, STANDALONE_PUBLISHED_DATE } from './article-schedule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
@@ -21,7 +21,7 @@ const urlFor = g => g.lang === 'en' ? `/en/guides/${g.slug}/` : `/guides/${g.slu
 const fileFor = url => path.join(ROOT, contentFile(url));
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
-const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount/i;
+const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|已核验|已核驗|长期有效|長期有效|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount|\b(?:publisher-verified|operator verified|verified long-term|verified for long-term use|confirmed these codes for long-term use|user-shared codes?)\b/i;
 const ARTICLE_COUNT = GUIDES.length + ZH_GUIDES.length + editions.length;
 const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/languages.json'), 'utf8'));
 const ARTICLE_SCHEDULE = loadArticleSchedule();
@@ -483,7 +483,9 @@ export function validateRendered() {
           .map(match => `${match[1]}=${decodeHtml(match[2])}`).sort();
         const expected = (expectedByUrl.get(loc) || []).map(item => `${item.hreflang}=${item.href}`).sort();
         if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push(`Sitemap alternate mismatch on ${loc || 'entry without loc'}`);
-        const date = loc.startsWith(BASE) ? ARTICLE_SCHEDULE[contentFile(loc.slice(BASE.length))] : null;
+        const pathname = loc.startsWith(BASE) ? loc.slice(BASE.length) : null;
+        let date = pathname ? ARTICLE_SCHEDULE[contentFile(pathname)] : null;
+        if (!date && standalone.some(item => item.loc === loc)) date = STANDALONE_PUBLISHED_DATE;
         const lastmod = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
         if (date && lastmod !== date) errors.push(`Sitemap date mismatch on ${loc}; expected ${date}`);
       }
@@ -517,8 +519,11 @@ export function validateRendered() {
     }
     if (entity && (isArticle ? entity.mainEntityOfPage : entity.url) !== loc) errors.push(`Wrong standalone schema identity on ${url}`);
     if (isArticle) {
-      expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), entity, errors);
+      expectArticleDates(html, url, STANDALONE_PUBLISHED_DATE, entity, errors);
     } else {
+      if (entity.datePublished !== STANDALONE_PUBLISHED_DATE || entity.dateModified !== STANDALONE_PUBLISHED_DATE) {
+        errors.push(`Wrong standalone index publication dates on ${url}; expected ${STANDALONE_PUBLISHED_DATE}`);
+      }
       const list = data.find(item => item?.['@type'] === 'ItemList');
       const actual = list?.itemListElement?.map(item => item.url) || [];
       const expected = standalone.filter(item => item.url.endsWith('.html')).map(item => item.loc);

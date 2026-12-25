@@ -32,6 +32,16 @@ export const standaloneGuidePaths = [
   '/zh-guides/usa-usonly-address-customs-checklist.html',
   '/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html',
   '/zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html',
+  '/zh-guides/australia-auonly-furniture-consolidation-guide.html',
+  '/zh-guides/canada-caonly-customs-consolidation-guide.html',
+  '/zh-guides/japan-jponly-address-delivery-guide.html',
+  '/zh-guides/malaysia-myonly-sea-air-route-guide.html',
+  '/zh-guides/russia-ruonly-address-pickup-guide.html',
+  '/zh-guides/thailand-thonly-route-consolidation-guide.html',
+  '/zh-guides/united-kingdom-gbwx4g-shopping-event-calendar.html',
+  '/zh-guides/united-kingdom-gbwx4g-volumetric-weight-guide.html',
+  '/zh-guides/usa-usonly-international-student-guide.html',
+  '/zh-guides/canada-caonly-winter-clothing-guide.html',
 ];
 export const contentFile = path => path.slice(1) + (path.endsWith('/') ? 'index.html' : '');
 

@@ -49,7 +49,7 @@
 <h1>Parcel tracking</h1><p>Track a parcel on the official site or look up a status in English or Chinese.</p></div><img class="parcel-art" width="320" height="210" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjEwIj48ZWxsaXBzZSBjeD0iMTU5IiBjeT0iMTY2IiByeD0iMTIxIiByeT0iMTkiIGZpbGw9IiNkY2VjZmYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMDAiIHI9Ijg5IiBmaWxsPSIjZGVlZmZmIi8+PHBhdGggc3Ryb2tlPSIjNDQ4Y2UxIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIgZmlsbD0ibm9uZSIgZD0iTTIyIDExOUM4IDUwIDk4IDM2IDE1MSA4M1MzMTQgMTAwIDI5MCAyOCIvPjxwYXRoIGZpbGw9IiMwYjYxY2MiIGQ9Ik0yNzEgMzVsMjQtMTctNiAyOC02LTEzeiIvPjxwYXRoIGZpbGw9IiMwMDYwY2YiIGQ9Ik03NCA2Nmw3MyAyOXY4M2wtNzMtMzJ6Ii8+PHBhdGggZmlsbD0iIzMzOTVmYSIgZD0iTTE0NyA5NWw3Ni0zMXY4MmwtNzYgMzJ6Ii8+PHBhdGggZmlsbD0iIzhkY2FmZiIgZD0iTTc0IDY2bDc2LTI5IDczIDI3LTc2IDMxeiIvPgo8cGF0aCBmaWxsPSIjZmZkMjg4IiBkPSJNMTAyIDU1bDE4LTcgNzUgMjgtMTggN3oiLz48cGF0aCBmaWxsPSIjZmZhZjQ1IiBkPSJNMTc3IDgzbDE4LTd2MjdsLTE4IDh6Ii8+CjxwYXRoIGZpbGw9IiNlNmY2ZmYiIGQ9Ik04NyA5NGwzNyAxNXYyNGwtMzctMTZ6Ii8+PHBhdGggc3Ryb2tlPSIjMjM2NGE3IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik05MiAxMDJsMjIgOW0tMjItMmwxMyA1Ii8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1ZGRmZiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNODkgMTM1di0xMW04IDE0di0xMW0tMTEgMGwzLTMgMyA1bTIgMWwzLTMgMyA1Ii8+PHBhdGggZmlsbD0iI2ZmOWUyNSIgZD0iTTIyNCAxMDVxLTMxLTM0LTMxLTU0YTMxIDMxIDAgMCAxIDYyIDBxMCAyMC0zMSA1NCIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjUxIiByPSIxMiIgZmlsbD0id2hpdGUiLz48L3N2Zz4="></div></div><div class="wrap"><div class="help-center" lang="en">
     <section class="hc-official">
       <h2>Official services</h2>
-      <p>Enter your tracking number on Cainiao’s official tracking page for live updates. This glossary explains common labels without looking up your shipment.</p>
+      <p>For current tracking records, enter your tracking number on Cainiao’s official tracking page. This glossary explains common labels and next steps; it does not access or update shipment data.</p>
       <div class="hc-links"><a href="https://global.cainiao.com/">Cainiao Global Express Tracking</a><a href="https://shipping.conso.cainiao.com/">Cainiao Consolidation — Official Service Portal</a></div>
     </section>
     <section class="hc-list">
@@ -60,13 +60,17 @@
         <p role="status"></p>
       </div>
 
-    <details data-keywords="已创建面单 Label created 已生成运单 待揽收 shipment information received pre transit">
-      <summary><span>Label created<small lang="zh">已创建面单</small></span></summary>
-      <div><p>The carrier has shipment details but may not have the parcel yet. Confirm handoff and the tracking number with the sender.</p></div>
+    <details data-keywords="国内段与国际段运单 Domestic and international tracking numbers 国内单号 国际单号 本地单号 转运单号 二段单号 domestic tracking international tracking local tracking last mile two tracking numbers">
+      <summary><span>Domestic and international tracking numbers<small lang="zh">国内段与国际段运单</small></span></summary>
+      <div><p>A domestic number usually covers the seller-to-warehouse leg, while an international number covers the warehouse-to-overseas-address leg; a local last-mile number may also be issued. Match the numbers in your order or consolidation account. An international number without domestic pickup scans, or a domestic number marked delivered at the warehouse, is not necessarily an error.</p><a href="/en/guides/track-international-parcel/">International tracking guide</a></div>
     </details>
-    <details data-keywords="已揽收 Picked up 已收件 揽件 collected accepted by carrier pickup successful">
-      <summary><span>Picked up<small lang="zh">已揽收</small></span></summary>
-      <div><p>The carrier has accepted the parcel. Check which leg the number belongs to and watch for the next sorting or transfer scan.</p></div>
+    <details data-keywords="已创建面单 Label created 已生成运单 待揽收 shipment information received pre transit label created">
+      <summary><span>Label created<small lang="zh">已创建面单</small></span></summary>
+      <div><p>A label exists, but the sender may still have the parcel, or the first scan may not yet have appeared after handoff; this status does not confirm carrier possession. Check which leg the number belongs to. If no later scan appears, ask the sender to confirm dispatch and provide handoff evidence, then check with the relevant carrier.</p></div>
+    </details>
+    <details data-keywords="已揽收 / 已收件 Collected / Picked up 已收件 揽件 collected accepted by carrier pickup successful">
+      <summary><span>Collected / Picked up<small lang="zh">已揽收 / 已收件</small></span></summary>
+      <div><p>A carrier has recorded collection or acceptance on one leg; on the domestic leg this may only mean the parcel is heading to the warehouse. Check the scan location and which leg the number covers, then look for sorting, warehouse or transfer scans. If the location does not match the expected warehouse, check with the domestic carrier and sender.</p></div>
     </details>
     <details data-keywords="已入库 Received at warehouse 仓库签收 上架 待合单 warehoused arrived at warehouse">
       <summary><span>Received at warehouse<small lang="zh">已入库</small></span></summary>
@@ -78,23 +82,27 @@
     </details>
     <details data-keywords="国际段运输中 In transit 转运中 在途 运输途中 international transit international transport linehaul">
       <summary><span>In transit<small lang="zh">国际段运输中</small></span></summary>
-      <div><p>The parcel is moving between hubs. Not every stop produces a scan. Note the last update and compare elapsed time with the estimate for your route.</p></div>
+      <div><p>The parcel is in international transit or transfer. Connections, hub processing or gaps between scans can pause updates; this status alone does not establish loss. Check the last scan location and time against the route estimate. If that estimate has passed, give the consolidator both tracking numbers and tracking screenshots and request an investigation.</p></div>
     </details>
     <details data-keywords="抵达目的地 Arrived at destination country 到达目的国 到港 arrived at destination airport arrival at destination">
       <summary><span>Arrived at destination country<small lang="zh">抵达目的地</small></span></summary>
       <div><p>The parcel has reached a destination hub. Customs processing and carrier handoff may still be pending. Look for a local tracking number.</p></div>
     </details>
-    <details data-keywords="清关中 Customs clearance in progress 海关 查验 清关异常 补资料 held by customs customs inspection pending clearance">
+    <details data-keywords="清关中 Customs clearance in progress 海关 查验 补资料 customs inspection pending clearance">
       <summary><span>Customs clearance in progress<small lang="zh">清关中</small></span></summary>
       <div><p>Customs processing is underway. Check your order, email and texts for document requests. Verify any request with the carrier before submitting documents.</p><a href="/en/guides/customs-documents/">Customs documents</a></div>
+    </details>
+    <details data-keywords="清关延误 / 清关异常 Clearance delay / Customs hold 清关延迟 清关滞留 清关异常 海关扣留 clearance delay clearance delayed customs delay customs hold held by customs clearance exception">
+      <summary><span>Clearance delay / Customs hold<small lang="zh">清关延误 / 清关异常</small></span></summary>
+      <div><p>Inspection, document or duty processing may be involved, or a post-clearance handoff may not yet be visible; rely on customs or carrier notices for the actual reason. Check your order, email and texts and ask the carrier whether action is required. Submit requested documents or payments only through verified official channels and keep the case or receipt reference.</p><a href="/en/guides/customs-documents/">Customs documents</a></div>
     </details>
     <details data-keywords="已完成清关 Customs clearance completed 清关完成 海关放行 customs cleared released from customs">
       <summary><span>Customs clearance completed<small lang="zh">已完成清关</small></span></summary>
       <div><p>Customs release is not a delivery scan. Check for a new tracking number for the local leg.</p></div>
     </details>
-    <details data-keywords="派送中 Out for delivery 末端 配送中 投递中 local carrier last mile">
+    <details data-keywords="派送中 Out for delivery 末端 配送中 投递中 local carrier last mile out for delivery">
       <summary><span>Out for delivery<small lang="zh">派送中</small></span></summary>
-      <div><p>The local carrier is handling delivery. Check the local tracking number and notices, keep your phone available and confirm any pickup location and deadline.</p></div>
+      <div><p>The parcel is with the local delivery service, but address, access, recipient-contact or depot issues can still result in a failed attempt or collection; rely on the local carrier record for the actual status. Check the local number, address and notices and keep your phone available. If an exception appears, arrange redelivery or collection through the local carrier’s official channel.</p></div>
     </details>
     <details data-keywords="派送未成功 Delivery attempt failed 派送失败 投递失败 delivery unsuccessful failed delivery attempted delivery">
       <summary><span>Delivery attempt failed<small lang="zh">派送未成功</small></span></summary>
@@ -108,9 +116,9 @@
       <summary><span>Return to sender<small lang="zh">退回发件人</small></span></summary>
       <div><p>Confirm the reason and return address with the carrier before contacting the sender. For international shipping the sender may be the warehouse.</p></div>
     </details>
-    <details data-keywords="已签收 Delivered 妥投 已送达 代收 signed for received by recipient">
-      <summary><span>Delivered<small lang="zh">已签收</small></span></summary>
-      <div><p>Check which number you are tracking. Domestic delivery may only mean arrival at the consolidation warehouse. For final delivery, check who signed or which pickup point received it.</p><a href="/en/guides/delivery-and-signing/">Delivery and signing guide</a></div>
+    <details data-keywords="已签收 / 显示送达但未收到 Delivered / Delivered but not received 妥投 已送达 代收 未收到 signed for received by recipient delivered but not received delivered missing">
+      <summary><span>Delivered / Delivered but not received<small lang="zh">已签收 / 显示送达但未收到</small></span></summary>
+      <div><p>First identify which leg was marked delivered: domestic delivery may only mean arrival at the warehouse. For final delivery, check the recipient, proof of delivery, safe location and pickup point, and ask others at the address. If the local record says delivered but the parcel cannot be found, request an investigation and proof of delivery from the local carrier using the local number, then save the records and contact the consolidator.</p><a href="/en/guides/delivery-and-signing/">Delivery and signing guide</a></div>
     </details>
     </section>
 

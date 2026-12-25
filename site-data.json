@@ -162,22 +162,21 @@
       "currency": "GBP"
     }
   ],
-  "shippingDiscountLabels": {
-    "zh": "运费{rate}折（立省{off}%）",
-    "en": "{off}% off shipping",
-    "ja": "送料{off}%オフ",
-    "th": "ลดค่าจัดส่ง {off}%",
-    "ru": "Скидка {off}% на доставку",
-    "fr": "{off} % de réduction sur la livraison",
-    "ms": "Diskaun {off}% untuk penghantaran",
-    "zh-TW": "運費{rate}折（現省{off}%）"
+  "shippingNoteLabels": {
+    "zh": "参考码 · 实际优惠以结算页为准",
+    "en": "Reference code · actual savings at checkout",
+    "ja": "参考コード · 実際の割引は決済画面で確認",
+    "th": "รหัสอ้างอิง · ส่วนลดจริงขึ้นอยู่กับหน้าชำระเงิน",
+    "ru": "Справочный код · фактическая скидка на странице оплаты",
+    "fr": "Code de référence · rabais réel à la page de paiement",
+    "ms": "Kod rujukan · diskaun sebenar pada halaman pembayaran",
+    "zh-TW": "參考碼 · 實際折扣以結帳頁為準"
   },
   "code_verification": {
-    "discountPercent": 20,
     "source": "site_operator",
-    "status": "verified",
-    "validity": "long_term",
-    "confirmedOn": "2026-12-17",
+    "status": "reference",
+    "validity": "checkout_determined",
+    "reviewedOn": "2026-12-24",
     "codes": {
       "australia": "AUONLY",
       "united-states": "USONLY",

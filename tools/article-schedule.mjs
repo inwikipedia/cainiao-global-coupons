@@ -8,6 +8,10 @@ import { contentFile, standaloneGuidePaths } from './check-discovery.mjs';
 const SCHEDULE_URL = new URL('../content/article-schedule.json', import.meta.url);
 const YEAR = 2026;
 const DAYS = 365;
+
+// Independently maintained Chinese guides are evergreen pages launched on one
+// fixed date; they deliberately stay out of the rotating editorial schedule.
+export const STANDALONE_PUBLISHED_DATE = '2026-12-24';
 const guideUrl = g => g.lang === 'en' ? `/en/guides/${g.slug}/` : `/guides/${g.slug}/`;
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const pillarBySlug = new Map(GUIDES.map(g => [g.slug, g.pillar]));
@@ -18,10 +22,7 @@ export const scheduledArticles = [
     const url = '/zh-tw' + guideUrl(g);
     return { url, file: contentFile(url), lang: 'zh-tw', slug: g.slug, pillar: g.pillar };
   }),
-  ...editions.map(g => ({ url: g.url, file: contentFile(g.url), lang: g.key, slug: g.slug, pillar: pillarBySlug.get(g.slug) })),
-  ...standaloneGuidePaths.filter(url => url.endsWith('.html')).map(url => ({
-    url, file: contentFile(url), lang: 'zh', slug: url.split('/').at(-1).slice(0, -5), pillar: 'standalone', standalone: true
-  }))
+  ...editions.map(g => ({ url: g.url, file: contentFile(g.url), lang: g.key, slug: g.slug, pillar: pillarBySlug.get(g.slug) }))
 ];
 
 function mixedByTopic(records) {
@@ -42,7 +43,7 @@ export function createArticleSchedule() {
     const records = mixedByTopic(scheduledArticles.filter(record => record.lang === lang));
     const units = records.map(record => ({
       ...record,
-      records: lang === 'zh' && !record.standalone ? [record, traditionalBySlug.get(record.slug)] : [record]
+      records: lang === 'zh' ? [record, traditionalBySlug.get(record.slug)] : [record]
     }));
     if (units.some(unit => unit.records.some(record => !record))) throw new Error('Incomplete Simplified/Traditional Chinese article pair');
     return units.map((unit, index) => ({ unit, langIndex, index, progress: index / units.length }));
@@ -105,21 +106,21 @@ export function scheduledDate(url, schedule) {
   return date;
 }
 
-export function syncStandaloneGuideDates(schedule, writeFile) {
-  for (const record of scheduledArticles.filter(article => article.standalone)) {
-    const file = fileURLToPath(new URL('../' + record.file, import.meta.url));
+// Keep every standalone guide on its fixed launch date across all date signals.
+export function syncStandaloneGuideDates(writeFile) {
+  for (const url of standaloneGuidePaths.filter(path => path.endsWith('.html'))) {
+    const file = fileURLToPath(new URL('../' + contentFile(url), import.meta.url));
     const html = readFileSync(file, 'utf8');
-    const date = scheduledDate(record.url, schedule);
     let replacements = 0;
     const replaceDate = (match, before, after) => {
       replacements += 1;
-      return before + date + after;
+      return before + STANDALONE_PUBLISHED_DATE + after;
     };
     const updated = html
       .replace(/(<meta property="article:(?:published|modified)_time" content=")\d{4}-\d{2}-\d{2}(")/g, replaceDate)
       .replace(/("date(?:Published|Modified)"\s*:\s*")\d{4}-\d{2}-\d{2}(")/g, replaceDate)
       .replace(/(更新日期[：:]\s*)\d{4}-\d{2}-\d{2}()/g, replaceDate);
-    if (replacements < 5) throw new Error(`Expected all publication date signals in ${record.file}`);
+    if (replacements < 5) throw new Error(`Expected all publication date signals in ${contentFile(url)}`);
     writeFile(file, updated);
   }
 }

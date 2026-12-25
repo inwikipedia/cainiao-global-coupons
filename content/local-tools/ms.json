@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Kalkulator kod promo",
-      "desc": "Cari kod destinasi anda dan anggarkan diskaun 20% bagi caj penghantaran yang layak."
+      "desc": "Cari kod rujukan untuk destinasi anda dan buat pengiraan hipotetikal dengan diskaun 20% bagi caj penghantaran yang layak. Ini bukan diskaun tetap yang dijanjikan oleh mana-mana kod rujukan; diskaun sebenar, syarat penggunaan dan kelayakan tertakluk pada halaman pembayaran Cainiao."
     },
     "consolidation-calculator": {
       "title": "Penghantaran berasingan atau gabungan",
@@ -80,7 +80,7 @@
   "invalid": "Semak nilai",
   "integer": "Nombor bulat",
   "decimals": "Maksimum dua tempat perpuluhan",
-  "discountNote": "Diskaun hanya untuk caj yang layak. Semak caj tambahan, had dan syarat semasa pembayaran.",
+  "discountNote": "Contoh matematik ini mengandaikan diskaun 20% bagi caj yang layak; ini bukan diskaun tetap yang dijanjikan oleh mana-mana kod rujukan. Caj tambahan tidak termasuk; diskaun sebenar, had, syarat penggunaan dan kelayakan adalah tertakluk pada halaman pembayaran Cainiao.",
   "rule": "Bagi setiap kotak, ambil berat yang lebih tinggi antara berat sebenar dengan berat volumetrik dan bundarkan ke atas mengikut peraturan syarikat penghantaran.",
   "mergeNote": "Berat sebenar gabungan ialah A + B tanpa perubahan berat pembungkus. Perbezaan positif bermakna penghantaran gabungan lebih murah, manakala nilai negatif memihak kepada penghantaran berasingan.",
   "repackNote": "Sertakan berat pembungkus dan ukur bahagian luar kotak. Pengurangan dikira berdasarkan berat bercaj asal. Nilai negatif bermakna peningkatan.",

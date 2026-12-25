@@ -1,5 +1,5 @@
 {
-  "hash": "23005a1684fa3678",
+  "hash": "1102dac48b70a7db",
   "lines": [
     "Cara menggunakan kod promo destinasi dengan betul sebelum membayar",
     "Senarai semak untuk menguji kod promo penghantaran pada halaman pembayaran",
@@ -13,7 +13,7 @@
     "Simpan sebut harga asal untuk perbandingan. Sertakan mata wang, kaedah penghantaran dan tawaran yang sudah dipilih.",
     "Senarai semak",
     "Buat semakan ini mengikut urutan. {{guide:use-promo-code-at-checkout}} menerangkan langkah asas semasa pembayaran. Jika syarat laluan tertentu tidak ditemui, anggap kelayakannya belum diketahui.",
-    "**Destinasi:** adakah tawaran menyebut negara penghantaran? Direktori ini menyenaraikan AUONLY untuk Australia dan USONLY untuk AS sebagai kod jangka panjang yang disahkan.",
+    "**Destinasi:** adakah tawaran menyebut negara penghantaran? Laman bebas dan tidak rasmi ini menyenaraikan AUONLY untuk Australia dan USONLY untuk AS sebagai kod rujukan yang disusun untuk dicuba semasa pembayaran. Diskaun, syarat dan kelayakan sebenar tertakluk pada halaman pembayaran Cainiao.",
     "**Laluan:** adakah promosi meliputi kaedah penghantaran terpilih? Sesetengah kod mengecualikan laluan ekspres, laut atau barang sensitif.",
     "**Perbelanjaan minimum:** jika tawaran mempunyai ambang, caj mana yang diambil kira? Semak subjumlah yang layak. Jangan anggap seluruh invois layak.",
     "**Akaun:** adakah promosi terhad kepada pengguna baharu, akaun yang disahkan atau wilayah tertentu?",

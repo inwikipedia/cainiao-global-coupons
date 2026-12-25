@@ -1,5 +1,5 @@
 {
-  "hash": "23005a1684fa3678",
+  "hash": "1102dac48b70a7db",
   "lines": [
     "Cách áp dụng đúng mã ưu đãi theo nơi đến trước khi trả tiền",
     "Danh sách kiểm tra khi thử mã giảm cước tại bước thanh toán",
@@ -13,7 +13,7 @@
     "Lưu báo giá gốc để so sánh. Ghi cả loại tiền, cách giao và mọi ưu đãi đã chọn.",
     "Danh sách kiểm tra",
     "Kiểm tra theo thứ tự sau. {{guide:use-promo-code-at-checkout}} hướng dẫn thao tác thanh toán cơ bản. Nếu không tìm thấy điều khoản cho tuyến cụ thể, coi như chưa rõ tuyến có đủ điều kiện không.",
-    "**Nơi đến:** ưu đãi có nêu nước giao hàng không? Danh mục này liệt kê AUONLY cho Úc và USONLY cho Mỹ (US) là các mã dài hạn đã xác minh.",
+    "**Nơi đến:** ưu đãi có nêu nước giao hàng không? Trong danh mục do trang độc lập, không chính thức này tổng hợp, AUONLY cho Úc và USONLY cho Mỹ (US) là mã tham khảo có thể thử khi thanh toán. Mức ưu đãi thực tế, điều kiện và tư cách áp dụng do trang thanh toán Cainiao quyết định.",
     "**Tuyến:** phương thức vận chuyển đã chọn có trong chương trình không? Một số mã loại trừ chuyển phát nhanh, đường biển hoặc tuyến hàng nhạy cảm.",
     "**Mức chi tối thiểu:** nếu có ngưỡng, khoản nào được tính vào ngưỡng đó? Kiểm tra tổng phụ của các khoản hợp lệ thay vì mặc định cả hóa đơn đều đủ điều kiện.",
     "**Tài khoản:** ưu đãi có giới hạn cho người mới, tài khoản đã xác minh hoặc khu vực cụ thể không?",

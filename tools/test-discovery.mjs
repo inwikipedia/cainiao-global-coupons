@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkDiscovery, checkLocations, contentFile, inspect, page, policy, products, standaloneGuidePaths, toolPaths, helpPaths } from './check-discovery.mjs';
+import { checkDiscovery, checkLocations, contentFile, inspect, page, policy, products, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths } from './check-discovery.mjs';
 
 const { destinations, site_url } = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const { code } = destinations.find(d => d.slug === 'malaysia');
@@ -136,3 +136,118 @@ test('tool robots restrictions fail discovery even when the coupon is accessible
   assert.equal(rows[0].ok, false);
   assert.equal(rows[1].ok, true);
 });
+
+const newStandaloneGuides = [
+  ['australia-auonly-furniture-consolidation-guide.html', 'AUONLY', 'australia'],
+  ['canada-caonly-customs-consolidation-guide.html', 'CAONLY', 'canada'],
+  ['japan-jponly-address-delivery-guide.html', 'JPONLY', 'japan'],
+  ['malaysia-myonly-sea-air-route-guide.html', 'MYONLY', 'malaysia'],
+  ['russia-ruonly-address-pickup-guide.html', 'RUONLY', 'russia'],
+  ['thailand-thonly-route-consolidation-guide.html', 'THONLY', 'thailand'],
+  ['united-kingdom-gbwx4g-shopping-event-calendar.html', 'GBWX4G', 'united-kingdom'],
+  ['united-kingdom-gbwx4g-volumetric-weight-guide.html', 'GBWX4G', 'united-kingdom'],
+  ['usa-usonly-international-student-guide.html', 'USONLY', 'united-states'],
+  ['canada-caonly-winter-clothing-guide.html', 'CAONLY', 'canada'],
+];
+
+const readStandalone = path => readFileSync(new URL('../' + contentFile(path), import.meta.url), 'utf8');
+const visibleText = value => value.replace(/<[^>]*>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+  .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+function standaloneJsonLd(html) {
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1);
+  return JSON.parse(scripts[0][1]);
+}
+
+test('standalone registry and Chinese index expose the same 15 articles', () => {
+  const articlePaths = standaloneGuidePaths.filter(path => path.endsWith('.html'));
+  assert.equal(standaloneGuidePaths.length, 16);
+  assert.equal(articlePaths.length, 15);
+  assert.equal(new Set(standaloneGuidePaths).size, standaloneGuidePaths.length);
+  for (const [file] of newStandaloneGuides) assert.ok(articlePaths.includes(`/zh-guides/${file}`), file);
+  assert.equal(standaloneGuides().length, 16);
+
+  const html = readStandalone('/zh-guides/');
+  assert.doesNotMatch(html, /权威/);
+  assert.match(html, /收录15篇中文专题/);
+  const graph = standaloneJsonLd(html)['@graph'];
+  const collection = graph.find(item => item['@type'] === 'CollectionPage');
+  assert.equal(collection.url, `${site_url}/zh-guides/`);
+  assert.equal(collection.inLanguage, 'zh-CN');
+  assert.equal(collection.datePublished, '2026-12-24');
+  assert.equal(collection.dateModified, '2026-12-24');
+
+  const expectedUrls = articlePaths.map(path => site_url + path);
+  const visibleList = html.match(/<ul>([\s\S]*?)<\/ul>/)?.[1] || '';
+  const visibleUrls = [...visibleList.matchAll(/<a href='([^']+)'/g)].map(match => site_url + match[1]);
+  assert.deepEqual(visibleUrls, expectedUrls);
+  const list = graph.find(item => item['@type'] === 'ItemList');
+  assert.deepEqual(list.itemListElement.map(item => item.url), expectedUrls);
+  assert.deepEqual(list.itemListElement.map(item => item.position), expectedUrls.map((_, index) => index + 1));
+});
+
+for (const [file, code, slug] of newStandaloneGuides) {
+  test(`standalone article HTML, links, schema, FAQ and wording: ${file}`, () => {
+    const path = `/zh-guides/${file}`;
+    const canonical = site_url + path;
+    const html = readStandalone(path);
+    assert.match(html, /^<!DOCTYPE html>/);
+    assert.match(html, /<\/html>\s*$/);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
+    assert.ok(html.includes(`<link rel="alternate" hreflang="zh-CN" href="${canonical}">`));
+    assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
+    assert.ok(html.includes('<meta property="og:image" content="https://cainiao-coupons.biggemedtech.com/assets/social-card.png">'));
+
+    for (const signal of [
+      '<meta property="article:published_time" content="2026-12-24">',
+      '<meta property="article:modified_time" content="2026-12-24">',
+      '更新日期：2026-12-24',
+    ]) assert.ok(html.includes(signal), `${file}: ${signal}`);
+
+    const intro = html.match(/<p class=code>([\s\S]*?)<\/p>/)?.[1] || '';
+    assert.ok(intro.includes(`可尝试 ${code}`), file);
+    assert.match(intro, /实际优惠以(?:菜鸟)?结算页(?:显示)?为准/);
+    assert.ok(html.includes('本站不是菜鸟官方页面'));
+    assert.ok(html.includes('文中代码为参考码'));
+    assert.ok(html.includes('https://apps.apple.com/us/app/cainiao-easier-consolidation/id1601564702'));
+    assert.doesNotMatch(html, /已核验|长期有效|保证可用|保证有效|百分百可用|固定\s*(?:8\s*折|20\s*%)|官方(?:认证|授权|发布|核验)/);
+
+    const requiredLinks = [
+      `/coupons/${slug}/`,
+      `/coupons/${slug}/shipping-calculator/`,
+      '/zh-guides/cainiao-coupon-codes-all-destinations.html',
+      '/zh-guides/',
+    ];
+    for (const link of requiredLinks) {
+      assert.ok(html.includes(`href='${link}'`) || html.includes(`href="${link}"`), `${file}: ${link}`);
+      readStandalone(link);
+    }
+
+    const graph = standaloneJsonLd(html)['@graph'];
+    const articles = graph.filter(item => item['@type'] === 'Article');
+    const faqPages = graph.filter(item => item['@type'] === 'FAQPage');
+    assert.equal(articles.length, 1);
+    assert.equal(faqPages.length, 1);
+    const [article] = articles;
+    assert.equal(article.headline, visibleText(html.match(/<h1>([\s\S]*?)<\/h1>/)[1]));
+    assert.equal(article.mainEntityOfPage, canonical);
+    assert.equal(article.inLanguage, 'zh-CN');
+    assert.equal(article.datePublished, '2026-12-24');
+    assert.equal(article.dateModified, '2026-12-24');
+
+    const headings = [...html.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map(match => visibleText(match[1]));
+    const substantive = headings.filter(heading => !['常见问题', '延伸阅读'].includes(heading));
+    assert.ok(substantive.length >= 5, `${file}: ${substantive.length} substantive H2 headings`);
+    assert.equal(new Set(substantive).size, substantive.length);
+
+    const faqSection = html.match(/<h2>常见问题<\/h2>([\s\S]*?)<h2>延伸阅读<\/h2>/)?.[1] || '';
+    const visibleFaqs = [...faqSection.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+      .map(match => ({ name: visibleText(match[1]), text: visibleText(match[2]) }));
+    assert.ok(visibleFaqs.length >= 4, `${file}: ${visibleFaqs.length} visible FAQs`);
+    assert.equal(new Set(visibleFaqs.map(item => item.name)).size, visibleFaqs.length);
+    const schemaFaqs = faqPages[0].mainEntity.map(item => ({ name: item.name, text: item.acceptedAnswer.text }));
+    assert.deepEqual(schemaFaqs, visibleFaqs);
+  });
+}

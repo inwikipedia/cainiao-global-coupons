@@ -49,7 +49,7 @@
 <h1>物流查询与状态解析</h1><p>前往官方渠道查件，或输入中英文物流状态查看含义和下一步。</p></div><img class="parcel-art" width="320" height="210" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjEwIj48ZWxsaXBzZSBjeD0iMTU5IiBjeT0iMTY2IiByeD0iMTIxIiByeT0iMTkiIGZpbGw9IiNkY2VjZmYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMDAiIHI9Ijg5IiBmaWxsPSIjZGVlZmZmIi8+PHBhdGggc3Ryb2tlPSIjNDQ4Y2UxIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIgZmlsbD0ibm9uZSIgZD0iTTIyIDExOUM4IDUwIDk4IDM2IDE1MSA4M1MzMTQgMTAwIDI5MCAyOCIvPjxwYXRoIGZpbGw9IiMwYjYxY2MiIGQ9Ik0yNzEgMzVsMjQtMTctNiAyOC02LTEzeiIvPjxwYXRoIGZpbGw9IiMwMDYwY2YiIGQ9Ik03NCA2Nmw3MyAyOXY4M2wtNzMtMzJ6Ii8+PHBhdGggZmlsbD0iIzMzOTVmYSIgZD0iTTE0NyA5NWw3Ni0zMXY4MmwtNzYgMzJ6Ii8+PHBhdGggZmlsbD0iIzhkY2FmZiIgZD0iTTc0IDY2bDc2LTI5IDczIDI3LTc2IDMxeiIvPgo8cGF0aCBmaWxsPSIjZmZkMjg4IiBkPSJNMTAyIDU1bDE4LTcgNzUgMjgtMTggN3oiLz48cGF0aCBmaWxsPSIjZmZhZjQ1IiBkPSJNMTc3IDgzbDE4LTd2MjdsLTE4IDh6Ii8+CjxwYXRoIGZpbGw9IiNlNmY2ZmYiIGQ9Ik04NyA5NGwzNyAxNXYyNGwtMzctMTZ6Ii8+PHBhdGggc3Ryb2tlPSIjMjM2NGE3IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik05MiAxMDJsMjIgOW0tMjItMmwxMyA1Ii8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1ZGRmZiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNODkgMTM1di0xMW04IDE0di0xMW0tMTEgMGwzLTMgMyA1bTIgMWwzLTMgMyA1Ii8+PHBhdGggZmlsbD0iI2ZmOWUyNSIgZD0iTTIyNCAxMDVxLTMxLTM0LTMxLTU0YTMxIDMxIDAgMCAxIDYyIDBxMCAyMC0zMSA1NCIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjUxIiByPSIxMiIgZmlsbD0id2hpdGUiLz48L3N2Zz4="></div></div><div class="wrap"><div class="help-center" lang="zh">
     <section class="hc-official">
       <h2>官方入口</h2>
-      <p>查实时进度，请在菜鸟官方查询页输入运单号。这里只解释常见状态，不读取物流数据。</p>
+      <p>如需查询当前物流记录，请前往菜鸟官方查询页输入运单号。本页只解释常见状态和下一步，不读取或更新物流数据。</p>
       <div class="hc-links"><a href="https://global.cainiao.com/">菜鸟全球物流查询</a><a href="https://shipping.conso.cainiao.com/">菜鸟集运官方服务入口</a></div>
     </section>
     <section class="hc-list">
@@ -60,13 +60,17 @@
         <p role="status"></p>
       </div>
 
-    <details data-keywords="已创建面单 Label created 已生成运单 待揽收 shipment information received pre transit">
-      <summary><span>已创建面单<small lang="en">Label created</small></span></summary>
-      <div><p>系统已收到寄件信息，不等于承运商已拿到实物。先向发件方确认交接时间，并核对单号。</p></div>
+    <details data-keywords="国内段与国际段运单 Domestic and international tracking numbers 国内单号 国际单号 本地单号 转运单号 二段单号 domestic tracking international tracking local tracking last mile two tracking numbers">
+      <summary><span>国内段与国际段运单<small lang="en">Domestic and international tracking numbers</small></span></summary>
+      <div><p>国内段单号通常对应卖家到集运仓，国际段单号对应仓库到海外收件地址，末端还可能另有本地单号。在订单或集运账户中核对各单号的对应关系；国际段没有国内揽收记录，或国内段显示已在仓库签收，都不一定是异常。</p><a href="/guides/track-international-parcel/">国际物流追踪指南</a></div>
     </details>
-    <details data-keywords="已揽收 Picked up 已收件 揽件 collected accepted by carrier pickup successful">
-      <summary><span>已揽收<small lang="en">Picked up</small></span></summary>
-      <div><p>承运方已接收包裹。先核对这是国内件还是国际件，再查看下一个分拣或转运节点。</p></div>
+    <details data-keywords="已创建面单 Label created 已生成运单 待揽收 shipment information received pre transit label created">
+      <summary><span>已创建面单<small lang="en">Label created</small></span></summary>
+      <div><p>面单已生成，但包裹可能仍由发件方保管，也可能已交接而首个扫描尚未回传，因此不代表承运商已经收货。先核对单号对应的运输段；若一直没有后续记录，向发件方确认是否已交寄并索取交接凭证，再向对应承运方核查。</p></div>
+    </details>
+    <details data-keywords="已揽收 / 已收件 Collected / Picked up 已收件 揽件 collected accepted by carrier pickup successful">
+      <summary><span>已揽收 / 已收件<small lang="en">Collected / Picked up</small></span></summary>
+      <div><p>表示某一运输段已有接收或揽收扫描；国内段可能仅表示包裹正在前往集运仓。核对扫描地点和单号所属段，再查看分拣、入库或转运节点；若扫描地点与预期仓址不符，联系国内承运方和发件方核对。</p></div>
     </details>
     <details data-keywords="已入库 Received at warehouse 仓库签收 上架 待合单 warehoused arrived at warehouse">
       <summary><span>已入库<small lang="en">Received at warehouse</small></span></summary>
@@ -78,23 +82,27 @@
     </details>
     <details data-keywords="国际段运输中 In transit 转运中 在途 运输途中 international transit international transport linehaul">
       <summary><span>国际段运输中<small lang="en">In transit</small></span></summary>
-      <div><p>包裹在国际运输或转运途中，中转点不一定都有扫描。记下最后更新时间，对照所选线路的参考时效。</p></div>
+      <div><p>包裹处于国际运输或中转环节，班次衔接、枢纽处理或扫描回传间隔都可能造成暂时无更新，仅凭此状态不能判断是否丢件。核对最后扫描地点、时间和线路参考时效；超过参考时效后，把国内与国际单号及轨迹截图交给集运客服申请查询。</p></div>
     </details>
     <details data-keywords="抵达目的地 Arrived at destination country 到达目的国 到港 arrived at destination airport arrival at destination">
       <summary><span>抵达目的地<small lang="en">Arrived at destination country</small></span></summary>
       <div><p>抵达目的地枢纽后仍可能需要清关和交接。查看是否已有本地派送单号。</p></div>
     </details>
-    <details data-keywords="清关中 Customs clearance in progress 海关 查验 清关异常 补资料 held by customs customs inspection pending clearance">
+    <details data-keywords="清关中 Customs clearance in progress 海关 查验 补资料 customs inspection pending clearance">
       <summary><span>清关中<small lang="en">Customs clearance in progress</small></span></summary>
       <div><p>包裹正在办理海关手续。查看订单、邮件和短信是否有补件通知；有要求时先向承运方核实，再按通知提交。</p><a href="/guides/customs-documents/">清关材料清单</a></div>
+    </details>
+    <details data-keywords="清关延误 / 清关异常 Clearance delay / Customs hold 清关延迟 清关滞留 清关异常 海关扣留 clearance delay clearance delayed customs delay customs hold held by customs clearance exception">
+      <summary><span>清关延误 / 清关异常<small lang="en">Clearance delay / Customs hold</small></span></summary>
+      <div><p>可能涉及查验、资料或税费处理，也可能是清关后交接尚未更新；具体原因以海关或承运方通知为准。核对订单、邮箱和短信，向承运方确认是否需要采取行动；只通过已验证的官方渠道提交所要求的资料或款项，并保存受理编号。</p><a href="/guides/customs-documents/">清关材料清单</a></div>
     </details>
     <details data-keywords="已完成清关 Customs clearance completed 清关完成 海关放行 customs cleared released from customs">
       <summary><span>已完成清关<small lang="en">Customs clearance completed</small></span></summary>
       <div><p>放行后通常还需转交本地承运商。查看是否有新的单号，不要把放行当作签收。</p></div>
     </details>
-    <details data-keywords="派送中 Out for delivery 末端 配送中 投递中 local carrier last mile">
+    <details data-keywords="派送中 Out for delivery 末端 配送中 投递中 local carrier last mile out for delivery">
       <summary><span>派送中<small lang="en">Out for delivery</small></span></summary>
-      <div><p>包裹已进入本地派送环节。查看本地单号和派送通知，保持电话畅通；如需自提，确认地点和取件期限。</p></div>
+      <div><p>包裹已进入本地派送环节，但地址、门禁、联系不上收件人或站点安排仍可能导致未妥投或转为自提，实际状态以本地承运商记录为准。核对本地单号、地址和派送通知，保持电话可用；出现异常时，通过本地承运商官方渠道确认改派或自提。</p></div>
     </details>
     <details data-keywords="派送未成功 Delivery attempt failed 派送失败 投递失败 delivery unsuccessful failed delivery attempted delivery">
       <summary><span>派送未成功<small lang="en">Delivery attempt failed</small></span></summary>
@@ -108,9 +116,9 @@
       <summary><span>退回发件人<small lang="en">Return to sender</small></span></summary>
       <div><p>向承运商确认退回原因和退回地址，再联系对应发件方。国际段发件方可能是集运仓。</p></div>
     </details>
-    <details data-keywords="已签收 Delivered 妥投 已送达 代收 signed for received by recipient">
-      <summary><span>已签收<small lang="en">Delivered</small></span></summary>
-      <div><p>先看是哪一段的单号。国内件签收可能只是到达集运仓；末端件签收则要核对签收人或代收点。</p><a href="/guides/delivery-and-signing/">派送与签收指南</a></div>
+    <details data-keywords="已签收 / 显示送达但未收到 Delivered / Delivered but not received 妥投 已送达 代收 未收到 signed for received by recipient delivered but not received delivered missing">
+      <summary><span>已签收 / 显示送达但未收到<small lang="en">Delivered / Delivered but not received</small></span></summary>
+      <div><p>先判断是哪一段签收：国内件可能只到集运仓，末端件则需核对签收人、签收凭证、留放位置和代收点，并询问同址人员。末端显示送达但仍找不到时，用本地单号向派送商申请核查并索取签收凭证，保存记录后联系集运客服。</p><a href="/guides/delivery-and-signing/">派送与签收指南</a></div>
     </details>
     </section>
 
