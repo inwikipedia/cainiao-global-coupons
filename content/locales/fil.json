@@ -1,8 +1,8 @@
 {
   "title": "Mga promo code sa pagpapadala ng Cainiao",
-  "status": "Beripikado · Pangmatagalan",
-  "discount": "{off}% diskuwento sa pagpapadala",
-  "description": "Na-verify ng namamahala sa site ang mga code para sa lahat ng {N} destinasyon. Suriin ang kabuuang babayaran sa checkout ng Cainiao.",
+  "status": "Nakolekta ayon sa destinasyon · Suriin sa checkout",
+  "discount": "Nakadepende sa checkout page ang aktuwal na diskuwento",
+  "description": "Nagsasama-sama ang site na ito ng mga code para sa {N} destinasyon. Piliin ang destinasyon at subukan ang code sa checkout ng Cainiao. Nakadepende sa checkout page at sa kasalukuyang mga patakaran ng Cainiao ang availability, minimum spend, diskuwento at aktuwal na benepisyo.",
   "codes": "Mga promo code",
   "guides": "Mga gabay (Ingles)",
   "how": "Paano gamitin",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Gaano katagal valid ang mga code?",
-      "Kinumpirma ng namamahala sa site na magagamit nang pangmatagalan ang mga code."
+      "Nakadepende sa checkout page at sa kasalukuyang mga patakaran ng Cainiao ang availability at validity ng mga code."
     ],
     [
       "Puwede bang pagsabayin ang mga diskuwento?",

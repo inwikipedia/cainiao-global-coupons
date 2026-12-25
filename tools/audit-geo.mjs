@@ -41,7 +41,7 @@ for (const map of sitemaps) {
     paths.add(u.pathname);
   }
 }
-const staleStatus = /未核验|未核实代码|尚未核实|未经独立确认|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|not independently verified|reader[ -]submi|user[ -]submi|not confirmed offers|用户投稿|not a guarantee from Cainiao|garantie officielle de Cainiao|Cainiao公式の保証|การรับประกันจาก Cainiao|официальная гарантия Cainiao/i;
+const staleStatus = /未核验|未核实代码|尚未核实|未经独立确认|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|not independently verified|reader[ -]submi|user[ -]submi|not confirmed offers|用户投稿|not a guarantee from Cainiao|garantie officielle de Cainiao|Cainiao公式の保証|การรับประกันจาก Cainiao|официальная гарантия Cainiao|已核验|已核驗|长期有效|長期有效|\bverified\s+(?:for\s+)?long[ -]term(?:\s+use)?\b|\boperator\s+verified\b|\bconfirmed\s+(?:these\s+)?codes\s+for\s+long[ -]term\s+use\b/i;
 for(const file of ['llms.txt','coupons.xml','coupon-directory.json']) assert(!staleStatus.test(read(file)),`Old code status in ${file}`);
 const titles = new Map(), descriptions = new Map(), edges = new Map(), languages = new Map();
 const assets = new Set();
@@ -144,10 +144,22 @@ for (const file of sitemaps.map(map=>map.pathname.slice(1))) for (const [,entry]
   assert(mapLinks.length===headLinks.size && mapLinks.every(([,lang,href])=>href===base+headLinks.get(lang)), `Language sitemap differs from HTML: ${page}`);
 }
 
-assert(site.code_verification.discountPercent===20, 'Expected site.code_verification.discountPercent to be 20');
-function checkDiscount(html, expected, location) {
-  const discounts = html.matchAll(/<strong class="shipping-discount">([^<]*)<\/strong>/g);
-  assert([...discounts].some(([,text])=>text.includes(expected)),`Missing shipping discount (${expected}): ${location}`);
+const verification = site.code_verification || {};
+const expectedCodes = Object.fromEntries(site.destinations.map(d=>[d.slug,d.code]));
+assert(verification.source==='site_operator' && verification.status==='reference' &&
+  verification.validity==='checkout_determined' && validDate(verification.reviewedOn),
+  'Expected site.code_verification reference metadata and valid reviewedOn');
+assert(!Object.hasOwn(verification,'discountPercent') && !Object.hasOwn(verification,'confirmedOn'),
+  'Old site.code_verification fields remain');
+assert(Object.keys(verification.codes || {}).length===Object.keys(expectedCodes).length &&
+  site.destinations.every(d=>verification.codes?.[d.slug]===d.code), 'Destination code map mismatch');
+const directoryFields = ['destination','names','code','source','status','validity','reviewedOn','pages','calculators'].sort().join(',');
+function checkReferenceNote(html, location) {
+  const notes = [...html.matchAll(/<strong class="shipping-discount">([^<]*)<\/strong>/g)].map(m=>m[1]);
+  assert(notes.length>0 && notes.every(text=>text.trim()),`Missing or empty shipping reference note: ${location}`);
+  assert(notes.every(text=>!staleStatus.test(text) &&
+    !/8\s*折|20\s*(?:%|％|percent\b)|\bverified\b|\blong[ -]term\b/i.test(text)),
+    `Fixed discount or verification promise: ${location}`);
 }
 for (const {path:home} of JSON.parse(read('content/languages.json'))) {
   const html = read(home+'index.html');
@@ -158,14 +170,18 @@ for (const {path:home} of JSON.parse(read('content/languages.json'))) {
     const taiwan = cards.find(([,slug])=>slug==='taiwan');
     assert(taiwan?.[2].includes('台湾地区'),'Missing updated Taiwan region label');
   }
-  for (const [,slug,card] of cards) checkDiscount(card,home==='/'?'8折':'20',home+'#'+slug);
+  for (const [,slug,card] of cards) checkReferenceNote(card,home+'#'+slug);
 }
-assert(directory.entries.length===site.destinations.length && read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
+assert(directory.entries.length===site.destinations.length &&
+  new Set(directory.entries.map(e=>e.destination)).size===site.destinations.length &&
+  read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
 for (const d of site.destinations) {
   const entry = directory.entries.find(x=>x.destination===d.slug);
-  assert(entry?.code===d.code && site.code_verification.codes[d.slug]===d.code && entry.source==='site_operator' &&
-    entry.status==='verified' && entry.validity==='long_term' && entry.discountPercent===site.code_verification.discountPercent &&
-    entry.verifiedAt===site.code_verification.confirmedOn && entry.expiresAt===null, `Review code evidence: ${d.slug}`);
+  assert(Object.keys(entry || {}).sort().join(',')===directoryFields && entry?.code===d.code &&
+    verification.codes?.[d.slug]===d.code && entry.source==='site_operator' && entry.status==='reference' &&
+    entry.validity==='checkout_determined' && validDate(entry.reviewedOn) && entry.reviewedOn===verification.reviewedOn &&
+    entry.names && typeof entry.names==='object' && !Array.isArray(entry.names) && Object.keys(entry.names).length>0,
+    `Review code evidence: ${d.slug}`);
   for (const [lang,url] of Object.entries(entry.pages)) {
     const page=new URL(url).pathname;
     const listed = rssEntries.filter(([,locale,body])=>locale===lang && body.includes(`<link>${url}</link>`));
@@ -177,7 +193,7 @@ for (const d of site.destinations) {
       const html=read(path+'index.html');
       const main=html.split('<main>')[1]?.split('</main>')[0]||'';
       assert(html.includes(`type="application/rss+xml" title="cainiao集运 · Cainiao" href="${base+rssPath}"`),`Missing RSS link: ${path}`);
-      checkDiscount(main,lang==='zh-CN'||lang==='zh-TW'?'8折':'20',path);
+      checkReferenceNote(main,path);
       assert(main.includes(`<code>${d.code}</code>`) && !site.destinations.some(other=>other!==d&&main.includes(other.code)),`Ambiguous code: ${path}`);
     }
     assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);
@@ -202,7 +218,7 @@ for (const d of site.destinations) for (const {path:prefix} of JSON.parse(read('
   assert(read(tool+'index.html').includes(`value="${d.currency}"`),`Missing local currency: ${tool}`);
 }
 console.log(`${paths.size} pages, ${titles.size} titles, ${descriptions.size} descriptions, ${assets.size} assets, max depth ${Math.max(...depth.values())}`);
-if (errors.length) throw Error(`${errors.length} checks failed:\n`+errors.slice(0,30).join('\n'));
+if (errors.length) { console.error(errors.join('\n')); throw Error(`${errors.length} checks failed`); }
 
 // Optional post-deployment check. Compare public bytes, not just HTTP 200 responses.
 if (process.argv.includes('--live')) {

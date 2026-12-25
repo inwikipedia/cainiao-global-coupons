@@ -75,7 +75,7 @@ prefix_size = 29
 while prefix_size > 14 and d.textbbox((0, 0), prefixes, font=F(prefix_size, True))[2] > 590:
     prefix_size -= 1
 d.text((108, 368), prefixes, font=F(prefix_size, True), fill='#697a91')
-d.text((108, 433), 'Operator verified  ·  Long-term valid', font=F(19, True), fill='#167451')
+d.text((108, 433), 'Reference codes  ·  Check at checkout', font=F(19, True), fill='#167451')
 
 logo = Image.open(ROOT / DATA['logo'].lstrip('/')).convert('RGB').resize((220, 220), Image.Resampling.LANCZOS)
 mask = Image.new('L', logo.size, 0)

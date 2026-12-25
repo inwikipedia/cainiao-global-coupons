@@ -56,7 +56,7 @@ topics(['japan','russia','taiwan','thailand'], ['shipping-guide']);
 topics(['malaysia'], ['tutorial','myonly','sea-freight','troubleshooting','december-2026']);
 const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['国家专题',specials.sort()], ['独立中文指南',standaloneGuidePaths]]);
 const languagesForLayer = name => name === '独立中文指南' ? languages.filter(l => l.key === 'zh') : languages;
-for (const [name, expected] of [['核心',36],['长篇指南',121],['国家专题',24],['独立中文指南',6]]) {
+for (const [name, expected] of [['核心',36],['长篇指南',121],['国家专题',24],['独立中文指南',16]]) {
   if (new Set(layers.get(name)).size !== expected) fail(name, `基准路径数应为 ${expected}`);
 }
 

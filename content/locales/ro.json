@@ -1,8 +1,8 @@
 {
   "title": "Coduri de reducere pentru livrarea prin Cainiao",
-  "status": "Verificate · Valabile pe termen lung",
-  "discount": "Reducere de {off}% la livrare",
-  "description": "Administratorul site-ului a verificat toate cele {N} coduri pentru destinațiile afișate. Verifică totalul pe pagina de plată Cainiao.",
+  "status": "Colectate pe destinații · Verifică la plată",
+  "discount": "Reducerea reală depinde de pagina de plată",
+  "description": "Acest site colectează coduri de reducere pentru {N} destinații. Alege destinația și încearcă codul pe pagina de plată Cainiao. Disponibilitatea, pragul minim, reducerea și beneficiile reale depind de pagina de plată și de regulile actuale Cainiao.",
   "codes": "Coduri de reducere",
   "guides": "Ghiduri (în engleză)",
   "how": "Cum folosești codurile",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Cât timp sunt valabile codurile?",
-      "Administratorul site-ului a confirmat că aceste coduri sunt valabile pe termen lung."
+      "Verifică disponibilitatea și valabilitatea codurilor pe pagina de plată și în regulile actuale Cainiao."
     ],
     [
       "Pot cumula reducerile?",

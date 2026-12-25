@@ -1,8 +1,8 @@
 {
   "title": "Codes promo de livraison Cainiao",
-  "status": "Vérifiés · Valides à long terme",
-  "discount": "{off} % de réduction sur la livraison",
-  "description": "Le responsable du site a vérifié les codes promo pour les {N} destinations. Vérifiez le total à la caisse de Cainiao.",
+  "status": "Regroupés par destination · À vérifier au paiement",
+  "discount": "Le rabais réel dépend de la page de paiement",
+  "description": "Ce site regroupe des codes promo pour {N} destinations. Choisissez votre destination et essayez le code au moment de payer sur Cainiao. La disponibilité, le seuil d’achat, les rabais et les avantages réels dépendent de la page de paiement et des règles actuelles de Cainiao.",
   "codes": "Codes promo",
   "guides": "Guides",
   "how": "Mode d’emploi",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Combien de temps les codes promo sont-ils valides?",
-      "Le responsable du site a confirmé que les codes promo sont valides à long terme."
+      "La disponibilité et la validité des codes dépendent de la page de paiement et des règles actuelles de Cainiao."
     ],
     [
       "Puis-je combiner des rabais?",

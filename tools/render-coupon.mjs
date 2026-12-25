@@ -4,9 +4,9 @@ import { languageMenu } from '../content/language-menu.mjs';
 import { articleArt } from './article-art.mjs';
 import { fontHead } from '../content/fonts.mjs';
 const labels = {
-  'zh-CN':['简体中文','复制','已复制','请手动复制','本站运营方已核验 · 长期有效。适用条件和实际优惠以结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
-  en:['English','Copy','Copied','Copy manually','Verified by cainiao集运 for long-term use. Check eligibility and savings at checkout.','Cainiao shipping information','All destinations'],
-  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','cainiao集运 telah mengesahkan kod ini untuk kegunaan jangka panjang. Semak kelayakan dan diskaun semasa pembayaran.','Maklumat penghantaran Cainiao','Semua destinasi']
+  'zh-CN':['简体中文','复制','已复制','请手动复制','参考码，可在结算时尝试。适用条件和实际优惠以菜鸟结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
+  en:['English','Copy','Copied','Copy manually','Reference code to try at checkout. Eligibility and actual savings are determined on Cainiao’s checkout page.','Cainiao shipping information','All destinations'],
+  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','Kod rujukan untuk dicuba semasa pembayaran. Kelayakan dan diskaun sebenar ditentukan pada halaman pembayaran Cainiao.','Maklumat penghantaran Cainiao','Semua destinasi']
 };
 
 const identityNotes = {
@@ -24,10 +24,8 @@ const identityNote = lang => identityNotes[lang] ?? identityNotes[lang.split('-'
 const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
 
 export function shippingDiscount(site, lang) {
-  const off = site.code_verification.discountPercent;
-  const labels = site.shippingDiscountLabels;
-  return (labels[lang] ?? labels[lang.split('-')[0]] ?? copyFor(lang).discount)
-    .replace('{off}', off).replace('{rate}', (100 - off) / 10);
+  const labels = site.shippingNoteLabels;
+  return labels[lang] ?? labels[lang.split('-')[0]] ?? copyFor(lang)?.discount ?? labels.en;
 }
 
 export const codeNote = (page, site) => `${shippingDiscount(site, page.lang)} · ${text(page)[4]}`;

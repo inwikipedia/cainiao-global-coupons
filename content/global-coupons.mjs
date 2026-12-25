@@ -18,9 +18,8 @@ export function completeCountries(site, pages) {
       const heading = `${country} · ${u.tools}`;
       const common = {d,lang,labels,heading};
       const facts = `<p>${u.currency}: <bdi>CNY / ${d.currency}</bdi> · <a href="${path}help/restrictions/">${u.help}</a> · <a href="${path}help/tracking/">${u.tracking}</a></p>`;
-      // A working savings example uses only the verified percentage, never a guessed freight rate.
-      const off=site.code_verification.discountPercent;
-      const example = `<h2>${t.example} · ${country}</h2><p>${t.prices[0]}: <bdi>500.00</bdi> · ${t.prices[2]}: <bdi>${(5*off).toFixed(2)}</bdi> · ${t.prices[1]}: <bdi>${(500-5*off).toFixed(2)}</bdi></p>`;
+      // A neutral worked example must not imply that the reference code has a fixed discount.
+      const example = `<h2>${t.example} · ${country}</h2><p>${t.note}</p>`;
       pages.push({...common,url,landing:true,title,description:`${country} · ${d.code} · ${t.note}`,
         html:`<h2>${u.how} · <bdi>${d.code}</bdi></h2><ol>${t.steps.map(([name,body])=>`<li><strong>${name}</strong> — ${body}</li>`).join('')}</ol>
         ${example}<p><a href="${path}tools/discount-calculator/?to=${d.slug}">${u.tools} →</a></p>${facts}

@@ -1,11 +1,11 @@
 # 静态页面语言覆盖矩阵
 
-语言 24 · 本地内容页 4350 · sitemap 唯一路径 4350 · 一致性错误 0 · 全量缺译 0
+语言 24 · 本地内容页 4360 · sitemap 唯一路径 4360 · 一致性错误 0 · 全量缺译 0
 
 - 核心：864 / 864，缺 0。
 - 长篇指南：2904 / 2904，缺 0。
 - 国家专题：576 / 576，缺 0。
-- 独立中文指南：6 / 6，缺 0。
+- 独立中文指南：16 / 16，缺 0。
 
 覆盖 = 本地同路径有独立静态页，且通过语言、标题、正文与重复内容检查。语言入口、备用链接和 sitemap 声明不产生覆盖。
 按语言前缀归一化；根目录为简中。文字脚本和同主题正文查重为启发式检查，不能证明翻译质量。登记与链接问题另列，不改变正文覆盖数。
@@ -15,7 +15,7 @@
 
 | 阶段 | 语言 | 已覆盖 | 应有 | 缺译 |
 | --- | --- | --- | --- | --- |
-| 1 | zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms | 1635 | 1635 | 0 |
+| 1 | zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms | 1645 | 1645 | 0 |
 | 2 | ta, pa, vi, fil, ar, ko, pt, ur | 1448 | 1448 | 0 |
 | 3 | pl, ro, bn, hi, id, my, km | 1267 | 1267 | 0 |
 
@@ -23,9 +23,9 @@
 
 ## 各语言覆盖
 
-| 语言 | 首页 (1) | 关于 (1) | 指南中心 (1) | 工具中心 (1) | 工具 (8) | 帮助中心 (1) | 帮助 (3) | 优惠 (10) | 运费计算 (10) | 核心 (36) | 长篇指南 (121) | 国家专题 (24) | 独立中文指南 (6) |
+| 语言 | 首页 (1) | 关于 (1) | 指南中心 (1) | 工具中心 (1) | 工具 (8) | 帮助中心 (1) | 帮助 (3) | 优惠 (10) | 运费计算 (10) | 核心 (36) | 长篇指南 (121) | 国家专题 (24) | 独立中文指南 (16) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| zh · 简体中文 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 | 6 / 0 |
+| zh · 简体中文 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 | 16 / 0 |
 | en · English | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 | — |
 | ja · 日本語 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 | — |
 | th · ไทย | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 36 / 0 | 121 / 0 | 24 / 0 | — |
@@ -246,7 +246,7 @@
 | `/coupons/united-states/routes/` | 24 / 0 | 全部 | — |
 | `/coupons/united-states/troubleshooting/` | 24 / 0 | 全部 | — |
 
-## 独立中文指南（6）
+## 独立中文指南（16）
 
 | 相对路径 | 已覆盖 / 缺失 | 实际语言 | 缺失语言 |
 | --- | --- | --- | --- |
@@ -256,6 +256,16 @@
 | `/zh-guides/usa-usonly-address-customs-checklist.html` | 1 / 0 | zh | — |
 | `/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html` | 1 / 0 | zh | — |
 | `/zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/australia-auonly-furniture-consolidation-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/canada-caonly-customs-consolidation-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/japan-jponly-address-delivery-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/malaysia-myonly-sea-air-route-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/russia-ruonly-address-pickup-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/thailand-thonly-route-consolidation-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/united-kingdom-gbwx4g-shopping-event-calendar.html` | 1 / 0 | zh | — |
+| `/zh-guides/united-kingdom-gbwx4g-volumetric-weight-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/usa-usonly-international-student-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/canada-caonly-winter-clothing-guide.html` | 1 / 0 | zh | — |
 
 ## 一致性问题
 
