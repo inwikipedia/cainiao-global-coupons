@@ -175,7 +175,7 @@ export default [
     "related": [
       "customs-duties-basics",
       "prohibited-items-china-shipping",
-      "taobao-shipping-to-us"
+      "australia-route-comparison"
     ],
     "code": "AUONLY",
     "sources": [
@@ -300,7 +300,7 @@ export default [
     ],
     "related": [
       "customs-duties-basics",
-      "taobao-shipping-to-us",
+      "canada-route-comparison",
       "prohibited-items-china-shipping"
     ],
     "code": "CAONLY",
@@ -393,7 +393,7 @@ export default [
     "related": [
       "customs-duties-basics",
       "prohibited-items-china-shipping",
-      "taobao-shipping-to-singapore"
+      "japan-route-comparison"
     ],
     "code": "JPONLY",
     "sources": [
@@ -491,7 +491,7 @@ export default [
     ],
     "related": [
       "customs-duties-basics",
-      "taobao-shipping-to-thailand",
+      "singapore-route-comparison",
       "prohibited-items-china-shipping"
     ],
     "code": "SG5BSE",

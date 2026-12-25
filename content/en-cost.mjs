@@ -499,7 +499,7 @@ export default [
       { q: 'Is GST charged on low-value imports?', a: 'Low-value goods can involve GST, depending on the seller, platform and carrier arrangements. Check the ATO and your carrier.' },
       { q: 'How do I check a remote postcode?', a: 'Use the carrier’s postcode tool or ask support. Remote surcharges are common outside major cities.' }
     ],
-    related: ['customs-duties-basics', 'prohibited-items-china-shipping', 'taobao-shipping-to-us'],
+    related: ['customs-duties-basics', 'prohibited-items-china-shipping', 'australia-route-comparison'],
     code: 'AUONLY'
   },
   {
@@ -578,7 +578,7 @@ export default [
       { q: 'What is a brokerage fee?', a: 'A fee some couriers charge for clearing a parcel through customs. Ask whether it is included before paying.' },
       { q: 'How do I write a Canadian postcode?', a: 'Use the letter-number format such as A1A 1A1. Verify it with Canada Post.' }
     ],
-    related: ['customs-duties-basics', 'taobao-shipping-to-us', 'prohibited-items-china-shipping'],
+    related: ['customs-duties-basics', 'canada-route-comparison', 'prohibited-items-china-shipping'],
     code: 'CAONLY'
   },
   {
@@ -646,7 +646,7 @@ export default [
       { q: 'Can I ship supplements to Japan?', a: 'Some are allowed, but ingredients and quantities are restricted. Check the health authority rules first.' },
       { q: 'Will I pay consumption tax?', a: 'It depends on the goods, value and current rules. Check Japan Customs and the carrier’s notice.' }
     ],
-    related: ['customs-duties-basics', 'prohibited-items-china-shipping', 'taobao-shipping-to-singapore'],
+    related: ['customs-duties-basics', 'prohibited-items-china-shipping', 'japan-route-comparison'],
     code: 'JPONLY'
   },
   {
@@ -720,7 +720,7 @@ export default [
       { q: 'Can I ship food to Singapore?', a: 'Some food is allowed, but meat, seafood and dairy have restrictions. Check the Singapore Food Agency rules.' },
       { q: 'How many digits is a Singapore postcode?', a: 'Six digits. Include the unit number as well.' }
     ],
-    related: ['customs-duties-basics', 'taobao-shipping-to-thailand', 'prohibited-items-china-shipping'],
+    related: ['customs-duties-basics', 'singapore-route-comparison', 'prohibited-items-china-shipping'],
     code: 'SG5BSE'
   },
   {
@@ -794,7 +794,7 @@ export default [
       { q: 'Can I ship cosmetics to Thailand?', a: 'Some cosmetics are allowed, but ingredients and labelling may be regulated. Confirm before buying.' },
       { q: 'Is sea freight cheaper?', a: 'Per unit it can be, but minimum charges and handling fees may make small sea shipments uneconomical.' }
     ],
-    related: ['customs-duties-basics', 'taobao-shipping-to-singapore', 'prohibited-items-china-shipping'],
+    related: ['customs-duties-basics', 'thailand-route-comparison', 'prohibited-items-china-shipping'],
     code: 'THONLY'
   },
   {

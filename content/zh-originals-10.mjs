@@ -85,7 +85,7 @@ export default [
     ],
     "related": [
       "customs-duties-basics",
-      "taobao-shipping-to-singapore",
+      "thailand-route-comparison",
       "prohibited-items-china-shipping"
     ],
     "code": "THONLY",

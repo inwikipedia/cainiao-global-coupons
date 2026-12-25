@@ -17,7 +17,8 @@ export function languageMenu(language, peers, esc, relative = path=>path) {
   const first = locales.indexOf(current);
   const shortcuts = [links[first], ...links.filter((_,i)=>i!==first)].slice(0,12)
     .map(link=>link.replace('class="language-tab"','class="locale-shortcut"')).join('');
-  return `<div class="locale-menu"><div class="locale-shortcuts">${shortcuts}</div>
+  const rssLabel = { zh:'RSS订阅', 'zh-tw':'RSS訂閱', en:'Subscribe via RSS' }[current.key] ?? 'RSS';
+  return `<div class="locale-menu"><a class="rss-subscribe" href="/coupons.xml">${rssLabel}</a><div class="locale-shortcuts">${shortcuts}</div>
 <details><summary aria-label="${esc(current.menu)} (${locales.length})"><span class="locale-globe" aria-hidden="true"></span><span class="locale-label">${esc(current.menu)}</span>${locales.length}</summary>
 <nav class="language-tabs" aria-label="${esc(current.menu)}">${links.join('')}</nav></details></div>
 <script defer src="${relative('/assets/locale-menu.js')}"></script>`;

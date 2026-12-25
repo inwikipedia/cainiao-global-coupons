@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkDiscovery, checkLocations, contentFile, inspect, page, policy, products, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths } from './check-discovery.mjs';
+import { checkDiscovery, checkLocations, contentFile, inspect, page, policy, products, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths, topicPaths } from './check-discovery.mjs';
 
 const { destinations, site_url } = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const { code } = destinations.find(d => d.slug === 'malaysia');
@@ -96,8 +96,12 @@ test('redirects are not followed; blocking, challenges and errors stop the batch
   assert.equal(blocked[0].ok, false);
 });
 
-test('sitemap index, tools, help and standalone guides require exact URLs, not just counts', () => {
-  const maps = ['home', 'guides', 'coupons', 'tools', 'help'].map(name => `${site_url}/sitemap-${name}.xml`);
+test('sitemap index, tools, help, topics and standalone guides require exact URLs, not just counts', () => {
+  const maps = ['home', 'guides', 'coupons', 'tools', 'help', 'topics'].map(name => `${site_url}/sitemap-${name}.xml`);
+  const locales = JSON.parse(readFileSync(new URL('../content/languages.json', import.meta.url), 'utf8'));
+  const topics = locales.flatMap(({path}) => [path + 'destinations/', path + 'customs/', path + 'promotions/']);
+  assert.equal(new Set(topics).size, 72);
+  assert.deepEqual([...topicPaths].sort(), topics.sort());
   const urls = toolPaths.map(path => site_url + path);
   for (const hub of ['/tools/', '/en/tools/']) {
     assert.ok(toolPaths.includes(hub));
@@ -105,6 +109,7 @@ test('sitemap index, tools, help and standalone guides require exact URLs, not j
   }
   for (const [file, expected] of [
     ['sitemap.xml', maps], ['sitemap-tools.xml', urls], ['sitemap-help.xml', helpPaths.map(path => site_url + path)],
+    ['sitemap-topics.xml', topics.map(path => site_url + path)],
     ['sitemap-guides.xml', standaloneGuidePaths.map(path => site_url + path)],
   ]) {
     const check = entries => {
@@ -127,8 +132,8 @@ test('content files support directory URLs and registered standalone HTML', () =
   assert.equal(contentFile('/zh-guides/australia-auonly-volumetric-weight-guide.html'), 'zh-guides/australia-auonly-volumetric-weight-guide.html');
 });
 
-test('tool robots restrictions fail discovery even when the coupon is accessible', async () => {
-  const blocked = ['/sitemap-tools.xml', '/tools/', '/en/tools/unit-converter/'];
+test('tool and topic robots restrictions fail discovery even when the coupon is accessible', async () => {
+  const blocked = ['/sitemap-tools.xml', '/tools/', '/en/tools/unit-converter/', '/sitemap-topics.xml', '/destinations/', '/en/customs/', '/ja/promotions/'];
   const body = ['User-agent: Googlebot', ...blocked.map(path => `Disallow: ${path}$`)].join('\n');
   const rows = await checkDiscovery(async url => url === page ? coupon() : robots(body), noWait);
   assert.deepEqual(rows[0].blockedTools, blocked);
@@ -200,16 +205,18 @@ for (const [file, code, slug] of newStandaloneGuides) {
     assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
     assert.ok(html.includes('<meta property="og:image" content="https://cainiao-coupons.biggemedtech.com/assets/social-card.png">'));
 
+    const modified = JSON.parse(readFileSync(new URL('../content/page-dates.json',import.meta.url)))[path].modifiedAt;
     for (const signal of [
       '<meta property="article:published_time" content="2026-12-24">',
-      '<meta property="article:modified_time" content="2026-12-24">',
-      '更新日期：2026-12-24',
+      `<meta property="article:modified_time" content="${modified}">`,
+      `更新日期：${modified}`,
     ]) assert.ok(html.includes(signal), `${file}: ${signal}`);
 
     const intro = html.match(/<p class=code>([\s\S]*?)<\/p>/)?.[1] || '';
     assert.ok(intro.includes(`可尝试 ${code}`), file);
     assert.match(intro, /实际优惠以(?:菜鸟)?结算页(?:显示)?为准/);
-    assert.ok(html.includes('本站不是菜鸟官方页面'));
+    assert.ok(html.includes('href="/about/"'));
+    assert.equal(standaloneJsonLd(html)['@graph'].find(item=>item['@type']==='Article').publisher['@id'],site_url+'/#organization');
     assert.ok(html.includes('文中代码为参考码'));
     assert.ok(html.includes('https://apps.apple.com/us/app/cainiao-easier-consolidation/id1601564702'));
     assert.doesNotMatch(html, /已核验|长期有效|保证可用|保证有效|百分百可用|固定\s*(?:8\s*折|20\s*%)|官方(?:认证|授权|发布|核验)/);
@@ -235,15 +242,15 @@ for (const [file, code, slug] of newStandaloneGuides) {
     assert.equal(article.mainEntityOfPage, canonical);
     assert.equal(article.inLanguage, 'zh-CN');
     assert.equal(article.datePublished, '2026-12-24');
-    assert.equal(article.dateModified, '2026-12-24');
+    assert.equal(article.dateModified, modified);
 
-    const headings = [...html.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map(match => visibleText(match[1]));
+    const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(match => visibleText(match[1]));
     const substantive = headings.filter(heading => !['常见问题', '延伸阅读'].includes(heading));
     assert.ok(substantive.length >= 5, `${file}: ${substantive.length} substantive H2 headings`);
     assert.equal(new Set(substantive).size, substantive.length);
 
-    const faqSection = html.match(/<h2>常见问题<\/h2>([\s\S]*?)<h2>延伸阅读<\/h2>/)?.[1] || '';
-    const visibleFaqs = [...faqSection.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+    const faqSection = html.match(/<h2\b[^>]*>常见问题<\/h2>([\s\S]*?)<h2\b[^>]*>延伸阅读<\/h2>/)?.[1] || '';
+    const visibleFaqs = [...faqSection.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
       .map(match => ({ name: visibleText(match[1]), text: visibleText(match[2]) }));
     assert.ok(visibleFaqs.length >= 4, `${file}: ${visibleFaqs.length} visible FAQs`);
     assert.equal(new Set(visibleFaqs.map(item => item.name)).size, visibleFaqs.length);

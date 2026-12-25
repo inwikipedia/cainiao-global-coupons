@@ -173,21 +173,95 @@
     "zh-TW": "參考碼 · 實際折扣以結帳頁為準"
   },
   "code_verification": {
-    "source": "site_operator",
-    "status": "reference",
-    "validity": "checkout_determined",
-    "reviewedOn": "2026-12-24",
-    "codes": {
-      "australia": "AUONLY",
-      "united-states": "USONLY",
-      "canada": "CAONLY",
-      "japan": "JPONLY",
-      "singapore": "SG5BSE",
-      "thailand": "THONLY",
-      "taiwan": "TW8LLQ",
-      "malaysia": "MYONLY",
-      "russia": "RUONLY",
-      "united-kingdom": "GBWX4G"
+    "australia": {
+      "code": "AUONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "united-states": {
+      "code": "USONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "canada": {
+      "code": "CAONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "japan": {
+      "code": "JPONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "singapore": {
+      "code": "SG5BSE",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "thailand": {
+      "code": "THONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "taiwan": {
+      "code": "TW8LLQ",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "malaysia": {
+      "code": "MYONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "russia": {
+      "code": "RUONLY",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
+    },
+    "united-kingdom": {
+      "code": "GBWX4G",
+      "source": "site_operator",
+      "status": "reference",
+      "validity": "checkout_determined",
+      "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redemption": null
     }
   }
 }

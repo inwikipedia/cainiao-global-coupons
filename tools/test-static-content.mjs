@@ -9,7 +9,7 @@ const paths = file => [...read('/'+file).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>
 test('every bilingual content URL has a search result and each result has a real page', () => {
   const entries = JSON.parse(read('/assets/search-index.js').trim().slice('window.CainiaoSearchIndex='.length,-1));
   const results = entries.flatMap(item => [item.zh && item.path, item.en && '/en'+item.path].filter(Boolean));
-  const expected = sitemapFiles.flatMap(paths).filter(path => /^\/(en\/)?(tools|help|coupons|guides|about)\//.test(path));
+  const expected = sitemapFiles.flatMap(paths).filter(path => /^\/(en\/)?(tools|help|coupons|guides|about|destinations|customs|promotions)\//.test(path));
   assert.deepEqual(results.sort(),expected.sort());
   for (const prefix of ['/','/en/']) {
     for (const dir of ['','tools/','guides/','help/']) {
@@ -42,5 +42,42 @@ test('each guide appears once in the task directory, with unboxing last', () => 
     assert.equal(groups.at(-1),'unboxing');
     const cards=[...html.matchAll(/class="hub-card" href="(.*?)"/g)].map(m=>new URL(m[1],'https://example.org'+hub).pathname);
     assert.deepEqual(cards.sort(),guides.filter(url=>url.startsWith(hub)&&url!==hub).sort());
+  }
+});
+
+test('every published page exposes the same RSS feed in the head and top navigation',()=>{
+  const origin=JSON.parse(read('/site-data.json')).site_url;
+  for(const path of sitemapFiles.flatMap(paths)) {
+    const html=path.endsWith('/') ? page(path) : read(path);
+    const links=[...html.split('</head>')[0].matchAll(/<link rel="alternate" type="application\/rss\+xml"[^>]*href="([^"]+)"/g)];
+    assert.equal(links.length,1,path);
+    assert.equal(new URL(links[0][1],origin+path).href,origin+'/coupons.xml');
+    const anchors=[...html.matchAll(/<a class="rss-subscribe" href="\/coupons\.xml">[^<]*RSS[^<]*<\/a>/g)];
+    assert.equal(anchors.length,1,path);
+    assert.ok(anchors[0].index<html.indexOf('<h1'),path);
+  }
+});
+
+test('each Chinese coupon page has one matching responsive checkout image and image sitemap entry',()=>{
+  const {site_url,destinations}=JSON.parse(read('/site-data.json'));
+  const sitemap=read('/sitemap-coupons.xml');
+  assert.match(sitemap,/xmlns:image="http:\/\/www.google.com\/schemas\/sitemap-image\/1.1"/);
+  assert.equal(sitemap.match(/<image:loc>/g).length,destinations.length);
+  for(const {slug,code,zh} of destinations){
+    const url=`/coupons/${slug}/`, html=page(url);
+    const src=`/assets/coupon-images/${slug}-${code.toLowerCase()}-1280.webp`;
+    assert.ok(html.includes(slug==='canada'?'id="landed-cost"':'id="quote-example"'),url);
+    const figure=html.match(/<figure id="checkout-example"[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(figure?.includes(`src="${src}"`) && figure.includes(`${src.replace('1280','640')} 640w`),url);
+    const alt=figure.match(/alt="([^"]+)"/)?.[1];
+    assert.ok(alt?.includes(zh) && alt.includes(code),url);
+    for (const width of [640,1280]) {
+      const file=readFileSync(new URL('..'+src.replace('1280',width),import.meta.url));
+      assert.equal(file.toString('ascii',8,12),'WEBP');
+      assert.ok(file.length<220000);
+    }
+    assert.ok(html.includes(`"contentUrl":"${site_url}${src}"`));
+    assert.ok(sitemap.split(`<loc>${site_url}${url}</loc>`)[1].split('</url>')[0].includes(`<image:loc>${site_url}${src}</image:loc>`));
+    assert.ok(!page('/en'+url).includes('checkout-example'));
   }
 });

@@ -1,14 +1,14 @@
 # cainiao集运 — Cainiao Shipping Promo Code Guide
 
-Static shipping directory in 24 languages covering ten destinations. Each language has 36 core pages, 24 market topics and 121 guides, for a total of 4,344 pages. No backend, database, paid service or runtime build is required.
+Static shipping directory in 24 languages covering ten destinations. Each language has 39 core pages, 24 market topics and 121 guides. The 16 additional Simplified Chinese pages bring the total to 4,432 pages. No backend, database, paid service or runtime build is required.
 
-> **Scope:** Independent directory of long-term codes verified by the site operator. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
+> **Scope:** Independent directory of reference codes. An editorial review does not establish redemption or future validity. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
-The five sitemaps contain 24 homepages, all translated articles and their 24 hubs, 216 tool pages, 96 help pages, and 1,080 destination, calculator, special-topic and methodology pages. Run `npm ci`, `npm run build:pages` and `npm run check`. The optional `npm run check:live` compares published files only after deployment.
+The six sitemaps contain 24 homepages, 72 topic hubs, all translated articles and their 24 hubs, 16 standalone Chinese pages, 216 tool pages, 96 help pages, and 1,080 destination, calculator, special-topic and methodology pages. Run `npm ci`, `npm run build:pages` and `npm run check`. The optional `npm run check:live` compares published files only after deployment.
 
 ## V3 language coverage and illustrations
 
-`npm run check` includes `npm run check:full` and requires all 4,344 pages. The language menu links directly to the same topic in every language. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. `npm run check:coverage` updates the [per-route coverage report](reports/language-coverage.md) and checks files, links and sitemap membership. These checks do not replace native-language review.
+`npm run check` includes `npm run check:full` and requires all 4,432 pages. The language menu links directly to the same topic in every language. The 9/8/7 groups in `content/languages.json` reflect rollout priorities, not verified demand. `npm run check:coverage` updates the [per-route coverage report](reports/language-coverage.md) and checks files, links and sitemap membership. These checks do not replace native-language review.
 
 Artwork is generated from `content/art/recipes.mjs` and the vendored Tabler outlines (see `THIRD_PARTY_NOTICES.md`). `tools/article-art.mjs` builds standalone data URIs; `tools/guide-diagram.mjs` supplies worked examples. No client icon runtime or remote images are required.
 
@@ -281,9 +281,9 @@ Editorial rules used by the library:
 - [ ] Set real HTTPS canonical domain using `tools/set_domain.py`.
 - [ ] Preview all 24 locales and all ten copy buttons on desktop/mobile.
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
-- [ ] Verify the redemption instructions distinguish long-term code validity from order-specific savings.
+- [ ] Verify the redemption instructions distinguish reference codes from verified order-specific savings.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
-- [ ] Confirm `sitemap-guides.xml` contains every translated article and the 24 hubs and is listed in the sitemap index; the five sitemaps together match the local page inventory.
+- [ ] Confirm `sitemap-guides.xml` contains every translated article and the 24 hubs and is listed in the sitemap index; the six sitemaps together match the local page inventory.
 - [ ] Verify `llms.txt` lists all guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 

@@ -1,7 +1,7 @@
 {
   "publisher": "cainiao集运",
   "service": "Cainiao consolidated shipping",
-  "scope": "Independent, unofficial reference-code directory. reviewedOn records when this site reviewed its reference information, not whether a code works. Try codes at checkout; eligibility, conditions and actual savings are determined by Cainiao.",
+  "scope": "reviewedOn is the editorial review date. redeemedOn records an individual checkout only. A null date means no date is recorded. Try codes at checkout; eligibility, conditions and actual savings are determined by Cainiao.",
   "methodology": [
     "https://cainiao-coupons.biggemedtech.com/ja/about/",
     "https://cainiao-coupons.biggemedtech.com/th/about/",
@@ -62,6 +62,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/australia/",
         "en-AU": "https://cainiao-coupons.biggemedtech.com/en/coupons/australia/",
@@ -148,6 +150,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-states/",
         "en-US": "https://cainiao-coupons.biggemedtech.com/en/coupons/united-states/",
@@ -234,6 +238,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/canada/",
         "fr-CA": "https://cainiao-coupons.biggemedtech.com/fr-ca/coupons/canada/",
@@ -320,6 +326,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/japan/",
         "ja-JP": "https://cainiao-coupons.biggemedtech.com/ja/coupons/japan/",
@@ -406,6 +414,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/singapore/",
         "en-SG": "https://cainiao-coupons.biggemedtech.com/en/coupons/singapore/",
@@ -492,6 +502,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/thailand/",
         "th-TH": "https://cainiao-coupons.biggemedtech.com/th/coupons/thailand/",
@@ -578,6 +590,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/taiwan/",
         "zh-TW": "https://cainiao-coupons.biggemedtech.com/zh-tw/coupons/taiwan/",
@@ -664,6 +678,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/malaysia/",
         "en-MY": "https://cainiao-coupons.biggemedtech.com/en/coupons/malaysia/",
@@ -750,6 +766,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/russia/",
         "ru-RU": "https://cainiao-coupons.biggemedtech.com/ru/coupons/russia/",
@@ -836,6 +854,8 @@
       "status": "reference",
       "validity": "checkout_determined",
       "reviewedOn": "2026-12-24",
+      "expiresOn": null,
+      "redeemedOn": null,
       "pages": {
         "zh-CN": "https://cainiao-coupons.biggemedtech.com/coupons/united-kingdom/",
         "en-GB": "https://cainiao-coupons.biggemedtech.com/en/coupons/united-kingdom/",

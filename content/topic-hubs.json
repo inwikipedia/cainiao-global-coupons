@@ -1,0 +1,338 @@
+{
+  "zh": {
+    "destinations": {
+      "title": "目的地指南",
+      "desc": "按收货地查找 10 个国家的运费优惠码，打开运费计算器估算寄送费用。"
+    },
+    "customs": {
+      "title": "关税与清关",
+      "desc": "查看海关资料，了解清关需要准备哪些文件。寄件前可查阅禁寄和限寄物品清单。"
+    },
+    "promotions": {
+      "title": "购物节与优惠活动",
+      "desc": "查看购物节日历，安排下单时间。结算时按步骤核对优惠码是否生效。"
+    }
+  },
+  "en": {
+    "destinations": {
+      "title": "Destination guides",
+      "desc": "Find shipping promo codes for 10 countries and use the shipping calculator to estimate costs for your destination."
+    },
+    "customs": {
+      "title": "Duties and customs clearance",
+      "desc": "Check customs guidance to see which documents you need. Review the list of prohibited and restricted items before shipping."
+    },
+    "promotions": {
+      "title": "Shopping festivals and deals",
+      "desc": "Plan your purchases with the shopping calendar, then follow the steps to check whether a promo code has been applied at checkout."
+    }
+  },
+  "ja": {
+    "destinations": {
+      "title": "お届け先別ガイド",
+      "desc": "10か国の送料割引コードをお届け先別に探せます。送料計算ツールで費用の目安も確認できます。"
+    },
+    "customs": {
+      "title": "関税と通関手続き",
+      "desc": "税関の案内で通関に必要な書類を確認し、発送前に禁止品・制限品の一覧をチェックしましょう。"
+    },
+    "promotions": {
+      "title": "セール日程とキャンペーン",
+      "desc": "大型セールのカレンダーを参考に買い物の予定を立てましょう。注文時に割引コードが適用されたか確認する手順も紹介します。"
+    }
+  },
+  "th": {
+    "destinations": {
+      "title": "คู่มือตามประเทศปลายทาง",
+      "desc": "ค้นหาโค้ดส่วนลดค่าจัดส่งสำหรับ 10 ประเทศ แล้วใช้เครื่องคำนวณเพื่อประมาณค่าจัดส่งไปยังปลายทางของคุณ"
+    },
+    "customs": {
+      "title": "อากรและพิธีการศุลกากร",
+      "desc": "ดูข้อมูลจากศุลกากรเพื่อเตรียมเอกสารที่จำเป็น และตรวจสอบรายการสิ่งของต้องห้ามและสิ่งของที่มีข้อจำกัดก่อนส่ง"
+    },
+    "promotions": {
+      "title": "เทศกาลช้อปปิ้งและโปรโมชัน",
+      "desc": "วางแผนซื้อของจากปฏิทินเทศกาลช้อปปิ้ง และดูวิธีตรวจสอบทีละขั้นตอนว่าโค้ดส่วนลดมีผลตอนชำระเงินหรือไม่"
+    }
+  },
+  "ru": {
+    "destinations": {
+      "title": "Доставка по странам",
+      "desc": "Найдите промокоды на доставку в 10 стран и воспользуйтесь калькулятором, чтобы оценить стоимость отправки."
+    },
+    "customs": {
+      "title": "Пошлины и таможенное оформление",
+      "desc": "Изучите рекомендации таможни по подготовке документов. Перед отправкой сверьтесь со списком товаров, пересылка которых запрещена или ограничена."
+    },
+    "promotions": {
+      "title": "Распродажи и акции",
+      "desc": "Планируйте покупки по календарю распродаж. Пошаговая инструкция поможет проверить, сработал ли промокод при оформлении заказа."
+    }
+  },
+  "fr-ca": {
+    "destinations": {
+      "title": "Guides par destination",
+      "desc": "Trouvez les codes promo sur les frais de livraison pour 10 pays et estimez vos frais à l’aide du calculateur."
+    },
+    "customs": {
+      "title": "Droits de douane et dédouanement",
+      "desc": "Consultez les renseignements douaniers pour savoir quels documents préparer. Avant l’envoi, vérifiez la liste des articles interdits ou soumis à des restrictions."
+    },
+    "promotions": {
+      "title": "Soldes et promotions",
+      "desc": "Planifiez vos achats à l’aide du calendrier des soldes. Suivez les étapes pour vérifier si le code promo a été appliqué au moment de payer."
+    }
+  },
+  "zh-tw": {
+    "destinations": {
+      "title": "各地集運與運費試算",
+      "desc": "依收件地查詢 10 個國家的運費折扣碼，並使用運費試算工具估算寄送費用。"
+    },
+    "customs": {
+      "title": "關稅與通關",
+      "desc": "查閱海關資訊，瞭解通關需要準備哪些文件。寄件前可先確認禁寄與限寄物品清單。"
+    },
+    "promotions": {
+      "title": "購物節與優惠活動",
+      "desc": "參考購物節行事曆安排下單時間，並依照步驟確認結帳時是否已套用折扣碼。"
+    }
+  },
+  "es": {
+    "destinations": {
+      "title": "Guías por destino",
+      "desc": "Busca códigos de descuento para envíos a 10 países y usa la calculadora para estimar el coste del envío a tu destino."
+    },
+    "customs": {
+      "title": "Aranceles y trámites aduaneros",
+      "desc": "Consulta la información de aduanas para saber qué documentos necesitas. Antes de enviar tu paquete, revisa la lista de artículos prohibidos o sujetos a restricciones."
+    },
+    "promotions": {
+      "title": "Rebajas y promociones",
+      "desc": "Planifica tus compras con el calendario de rebajas y sigue los pasos para comprobar si se aplicó el código de descuento al pagar."
+    }
+  },
+  "ms": {
+    "destinations": {
+      "title": "Panduan mengikut destinasi",
+      "desc": "Cari kod diskaun penghantaran untuk 10 negara dan gunakan kalkulator untuk menganggarkan kos penghantaran ke destinasi anda."
+    },
+    "customs": {
+      "title": "Duti dan pelepasan kastam",
+      "desc": "Rujuk maklumat kastam untuk mengetahui dokumen yang diperlukan. Semak senarai barangan yang dilarang atau tertakluk pada sekatan sebelum menghantar bungkusan."
+    },
+    "promotions": {
+      "title": "Jualan dan promosi",
+      "desc": "Rancang pembelian dengan kalendar jualan dan ikuti langkah untuk menyemak sama ada kod diskaun telah digunakan semasa pembayaran."
+    }
+  },
+  "ta": {
+    "destinations": {
+      "title": "நாடு வாரியான வழிகாட்டி",
+      "desc": "10 நாடுகளுக்கான அனுப்பும் கட்டணத் தள்ளுபடிக் குறியீடுகளைத் தேடுங்கள். கட்டணக் கணிப்பானைப் பயன்படுத்தி உங்கள் பார்சலை அனுப்ப எவ்வளவு செலவாகும் என மதிப்பிடுங்கள்."
+    },
+    "customs": {
+      "title": "சுங்க வரியும் சுங்க அனுமதியும்",
+      "desc": "தேவையான ஆவணங்களை அறியச் சுங்கத் துறையின் வழிகாட்டுதல்களைப் பாருங்கள். அனுப்பும் முன் தடை செய்யப்பட்ட அல்லது கட்டுப்பாடுகளுக்கு உட்பட்ட பொருட்களின் பட்டியலைச் சரிபாருங்கள்."
+    },
+    "promotions": {
+      "title": "சிறப்பு விற்பனையும் சலுகைகளும்",
+      "desc": "சிறப்பு விற்பனை நாட்காட்டியைப் பார்த்து வாங்கத் திட்டமிடுங்கள். பணம் செலுத்தும்போது தள்ளுபடிக் குறியீடு செயல்பட்டதா என்பதைப் படிப்படியாகச் சரிபார்க்கும் முறையை அறியுங்கள்."
+    }
+  },
+  "pa": {
+    "destinations": {
+      "title": "ਦੇਸ਼ ਮੁਤਾਬਕ ਗਾਈਡ",
+      "desc": "10 ਦੇਸ਼ਾਂ ਲਈ ਸ਼ਿਪਿੰਗ ਦੇ ਛੋਟ ਕੋਡ ਲੱਭੋ ਅਤੇ ਕੈਲਕੁਲੇਟਰ ਨਾਲ ਪਾਰਸਲ ਭੇਜਣ ਦੇ ਖ਼ਰਚੇ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ।"
+    },
+    "customs": {
+      "title": "ਕਸਟਮ ਡਿਊਟੀ ਅਤੇ ਕਲੀਅਰੈਂਸ",
+      "desc": "ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼ਾਂ ਬਾਰੇ ਜਾਣਨ ਲਈ ਕਸਟਮ ਵਿਭਾਗ ਦੀ ਜਾਣਕਾਰੀ ਵੇਖੋ। ਪਾਰਸਲ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਉਨ੍ਹਾਂ ਚੀਜ਼ਾਂ ਦੀ ਸੂਚੀ ਵੇਖੋ ਜਿਨ੍ਹਾਂ ਨੂੰ ਭੇਜਣ ’ਤੇ ਪਾਬੰਦੀ ਹੈ ਜਾਂ ਕੁਝ ਸ਼ਰਤਾਂ ਲਾਗੂ ਹਨ।"
+    },
+    "promotions": {
+      "title": "ਖ਼ਰੀਦਦਾਰੀ ਦੇ ਤਿਉਹਾਰ ਅਤੇ ਪੇਸ਼ਕਸ਼ਾਂ",
+      "desc": "ਸੇਲ ਦਾ ਕੈਲੰਡਰ ਵੇਖ ਕੇ ਖ਼ਰੀਦਦਾਰੀ ਦੀ ਯੋਜਨਾ ਬਣਾਓ। ਕਦਮ ਦਰ ਕਦਮ ਜਾਣੋ ਕਿ ਭੁਗਤਾਨ ਵੇਲੇ ਛੋਟ ਕੋਡ ਲਾਗੂ ਹੋਇਆ ਹੈ ਜਾਂ ਨਹੀਂ।"
+    }
+  },
+  "vi": {
+    "destinations": {
+      "title": "Hướng dẫn theo điểm đến",
+      "desc": "Tìm mã giảm phí vận chuyển đến 10 quốc gia và dùng công cụ tính phí để ước tính chi phí gửi hàng."
+    },
+    "customs": {
+      "title": "Thuế nhập khẩu và thông quan",
+      "desc": "Tra cứu hướng dẫn của hải quan để biết cần chuẩn bị giấy tờ gì. Trước khi gửi, hãy xem danh sách hàng cấm gửi và hàng hạn chế gửi."
+    },
+    "promotions": {
+      "title": "Lễ hội mua sắm và ưu đãi",
+      "desc": "Xem lịch các đợt mua sắm để lên kế hoạch đặt hàng và làm theo từng bước để kiểm tra xem mã giảm giá đã được áp dụng khi thanh toán chưa."
+    }
+  },
+  "fil": {
+    "destinations": {
+      "title": "Gabay ayon sa destinasyon",
+      "desc": "Hanapin ang mga promo code para sa pagpapadala sa 10 bansa at gamitin ang kalkulator para matantiya ang gastos sa pagpapadala."
+    },
+    "customs": {
+      "title": "Buwis sa pag-angkat at pagdaan sa adwana",
+      "desc": "Basahin ang gabay ng adwana para malaman kung anong mga dokumento ang kailangan. Bago magpadala, tingnan ang listahan ng mga bawal ipadala at mga may restriksiyon."
+    },
+    "promotions": {
+      "title": "Mga sale at promo",
+      "desc": "Magplano ng mga bibilhin gamit ang kalendaryo ng mga sale. Sundin ang mga hakbang para malaman kung nailapat ang promo code sa pag-checkout."
+    }
+  },
+  "ar": {
+    "destinations": {
+      "title": "دليل وجهات الشحن",
+      "desc": "ابحث عن رموز خصم الشحن إلى 10 دول، واستخدم حاسبة الشحن لتقدير تكلفة إرسال طردك إلى وجهتك."
+    },
+    "customs": {
+      "title": "الرسوم والتخليص الجمركي",
+      "desc": "راجع إرشادات الجمارك لمعرفة المستندات المطلوبة، واطّلع قبل الشحن على قائمة السلع الممنوعة أو الخاضعة لقيود."
+    },
+    "promotions": {
+      "title": "مواسم التسوق والعروض",
+      "desc": "خطّط لمشترياتك بالاستعانة بتقويم مواسم التسوق، واتبع الخطوات للتحقق مما إذا كان رمز الخصم قد طُبّق عند الدفع."
+    }
+  },
+  "ko": {
+    "destinations": {
+      "title": "배송지별 가이드",
+      "desc": "10개국의 배송비 할인 코드를 국가별로 찾아보고 배송비 계산기로 예상 비용을 확인하세요."
+    },
+    "customs": {
+      "title": "관세와 통관 절차",
+      "desc": "세관 안내에서 통관에 필요한 서류를 확인하세요. 발송 전에는 배송 금지 및 제한 품목 목록도 살펴보세요."
+    },
+    "promotions": {
+      "title": "쇼핑 행사와 할인 혜택",
+      "desc": "쇼핑 행사 달력으로 구매 일정을 계획하세요. 결제 시 할인 코드가 적용됐는지 확인하는 방법도 단계별로 안내합니다."
+    }
+  },
+  "pt": {
+    "destinations": {
+      "title": "Guias por destino",
+      "desc": "Encontre códigos de desconto no frete para 10 países e use a calculadora para estimar o custo do envio ao seu destino."
+    },
+    "customs": {
+      "title": "Impostos e desembaraço aduaneiro",
+      "desc": "Consulte as orientações da alfândega para saber quais documentos preparar. Antes do envio, confira a lista de itens proibidos ou sujeitos a restrições."
+    },
+    "promotions": {
+      "title": "Datas de compras e promoções",
+      "desc": "Planeje suas compras com o calendário de promoções e siga o passo a passo para conferir se o cupom de desconto foi aplicado ao finalizar o pedido."
+    }
+  },
+  "ur": {
+    "destinations": {
+      "title": "ملک کے لحاظ سے رہنمائی",
+      "desc": "10 ممالک کے لیے شپنگ کے رعایتی کوڈ تلاش کریں اور کیلکولیٹر سے پارسل بھیجنے کی لاگت کا اندازہ لگائیں۔"
+    },
+    "customs": {
+      "title": "کسٹم ڈیوٹی اور کلیئرنس",
+      "desc": "ضروری دستاویزات کے لیے محکمہ کسٹمز کی ہدایات دیکھیں۔ پارسل بھیجنے سے پہلے ان اشیا کی فہرست دیکھیں جن کی ترسیل ممنوع ہے یا مخصوص شرائط کے تحت جائز ہے۔"
+    },
+    "promotions": {
+      "title": "خریداری کے تہوار اور رعایتیں",
+      "desc": "سیل کے کیلنڈر کی مدد سے خریداری کا منصوبہ بنائیں۔ مرحلہ وار جانیں کہ ادائیگی کے وقت رعایتی کوڈ لاگو ہوا ہے یا نہیں۔"
+    }
+  },
+  "pl": {
+    "destinations": {
+      "title": "Poradniki według kraju dostawy",
+      "desc": "Znajdź kody rabatowe na wysyłkę do 10 krajów i skorzystaj z kalkulatora, aby oszacować koszt dostawy."
+    },
+    "customs": {
+      "title": "Cło i odprawa celna",
+      "desc": "Sprawdź w wytycznych urzędu celnego, jakie dokumenty przygotować. Przed nadaniem paczki przejrzyj listę towarów zakazanych i objętych ograniczeniami w wysyłce."
+    },
+    "promotions": {
+      "title": "Wyprzedaże i promocje",
+      "desc": "Zaplanuj zakupy z kalendarzem wyprzedaży. Dowiedz się krok po kroku, jak sprawdzić przy składaniu zamówienia, czy kod rabatowy zadziałał."
+    }
+  },
+  "ro": {
+    "destinations": {
+      "title": "Ghiduri pe destinații",
+      "desc": "Caută coduri de reducere pentru livrări în 10 țări și folosește calculatorul pentru a estima costul transportului până la destinație."
+    },
+    "customs": {
+      "title": "Taxe și formalități vamale",
+      "desc": "Consultă instrucțiunile autorităților vamale pentru a afla ce documente îți trebuie. Înainte de expediere, verifică lista articolelor interzise sau supuse restricțiilor de transport."
+    },
+    "promotions": {
+      "title": "Sezoane de reduceri și promoții",
+      "desc": "Planifică-ți cumpărăturile cu ajutorul calendarului de reduceri și urmează pașii pentru a verifica dacă s-a aplicat codul de reducere la finalizarea comenzii."
+    }
+  },
+  "bn": {
+    "destinations": {
+      "title": "গন্তব্যভিত্তিক নির্দেশিকা",
+      "desc": "১০টি দেশে পার্সেল পাঠানোর জন্য শিপিং খরচের ছাড় কোড খুঁজুন। ক্যালকুলেটর দিয়ে আপনার গন্তব্যে পাঠানোর আনুমানিক খরচ হিসাব করুন।"
+    },
+    "customs": {
+      "title": "শুল্ক ও কাস্টমস ছাড়পত্র",
+      "desc": "কী কী নথি লাগবে তা জানতে কাস্টমসের নির্দেশনা দেখুন। পার্সেল পাঠানোর আগে যেসব পণ্য পাঠানো নিষিদ্ধ বা শর্তসাপেক্ষ, সেগুলোর তালিকা দেখে নিন।"
+    },
+    "promotions": {
+      "title": "কেনাকাটার উৎসব ও ছাড়",
+      "desc": "কেনাকাটার উৎসবের ক্যালেন্ডার দেখে কেনার পরিকল্পনা করুন। পেমেন্টের সময় ছাড়ের কোডটি কার্যকর হয়েছে কি না, তা যাচাই করার ধাপগুলো দেখুন।"
+    }
+  },
+  "hi": {
+    "destinations": {
+      "title": "देश के अनुसार गाइड",
+      "desc": "10 देशों में पार्सल भेजने के लिए शिपिंग पर छूट के कोड खोजें और कैलकुलेटर से भेजने के खर्च का अनुमान लगाएँ।"
+    },
+    "customs": {
+      "title": "सीमा शुल्क और कस्टम्स क्लीयरेंस",
+      "desc": "ज़रूरी दस्तावेज़ों की जानकारी के लिए सीमा शुल्क विभाग के निर्देश देखें। पार्सल भेजने से पहले उन वस्तुओं की सूची देखें जिन्हें भेजना मना है या जिन पर कुछ पाबंदियाँ हैं।"
+    },
+    "promotions": {
+      "title": "शॉपिंग फ़ेस्टिवल और ऑफ़र",
+      "desc": "सेल कैलेंडर देखकर खरीदारी की योजना बनाएँ। जानें कि भुगतान के समय कैसे जाँचें कि कूपन कोड से छूट मिली है या नहीं।"
+    }
+  },
+  "id": {
+    "destinations": {
+      "title": "Panduan berdasarkan tujuan",
+      "desc": "Cari kode diskon ongkir untuk pengiriman ke 10 negara dan gunakan kalkulator ongkir untuk memperkirakan biaya kirim ke tujuan Anda."
+    },
+    "customs": {
+      "title": "Bea masuk dan pengurusan kepabeanan",
+      "desc": "Baca panduan bea cukai untuk mengetahui dokumen yang diperlukan. Sebelum mengirim paket, periksa daftar barang yang dilarang atau dibatasi pengirimannya."
+    },
+    "promotions": {
+      "title": "Festival belanja dan promo",
+      "desc": "Rencanakan pembelian dengan kalender festival belanja dan ikuti langkah-langkah untuk memeriksa apakah kode promo sudah diterapkan saat pembayaran."
+    }
+  },
+  "my": {
+    "destinations": {
+      "title": "ပို့ဆောင်မည့်နိုင်ငံအလိုက် လမ်းညွှန်",
+      "desc": "နိုင်ငံ ၁၀ နိုင်ငံအတွက် ပို့ဆောင်ခ လျှော့ဈေးကုဒ်များကို ရှာဖွေပြီး ပို့ဆောင်ခတွက်စက်ဖြင့် ကုန်ကျစရိတ်ကို ခန့်မှန်းနိုင်ပါသည်။"
+    },
+    "customs": {
+      "title": "အကောက်ခွန်နှင့် အကောက်ခွန်ရှင်းလင်းခြင်း",
+      "desc": "လိုအပ်သော စာရွက်စာတမ်းများကို သိရှိရန် အကောက်ခွန်ဌာန၏ လမ်းညွှန်ချက်များကို ဖတ်ပါ။ မပို့မီ ပို့ဆောင်ခွင့်မရှိသော ပစ္စည်းများနှင့် ကန့်သတ်ချက်ရှိသော ပစ္စည်းများစာရင်းကို စစ်ဆေးပါ။"
+    },
+    "promotions": {
+      "title": "ဈေးဝယ်ပွဲတော်များနှင့် အထူးလျှော့ဈေးများ",
+      "desc": "ဈေးဝယ်ပွဲတော် ပြက္ခဒိန်ကိုကြည့်ပြီး ဈေးဝယ်မည့်အချိန်ကို စီစဉ်ပါ။ ငွေချေချိန်တွင် လျှော့ဈေးကုဒ် အကျုံးဝင်မဝင် စစ်ဆေးနည်းကို အဆင့်လိုက် လေ့လာပါ။"
+    }
+  },
+  "km": {
+    "destinations": {
+      "title": "មគ្គុទ្ទេសក៍តាមប្រទេសគោលដៅ",
+      "desc": "ស្វែងរកកូដបញ្ចុះតម្លៃដឹកជញ្ជូនទៅកាន់ប្រទេសចំនួន ១០ ហើយប្រើឧបករណ៍គណនាដើម្បីប៉ាន់ស្មានថ្លៃដឹកជញ្ជូនទៅកាន់គោលដៅរបស់អ្នក។"
+    },
+    "customs": {
+      "title": "ពន្ធគយ និងបែបបទបញ្ចេញទំនិញពីគយ",
+      "desc": "សូមអានការណែនាំរបស់គយ ដើម្បីដឹងថាត្រូវត្រៀមឯកសារអ្វីខ្លះ។ មុនពេលផ្ញើ សូមពិនិត្យបញ្ជីទំនិញដែលហាមឃាត់ ឬមានកម្រិតក្នុងការដឹកជញ្ជូន។"
+    },
+    "promotions": {
+      "title": "ពិធីបុណ្យទិញទំនិញ និងកម្មវិធីបញ្ចុះតម្លៃ",
+      "desc": "រៀបចំផែនការទិញទំនិញតាមប្រតិទិនពិធីបុណ្យទិញទំនិញ។ អនុវត្តតាមជំហានដើម្បីពិនិត្យថាតើកូដបញ្ចុះតម្លៃមានប្រសិទ្ធភាពនៅពេលទូទាត់ប្រាក់ឬអត់។"
+    }
+  }
+}

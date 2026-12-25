@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { auditMappings, checkPublisher } from './audit-publishing.mjs';
+
+// Mutate generated artifacts in memory only; no build or fixture writes.
+const read = file => readFileSync(new URL('../'+file, import.meta.url),'utf8');
+const site = JSON.parse(read('site-data.json'));
+const org = { '@type':'Organization', '@id':site.site_url+'/#organization', name:site.site_name };
+const script = value => `<script type="application/ld+json">${JSON.stringify(value)}</script>`;
+for (const [path,type,field] of [
+  ['/en/','WebSite','publisher'], ['/about/','AboutPage','mainEntity'],
+  ['/guides/example/','Article','publisher'], ['/tools/example/','WebApplication','publisher'],
+  ['/guides/','CollectionPage','publisher'], ['/coupons/japan/','WebPage','publisher']
+]) {
+  test(`${type}.${field} must identify the site organization on the primary node`, () => {
+    const check = value => checkPublisher(script({'@graph':[
+      {'@type':'FAQPage',publisher:org,mainEntity:org},
+      {'@type':type,name:site.site_name,[field==='publisher'?'mainEntity':'publisher']:org,[field]:value}
+    ]}),path,site,type==='WebSite');
+    assert.equal(check(org),undefined);
+    for (const wrong of [undefined,{...org,name:'Other'}, {...org,'@id':site.site_url+'/#other'}, {...org,'@type':'Person'}])
+      assert.match(check(wrong),new RegExp(`${type}\\.${field}`));
+  });
+}
+
+test('published mappings agree in every locale', () => assert.deepEqual(auditMappings(),[]));
+
+test('even synchronized source and verification swaps are rejected', () => {
+  const errors = auditMappings(file => file === 'site-data.json'
+    ? read(file).replaceAll(/AUONLY|USONLY/g, c=>c==='AUONLY'?'USONLY':'AUONLY') : read(file));
+  assert.ok(errors.some(e=>e.includes('australia code USONLY')));
+  assert.ok(errors.some(e=>e.includes('united-states code AUONLY')));
+});
+
+test('right code elsewhere cannot hide a wrong field, destination or publisher', () => {
+  const edits = {
+    'index.html': [
+      ['data-copy="AUONLY"','data-copy="USONLY"','australia copy'],
+      ['>CAONLY</code>','>CAONLY JPONLY</code>','canada visible'],
+      ['href="/coupons/japan/"','href="/coupons/russia/"','japan link'],
+      ['美国 · USONLY','美国 · CAONLY','united-states ItemList']
+    ],
+    'coupons/australia/index.html': [
+      ['data-copy="AUONLY"','data-copy="AUFAKE"','/coupons/australia/ copy'],
+      ['</main>',' USONLY</main>','/coupons/australia/ mixed codes']
+    ],
+    'coupon-directory.json': [
+      [site.site_name,'Other','directory publisher'],
+      ['AUONLY','USONLY','directory australia'],
+      ['/coupons/australia/shipping-calculator/','/coupons/japan/shipping-calculator/','directory calculator /en/coupons/australia/']
+    ],
+    'coupons.xml': [
+      ['AUONLY</title>','AUONLY USONLY</title>','RSS /coupons/australia/ title'],
+      ['Australia</category>','Canada</category>','RSS /coupons/australia/ category'],
+      ['australia/</guid>','japan/</guid>','RSS /coupons/australia/ guid']
+    ],
+    'llms.txt': [
+      ['Australia: AUONLY','Australia: CAONLY','llms.txt australia summary'],
+      ['AUONLY](https','USONLY](https','llms.txt /coupons/australia/ title'],
+      ['是什么？AUONLY','是什么？USONLY','llms.txt australia FAQ']
+    ],
+    'assets/search-index.js': [['"code":"AUONLY"','"code":"USONLY"','search-index.js /coupons/australia/ code']],
+    'assets/search/ja.js': [['· AUONLY"','· AUONLY USONLY"','ja.js /ja/coupons/australia/ words']]
+  };
+  const errors = auditMappings(file => {
+    let text = read(file);
+    for (const [from,to] of edits[file] ?? []) {
+      assert.ok(text.includes(from),`${file}: missing fixture ${from}`);
+      text = text.replace(from,to);
+    }
+    return text;
+  });
+  for (const [,,expected] of Object.values(edits).flat())
+    assert.ok(errors.some(e=>e.includes(expected)),`undetected: ${expected}`);
+});
+
+test('duplicate rows do not compensate for missing destinations', () => {
+  const errors = auditMappings(file => file === 'assets/search-index.js'
+    ? read(file).replace('"path":"/coupons/australia/"','"path":"/coupons/japan/"') : read(file));
+  assert.ok(errors.some(e=>e.includes('duplicate /coupons/japan/')));
+  assert.ok(errors.some(e=>e.includes('missing /coupons/australia/')));
+});

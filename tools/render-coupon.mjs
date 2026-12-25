@@ -1,3 +1,8 @@
+import {marketExample} from '../content/market-examples.mjs';
+import {checkoutImage,checkoutFigure} from './checkout-image.mjs';
+import { campaignModified as modifiedAt, campaignNotice } from './campaign-display.mjs';
+import { topicLinks } from './topic-links.mjs';
+import { canadaPanel } from '../content/canada-market.mjs';
 import { copyFor, direction } from '../content/global.mjs';
 import { localeFor } from '../content/language-menu.mjs';
 import { languageMenu } from '../content/language-menu.mjs';
@@ -10,9 +15,9 @@ const labels = {
 };
 
 const identityNotes = {
-  'zh-CN':'独立运营的非官方指南；交易均在菜鸟官方服务内完成。',
+  'zh-CN':'在菜鸟集运结算页核对费用并完成支付。',
   'zh-TW':'獨立營運的非官方指南；交易均在菜鳥官方服務內完成。',
-  en:'Independent, unofficial guide; transactions take place within Cainiao’s official service.',
+  en:'Check your shipping total and pay through Cainiao.',
   ja:'独立して運営する非公式ガイド。取引はCainiao公式サービス内で行われます。',
   th:'คู่มืออิสระที่ไม่เป็นทางการ ธุรกรรมเกิดขึ้นในบริการทางการของ Cainiao',
   ru:'Независимый неофициальный справочник; операции проходят в официальном сервисе Cainiao.',
@@ -64,11 +69,11 @@ function countryFaq(d, esc, lastUpdated) {
   const jsonText = value => JSON.stringify(value).slice(1, -1).replaceAll('<', '\\u003c');
   return {
     schema: `<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "菜鸟集运${jsonText(d.zh)}优惠码是什么？", "acceptedAnswer": {"@type": "Answer", "text": "寄往${jsonText(d.zh)}的菜鸟集运优惠码是 ${jsonText(d.code)}。包裹入库合包后，在菜鸟集运 App 或小程序支付国际运费时，在优惠码输入框粘贴 ${jsonText(d.code)} 并应用，付款前确认优惠已生效；实际优惠以菜鸟结算页为准。"}}, {"@type": "Question", "name": "${jsonText(d.code)} 在哪里填写？", "acceptedAnswer": {"@type": "Answer", "text": "不在淘宝下单页填写。先把包裹寄到菜鸟集运仓、完成合包，进入国际运费结算页后找到“优惠码 / Promo Code”输入框，粘贴 ${jsonText(d.code)}。"}}, {"@type": "Question", "name": "${jsonText(d.code)} 能和优惠券叠加吗？", "acceptedAnswer": {"@type": "Answer", "text": "是否可与优惠券叠加取决于当次订单的适用规则。建议先填优惠码再选优惠券，对比实付金额后付款。"}}, {"@type": "Question", "name": "${jsonText(d.code)} 失效或用不了怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先确认收货目的地是${jsonText(d.zh)}、代码原样复制无空格、结算页提供优惠码栏。若仍无优惠，可能是线路或账户不适用，以结算页显示为准，不要为了用码改错目的地。"}}]}</script>`,
-    html: `<section class="geo-faq" aria-label="常见问题"><h2>菜鸟集运${esc(d.zh)}优惠码是什么？</h2><p>寄往${esc(d.zh)}的菜鸟集运优惠码是 <strong>${esc(d.code)}</strong>，在国际运费结算时填写，实际优惠以菜鸟结算页为准。</p><h3>${esc(d.code)} 在哪里填写？</h3><p>不在淘宝下单页填写。先把包裹寄到菜鸟集运仓、完成合包，进入国际运费结算页后找到“优惠码 / Promo Code”输入框，粘贴 ${esc(d.code)}。</p><h3>${esc(d.code)} 能和优惠券叠加吗？</h3><p>是否可与优惠券叠加取决于当次订单的适用规则。建议先填优惠码再选优惠券，对比实付金额后付款。</p><h3>${esc(d.code)} 失效或用不了怎么办？</h3><p>先确认收货目的地是${esc(d.zh)}、代码原样复制无空格、结算页提供优惠码栏。若仍无优惠，可能是线路或账户不适用，以结算页显示为准，不要为了用码改错目的地。</p><p>页面更新：${esc(lastUpdated)}。本站为独立运营的非官方指南。</p></section>`
+    html: `<section class="geo-faq" aria-label="常见问题"><h2>菜鸟集运${esc(d.zh)}优惠码是什么？</h2><p>寄往${esc(d.zh)}的菜鸟集运优惠码是 <strong>${esc(d.code)}</strong>，在国际运费结算时填写，实际优惠以菜鸟结算页为准。</p><h3>${esc(d.code)} 在哪里填写？</h3><p>不在淘宝下单页填写。先把包裹寄到菜鸟集运仓、完成合包，进入国际运费结算页后找到“优惠码 / Promo Code”输入框，粘贴 ${esc(d.code)}。</p><h3>${esc(d.code)} 能和优惠券叠加吗？</h3><p>是否可与优惠券叠加取决于当次订单的适用规则。建议先填优惠码再选优惠券，对比实付金额后付款。</p><h3>${esc(d.code)} 失效或用不了怎么办？</h3><p>先确认收货目的地是${esc(d.zh)}、代码原样复制无空格、结算页提供优惠码栏。若仍无优惠，可能是线路或账户不适用，以结算页显示为准，不要为了用码改错目的地。</p><p>页面更新：${esc(lastUpdated)}。</p></section>`
   };
 }
 
-export function renderCoupon(page, pages, site, esc) {
+export function renderCoupon(page, pages, site, esc, reading='') {
   const {lang, d, url, title, description, html} = page;
   const [,copy,copied,failed,note,official,all] = text(page);
   const base = site.site_url.replace(/\/+$/, '');
@@ -79,7 +84,7 @@ export function renderCoupon(page, pages, site, esc) {
   const ui=local?.ui;
   const en = lang.startsWith('en-');
   const zh = lang === 'zh-CN';
-  const faq = zh && page.landing ? countryFaq(d, esc, site.last_updated) : {schema:'',html:''};
+  const faq = zh && page.landing ? countryFaq(d, esc, modifiedAt(url)) : {schema:'',html:''};
   const tool = page.slug === 'shipping-calculator';
   const root = pages.find(p => p.landing && p.d === d && p.lang === lang);
   const peers = pages.filter(p=>p.d===d && (page.landing ? p.landing : !p.landing && p.slug===page.slug));
@@ -95,8 +100,13 @@ export function renderCoupon(page, pages, site, esc) {
     '@type':'ListItem', position:i+1, name:p.title, item:base+p.url
   }))};
   const sectionName = page.heading ?? (en ? `Shipping to ${d.en}` : `${d.zh}集运专题`);
+  const image=checkoutImage(page);
+  const preview=base+'/assets/social-card.png';
+  const imageAlt=esc(`${brand} — ${title}`);
   const schema = {
+    ...(image?{hasPart:{'@type':'ImageObject',contentUrl:base+image.src,url:base+image.src,width:1280,height:720,caption:image.alt}}:{}),
     '@context':'https://schema.org','@type':'WebPage','@id':canonical+'#page',name:title,
+    dateModified:modifiedAt(url),
     url:canonical,inLanguage:lang,description:description+' '+codeNote(page, site),breadcrumb,
     isPartOf:{'@type':'WebSite','@id':base+'/#website',name:brand,url:base+'/'},
     publisher:{'@type':'Organization','@id':base+'/#organization',name:brand,url:base+'/',logo:base+site.logo},
@@ -113,13 +123,13 @@ export function renderCoupon(page, pages, site, esc) {
 <link rel="describedby" type="application/json" href="${base}/coupon-directory.json">
 <meta property="og:locale" content="${lang.replace('-','_')}"><meta property="og:site_name" content="${esc(brand)}">
 <meta property="og:title" content="${esc(title)} | ${esc(brand)}"><meta property="og:description" content="${esc(schema.description)}"><meta property="og:url" content="${canonical}">
-<meta property="og:type" content="website"><meta property="og:image" content="${base}/assets/social-card.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(brand)} — ${esc(title)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | ${esc(brand)}"><meta name="twitter:description" content="${esc(schema.description)}"><meta name="twitter:image" content="${base}/assets/social-card.png"><meta name="twitter:image:alt" content="${esc(brand)} — ${esc(title)}">
+<meta property="og:type" content="website"><meta property="og:image" content="${preview}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${imageAlt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | ${esc(brand)}"><meta name="twitter:description" content="${esc(schema.description)}"><meta name="twitter:image" content="${preview}"><meta name="twitter:image:alt" content="${imageAlt}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="${site.icon}" type="image/x-icon" sizes="32x32"><link rel="apple-touch-icon" href="${site.logo}">
 ${fontHead(lang)}
-<link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css?v=20261217-v4"><link rel="stylesheet" href="/assets/coupons.css?v=20261217-v4">
+<link rel="stylesheet" href="/assets/locale-flags.css"><link rel="stylesheet" href="/assets/style.css?v=20261217-v4"><link rel="stylesheet" href="/assets/coupons.css?v=20261225-v2">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/app.js"></script>${faq.schema}</head>
 <body data-copied="${copied}" data-copy-failed="${failed}"><main>
 <nav><a class="brand" href="${home}"><img class="brand-logo" src="${site.logo}" width="32" height="32" alt="">${esc(brand)}</a></nav>
@@ -128,9 +138,9 @@ ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d[key])} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
-<article>${html}</article>
+<article>${checkoutFigure(page,image,esc)}${campaignNotice(url,key,home,esc)}${html}${marketExample(page,esc)}${canadaPanel(page,esc)}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
-${faq.html}</main><footer class="directory-footer">
+${reading}${faq.html}<nav class="links" aria-label="${esc(ui?.guides ?? (en?'Topics':'集运专题'))}">${topicLinks(key,home,esc)}</nav></main><footer class="directory-footer">
 ${destinations.length?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
 <p class="independent-note">${esc(local?.footer ?? identityNote(lang))}</p>

@@ -62,13 +62,13 @@ export function couponPages(site) {
       d, slug:'shipping-calculator', url:`/en/coupons/${d.slug}/shipping-calculator/`, lang:english.lang,
       title:`Taobao to ${d.en} shipping calculator`,
       description:`Compare two Cainiao quotes in CNY or ${d.currency} for ${d.en}. Include billed weights, extra fees and any confirmed ${d.code} savings.`,
-      html:`<p>${english.comparison}</p>${calculatorFor(english.lang,d.currency)}
+      html:`<p>${english.comparison}</p>${calculatorFor(english.lang,d.currency,d.slug)}
       <h2>How to read the estimate</h2><p>Each started weight increment counts as a full step. For example, a 1.2 kg parcel with 0.5 kg included and 0.5 kg steps needs two additional steps. Do not use this calculation for a flat rate or volume-only quote.</p>
       <p>Enter only the saving shown for ${d.code} at checkout. If a quote already includes the discount, leave the discount blank. <a href="/en/guides/${guide}/">Read the related shipping guide for ${d.en} →</a></p>`
     });
     articles.push({slug:'shipping-calculator', title:`淘宝寄${d.zh}运费计算器`,
       description:`${question} 按${d.zh}收件地址的实际报价，比较首重、续重、附加费和用券后总额。`,
-      html:`<p>${advice}</p>${calculatorFor('zh-CN',d.currency)}<h2>续重怎么计算？</h2><p>例如计费重量 1.2 kg，首重和每档续重均为 0.5 kg，超出的 0.7 kg 按两档计费。按体积或一口价收费的报价不适用这个公式。</p><h2>如何填写 ${d.code} 的抵扣金额？</h2><p>先在结算页核对每条线路的优惠明细，只填实际抵扣的金额。若报价已经扣除了优惠，计算时请将可减金额留空，避免重复扣减。</p>`});
+      html:`<p>${advice}</p>${calculatorFor('zh-CN',d.currency,d.slug)}<h2>续重怎么计算？</h2><p>例如计费重量 1.2 kg，首重和每档续重均为 0.5 kg，超出的 0.7 kg 按两档计费。按体积或一口价收费的报价不适用这个公式。</p><h2>如何填写 ${d.code} 的抵扣金额？</h2><p>先在结算页核对每条线路的优惠明细，只填实际抵扣的金额。若报价已经扣除了优惠，计算时请将可减金额留空，避免重复扣减。</p>`});
     extensions.push(...articles.map(p=>({...p,d,lang:'zh-CN',url:`/coupons/${d.slug}/${p.slug}/`})));
   }
   const local = [
@@ -84,7 +84,7 @@ export function couponPages(site) {
     const {title,description,heading,before,after} = calculatorGuide(lang,d);
     landing.heading = heading;
     result.push({d,lang,labels,heading,title,description,slug:'shipping-calculator',
-      url:landing.url+'shipping-calculator/', html:before+calculatorFor(lang,d.currency)+after});
+      url:landing.url+'shipping-calculator/', html:before+calculatorFor(lang,d.currency,d.slug)+after});
   }
   return appendTopics(completeCountries(site,result));
 }

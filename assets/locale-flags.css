@@ -64,3 +64,21 @@
 .locale-menu a[hreflang="km"]::before {
   background-image: url("data:image/webp;base64,UklGRoQBAABXRUJQVlA4THgBAAAvP8ALADfBJrKtVneGija6QBsWcQNV5udwbTCRbTtNUnBMlslWZv8qvmtgRSr4mEa21WoGB09TBf0bysBRAcgcfjzzHwQJbGqhwS8/n/f7PeD/XeLy2x+BfGaf+VziQmDXGwFhlN05vveRjqQ9BYFzhkxFKQfVW+oWvnJCEKnNA9+K37zPza0CfItLAGaAaYAtSZKjpvG25E6NhzOw+///eHuAFvmniP5PwPHff/zu7sKj4QfbidODhCsOj1E2KQunyk1WwefQCqBNSHAOWaGyVW4Ml1aJyoyCLWKMpw1CPsUYgSZkE2zEervd28jeb7d7wA7ZgGE0nU5s+ezJdDrA5pzP2UhjSTAcoraRFLMtAd5s6C2WYHgGXGbkFjiFs9sBHvf7pjdb9uj7Bb2+usmmsY1vXb0vV24yuQCiUyY9K4BLHpKEOkHJXjHvScpiw40m+VQUAJsMTrTVpa5ZKnzcTm3UCUr2inlPknYfF8O9qzokM8j++O8f");
 }
+
+a.rss-subscribe {
+  display:inline-flex; align-items:center; gap:6px; flex:none; min-height:40px;
+  vertical-align:middle; color:#994009; font:600 14px/1.3 system-ui,sans-serif;
+  text-decoration:none; white-space:nowrap;
+}
+a.rss-subscribe::before {
+  content:""; width:16px; height:16px; flex:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%23ed710c'/%3E%3Ccircle cx='5' cy='15' r='1.7' fill='white'/%3E%3Cpath d='M3.5 9a7.5 7.5 0 0 1 7.5 7.5M3.5 4A12.5 12.5 0 0 1 16 16.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+}
+a.rss-subscribe:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:600px) {
+  a.rss-subscribe { gap:4px; font-size:12px; }
+  a.rss-subscribe::before { width:14px; height:14px; }
+}
+@media (max-width:400px) {
+  .locale-menu .rss-subscribe:lang(en) { max-width:6em; white-space:normal; }
+}

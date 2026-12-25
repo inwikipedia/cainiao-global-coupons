@@ -17,3 +17,7 @@
 .my-calculator [data-detail] { font-variant-numeric:tabular-nums; margin-bottom:0; }
 .my-calculator small { display:block; margin-top:12px; }
 @media (max-width:380px) { .my-calculator .mc-grid { grid-template-columns:minmax(0,1fr); } }
+.my-calculator .mc-landed {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-block:16px}
+.my-calculator .mc-landed select {width:100%;min-width:0}
+.my-calculator .mc-landed input:disabled {background:#edf2f7;border-color:#c8d3df}
+.my-calculator .mc-landed p {margin:0;font-size:14px}

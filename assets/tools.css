@@ -77,3 +77,17 @@
 [dir=rtl] .guide-layout :is(ol,ul) {padding-inline:20px 0}
 .guide-page :is(.guide-layout,.guide-hero,.code-strip) {overflow-wrap:anywhere}
 .guide-page .cs-item button {white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.tool-links {margin-block:36px 24px}
+.tool-links h2 {font-size:22px;margin:0 0 14px}
+.tool-countries,.tool-reading,.tool-topics {display:grid;gap:10px 16px;overflow-wrap:anywhere}
+.tool-countries {grid-template-columns:repeat(5,minmax(0,1fr))}
+.tool-reading {grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-links a,.tool-topics a {display:flex;align-items:center;min-height:44px;padding:10px 12px;color:var(--brand-deep);font-weight:600;text-decoration:none}
+.tool-countries a {justify-content:space-between;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px}
+.tool-countries bdi {font-size:13px;color:#495e79}
+.tool-reading a {border-top:1px solid var(--line)}
+.tool-topics {grid-template-columns:repeat(3,minmax(0,1fr));margin-block:24px 44px}
+.tool-topics a {background:var(--brand-tint);border-radius:8px}
+.tool-links a:hover,.tool-topics a:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.tool-countries {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.tool-reading,.tool-topics {grid-template-columns:minmax(0,1fr)}}

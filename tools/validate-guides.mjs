@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 /** Source and rendered-output checks for the bilingual guide library. */
+import { modifiedAt, checkDateInventory } from './page-dates.mjs';
+import { validateVerification } from './code-verification.mjs';
+import { articleKeywords, guideMarket, directoryGuide } from './article-semantics.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,9 +11,9 @@ import { editions } from '../content/editions.mjs';
 import GUIDES, { ZH_GUIDES, EN_TRANSLATIONS, EN_ORIGINALS } from '../content/index.mjs';
 import { couponPages } from '../content/coupons.mjs';
 import { aboutPages } from '../content/about.mjs';
-import { checkLocations, contentFile, sitemapFiles, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths } from './check-discovery.mjs';
+import { checkLocations, contentFile, sitemapFiles, standaloneGuidePaths, standaloneGuides, toolPaths, helpPaths, topicPaths } from './check-discovery.mjs';
 import { SOURCES } from '../content/sources.mjs';
-import { loadArticleSchedule, scheduledDate, STANDALONE_PUBLISHED_DATE } from './article-schedule.mjs';
+import { loadArticleSchedule, scheduledDate, standaloneModified, standalonePublished } from './article-schedule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
@@ -93,6 +96,7 @@ function tableShape(section) {
 }
 
 export function validateSource({ guides, translations, originals, manifest, sources, siteData }) {
+  validateVerification(siteData);
   const errors = [];
   const fail = message => errors.push(message);
   const byKey = new Map();
@@ -235,7 +239,10 @@ function alternatesIn(html) {
 }
 
 function expectAlternates(html, expected, id, errors) {
-  const actual = alternatesIn(html);
+  compareAlternates(alternatesIn(html), expected, id, errors);
+}
+
+function compareAlternates(actual, expected, id, errors) {
   const normalize = list => list.map(item => `${item.hreflang}=${item.href}`).sort();
   if (JSON.stringify(normalize(actual)) !== JSON.stringify(normalize(expected))) {
     errors.push(`Alternate mismatch on ${id}: ${JSON.stringify(actual)}`);
@@ -257,18 +264,18 @@ function graphObjects(document) {
   return document?.['@graph'] || [document];
 }
 
-function expectArticleDates(html, url, date, article, errors) {
-  if (article?.datePublished !== date || article?.dateModified !== date) {
+function expectArticleDates(html, url, date, article, errors, modified=date) {
+  if (article?.datePublished !== date || article?.dateModified !== modified) {
     errors.push(`Wrong Article publication dates on ${url}; expected ${date}`);
   }
   for (const property of ['article:published_time', 'article:modified_time']) {
-    if (!html.includes(`<meta property="${property}" content="${date}">`)) {
+    if (!html.includes(`<meta property="${property}" content="${property==='article:modified_time'?modified:date}">`)) {
       errors.push(`Wrong ${property} on ${url}; expected ${date}`);
     }
   }
   const visible = html.match(/<div class="guide-meta"[^>]*>([\s\S]*?)<\/div>/)?.[1] ||
     html.match(/更新日期[：:]\s*\d{4}-\d{2}-\d{2}/)?.[0];
-  if (!visible?.includes(date)) errors.push(`Wrong visible publication date on ${url}; expected ${date}`);
+  if (!visible?.includes(modified)) errors.push(`Wrong visible publication date on ${url}; expected ${date}`);
 }
 
 function guideAlternates(g, bySlug) {
@@ -292,7 +299,10 @@ function validateLinks(pages, errors) {
         continue;
       }
       if (target.origin !== 'https://local.invalid') continue;
-      if (target.pathname === '/coupon-directory.json' && fs.existsSync(path.join(ROOT, 'coupon-directory.json'))) continue;
+      if (['/coupon-directory.json','/coupons.xml'].includes(target.pathname) || /^\/assets\/coupon-images\/[a-z0-9-]+\.webp$/.test(target.pathname)) {
+        if (!fs.existsSync(path.join(ROOT,target.pathname))) errors.push(`Missing linked asset ${href} on ${page.url}`);
+        continue;
+      }
       if (!target.pathname.endsWith('/') && !standaloneGuidePaths.includes(target.pathname)) {
         errors.push(`Non-directory internal link ${href} on ${page.url}`);
         continue;
@@ -311,6 +321,11 @@ function validateLinks(pages, errors) {
   }
 }
 
+function topicAlternates(section) {
+  return [...LOCALES.map(l => ({ hreflang: l.hreflang, href: BASE + l.path + section })),
+    { hreflang: 'x-default', href: BASE + '/en/' + section }];
+}
+
 function validateLanguageTabs(pages, bySlug, errors) {
   const guideByUrl = new Map(GUIDES.map(g => [urlFor(g), g]));
   const hubs = new Map(LOCALES.map(l=>[l.path+'guides/',l.key]));
@@ -326,8 +341,9 @@ function validateLanguageTabs(pages, bySlug, errors) {
 
     const guide = guideByUrl.get(page.url);
     const homeLocale = LOCALES.find(locale => locale.path === page.url);
-    const currentKey = guide?.lang || hubs.get(page.url) || homeLocale?.key;
-    const expectedTargets = new Map(LOCALES.map(locale => [locale.key, homeLocale ? locale.path : locale.path+'guides/']));
+    const currentKey = guide?.lang || hubs.get(page.url) || homeLocale?.key || page.topicLocale?.key;
+    const section = homeLocale ? '' : page.topicSection ?? 'guides/';
+    const expectedTargets = new Map(LOCALES.map(locale => [locale.key, locale.path + section]));
     if (guide) {
       for (const e of editions) if (e.slug===guide.slug) expectedTargets.set(e.key,e.url);
       expectedTargets.set(guide.lang, page.url);
@@ -345,8 +361,8 @@ function validateLanguageTabs(pages, bySlug, errors) {
       if (hreflang !== locale.hreflang || lang !== locale.hreflang || decodeHtml(label) !== locale.label) {
         errors.push(`Wrong ${locale.key} language tab metadata on ${page.url}`);
       }
-      const target = new URL(decodeHtml(href), 'https://local.invalid' + page.url).pathname;
-      if (target !== expectedTargets.get(locale.key)) errors.push(`Wrong ${locale.key} language tab target on ${page.url}: ${target}`);
+      const target = new URL(decodeHtml(href), BASE + page.url).href;
+      if (target !== BASE + expectedTargets.get(locale.key)) errors.push(`Wrong ${locale.key} language tab target on ${page.url}: ${target}`);
       const isCurrent = attributes.includes('aria-current="page"');
       if (isCurrent !== (locale.key === currentKey)) errors.push(`Wrong current language state for ${locale.key} on ${page.url}`);
     });
@@ -394,9 +410,10 @@ export function validateRendered() {
       const sourceUrl = SOURCES[sourceId].url.replace(/&/g, '&amp;');
       if (!html.includes(`href="${sourceUrl}"`)) errors.push(`Missing visible source ${sourceId} on ${id}`);
     }
-    for (const destination of SITE_DATA.destinations) {
-      if (!html.includes(`<code class="cs-code">${destination.code}</code>`)) errors.push(`Missing ${destination.code} code strip on ${id}`);
-    }
+    const market=guideMarket(g,SITE_DATA.destinations);
+    const expectedCodes=g.slug===directoryGuide ? SITE_DATA.destinations.map(d=>d.code) : market ? [market.code] : [];
+    const codes=[...html.matchAll(/data-copy="([^"]+)"/g)].map(m=>m[1]);
+    if (codes.join()!==expectedCodes.join()) errors.push(`Wrong contextual promo codes on ${id}: ${codes}`);
 
     const article = jsonLdIn(html, id, errors).flatMap(graphObjects).find(item => item?.['@type'] === 'Article');
     if (!article) {
@@ -404,14 +421,14 @@ export function validateRendered() {
     } else {
       if (article['@id'] !== `${canonical}#article` || article.url !== canonical) errors.push(`Wrong Article identity on ${id}`);
       if (article.inLanguage !== (g.lang === 'en' ? 'en' : 'zh-CN')) errors.push(`Wrong Article language on ${id}`);
-      const expectedKeywords = [...new Set([g.keyword, ...(g.keywords || []), g.code].filter(Boolean))];
+      const expectedKeywords = articleKeywords(g,market);
       if (JSON.stringify(article.keywords || []) !== JSON.stringify(expectedKeywords)) errors.push(`Wrong Article keywords on ${id}`);
       if (JSON.stringify(article.citation || []) !== JSON.stringify((g.sources || []).map(source => SOURCES[source].url))) errors.push(`Wrong Article citations on ${id}`);
       const relation = (g.lang === 'en') !== EN_ORIGINALS.some(o=>o.slug===g.slug) ? article.translationOf : article.workTranslation;
       if (other && relation?.['@id'] !== `${BASE + urlFor(other)}#article`) errors.push(`Wrong translation relation on ${id}`);
       if (!other && (article.translationOf || article.workTranslation)) errors.push(`Unexpected translation relation on ${id}`);
     }
-    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors);
+    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors, modifiedAt(url,scheduledDate(url,ARTICLE_SCHEDULE)));
     const faq = jsonLdIn(html, id, errors).flatMap(graphObjects).find(item => item?.['@type'] === 'FAQPage');
     if (faq?.mainEntity?.length !== g.faq.length) errors.push(`FAQ schema mismatch on ${id}`);
   }
@@ -455,14 +472,34 @@ export function validateRendered() {
 
   const coupons = couponPages(SITE_DATA);
   const about = aboutPages(SITE_DATA);
+  const topics = topicPaths.map(url => {
+    const section = url.split('/').at(-2) + '/';
+    const locale = LOCALES.find(l => l.path + section === url);
+    return { url, section, locale, alternates: topicAlternates(section) };
+  });
   const sitemapUrls = [];
   for (const file of ['sitemap.xml', ...sitemapFiles]) {
     const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeHtml(match[1]));
     if (new Set(locations).size !== locations.length) errors.push(`Duplicate sitemap URL in ${file}`);
-    if (['sitemap.xml', 'sitemap-guides.xml', 'sitemap-tools.xml', 'sitemap-help.xml'].includes(file)) checkLocations(file, locations, BASE, errors);
+    if (['sitemap.xml', 'sitemap-guides.xml', 'sitemap-tools.xml', 'sitemap-help.xml', 'sitemap-topics.xml'].includes(file)) checkLocations(file, locations, BASE, errors);
     if (file === 'sitemap.xml') continue;
     sitemapUrls.push(...locations);
+    if (file === 'sitemap-topics.xml') {
+      const expected = new Map(topics.map(t => [BASE + t.url, t.alternates]));
+      for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+        const loc = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+        if (!expected.has(loc)) {
+          errors.push(`Unexpected topic sitemap entry: ${loc}`);
+          continue;
+        }
+        const actual = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)]
+          .map(([, hreflang, href]) => ({ hreflang, href: decodeHtml(href) }));
+        compareAlternates(actual, expected.get(loc), file + ': ' + loc, errors);
+        expected.delete(loc);
+      }
+      for (const loc of expected.keys()) errors.push(`Missing topic sitemap entry: ${loc}`);
+    }
     if (file === 'sitemap-guides.xml') {
       const expectedGuideUrls = ARTICLE_COUNT + LOCALES.length + standalone.length;
       if (locations.length !== expectedGuideUrls) errors.push(`Expected ${expectedGuideUrls} guide sitemap URLs, found ${locations.length}`);
@@ -485,13 +522,15 @@ export function validateRendered() {
         if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push(`Sitemap alternate mismatch on ${loc || 'entry without loc'}`);
         const pathname = loc.startsWith(BASE) ? loc.slice(BASE.length) : null;
         let date = pathname ? ARTICLE_SCHEDULE[contentFile(pathname)] : null;
-        if (!date && standalone.some(item => item.loc === loc)) date = STANDALONE_PUBLISHED_DATE;
+        if (date) date=modifiedAt(pathname,date);
+        if (!date && standalone.some(item => item.loc === loc)) date = standaloneModified(pathname);
         const lastmod = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
         if (date && lastmod !== date) errors.push(`Sitemap date mismatch on ${loc}; expected ${date}`);
       }
     }
   }
-  const expectedContentUrls = ARTICLE_COUNT + LOCALES.length + standalone.length + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length;
+  checkDateInventory(new Set(sitemapUrls.map(loc=>new URL(loc).pathname)));
+  const expectedContentUrls = ARTICLE_COUNT + LOCALES.length + standalone.length + homePages.length + coupons.length + about.length + toolPaths.length + helpPaths.length + topicPaths.length;
   if (new Set(sitemapUrls).size !== expectedContentUrls || sitemapUrls.length !== expectedContentUrls) errors.push(`Expected ${expectedContentUrls} unique sitewide URLs, found ${new Set(sitemapUrls).size}`);
   for (const expected of [...expectedUrls, BASE + '/guides/', BASE + '/en/guides/', ...homePages.map(url => BASE + url), ...standalone.map(g => g.loc)]) {
     if (!sitemapUrls.includes(expected)) errors.push(`Sitemap missing ${expected}`);
@@ -504,6 +543,19 @@ export function validateRendered() {
     if (!llms.includes(`](${BASE + urlFor(g)})`)) errors.push(`llms.txt missing ${urlFor(g)}`);
   }
 
+  for (const { url, locale: topicLocale, section: topicSection, alternates } of topics) {
+    if (!fs.existsSync(fileFor(url))) {
+      errors.push(`Missing rendered topic page ${url}`);
+      continue;
+    }
+    const html = read(url);
+    pages.push({ url, html, topicLocale, topicSection });
+    if (!html.includes(`<html lang="${topicLocale.hreflang}"`)) errors.push(`Wrong html lang on ${url}`);
+    if (!html.includes(`<link rel="canonical" href="${BASE + url}"`)) errors.push(`Wrong canonical on ${url}`);
+    expectAlternates(html, alternates, url, errors);
+    if (!html.includes('class="locale-menu"') || !html.includes('class="locale-shortcuts"')) errors.push(`Missing locale menu on ${url}`);
+    if ((html.match(/<a class="app-download" /g) || []).length !== 1) errors.push(`Expected one app download on ${url}`);
+  }
   validateLanguageTabs(pages, bySlug, errors);
   for (const {url, loc, mod, alternates} of standalone) {
     const html = read(url);
@@ -514,15 +566,15 @@ export function validateRendered() {
     const data = jsonLdIn(html, url, errors).flatMap(graphObjects);
     const isArticle = url.endsWith('.html');
     const entity = data.find(item => item?.['@type'] === (isArticle ? 'Article' : 'CollectionPage'));
-    if (!entity || entity.inLanguage !== 'zh-CN' || entity.datePublished !== mod || entity.dateModified !== mod) {
+    if (!entity || entity.inLanguage !== 'zh-CN' || entity.datePublished !== standalonePublished(url) || entity.dateModified !== mod) {
       errors.push(`Wrong standalone schema language or dates on ${url}`);
     }
     if (entity && (isArticle ? entity.mainEntityOfPage : entity.url) !== loc) errors.push(`Wrong standalone schema identity on ${url}`);
     if (isArticle) {
-      expectArticleDates(html, url, STANDALONE_PUBLISHED_DATE, entity, errors);
+      expectArticleDates(html, url, standalonePublished(url), entity, errors, standaloneModified(url));
     } else {
-      if (entity.datePublished !== STANDALONE_PUBLISHED_DATE || entity.dateModified !== STANDALONE_PUBLISHED_DATE) {
-        errors.push(`Wrong standalone index publication dates on ${url}; expected ${STANDALONE_PUBLISHED_DATE}`);
+      if (entity.datePublished !== standalonePublished(url) || entity.dateModified !== standaloneModified(url)) {
+        errors.push(`Wrong standalone index publication dates on ${url}; expected ${standalonePublished(url)}`);
       }
       const list = data.find(item => item?.['@type'] === 'ItemList');
       const actual = list?.itemListElement?.map(item => item.url) || [];
@@ -538,7 +590,7 @@ export function validateRendered() {
     const data=jsonLdIn(html,url,errors).flatMap(graphObjects);
     const article=data.find(x=>x['@type']==='Article');
     if (article?.url!==BASE+url || article.inLanguage!=='zh-TW' || !html.includes('<html lang="zh-TW">')) errors.push(`Invalid Traditional Chinese article ${url}`);
-    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors);
+    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors, modifiedAt(url,scheduledDate(url,ARTICLE_SCHEDULE)));
     if (!llms.includes(`](${BASE+url})`)) errors.push(`Missing Traditional Chinese reference ${url}`);
   }
   for(const g of editions) {
@@ -548,7 +600,7 @@ export function validateRendered() {
     expectAlternates(html,guideAlternates(g,bySlug),url,errors);
     const article=jsonLdIn(html,url,errors).flatMap(graphObjects).find(item=>item['@type']==='Article');
     if(article?.url!==BASE+url || article.inLanguage!==hreflang || !llms.includes(BASE+url)) errors.push(`Wrong localized guide ${url}`);
-    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors);
+    expectArticleDates(html, url, scheduledDate(url, ARTICLE_SCHEDULE), article, errors, modifiedAt(url,scheduledDate(url,ARTICLE_SCHEDULE)));
   }
   for (const url of [...toolPaths, ...helpPaths]) {
     if (!fs.existsSync(fileFor(url))) {

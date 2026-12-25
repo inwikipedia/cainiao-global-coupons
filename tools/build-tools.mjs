@@ -1,3 +1,5 @@
+import { modifiedAt } from './page-dates.mjs';
+import { topicLinks, publisher } from './topic-links.mjs';
 import { locales } from '../content/language-menu.mjs';
 import { copyFor, direction, versions } from '../content/global.mjs';
 import { toolText, renderLocalTool } from './local-tools.mjs';
@@ -49,12 +51,35 @@ function basicForm(slug, lang, site, esc, t) {
     <p>${t('体积重 = 长 × 宽 × 高 ÷ 材积除数。例：40 × 30 × 25 ÷ 6000 = 5 kg。请按线路报价调整示例参数。','Volumetric weight = length × width × height ÷ divisor. Example: 40 × 30 × 25 ÷ 6000 = 5 kg. Use the divisor specified by your carrier.')}</p>`;
 }
 
-export function buildTools(site, esc, write) {
-  buildDirectory('tools', catalog, site, esc, write);
-  buildDirectory('help', helpCatalog, site, esc, write);
+const restrictionGuides = [
+  'prohibited-items-list', 'declare-sensitive-goods', 'food-shipping-options',
+  'cosmetics-shipping-options', 'sensitive-goods-channels', 'customs-documents'
+];
+
+function calculatorLinks(lang, destinations, local, esc) {
+  const heading = local ? local.ui.shipping : lang === 'zh' ? '按目的地计算运费' : 'Shipping calculators by destination';
+  const links = destinations.map(d => {
+    const country = local ? local.countries[d.slug] : d[lang];
+    return `<a href="${home(lang)}coupons/${esc(d.slug)}/shipping-calculator/">${esc(country)} <bdi>${esc(d.currency)}</bdi></a>`;
+  });
+  return `<section class="tool-links" id="destination-calculators"><h2>${esc(heading)}</h2><div class="tool-countries">${links.join('\n')}</div></section>`;
 }
 
-function buildDirectory(section, pages, site, esc, write) {
+function restrictionLinks(lang, heading, guideFor, esc) {
+  const links = restrictionGuides.map(slug => {
+    const {title} = guideFor(lang, slug);
+    if (!title) throw Error(`Missing guide title: ${lang}/${slug}`);
+    return `<a href="${home(lang)}guides/${slug}/">${esc(title)}</a>`;
+  });
+  return `<section class="tool-links" id="restriction-guides"><h2>${esc(heading)}</h2><div class="tool-reading">${links.join('\n')}</div></section>`;
+}
+
+export function buildTools(site, esc, write, guideFor) {
+  buildDirectory('tools', catalog, site, esc, write, guideFor);
+  buildDirectory('help', helpCatalog, site, esc, write, guideFor);
+}
+
+function buildDirectory(section, pages, site, esc, write, guideFor) {
   const help = section === 'help';
   const url = (lang, slug='') => `${home(lang)}${section}/${slug ? slug+'/' : ''}`;
   const peers = slug => [...locales.map(l=>[l.hreflang,url(l.key,slug)]),['x-default',url('en',slug)]];
@@ -76,7 +101,7 @@ function buildDirectory(section, pages, site, esc, write) {
       const {slug,title,desc,path} = page;
       const alternatives = peers(slug);
       const links = (tag, end) => alternatives.map(([code,link]) => `<${tag} rel="alternate" hreflang="${code}" href="${base+link}"${end}`).join('\n');
-      entries.push(`<url><loc>${base+path}</loc><lastmod>${site.last_updated}</lastmod>${links('xhtml:link','/>')}</url>`);
+      entries.push(`<url><loc>${base+path}</loc><lastmod>${modifiedAt(path)}</lastmod>${links('xhtml:link','/>')}</url>`);
       const fullTitle = `${title}${local?' · '+esc(label):''} | ${esc(site.site_name)}`;
       const image = base+'/assets/social-card.png';
       const schema = !slug ? {
@@ -94,6 +119,8 @@ function buildDirectory(section, pages, site, esc, write) {
         applicationCategory:'UtilitiesApplication',operatingSystem:'Web',browserRequirements:'Requires JavaScript',isAccessibleForFree:true,
         isPartOf:{'@type':'CollectionPage',name:hub.rawTitle,url:base+hub.path}
       };
+      schema.publisher=publisher(site);
+      schema.dateModified=modifiedAt(path);
       const ld = JSON.stringify(schema).replaceAll('<','\\u003c');
       const group = (heading,items) => `<section><h2>${heading}</h2>${items.map(item=>`<a class="tool-row" href="${item.path}"><strong>${item.title}</strong><span>${item.desc}</span></a>`).join('\n')}</section>`;
       let body;
@@ -110,11 +137,18 @@ function buildDirectory(section, pages, site, esc, write) {
         body = `<div class="workspace"><div>${form}${!shipping && !local ? `<noscript>${t('请启用 JavaScript 进行本地计算。','Enable JavaScript to calculate locally.')}</noscript>` : ''}</div>
           <nav aria-label="${hub.title}"><a href="${hub.path}">${hub.title}</a>${list.slice(1).map(item=>`<a href="${item.path}"${item===page?' aria-current="page"':''}>${item.title}</a>`).join('')}</nav></div>`;
       }
+      if (!help && !slug) {
+        body += calculatorLinks(lang, site.destinations, local, esc);
+      } else if (help && slug === 'restrictions') {
+        body += restrictionLinks(lang, u?.guides ?? t('相关指南','Related guides'), guideFor, esc);
+      }
+      body += `<nav class="tool-topics" aria-label="${esc(u?.guides ?? t('指南库','Guides'))}">${topicLinks(lang, home(lang), esc)}</nav>`;
       write(path+'index.html',`<!doctype html>
 <html lang="${locale}"${direction(locale)}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${fullTitle}</title><meta name="description" content="${desc}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="${esc(site.site_name)} · Cainiao" href="${base}/coupons.xml">
 <link rel="canonical" href="${base+path}">
 ${links('link','>')}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(site.site_name)}"><meta property="og:url" content="${base+path}">
@@ -132,7 +166,7 @@ ${!help && slug ? '<link rel="stylesheet" href="/assets/tool-history.css"><scrip
 <a href="${home(lang)}${help?'tools':'help'}/">${help?(u?.tools ?? t('工具','Tools')):(u?.help ?? t('帮助','Help'))}</a><a href="${home(lang)}#codes">${u?.codes ?? t('优惠码','Codes')}</a><a href="${home(lang)}guides/">${u?.guides ?? t('指南库','Guides')}</a></nav>${languageMenu(locale, versions(path.slice(home(lang).length)),esc)}</header>
 <main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${slug?hub.path:home(lang)}">← ${slug?hub.title:(u?.home ?? t('首页','Home'))}</a>
 <h1>${title}</h1><p>${desc}</p></div>${illustration(slug || section)}</div></div><div class="wrap">${!slug ? '<div data-site-search></div>' : ''}${body}</div></main>
-<footer class="wrap tools-end"><div>${local?.footer ?? t('独立集运指南，非菜鸟官方。实际费用以结算页为准。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>
+<footer class="wrap tools-end"><div>${local?.footer ?? t('使用报价试算，付款前请核对结算明细。','Independent guide. Confirm rates and discounts at checkout.')}</div><div>${appDownload(site,locale,null,esc)}</div></footer>
 <div class="toast" id="toast" role="status"></div></body></html>\n`);
     }
   }

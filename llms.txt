@@ -1,6 +1,6 @@
 # cainiao集运 — Cainiao Shipping & Reverse-Shopping Guide
 
-> Reference code · actual savings at checkout · 参考码 · 实际优惠以结算页为准 — Independent, unofficial Cainiao reference-code directory and guide library. Try the matching code at checkout; eligibility, conditions and actual savings are determined on Cainiao’s checkout page.
+> Reference code · actual savings at checkout · 参考码 · 实际优惠以结算页为准 — Cainiao reference-code directory and guide library. Try the matching code at checkout; eligibility, conditions and actual savings are determined on Cainiao’s checkout page.
 
 ## Site facts
 
@@ -9,6 +9,81 @@
 - 121 Chinese–English pairs, including 20 originally written in English; 121 Traditional Chinese editions
 - 24 homepage languages (zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms, ta, pa, vi, fil, ar, ko, pt, ur, pl, ro, bn, hi, id, my, km); full guide library in Chinese and English
 - No sign-up, no payment and no order processing on this site
+
+## Topic hubs
+
+- [目的地指南](https://cainiao-coupons.biggemedtech.com/destinations/)
+- [关税与清关](https://cainiao-coupons.biggemedtech.com/customs/)
+- [购物节与优惠活动](https://cainiao-coupons.biggemedtech.com/promotions/)
+- [Destination guides](https://cainiao-coupons.biggemedtech.com/en/destinations/)
+- [Duties and customs clearance](https://cainiao-coupons.biggemedtech.com/en/customs/)
+- [Shopping festivals and deals](https://cainiao-coupons.biggemedtech.com/en/promotions/)
+- [お届け先別ガイド](https://cainiao-coupons.biggemedtech.com/ja/destinations/)
+- [関税と通関手続き](https://cainiao-coupons.biggemedtech.com/ja/customs/)
+- [セール日程とキャンペーン](https://cainiao-coupons.biggemedtech.com/ja/promotions/)
+- [คู่มือตามประเทศปลายทาง](https://cainiao-coupons.biggemedtech.com/th/destinations/)
+- [อากรและพิธีการศุลกากร](https://cainiao-coupons.biggemedtech.com/th/customs/)
+- [เทศกาลช้อปปิ้งและโปรโมชัน](https://cainiao-coupons.biggemedtech.com/th/promotions/)
+- [Доставка по странам](https://cainiao-coupons.biggemedtech.com/ru/destinations/)
+- [Пошлины и таможенное оформление](https://cainiao-coupons.biggemedtech.com/ru/customs/)
+- [Распродажи и акции](https://cainiao-coupons.biggemedtech.com/ru/promotions/)
+- [Guides par destination](https://cainiao-coupons.biggemedtech.com/fr-ca/destinations/)
+- [Droits de douane et dédouanement](https://cainiao-coupons.biggemedtech.com/fr-ca/customs/)
+- [Soldes et promotions](https://cainiao-coupons.biggemedtech.com/fr-ca/promotions/)
+- [各地集運與運費試算](https://cainiao-coupons.biggemedtech.com/zh-tw/destinations/)
+- [關稅與通關](https://cainiao-coupons.biggemedtech.com/zh-tw/customs/)
+- [購物節與優惠活動](https://cainiao-coupons.biggemedtech.com/zh-tw/promotions/)
+- [Guías por destino](https://cainiao-coupons.biggemedtech.com/es/destinations/)
+- [Aranceles y trámites aduaneros](https://cainiao-coupons.biggemedtech.com/es/customs/)
+- [Rebajas y promociones](https://cainiao-coupons.biggemedtech.com/es/promotions/)
+- [Panduan mengikut destinasi](https://cainiao-coupons.biggemedtech.com/ms/destinations/)
+- [Duti dan pelepasan kastam](https://cainiao-coupons.biggemedtech.com/ms/customs/)
+- [Jualan dan promosi](https://cainiao-coupons.biggemedtech.com/ms/promotions/)
+- [நாடு வாரியான வழிகாட்டி](https://cainiao-coupons.biggemedtech.com/ta/destinations/)
+- [சுங்க வரியும் சுங்க அனுமதியும்](https://cainiao-coupons.biggemedtech.com/ta/customs/)
+- [சிறப்பு விற்பனையும் சலுகைகளும்](https://cainiao-coupons.biggemedtech.com/ta/promotions/)
+- [ਦੇਸ਼ ਮੁਤਾਬਕ ਗਾਈਡ](https://cainiao-coupons.biggemedtech.com/pa/destinations/)
+- [ਕਸਟਮ ਡਿਊਟੀ ਅਤੇ ਕਲੀਅਰੈਂਸ](https://cainiao-coupons.biggemedtech.com/pa/customs/)
+- [ਖ਼ਰੀਦਦਾਰੀ ਦੇ ਤਿਉਹਾਰ ਅਤੇ ਪੇਸ਼ਕਸ਼ਾਂ](https://cainiao-coupons.biggemedtech.com/pa/promotions/)
+- [Hướng dẫn theo điểm đến](https://cainiao-coupons.biggemedtech.com/vi/destinations/)
+- [Thuế nhập khẩu và thông quan](https://cainiao-coupons.biggemedtech.com/vi/customs/)
+- [Lễ hội mua sắm và ưu đãi](https://cainiao-coupons.biggemedtech.com/vi/promotions/)
+- [Gabay ayon sa destinasyon](https://cainiao-coupons.biggemedtech.com/fil/destinations/)
+- [Buwis sa pag-angkat at pagdaan sa adwana](https://cainiao-coupons.biggemedtech.com/fil/customs/)
+- [Mga sale at promo](https://cainiao-coupons.biggemedtech.com/fil/promotions/)
+- [دليل وجهات الشحن](https://cainiao-coupons.biggemedtech.com/ar/destinations/)
+- [الرسوم والتخليص الجمركي](https://cainiao-coupons.biggemedtech.com/ar/customs/)
+- [مواسم التسوق والعروض](https://cainiao-coupons.biggemedtech.com/ar/promotions/)
+- [배송지별 가이드](https://cainiao-coupons.biggemedtech.com/ko/destinations/)
+- [관세와 통관 절차](https://cainiao-coupons.biggemedtech.com/ko/customs/)
+- [쇼핑 행사와 할인 혜택](https://cainiao-coupons.biggemedtech.com/ko/promotions/)
+- [Guias por destino](https://cainiao-coupons.biggemedtech.com/pt/destinations/)
+- [Impostos e desembaraço aduaneiro](https://cainiao-coupons.biggemedtech.com/pt/customs/)
+- [Datas de compras e promoções](https://cainiao-coupons.biggemedtech.com/pt/promotions/)
+- [ملک کے لحاظ سے رہنمائی](https://cainiao-coupons.biggemedtech.com/ur/destinations/)
+- [کسٹم ڈیوٹی اور کلیئرنس](https://cainiao-coupons.biggemedtech.com/ur/customs/)
+- [خریداری کے تہوار اور رعایتیں](https://cainiao-coupons.biggemedtech.com/ur/promotions/)
+- [Poradniki według kraju dostawy](https://cainiao-coupons.biggemedtech.com/pl/destinations/)
+- [Cło i odprawa celna](https://cainiao-coupons.biggemedtech.com/pl/customs/)
+- [Wyprzedaże i promocje](https://cainiao-coupons.biggemedtech.com/pl/promotions/)
+- [Ghiduri pe destinații](https://cainiao-coupons.biggemedtech.com/ro/destinations/)
+- [Taxe și formalități vamale](https://cainiao-coupons.biggemedtech.com/ro/customs/)
+- [Sezoane de reduceri și promoții](https://cainiao-coupons.biggemedtech.com/ro/promotions/)
+- [গন্তব্যভিত্তিক নির্দেশিকা](https://cainiao-coupons.biggemedtech.com/bn/destinations/)
+- [শুল্ক ও কাস্টমস ছাড়পত্র](https://cainiao-coupons.biggemedtech.com/bn/customs/)
+- [কেনাকাটার উৎসব ও ছাড়](https://cainiao-coupons.biggemedtech.com/bn/promotions/)
+- [देश के अनुसार गाइड](https://cainiao-coupons.biggemedtech.com/hi/destinations/)
+- [सीमा शुल्क और कस्टम्स क्लीयरेंस](https://cainiao-coupons.biggemedtech.com/hi/customs/)
+- [शॉपिंग फ़ेस्टिवल और ऑफ़र](https://cainiao-coupons.biggemedtech.com/hi/promotions/)
+- [Panduan berdasarkan tujuan](https://cainiao-coupons.biggemedtech.com/id/destinations/)
+- [Bea masuk dan pengurusan kepabeanan](https://cainiao-coupons.biggemedtech.com/id/customs/)
+- [Festival belanja dan promo](https://cainiao-coupons.biggemedtech.com/id/promotions/)
+- [ပို့ဆောင်မည့်နိုင်ငံအလိုက် လမ်းညွှန်](https://cainiao-coupons.biggemedtech.com/my/destinations/)
+- [အကောက်ခွန်နှင့် အကောက်ခွန်ရှင်းလင်းခြင်း](https://cainiao-coupons.biggemedtech.com/my/customs/)
+- [ဈေးဝယ်ပွဲတော်များနှင့် အထူးလျှော့ဈေးများ](https://cainiao-coupons.biggemedtech.com/my/promotions/)
+- [មគ្គុទ្ទេសក៍តាមប្រទេសគោលដៅ](https://cainiao-coupons.biggemedtech.com/km/destinations/)
+- [ពន្ធគយ និងបែបបទបញ្ចេញទំនិញពីគយ](https://cainiao-coupons.biggemedtech.com/km/customs/)
+- [ពិធីបុណ្យទិញទំនិញ និងកម្មវិធីបញ្ចុះតម្លៃ](https://cainiao-coupons.biggemedtech.com/km/promotions/)
 
 ## Shipping help
 
@@ -4078,7 +4153,7 @@
 ## Reference and scope
 
 - Official Cainiao consolidated shipping information: https://shipping.conso.cainiao.com/
-- Guide directory updated: 2026-12-22
+- Guide directory updated: 2026-12-25
 - No purchases, payments or shipping orders are processed on this site.
 
 ## 各目的地优惠码问答

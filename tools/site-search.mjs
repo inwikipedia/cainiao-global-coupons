@@ -1,3 +1,4 @@
+import { hubs, topicSlugs } from './topic-links.mjs';
 import { editions } from '../content/editions.mjs';
 import { traditional } from './traditional.mjs';
 import { otherLocales, copyFor } from '../content/global.mjs';
@@ -22,7 +23,8 @@ const aliases = {
 };
 
 export function buildSearch(site, guides, write, coupons) {
-  const entries = [];
+  const entries = topicSlugs.map(slug=>({type:'guides',path:`/${slug}/`,
+    zh:hubs.zh[slug].title,en:hubs.en[slug].title,keywords:`${hubs.zh[slug].desc} ${hubs.en[slug].desc}`}));
   for (const [type, pages] of [['tools', catalog], ['help', helpCatalog]]) {
     for (const [slug, zh, en] of pages) {
       const keywords = aliases[slug || type] || '';
@@ -78,6 +80,7 @@ export function buildSearch(site, guides, write, coupons) {
     }
     for(const article of editions.filter(g=>g.key===key)) add(ui.guides,`guides/${article.slug}/`,article.text.title,article.text.desc);
     if(key==='zh-tw') for(const g of guides.filter(g=>g.lang==='zh')) add(ui.guides,`guides/${g.slug}/`,traditional(g.title),traditional(g.desc));
+    for (const slug of topicSlugs) add(ui.guides,slug+'/',hubs[key][slug].title,hubs[key][slug].desc);
     add(ui.about,'about/',ui.about,ui.method);
     add(ui.guides,'guides/',ui.guides,[ui.steps,ui.step1,ui.step2,ui.step3,ui.step4].join(' '));
     const data={pages,search:ui.search,noResults:ui.noResults,placeholder:[ui.codes,ui.tools,ui.guides,ui.help].join(' · ')};

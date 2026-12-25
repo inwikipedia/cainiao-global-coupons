@@ -1,0 +1,42 @@
+{
+  "australia": {
+    "file": "cainiao-coupons -au-auonly.png",
+    "code": "AUONLY"
+  },
+  "united-states": {
+    "file": "cainiao-coupons-us-usonly.png",
+    "code": "USONLY"
+  },
+  "canada": {
+    "file": "cainiao-coupons -canada-caonly.png",
+    "code": "CAONLY"
+  },
+  "japan": {
+    "file": "cainiao-coupons -jp-jponly.png",
+    "code": "JPONLY"
+  },
+  "singapore": {
+    "file": "cainiao-coupons -sg-sg5bse.png",
+    "code": "SG5BSE"
+  },
+  "thailand": {
+    "file": "cainiao-coupons th-thonly.png",
+    "code": "THONLY"
+  },
+  "taiwan": {
+    "file": "cainiao-coupons-tw-tw8LLQ.png",
+    "code": "TW8LLQ"
+  },
+  "malaysia": {
+    "file": "cainiao-coupons my-myonly.png",
+    "code": "MYONLY"
+  },
+  "russia": {
+    "file": "cainiao-coupons -ru-ruonly.png",
+    "code": "RUONLY"
+  },
+  "united-kingdom": {
+    "file": "cainiao-coupons-uk-GBWX4G.png",
+    "code": "GBWX4G"
+  }
+}

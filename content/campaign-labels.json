@@ -1,0 +1,170 @@
+{
+  "zh": {
+    "active": "进行中的优惠活动",
+    "upcoming": "即将开始的优惠活动",
+    "archive": "历史活动与往期指南",
+    "calendar": "本月核价指南",
+    "empty": "目前没有已确认的限时活动。购物日历仅供安排下单时间，结算时请核对实际优惠。"
+  },
+  "en": {
+    "active": "Current promotions",
+    "upcoming": "Upcoming promotions",
+    "archive": "Past promotions and guides",
+    "calendar": "This month’s price check guide",
+    "empty": "No limited-time offers are currently confirmed. Use the shopping calendar only to plan when to order. Check which discounts apply at checkout."
+  },
+  "ja": {
+    "active": "開催中のキャンペーン",
+    "upcoming": "開催予定のキャンペーン",
+    "archive": "過去のキャンペーンとガイド",
+    "calendar": "今月の価格チェックガイド",
+    "empty": "現在、開催が確定している期間限定キャンペーンはありません。ショッピングカレンダーは注文時期の目安としてご利用ください。実際に適用される割引はお支払い時にご確認ください。"
+  },
+  "th": {
+    "active": "โปรโมชันที่กำลังจัดอยู่",
+    "upcoming": "โปรโมชันที่กำลังจะเริ่ม",
+    "archive": "โปรโมชันและคู่มือย้อนหลัง",
+    "calendar": "คู่มือตรวจสอบราคาเดือนนี้",
+    "empty": "ขณะนี้ยังไม่มีโปรโมชันจำกัดเวลาที่ได้รับการยืนยัน โปรดใช้ปฏิทินช้อปปิ้งเพื่อวางแผนเวลาสั่งซื้อเท่านั้น และตรวจสอบส่วนลดที่ได้รับจริงเมื่อชำระเงิน"
+  },
+  "ru": {
+    "active": "Текущие акции",
+    "upcoming": "Предстоящие акции",
+    "archive": "Архив акций и руководств",
+    "calendar": "Как проверить цены в этом месяце",
+    "empty": "Пока нет подтверждённых акций с ограниченным сроком действия. Календарь покупок поможет лишь выбрать время для заказа. При оформлении заказа проверьте, какие скидки применены."
+  },
+  "fr-ca": {
+    "active": "Promotions en cours",
+    "upcoming": "Promotions à venir",
+    "archive": "Promotions et guides précédents",
+    "calendar": "Guide de vérification des prix du mois",
+    "empty": "Aucune offre à durée limitée n’est confirmée pour le moment. Le calendrier d’achats sert uniquement à choisir quand passer votre commande. Vérifiez les rabais appliqués au moment de payer."
+  },
+  "zh-tw": {
+    "active": "進行中的優惠活動",
+    "upcoming": "即將開始的優惠活動",
+    "archive": "歷史活動與往期指南",
+    "calendar": "本月核價指南",
+    "empty": "目前沒有已確認的限時活動。購物日曆僅供安排下單時間，結帳時請核對實際優惠。"
+  },
+  "es": {
+    "active": "Promociones vigentes",
+    "upcoming": "Próximas promociones",
+    "archive": "Promociones y guías anteriores",
+    "calendar": "Guía para verificar precios este mes",
+    "empty": "Por ahora no hay ofertas por tiempo limitado confirmadas. Usa el calendario de compras solo para planificar cuándo hacer tu pedido. Al pagar, comprueba qué descuentos se aplican."
+  },
+  "ms": {
+    "active": "Promosi semasa",
+    "upcoming": "Promosi akan datang",
+    "archive": "Promosi dan panduan terdahulu",
+    "calendar": "Panduan semakan harga bulan ini",
+    "empty": "Buat masa ini, tiada promosi masa terhad yang disahkan. Gunakan kalendar beli-belah hanya untuk merancang masa membuat pesanan. Semak diskaun sebenar semasa membuat pembayaran."
+  },
+  "ta": {
+    "active": "தற்போதைய சலுகைகள்",
+    "upcoming": "விரைவில் தொடங்கும் சலுகைகள்",
+    "archive": "முந்தைய சலுகைகளும் வழிகாட்டிகளும்",
+    "calendar": "இந்த மாத விலைகளைச் சரிபார்க்கும் வழிகாட்டி",
+    "empty": "தற்போது குறுகிய காலச் சலுகைகள் எதுவும் உறுதி செய்யப்படவில்லை. எப்போது ஆர்டர் செய்வது என்பதைத் திட்டமிட மட்டுமே ஷாப்பிங் காலெண்டரைப் பயன்படுத்தவும். பணம் செலுத்தும்போது கிடைக்கும் தள்ளுபடிகளைச் சரிபார்க்கவும்."
+  },
+  "pa": {
+    "active": "ਚੱਲ ਰਹੀਆਂ ਪੇਸ਼ਕਸ਼ਾਂ",
+    "upcoming": "ਜਲਦੀ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੀਆਂ ਪੇਸ਼ਕਸ਼ਾਂ",
+    "archive": "ਪਿਛਲੀਆਂ ਪੇਸ਼ਕਸ਼ਾਂ ਅਤੇ ਗਾਈਡਾਂ",
+    "calendar": "ਇਸ ਮਹੀਨੇ ਕੀਮਤਾਂ ਦੀ ਜਾਂਚ ਲਈ ਗਾਈਡ",
+    "empty": "ਫਿਲਹਾਲ ਸੀਮਤ ਸਮੇਂ ਲਈ ਕਿਸੇ ਵੀ ਪੇਸ਼ਕਸ਼ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ ਹੈ। ਖਰੀਦਦਾਰੀ ਕੈਲੰਡਰ ਦੀ ਵਰਤੋਂ ਸਿਰਫ਼ ਆਰਡਰ ਦੇਣ ਦਾ ਸਮਾਂ ਤੈਅ ਕਰਨ ਲਈ ਕਰੋ। ਭੁਗਤਾਨ ਵੇਲੇ ਮਿਲ ਰਹੀ ਛੋਟ ਦੀ ਜਾਂਚ ਕਰੋ।"
+  },
+  "vi": {
+    "active": "Khuyến mãi đang diễn ra",
+    "upcoming": "Khuyến mãi sắp tới",
+    "archive": "Khuyến mãi và hướng dẫn trước đây",
+    "calendar": "Hướng dẫn kiểm tra giá tháng này",
+    "empty": "Hiện chưa có chương trình khuyến mãi giới hạn thời gian nào được xác nhận. Chỉ dùng lịch mua sắm để lên kế hoạch đặt hàng. Khi thanh toán, hãy kiểm tra ưu đãi thực tế được áp dụng."
+  },
+  "fil": {
+    "active": "Mga kasalukuyang promo",
+    "upcoming": "Mga paparating na promo",
+    "archive": "Mga dating promo at gabay",
+    "calendar": "Gabay sa pagsuri ng presyo ngayong buwan",
+    "empty": "Wala pang kumpirmadong promo na limitado ang panahon. Gamitin lang ang kalendaryo ng pamimili para magplano kung kailan oorder. Tingnan sa checkout kung anong mga diskuwento ang nalapat."
+  },
+  "ar": {
+    "active": "العروض الحالية",
+    "upcoming": "العروض القادمة",
+    "archive": "العروض والأدلة السابقة",
+    "calendar": "دليل التحقق من الأسعار لهذا الشهر",
+    "empty": "لا توجد حاليًا عروض مؤكدة لفترة محدودة. استخدم تقويم التسوق لتحديد موعد الطلب فقط، وتحقق من الخصومات المطبقة فعليًا عند الدفع."
+  },
+  "ko": {
+    "active": "진행 중인 행사",
+    "upcoming": "시작 예정인 행사",
+    "archive": "지난 행사 및 가이드",
+    "calendar": "이달의 가격 확인 가이드",
+    "empty": "현재 확정된 기간 한정 행사가 없습니다. 쇼핑 캘린더는 주문 시기를 정할 때만 참고하세요. 결제 시 실제 적용되는 혜택을 확인하세요."
+  },
+  "pt": {
+    "active": "Promoções em andamento",
+    "upcoming": "Próximas promoções",
+    "archive": "Promoções e guias anteriores",
+    "calendar": "Guia para conferir os preços deste mês",
+    "empty": "No momento, não há ofertas por tempo limitado confirmadas. Use o calendário de compras apenas para planejar quando fazer o pedido. Confira os descontos aplicados na hora de pagar."
+  },
+  "ur": {
+    "active": "جاری پیشکشیں",
+    "upcoming": "جلد شروع ہونے والی پیشکشیں",
+    "archive": "سابقہ پیشکشیں اور رہنما مضامین",
+    "calendar": "اس ماہ قیمتیں جانچنے کی رہنمائی",
+    "empty": "فی الحال محدود مدت کی کسی پیشکش کی تصدیق نہیں ہوئی ہے۔ خریداری کا کیلنڈر صرف آرڈر دینے کا وقت طے کرنے کے لیے استعمال کریں۔ ادائیگی کے وقت ملنے والی اصل رعایت ضرور دیکھیں۔"
+  },
+  "pl": {
+    "active": "Aktualne promocje",
+    "upcoming": "Nadchodzące promocje",
+    "archive": "Archiwum promocji i poradników",
+    "calendar": "Jak sprawdzić ceny w tym miesiącu",
+    "empty": "Nie ma obecnie potwierdzonych promocji ograniczonych czasowo. Kalendarz zakupów służy wyłącznie do planowania terminu złożenia zamówienia. Przy płatności sprawdź, jakie rabaty naliczono."
+  },
+  "ro": {
+    "active": "Promoții în desfășurare",
+    "upcoming": "Promoții viitoare",
+    "archive": "Promoții și ghiduri anterioare",
+    "calendar": "Ghid pentru verificarea prețurilor în această lună",
+    "empty": "Momentan nu există oferte confirmate pe durată limitată. Folosește calendarul de cumpărături doar pentru a planifica momentul plasării comenzii. La plată, verifică reducerile aplicate."
+  },
+  "bn": {
+    "active": "চলমান অফার",
+    "upcoming": "শিগগিরই শুরু হবে এমন অফার",
+    "archive": "আগের অফার ও গাইড",
+    "calendar": "এ মাসে দাম যাচাইয়ের গাইড",
+    "empty": "এখনও সীমিত সময়ের কোনো অফার নিশ্চিত হয়নি। শুধু কখন অর্ডার করবেন তা ঠিক করতে কেনাকাটার ক্যালেন্ডার ব্যবহার করুন। পেমেন্টের সময় কী ছাড় পাচ্ছেন তা যাচাই করুন।"
+  },
+  "hi": {
+    "active": "मौजूदा ऑफ़र",
+    "upcoming": "जल्द शुरू होने वाले ऑफ़र",
+    "archive": "पिछले ऑफ़र और गाइड",
+    "calendar": "इस महीने कीमतें जाँचने की गाइड",
+    "empty": "फ़िलहाल सीमित समय के किसी भी ऑफ़र की पुष्टि नहीं हुई है। शॉपिंग कैलेंडर का इस्तेमाल सिर्फ़ यह तय करने के लिए करें कि ऑर्डर कब देना है। भुगतान करते समय जाँच लें कि असल में कितनी छूट मिल रही है।"
+  },
+  "id": {
+    "active": "Promo yang sedang berlangsung",
+    "upcoming": "Promo mendatang",
+    "archive": "Arsip promo dan panduan",
+    "calendar": "Panduan cek harga bulan ini",
+    "empty": "Saat ini belum ada promo berbatas waktu yang dikonfirmasi. Gunakan kalender belanja hanya untuk merencanakan waktu pemesanan. Periksa diskon yang benar-benar diterapkan saat pembayaran."
+  },
+  "my": {
+    "active": "လက်ရှိ ပရိုမိုးရှင်းများ",
+    "upcoming": "မကြာမီ စတင်မည့် ပရိုမိုးရှင်းများ",
+    "archive": "ယခင် ပရိုမိုးရှင်းများနှင့် လမ်းညွှန်များ",
+    "calendar": "ယခုလအတွက် ဈေးနှုန်းစစ်ဆေးနည်း",
+    "empty": "လောလောဆယ် အတည်ပြုထားသည့် အချိန်ကန့်သတ် ပရိုမိုးရှင်းများ မရှိသေးပါ။ ဈေးဝယ်ပြက္ခဒိန်ကို အော်ဒါတင်မည့်အချိန် စီစဉ်ရန်အတွက်သာ အသုံးပြုပါ။ ငွေရှင်းချိန်တွင် အမှန်တကယ်ရရှိသည့် လျှော့ဈေးများကို စစ်ဆေးပါ။"
+  },
+  "km": {
+    "active": "ប្រូម៉ូសិនកំពុងដំណើរការ",
+    "upcoming": "ប្រូម៉ូសិននឹងចាប់ផ្តើមឆាប់ៗនេះ",
+    "archive": "ប្រូម៉ូសិន និងការណែនាំកន្លងមក",
+    "calendar": "ការណែនាំអំពីការផ្ទៀងផ្ទាត់តម្លៃក្នុងខែនេះ",
+    "empty": "បច្ចុប្បន្ន មិនទាន់មានប្រូម៉ូសិនមានកំណត់ពេលណាមួយដែលបានបញ្ជាក់នៅឡើយទេ។ សូមប្រើប្រតិទិនទិញទំនិញសម្រាប់តែកំណត់ពេលបញ្ជាទិញប៉ុណ្ណោះ។ នៅពេលទូទាត់ប្រាក់ សូមពិនិត្យមើលការបញ្ចុះតម្លៃដែលអ្នកទទួលបានជាក់ស្តែង។"
+  }
+}

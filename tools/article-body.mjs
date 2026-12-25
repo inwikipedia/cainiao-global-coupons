@@ -1,5 +1,5 @@
 // The caller supplies translated copy and expands all tokens except guide links.
-export function renderArticleBody(g, key, ui, esc, resolveGuide, after='', figure='') {
+export function renderArticleBody(g, key, ui, esc, resolveGuide, after='', figure='', links=()=>'') {
   const targets = new Map();
   function guide(slug) {
     if (!targets.has(slug)) {
@@ -22,9 +22,9 @@ export function renderArticleBody(g, key, ui, esc, resolveGuide, after='', figur
       });
   }
 
-  function list(tag, items) {
+  function list(tag, items, emphasize=false) {
     if (!items?.length) return '';
-    return `<${tag}>${items.map(item => `<li>${inline(item)}</li>`).join('')}</${tag}>`;
+    return `<${tag}>${items.map((item,i) => `<li>${emphasize && i===0 && !item.includes('**') ? `<strong>${inline(item)}</strong>` : inline(item)}</li>`).join('')}</${tag}>`;
   }
 
   function table({ caption, head, rows, englishColumn }) {
@@ -53,10 +53,11 @@ export function renderArticleBody(g, key, ui, esc, resolveGuide, after='', figur
       const type = ['tip', 'warn'].includes(s.note.type) ? ` ${s.note.type}` : '';
       blocks.push(`<div class="callout${type}" role="note">${inline(s.note.text)}</div>`);
     }
+    blocks.push(links(i+1));
     return `<section aria-labelledby="${id}">${blocks.filter(Boolean).join('\n')}</section>`;
   });
 
-  const takeaways = g.takeaways?.length ? `<div class="takeaways">${list('ul', g.takeaways)}</div>` : '';
+  const takeaways = g.takeaways?.length ? `<div class="takeaways">${list('ul', g.takeaways,true)}</div>` : '';
   return `<div class="wrap guide-layout" lang="${esc(key)}" dir="${key === 'ar' || key === 'ur' ? 'rtl' : 'ltr'}">
 <nav class="toc"><ol>${toc.join('\n')}</ol></nav>
 <div class="guide-body">${takeaways}${figure}

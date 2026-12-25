@@ -7,6 +7,8 @@ import base64
 import json
 import html
 import pathlib
+import subprocess
+import os
 import xml.etree.ElementTree as ET
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -22,6 +24,7 @@ PATHS={item['key']:item['path'] for item in LANGUAGES}
 LANG={item['key']:item['hreflang'] for item in LANGUAGES}
 LABEL={item['key']:item['label'] for item in LANGUAGES}
 UI=json.loads((ROOT/'content/global-ui.json').read_text(encoding='utf-8'))
+TOPIC_HUBS=json.loads((ROOT/'content/topic-hubs.json').read_text(encoding='utf-8'))
 QUICK=json.loads((ROOT/'content/quick-savings.json').read_text(encoding='utf-8'))
 
 def rtl(tag):
@@ -30,13 +33,14 @@ def rtl(tag):
 # Destination counts, names and code lists are all derived from site-data.json.
 # To add a country, append one destination object there — no copy edits below.
 N=len(D['destinations'])
-confirmation=D['code_verification']
-if (confirmation['source'],confirmation['status'],confirmation['validity']) != ('site_operator','reference','checkout_determined') or confirmation['codes'] != {d['slug']:d['code'] for d in D['destinations']}:
- raise ValueError('Review reference-code metadata before changing destination codes.')
+# Use the same fail-closed validation even when the homepage builder runs alone.
+subprocess.run([os.environ.get('CAINIAO_NODE','node'),str(ROOT/'tools/code-verification.mjs')],
+               check=True,stdout=subprocess.DEVNULL)
+HOME_DATES=json.loads(subprocess.check_output([os.environ.get('CAINIAO_NODE','node'),str(ROOT/'tools/page-dates.mjs')]))
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']+GUIDE_MANIFEST['languages']['zh']+len(list((ROOT/'content/start').glob('*.json')))+len(list((ROOT/'content/editions').glob('*/*.json')))
 # Bump whenever assets/style.css changes so Cloudflare/browser caches fetch the new file.
-ASSET_VER='20261217-v4'
+ASSET_VER='20261225-v1'
 FONTS=json.loads((ROOT/'content'/'fonts.json').read_text(encoding='utf-8'))
 
 def font_head(lang):
@@ -63,7 +67,7 @@ T={
  ('这些优惠码怎么用？','复制收货目的地对应的代码，在菜鸟结算页粘贴并应用。付款前请核对优惠明细和最终应付金额。'),
  ('菜鸟集运优惠码在哪里填写？','如果结算页有“优惠码”或“Promo Code”输入框，可在此粘贴对应代码。'),
  ('优惠码可以与其他活动叠加吗？','优惠叠加按该订单的活动规则执行。付款前可在结算页核对可用优惠、叠加上限和最终金额。')],
- 'modified':'页面内容更新：'+D['last_updated'],'footer':f'独立运营的非官方指南，覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息或处理支付；交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
+ 'modified':'页面内容更新：'+D['last_updated'],'footer':f'集运指南覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息或处理支付；交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
  },
 'en':{
  'status':'Reference codes · Check at checkout','title':'Cainiao Shipping Promo Codes',
@@ -74,7 +78,7 @@ T={
  ('How do I use these promo codes?','Copy the code for your destination and apply it at Cainiao checkout. Review the shipping discount and total before paying.'),
  ('Where do I enter the Cainiao promo code?','Look for the “Promo Code” or coupon field in the international shipping checkout flow and paste the code for your destination.'),
  ('Can I combine a code with other offers?','Offer stacking follows the terms for your order. Review available discounts, stacking limits and the final total at checkout before paying.')],
- 'modified':'Page content updated: '+D['last_updated'],'footer':f'Independent, unofficial guide covering {N} destinations in {len(LOCALES)} languages. No order data is collected or payments processed; transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
+ 'modified':'Page content updated: '+D['last_updated'],'footer':f'Shipping guide covering {N} destinations in {len(LOCALES)} languages. No order data is collected or payments processed; transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
  },
 'ja':{
  'status':'参考コード · 決済時に確認','title':'Cainiao国際配送クーポンコード',
@@ -219,6 +223,33 @@ def quick_savings(locale, t, destinations):
  <div class="code-row"><code class="code"></code><button type="button" class="copy" data-copy="">{h(t['copy'])}</button></div>
  </section>"""
 
+def topic_links(locale):
+ links=[]
+ for slug in ('destinations','customs','promotions'):
+  hub=TOPIC_HUBS[locale][slug]
+  links.append(f'<div class="step calculator-intro"><h3><a href="./{slug}/">{h(hub["title"])}</a></h3><p>{h(hub["desc"])}</p></div>')
+ return ''.join(links)
+
+def calculator_intro(locale):
+ url='./guides/cainiao-promo-codes-explained/'
+ if locale=='zh':
+  return f'''<h2>菜鸟集运优惠码与运费试算</h2>
+<p class="desc">按收货目的地选择参考码，试算运费和计费重量。</p>
+<a href="./zh-guides/cainiao-coupon-codes-all-destinations.html">菜鸟集运优惠码怎么选：10个目的地代码对照与防错决策指南</a>
+<a href="./zh-guides/">中文专题中心</a>
+<a href="{url}">如何核对目的地优惠码和实际抵扣金额</a>'''
+ if locale=='en':
+  title='Cainiao promo codes explained, destination by destination'
+  desc='Review destination-specific Cainiao shipping codes and how to apply them correctly at checkout. Check the final shipping amount before payment.'
+ elif locale=='zh-tw':
+  title='按收貨目的地逐一瞭解菜鳥優惠碼'
+  desc='查詢本站整理的各目的地菜鳥運費參考碼，瞭解如何在結算時嘗試並在付款前比較應付總額；具體資格、適用條件和實際優惠以菜鳥結算頁為準。'
+ else:
+  edition=ROOT/'content/editions'/locale/'cainiao-promo-codes-explained.json'
+  # Edition lines start with the SEO title, article heading and description.
+  title,desc=json.loads(edition.read_text(encoding='utf-8'))['lines'][1:3]
+ return f'<h2><a href="{url}">{h(title)}</a></h2><p class="desc">{h(desc)}</p>'
+
 def build(locale):
  t=T[locale]; current=PATHS[locale]; pageurl=u(locale)
  direction=' dir="rtl"' if rtl(LANG[locale]) else ''
@@ -248,6 +279,7 @@ def build(locale):
   return f'<a class="{cls}" href="{h(rel(l))}" hreflang="{LANG[l]}" lang="{LANG[l]}"'+(' aria-current="page"' if l==locale else '')+f'>{h(LABEL[l])}</a>'
  tabs=''.join(language_link(l,'language-tab') for l in LOCALES)
  shortcuts=''.join(language_link(l,'locale-shortcut') for l in ([locale]+[key for key in LOCALES if key!=locale])[:12])
+ rss_label={'zh':'RSS订阅','zh-tw':'RSS訂閱','en':'Subscribe via RSS'}.get(locale,'RSS')
  menu=h(next(item['menu'] for item in LANGUAGES if item['key']==locale))
  def card_url(c):
   return current+'coupons/'+c['slug']+'/'
@@ -275,7 +307,7 @@ def build(locale):
   {"@type":"WebSite","@id":BASE+"/#website","name":SITE_NAME,"publisher":{"@type":"Organization","@id":BASE+"/#organization","name":SITE_NAME,"url":BASE+"/","logo":BASE+LOGO},
    "url":BASE+"/","inLanguage":[LANG[l] for l in LOCALES]},
   {"@type":"CollectionPage","@id":pageurl+"#page","url":pageurl,"name":t['title'],
-   "description":t['description'],"inLanguage":LANG[locale],"dateModified":D['last_updated'],
+   "description":t['description'],"inLanguage":LANG[locale],"dateModified":HOME_DATES[locale],
    "isPartOf":{"@id":BASE+"/#website"},"mainEntity":{"@id":pageurl+"#codes"}},
   {"@type":"ItemList","@id":pageurl+"#codes","name":t['codes_title'],
    "description":t['description'],"numberOfItems":N,
@@ -284,7 +316,7 @@ def build(locale):
  ]}
  data=json.dumps(structured,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
  widget=shipping_tools(locale,card_url,t['copy']) if locale in ('zh','en') else ''
- tool_assets=f"""<link rel="stylesheet" href="{P}assets/shipping-tools.css">
+ tool_assets=f"""<link rel="stylesheet" href="{P}assets/shipping-tools.css?v={ASSET_VER}">
 <script src="{P}assets/shipping-math.js" defer></script>
 <script src="{P}assets/shipping-tools.js" defer></script>
 <link rel="stylesheet" href="{P}assets/tool-history.css"><script defer src="{P}assets/tool-history.js"></script>
@@ -332,7 +364,7 @@ def build(locale):
 <header class="wrap"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="{home}"><img class="brand-logo" src="{P}{h(LOGO.lstrip('/'))}" width="38" height="38" alt=""><span class="brand-name">{h(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
 <div class="nav-right">{tool_nav}<a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
-<div class="locale-menu"><div class="locale-shortcuts">{shortcuts}</div>
+<div class="locale-menu"><a class="rss-subscribe" href="/coupons.xml">{rss_label}</a><div class="locale-shortcuts">{shortcuts}</div>
 <details><summary aria-label="{menu} ({len(LOCALES)})"><span class="locale-globe" aria-hidden="true"></span><span class="locale-label">{menu}</span>{len(LOCALES)}</summary>
 <nav class="language-tabs" aria-label="{menu}">{tabs}</nav></details></div>
 <script defer src="{P}assets/locale-menu.js"></script></header>
@@ -341,18 +373,25 @@ def build(locale):
 <div class="eyebrow">{h(t['overline'])}</div><h1>{heading}</h1>
 <p class="lead">{h(t['description'])}</p><div class="hero-steps"><span><span class="tick">✓</span>{h(t['benefit1'])}</span><span><span class="tick">✓</span>{h(t['benefit2'])}</span><span><span class="tick">✓</span>{h(t['benefit3'])}</span></div>
 <div class="actions"><a href="#codes" class="btn btn-primary">{h(t['cta_codes'])} <span aria-hidden="true">→</span></a><a href="#how" class="btn btn-secondary">{h(t['cta_how'])}</a></div>
-<a class="app-download" href="{h(app_url)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>{h(store['labels'][locale])}</a><small class="app-name">CAINIAO - Easier Consolidation</small>
+
 </div>
-{widget or quick_savings(locale,t,destinations)}<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
+<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="coupon-ticket"><div class="ticket-top"><div class="ticket-overline">{h(t['code_label'])}</div><div class="ticket-percent">{h(t['ticket_discount'])}</div><div class="ticket-sub">{h(t['status'])}</div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div><small>{h(t['ticket_code_label'])} · {h(example[locale])}</small><strong>{h(example['code'])}</strong></div><div class="ticket-stamp">✈</div></div></div></div>
 </div></section>
-<div class="wrap"><div data-site-search></div></div>
-{trust}
 <section class="section section-alt" id="codes"><div class="wrap"><div class="section-top"><div><div class="kicker">{h(t['kicker_codes'])}</div><h2>{h(t['codes_title'])}</h2><p class="desc">{h(t['codes_desc'])}</p></div>
 <label class="searchbox">{svg_search()}<span class="sr-only">{h(t['search'])}</span><input id="country-search" type="search" placeholder="{h(t['search'])}" autocomplete="off" spellcheck="false"></label></div>
 <div class="cards">{cards}</div><p class="nothing" id="no-results">{h(t['nothing'])}</p></div></section>
+<div class="wrap cards">{topic_links(locale)}</div>
+<nav class="wrap calculator-intro">{about}</nav>
+<div class="wrap"><div data-site-search></div></div>
+<section class="section calculator-section"><div class="wrap calculator-grid">
+<div class="calculator-intro">{calculator_intro(locale)}</div>
+{widget or quick_savings(locale,t,destinations)}
+</div></section>
 <section class="section" id="how"><div class="wrap"><div class="kicker">{h(t['kicker_how'])}</div><h2>{h(t['how_title'])}</h2><p class="desc">{h(t['how_desc'])}</p><div class="steps-grid">{steps}</div>
+<a class="app-download" href="{h(app_url)}" target="_blank" rel="noopener" referrerpolicy="origin"><span>App Store ↗</span>{h(store['labels'][locale])}</a><small class="app-name">CAINIAO - Easier Consolidation</small>
 <div class="source-panel"><div><strong>{h(t['official_title'])}</strong><p>{h(t['official_note'])}</p></div><a href="{h(D['official_info_url'])}" target="_blank" rel="noopener noreferrer">{h(t['official_cta'])}</a></div></div></section>
-<section class="section section-alt" id="faq"><div class="wrap"><div style="text-align:center"><div class="kicker">{h(t['kicker_faq'])}</div><h2>{h(t['faq_title'])}</h2></div><div class="faq-list">{faq}</div><p class="last-updated">{h(t['modified'])}</p></div></section>
+{trust}
+<section class="section section-alt" id="faq"><div class="wrap"><div style="text-align:center"><div class="kicker">{h(t['kicker_faq'])}</div><h2>{h(t['faq_title'])}</h2></div><div class="faq-list">{faq}</div><p class="last-updated">{h(t['modified'].replace(D['last_updated'],HOME_DATES[locale]))}</p></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div><strong>{h(SITE_NAME)} · Cainiao Shipping Guide</strong><p>{h(t['footer'])}</p></div><div class="footer-links">{about}<a href="{guides}">{h(t['nav_guides'])} →</a><a href="{h(D['official_info_url'])}" target="_blank" rel="noopener noreferrer">{h(t['footer_link'])} ↗</a></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -371,14 +410,14 @@ def write_sitemap():
  for locale in LOCALES:
   item=ET.SubElement(urlset,'{%s}url'%NS)
   ET.SubElement(item,'{%s}loc'%NS).text=u(locale)
-  ET.SubElement(item,'{%s}lastmod'%NS).text=D['last_updated']
+  ET.SubElement(item,'{%s}lastmod'%NS).text=HOME_DATES[locale]
   for other in LOCALES:
    ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':LANG[other],'href':u(other)})
   ET.SubElement(item,'{%s}link'%X,{'rel':'alternate','hreflang':'x-default','href':u('en')})
  sitemap_bytes=ET.tostring(urlset,encoding='utf-8',xml_declaration=True)
  write_bytes_if_changed(OUT/'sitemap-home.xml',sitemap_bytes)
  index=ET.Element('{%s}sitemapindex'%NS)
- for name in ('home','guides','coupons','tools','help'):
+ for name in ('home','guides','coupons','tools','help','topics'):
   item=ET.SubElement(index,'{%s}sitemap'%NS)
   ET.SubElement(item,'{%s}loc'%NS).text=f'{BASE}/sitemap-{name}.xml'
  write_bytes_if_changed(OUT/'sitemap.xml',ET.tostring(index,encoding='utf-8',xml_declaration=True))

@@ -71,7 +71,19 @@ export const SOURCES = {
     url: 'https://www.cbsa-asfc.gc.ca/import/courier/menu-eng.html',
     publisher: 'Canada Border Services Agency (CBSA)',
     title: { zh: '邮政与快递进口的关税和税费', en: 'Importing by Mail or Courier: Determining Duty and Taxes Owed' },
-    checked: '2026-11-30'
+    checked: '2026-12-25'
+  },
+  'ca-cfia-personal-food': {
+    url: 'https://inspection.canada.ca/en/food-safety-consumers/bringing-food-canada-personal-use',
+    publisher: 'Canadian Food Inspection Agency (CFIA)',
+    title: {zh:'个人自用食品入境：随身携带与邮寄条件', en:'Bringing food into Canada for personal use'},
+    checked: '2026-12-25'
+  },
+  'ca-cra-import-tax': {
+    url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-imports-exports.html',
+    publisher: 'Canada Revenue Agency (CRA)',
+    title: {zh:'进口货物与 GST/HST', en:'GST/HST on imports and exports'},
+    checked: '2026-12-25'
   },
   'ca-cbsa-restricted-goods': {
     url: 'https://www.cbsa-asfc.gc.ca/travel-voyage/rpg-mrp-eng.html',

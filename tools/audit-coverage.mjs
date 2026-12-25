@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contentFile, helpPaths, standaloneGuidePaths, toolPaths } from './check-discovery.mjs';
+import { checkLocations, contentFile, helpPaths, standaloneGuidePaths, toolPaths, topicPaths } from './check-discovery.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
@@ -42,6 +42,7 @@ const core = new Map([
   ['首页', ['/']], ['关于', ['/about/']], ['指南中心', ['/guides/']],
   ['工具中心', ['/tools/']], ['工具', toolPaths.filter(p => p.startsWith('/tools/') && p !== '/tools/')],
   ['帮助中心', ['/help/']], ['帮助', helpPaths.filter(p => p.startsWith('/help/') && p !== '/help/')],
+  ['主题中心', topicPaths.filter(p => split(p).language.key === 'zh')],
   ['优惠', destinations], ['运费计算', destinations.map(p => p + 'shipping-calculator/')],
 ]);
 const corePaths = [...core.values()].flat();
@@ -56,7 +57,7 @@ topics(['japan','russia','taiwan','thailand'], ['shipping-guide']);
 topics(['malaysia'], ['tutorial','myonly','sea-freight','troubleshooting','december-2026']);
 const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['国家专题',specials.sort()], ['独立中文指南',standaloneGuidePaths]]);
 const languagesForLayer = name => name === '独立中文指南' ? languages.filter(l => l.key === 'zh') : languages;
-for (const [name, expected] of [['核心',36],['长篇指南',121],['国家专题',24],['独立中文指南',16]]) {
+for (const [name, expected] of [['核心',39],['长篇指南',121],['国家专题',24],['独立中文指南',16]]) {
   if (new Set(layers.get(name)).size !== expected) fail(name, `基准路径数应为 ${expected}`);
 }
 
@@ -87,8 +88,10 @@ function visit(file) {
   const isIndex = /<sitemapindex\b/.test(xml);
   const entries = [...xml.matchAll(/<(sitemap|url)\b[^>]*>([\s\S]*?)<\/\1>/g)];
   if (!entries.length || (!isIndex && !/<urlset\b/.test(xml))) fail(file, '空或无效的 sitemap');
+  const locations = [];
   for (const [, kind, block] of entries) {
     const loc = decode(block.match(/<loc\b[^>]*>([^<]+)<\/loc>/)?.[1]?.trim() ?? '');
+    locations.push(loc);
     let url;
     try { url = new URL(loc); } catch { fail(file, `无效 loc: ${loc}`); continue; }
     if (url.origin !== origin || url.search || url.hash || isIndex !== (kind === 'sitemap')) {
@@ -99,6 +102,11 @@ function visit(file) {
     if (registered.has(path)) fail(path, `重复登记: ${registered.get(path)} / ${file}`);
     registered.set(path,file);
     if (!files.has(path)) fail(path, `${file} 已登记但本地缺页`);
+  }
+  if (file === 'sitemap.xml' || file === 'sitemap-topics.xml') {
+    const issues = [];
+    checkLocations(file, locations, origin, issues);
+    for (const issue of issues) fail(file, issue);
   }
 }
 visit('sitemap.xml');

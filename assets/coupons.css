@@ -21,3 +21,7 @@ header .coupon{clear:both}
 [dir=rtl] .brand {direction:ltr;margin-inline:0 auto}
 main header .coupon button {white-space:normal;overflow-wrap:anywhere}
 main article summary {cursor:pointer;color:var(--brand-dark);font-weight:650;padding-block:8px}
+.checkout-example{clear:both;margin:24px 0 30px}
+.checkout-example img{display:block;width:100%;height:auto;border-radius:12px;cursor:zoom-in}
+.checkout-example figcaption{margin-top:10px;color:#475d75;font-size:14px;line-height:1.75}
+.checkout-example bdi{font-weight:750;color:#172943}

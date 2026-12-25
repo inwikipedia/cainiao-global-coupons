@@ -29,7 +29,7 @@ function rebase(value, from, to, localize) {
   let suffix = value.slice(pathname.length);
   const directory = pathname.endsWith('/');
   let target = path.resolve(from, pathname);
-  if (localize && /^\/(?:$|(?:guides|coupons|tools|help|about)(?:\/|$))/.test(target)) {
+  if (localize && /^\/(?:$|(?:guides|coupons|tools|help|about|destinations|customs|promotions)(?:\/|$))/.test(target)) {
     // The localized landing page has no pillar IDs from the CN directory.
     if (target === '/guides' && /^#(?:tutorial|cost|compare|warehouse|customs|delivery|reverse|events|unboxing)$/.test(suffix)) suffix = '';
     target = '/zh-tw' + target;
@@ -73,7 +73,7 @@ const menuBlock = /<div class="locale-menu">[\s\S]*?<\/div>\s*<script\b[^>]*\bsr
 // Tokenize the generated guide format, keeping raw script/style bodies opaque.
 const tokens = /<!--[\s\S]*?-->|<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>|<[^>]+>|[^<]+/g;
 
-export function traditionalArticle(html, slug, base, menu) {
+export function traditionalArticle(html, slug, base, menu, dates) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Invalid guide slug: ${slug}`);
   base = base.replace(/\/+$/, '');
   const from = `/guides/${slug}/`;
@@ -132,5 +132,11 @@ export function traditionalArticle(html, slug, base, menu) {
     const cn = `<a class="translation-link" href="${from}" hreflang="zh-CN" lang="zh-CN">阅读本文简体中文版 <span aria-hidden="true">→</span></a>`;
     body = body.replace(/<a class="translation-link"[^>]*hreflang="en"[^>]*>[\s\S]*?<\/a>/, en => `${en}\n${cn}`);
   }
-  return before.replace(tokens, tokenForTW) + menu + body;
+  const page=before.replace(tokens, tokenForTW) + menu + body;
+  if (!dates) return page;
+  return page.replace(/(<meta property="article:published_time" content=")[-0-9]+/g,`$1${dates.published}`)
+    .replace(/(<meta property="article:modified_time" content=")[-0-9]+/g,`$1${dates.updated}`)
+    .replace(/("datePublished":")[-0-9]+/g,`$1${dates.published}`)
+    .replace(/("dateModified":")[-0-9]+/g,`$1${dates.updated}`)
+    .replace(/(<div class="guide-meta"><span>[^<]*?)\d{4}-\d{2}-\d{2}/,`$1${dates.updated}`);
 }

@@ -165,6 +165,26 @@
     // Previously published Chinese forms have no selector.
     const currency = form.elements.namedItem('currency');
     const units = form.querySelectorAll('[data-unit]');
+    const goods = form.elements.namedItem('goods');
+    const fields = goods && goods.closest('fieldset').dataset;
+    const field = name => form.elements.namedItem(name);
+    function syncTax(id, status) {
+      const input = field(id+'extra');
+      input.disabled = status !== 'excluded';
+      if (input.disabled) input.value = '';
+    }
+    if (goods) for (const id of ['A','B']) {
+      const tax = field(id+'tax');
+      syncTax(id, tax.value);
+      tax.addEventListener('change', () => { syncTax(id, tax.value); clear(); });
+    }
+    // Blank is unknown, never an assertion that the fee is zero.
+    function landed(id, shipping) {
+      const status = field(id+'tax').value;
+      const values = [goods.value, field(id+'broker').value, status==='included' ? '0' : status==='excluded' ? field(id+'extra').value : ''];
+      const total = values.reduce((sum, value) => value==='' ? sum : sum + BigInt(Math.round(Number(value)*100)), shipping);
+      return { total, complete: !values.includes('') };
+    }
     function moneyFormatter(code) {
       if (legacy) {
         return amount => {
@@ -202,27 +222,37 @@
     form.addEventListener('reset', () => {
       clear();
       showUnit('CNY');
+      if (goods) for (const id of ['A','B']) syncTax(id, 'unknown');
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
       const money = moneyFormatter(currency?.value || 'CNY');
-      const [a, b] = Array.from(details, el => {
+      const amounts = Array.from(details, el => {
         const { price, count, increments, subtotal, fees, discount, shortfall, saved, total } = quote(form, el.dataset.detail);
         const coupon = !discount ? text.none : shortfall > 0n ? text.short(money(shortfall)) : text.saved(money(saved));
         el.textContent = text.detail({
           price: money(price), count: numbers ? numbers.format(count) : count, increments: money(increments), subtotal: money(subtotal),
           coupon, fees: money(fees), total: money(total),
         });
-        return total;
+        if (!goods) return {total,complete:true};
+        const cost = landed(el.dataset.detail,total);
+        el.textContent += ` ${cost.complete ? fields.complete : fields.partial}: ${money(cost.total)}`;
+        return cost;
       });
+      const [a,b] = amounts.map(x=>x.total);
+      if (amounts.some(x=>!x.complete)) {
+        result.textContent = `${fields.partial} · A: ${money(a)} · B: ${money(b)}`;
+        return;
+      }
+      const prefix = goods ? `${fields.complete} · ` : '';
       const route = a < b ? 'A' : 'B';
       const gap = money(a < b ? b - a : a - b);
       if (a === b) {
-        result.textContent = text.tie(money(a));
+        result.textContent = prefix + text.tie(money(a));
         return;
       }
       const totals = `A: ${money(a)} · B: ${money(b)}`;
-      result.textContent = `${text.less(route, gap)} ${rtl ? `\u2066${totals}\u2069` : totals}`;
+      result.textContent = `${prefix}${text.less(route, gap)} ${rtl ? `\u2066${totals}\u2069` : totals}`;
     });
   });
 })();

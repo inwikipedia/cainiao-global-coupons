@@ -22,7 +22,12 @@ const toolSlugs = [
 const roots = JSON.parse(readFileSync(new URL('../content/languages.json',import.meta.url),'utf8')).map(l=>l.path);
 export const toolPaths = roots.map(p=>p+'tools/').flatMap(hub => [hub, ...toolSlugs.map(slug => hub + slug + '/')]);
 export const helpPaths = roots.map(p=>p+'help/').flatMap(hub => [hub, ...['tracking','problems','restrictions'].map(slug => hub + slug + '/')]);
-export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', 'sitemap-tools.xml', 'sitemap-help.xml'];
+export const topicPaths = roots.flatMap(root => ['destinations/', 'customs/', 'promotions/'].map(topic => root + topic));
+const sectionMaps = new Map([
+  ['sitemap-tools.xml', toolPaths], ['sitemap-help.xml', helpPaths], ['sitemap-topics.xml', topicPaths],
+]);
+export const sitemapFiles = ['sitemap-home.xml', 'sitemap-guides.xml', 'sitemap-coupons.xml', ...sectionMaps.keys()];
+const sectionTargets = [...sectionMaps].flatMap(([file, paths]) => ['/' + file, ...paths]);
 
 // Independently maintained Simplified Chinese articles keep their published .html URLs.
 export const standaloneGuidePaths = [
@@ -69,7 +74,8 @@ export function checkLocations(file, locations, base, errors) {
     }
     return;
   }
-  const paths = file === 'sitemap.xml' ? sitemapFiles.map(name => '/' + name) : file === 'sitemap-help.xml' ? helpPaths : toolPaths;
+  const paths = file === 'sitemap.xml' ? sitemapFiles.map(name => '/' + name) : sectionMaps.get(file);
+  if (!paths) throw new Error('Unsupported sitemap: ' + file);
   if (locations.length !== paths.length) errors.push(`Expected ${paths.length} locations in ${file}, found ${locations.length}`);
   for (const path of paths) {
     if (!locations.includes(base + path)) errors.push(`${file} missing ${base + path}`);
@@ -168,7 +174,7 @@ export async function checkDiscovery(request, pause = () => wait(500)) {
       if (robots.stop) { row.stopped = true; break; }
       if (robots.info.status !== 200 || !/^text\/plain\b/i.test(robots.info.type)) continue;
       row.policy = policy(robots.body, product);
-      row.blockedTools = ['/sitemap-tools.xml', ...toolPaths, '/sitemap-help.xml', ...helpPaths].filter(target => policy(robots.body, product, target) !== 'allow');
+      row.blockedTools = sectionTargets.filter(target => policy(robots.body, product, target) !== 'allow');
       // A control token only: never send Google-Extended as an HTTP User-Agent.
       if (product === 'Googlebot') row.controls = { 'Google-Extended': policy(robots.body, 'Google-Extended') };
       if (row.policy !== 'allow') continue;

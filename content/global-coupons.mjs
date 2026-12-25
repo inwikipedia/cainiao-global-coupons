@@ -25,7 +25,7 @@ export function completeCountries(site, pages) {
         ${example}<p><a href="${path}tools/discount-calculator/?to=${d.slug}">${u.tools} →</a></p>${facts}
         <h2>${t.faq_title}</h2>${t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`});
       pages.push({...common,url:url+'shipping-calculator/',slug:'shipping-calculator',title:`${country} · ${u.shipping}`,
-        description:`${country} · ${d.currency} · ${u.fees}`,html:`${facts}${calculatorFor(lang,d.currency)}
+        description:`${country} · ${d.currency} · ${u.fees}`,html:`${facts}${calculatorFor(lang,d.currency,d.slug)}
         <h2>${u.compare}</h2><p>${u.step2}</p><p>${u.step3}</p><p><a href="${path}tools/chargeable-weight/">${u.tools} →</a></p>`});
     }
   }

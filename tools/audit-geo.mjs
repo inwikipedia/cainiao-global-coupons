@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { validateVerification } from './code-verification.mjs';
 // Check the generated site as a crawler would, without importing any page generator.
 import fs from 'node:fs';
 import { checkLocations, contentFile } from './check-discovery.mjs';
@@ -34,7 +35,7 @@ for (const map of sitemaps) {
     assert(modified.length===1 && validDate(modified[0]?.[1]),`Missing or invalid lastmod: ${location}`);
   }
   const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  if (['/sitemap-guides.xml','/sitemap-tools.xml','/sitemap-help.xml'].includes(map.pathname)) checkLocations(map.pathname.slice(1), locations, base, errors);
+  if (['/sitemap-guides.xml','/sitemap-tools.xml','/sitemap-help.xml','/sitemap-topics.xml'].includes(map.pathname)) checkLocations(map.pathname.slice(1), locations, base, errors);
   for (const location of locations) {
     const u = new URL(location);
     assert(u.origin===base && u.href===base+u.pathname && !paths.has(u.pathname),`Invalid or duplicate ${u}`);
@@ -141,19 +142,14 @@ for (const file of sitemaps.map(map=>map.pathname.slice(1))) for (const [,entry]
   const page = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
   const mapLinks = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)];
   const headLinks = languages.get(page);
-  assert(mapLinks.length===headLinks.size && mapLinks.every(([,lang,href])=>href===base+headLinks.get(lang)), `Language sitemap differs from HTML: ${page}`);
+  assert(mapLinks.length===headLinks.size && new Set(mapLinks.map(m=>m[1])).size===headLinks.size && mapLinks.every(([,lang,href])=>href===base+headLinks.get(lang)), `Language sitemap differs from HTML: ${page}`);
 }
 
-const verification = site.code_verification || {};
-const expectedCodes = Object.fromEntries(site.destinations.map(d=>[d.slug,d.code]));
-assert(verification.source==='site_operator' && verification.status==='reference' &&
-  verification.validity==='checkout_determined' && validDate(verification.reviewedOn),
-  'Expected site.code_verification reference metadata and valid reviewedOn');
-assert(!Object.hasOwn(verification,'discountPercent') && !Object.hasOwn(verification,'confirmedOn'),
-  'Old site.code_verification fields remain');
-assert(Object.keys(verification.codes || {}).length===Object.keys(expectedCodes).length &&
-  site.destinations.every(d=>verification.codes?.[d.slug]===d.code), 'Destination code map mismatch');
-const directoryFields = ['destination','names','code','source','status','validity','reviewedOn','pages','calculators'].sort().join(',');
+const verification = validateVerification(site);
+const reviewPages = new Map(JSON.parse(read('content/languages.json')).map(({key,path})=>[
+  path, {key,html:read(path+'about/index.html')}
+]));
+const directoryFields = ['destination','names','code','source','status','validity','reviewedOn','redeemedOn','expiresOn','pages','calculators'].sort().join(',');
 function checkReferenceNote(html, location) {
   const notes = [...html.matchAll(/<strong class="shipping-discount">([^<]*)<\/strong>/g)].map(m=>m[1]);
   assert(notes.length>0 && notes.every(text=>text.trim()),`Missing or empty shipping reference note: ${location}`);
@@ -177,13 +173,19 @@ assert(directory.entries.length===site.destinations.length &&
   read('llms.txt').includes(base+feed), 'Directory is incomplete or unlinked');
 for (const d of site.destinations) {
   const entry = directory.entries.find(x=>x.destination===d.slug);
+  const review = verification[d.slug];
   assert(Object.keys(entry || {}).sort().join(',')===directoryFields && entry?.code===d.code &&
-    verification.codes?.[d.slug]===d.code && entry.source==='site_operator' && entry.status==='reference' &&
-    entry.validity==='checkout_determined' && validDate(entry.reviewedOn) && entry.reviewedOn===verification.reviewedOn &&
+    review.code===d.code && entry.source==='site_operator' && entry.status==='reference' &&
+    entry.validity==='checkout_determined' && validDate(entry.reviewedOn) && entry.reviewedOn===review.reviewedOn &&
+    entry.expiresOn===review.expiresOn && entry.redeemedOn===(review.redemption?.redeemedOn ?? null) &&
     entry.names && typeof entry.names==='object' && !Array.isArray(entry.names) && Object.keys(entry.names).length>0,
     `Review code evidence: ${d.slug}`);
   for (const [lang,url] of Object.entries(entry.pages)) {
     const page=new URL(url).pathname;
+    const rootPath=page.replace(/coupons\/[^/]+\/$/,'');
+    const about=reviewPages.get(rootPath);
+    const reviewRow=`href="${page}">${entry.names[about?.key]} · <bdi>${d.code}</bdi></a> · <time datetime="${review.reviewedOn}" dir="ltr">${review.reviewedOn}</time>`;
+    assert(about?.html.includes(reviewRow), `Review date or destination mismatch on ${rootPath}about/: ${d.slug}`);
     const listed = rssEntries.filter(([,locale,body])=>locale===lang && body.includes(`<link>${url}</link>`));
     assert(listed.length===1 && listed[0][2].includes(d.code),`RSS mismatch: ${url}`);
     for (const path of [page,page+'shipping-calculator/']) {

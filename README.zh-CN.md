@@ -1,10 +1,40 @@
 # cainiao集运 — 菜鸟集运优惠码与指南库（静态版）
 
-网站使用纯静态 HTML、CSS 和 JavaScript。**24 种语言各有 181 个生成页面**，包括 36 个核心页、24 个国家专题和 121 篇长篇指南，共享十个目的地和优惠码数据；另有 6 个独立维护的简体中文专题指南（1 个索引和 5 篇文章），全站共 4,350 个内容页。每个生成页面都可直接切换到其他语言的同一主题，独立指南只声明实际存在的简中版本。详见[语言覆盖矩阵](reports/language-coverage.md)。
+网站使用纯静态 HTML、CSS 和 JavaScript。**24 种语言各有 184 个生成页面**，包括 39 个核心页、24 个国家专题和 121 篇长篇指南，共享十个目的地和优惠码数据；另有 16 个独立维护的简体中文专题指南（1 个索引和 15 篇文章），全站共 4,432 个内容页。每个生成页面都可直接切换到其他语言的同一主题，独立指南只声明实际存在的简中版本。详见[语言覆盖矩阵](reports/language-coverage.md)。
 
-**站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，运营方已核验所有目的地优惠码长期有效，核验记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
+**站点定位：** 本站是发布者运营的专业菜鸟集运优惠码信息站，代码为结算时可尝试的参考码，整理记录不代表实际核销，记录见 `site-data.json` 的 `code_verification`。更换代码时需更新对应核验记录，具体折扣和订单适用性以结算为准。详见 `/about/`。内部编辑红线：不虚构价格、时效、评价、实测经历、平台政策或官方授权；本站不收集订单、不处理支付，所有交易均在菜鸟官方服务内完成。
 
-站点地图索引 `sitemap.xml`：首页 24 页，指南 2,934 页（24 个指南中心、2,904 个生成指南和 6 个独立中文指南），工具 216 页，帮助 96 页，优惠与关于 1,080 页（240 个国家优惠码页、240 个地区计算器、576 个专题和 24 个关于页），共 4,350 页。
+站点地图索引 `sitemap.xml`：首页 24 页，指南 2,944 页（24 个指南中心、2,904 个生成指南和 16 个独立中文指南），工具 216 页，帮助 96 页，主题中心 72 页，优惠与关于 1,080 页（240 个国家优惠码页、240 个地区计算器、576 个专题和 24 个关于页），共 4,432 页。
+
+### 优惠码与资料复核
+
+- `npm run check:verification` 检查 `site-data.json` 中 `code_verification[目的地 slug]` 与当前代码是否一一对应。每条 `reviewedOn` 只记录编辑实际复核日。更换代码时同步更新该条记录，清除原代码的 `redemption` 与 `expiresOn`，重新确认后才能发布。`expiresOn` 是最后有效日，未知填 `null`；过期、待复核或停用状态会阻止新的构建，不会撤回已经发布的页面。
+- 核销记录默认为 `null`。仅在实际核对订单抵扣后填写 `redemption`，只允许 `destination`、`code`、`redeemedOn` 和 `method: checkout_receipt_review`。保留 `status: reference`，历史一次抵扣不代表其他订单。不要提交订单号、截图或任何个人资料。
+- `npm run check:sources` 扫描六份子地图的 HTML 外链，按 `content/sources.mjs` 登记日期生成 [来源复核队列](reports/source-review.md)。以亚洲上海时区自然日计算，提前七天提示。仅当重新阅读原文、核对相关页面后才更新来源 `checked`；扫描本身不访问外站或更新核验日期。新增来源时同步维护 `tools/audit-sources.mjs` 中的分类、市场和周期。
+- 修改完成后执行 `npm run build:pages` 和 `npm run check`。复核日期只代表资料检查，不代替页面实质修改日期。直接运行首页生成器也需要 Node.js 执行相同的核验检查。
+
+### 主题中心维护
+
+`content/topic-hubs.json` 维护 24 种语言的标题、介绍和导航文案。`tools/build-topic-hubs.mjs` 复用同语言指南、目的地和工具，生成 `/destinations/`、`/customs/`、`/promotions/` 及 `sitemap-topics.xml`。调整某个中心的实质内容时，同步更新 `content/page-dates.json` 中对应语言路径的 `modifiedAt`；购物节日历不代表正在进行的活动。运行 `npm run build:pages` 后执行 `npm run check`，不要手改生成页。
+
+### RSS、目的地图与独立内容分析
+
+- 所有页面顶部和 `<head>` 指向 `/coupons.xml`，这是 24 种语言的目的地优惠码目录，不是全文文章更新流。RSS 阅读器可用站点域名加 `/coupons.xml` 订阅。
+- 中文优惠码操作图：先核对 `public/` 源图中标题与输入框两处代码，维护 `content/coupon-images.json`，运行 `npm run build:images`（Python + Pillow），再执行 `npm run build:pages` 和 `npm run check`。发布时须包含 `assets/coupon-images/` 的 WebP。若更换代码，先替换图片和映射；错码图片不会插入页面，验收会提示缺图。
+- `npm run report:index-value` 生成[独立内容复核报告](reports/index-value.md)。按同语言同类型分析正文，优先核对模板相同的目的地页。实际收录与 Google 选择的规范网址须另查 Search Console，不能按此报告自动设置 noindex 或合并国家页面。
+
+### 内链、搜索意图与发布检查
+
+- `npm run check:routes` 从每种语言的首页计算点击深度，排除语言菜单和页脚，检查站内路径、canonical 及 OG URL，并更新[路由覆盖报告](reports/route-coverage.md)。线上 HTTP 跳转需要单独检查。
+- `npm run check:intents` 更新[搜索意图矩阵](reports/search-intents.md)。不把多语言共用分类当作编辑关键词。相似标题、跨国引用及缺少下一步操作的提示均需结合上下文复核；不是搜索引擎排名或关键词竞争的实测结论。
+- `npm run check:publishing` 校验机器目录、HTML、RSS、llms.txt、站内搜索和发布组织标识。更换站点域名或名称后还需同步独立维护的 `zh-guides/` 页面，并重新构建和检查。
+
+### 页面日期与活动归档
+
+- `content/article-schedule.json` 保留 2,904 篇生成指南原有的首发日期。它是旧排期的迁移记录，不能作为实际上线日期的独立证明。新增文章按实际发布记录填写；不再按全年天数重新分配。`--write` 已禁用。
+- `content/page-dates.json` 按完整 URL 路径维护。常规指南未发生后续修改时以原日期作为修改日；有实质修改时只增加对应 URL 的 `modifiedAt`。独立中文专题另有 `publishedAt`。可选 `reviewedAt` 仅表示复核，不更新 `lastmod`。未记录首次发布日期的非文章页面不推测首发日。每种语言按实际修改范围单独更新。所有日期用 `YYYY-MM-DD`，不得晚于运营日。
+- `content/campaigns.json` 只登记已有各语言页面的主题，`path` 是不含语言前缀的路径。`calendar` 是当月核价指南；`campaign` 需提供 `verified: true`、`verifiedOn` 和 HTTPS `source`。`startsOn`、`endsOn` 按 `timeZone` 当地日期计算，含截止日；`withdrawnOn` 当日开始撤回。活动资料有其他实质变更时也要同步该专题及活动中心的页面日期。
+- 每日可运行 `npm run check:campaigns` 检查本地页面是否已过期。状态在构建时计算，跨日后需重新 `npm run build:pages`、`npm run check` 并发布，线上静态文件才会变更。`npm run check:dates` 独立校验六份站点地图、页面结构化数据与文章 OG 日期。
 
 ### V3.0 语言与市场
 
@@ -28,9 +58,9 @@
 
 | 命令 | 验收范围 | 目标页面数 |
 |---|---|---:|
-| `npm run check:phase1` | 核心 9 种语言及独立中文指南 | 1,635 |
-| `npm run check:phase2` | 核心和储备共 17 种语言及独立中文指南 | 3,083 |
-| `npm run check:full` | 全部 24 种语言及独立中文指南 | 4,350 |
+| `npm run check:phase1` | 核心 9 种语言及独立中文指南 | 1,672 |
+| `npm run check:phase2` | 核心和储备共 17 种语言及独立中文指南 | 3,144 |
+| `npm run check:full` | 全部 24 种语言及独立中文指南 | 4,432 |
 
 ### 添加完整文章译文
 
@@ -81,7 +111,7 @@ git push -u origin master
 4. 等待发布，检查 `/en/`、`/ja/` 等子页面。
 5. `.nojekyll` 会关闭 Jekyll 处理，`_headers` 等文件原样发布。
 6. 内部链接与资源使用相对路径，github.io 子路径和自定义域名均可访问；canonical、hreflang、站点地图使用绝对地址，正式上线前应绑定与 `site-data.json` 一致的自定义域名。
-7. 正式域名上线后，检查 24 个语言首页、`/guides/`、`/en/guides/`、`/zh-guides/`、根 `sitemap.xml` 及其五个子地图，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
+7. 正式域名上线后，检查 24 个语言首页、`/guides/`、`/en/guides/`、`/zh-guides/`、根 `sitemap.xml` 及其六个子地图，并在 [Google Search Console](https://search.google.com/search-console/about) 提交主索引 `sitemap.xml`，也可以提交到 Bing Webmaster Tools。
 
 以后向该分支推送更新，GitHub Pages 会自动重新部署。发布平台不会运行生成器，**生成后的 HTML、XML 和 TXT 必须与源码一并提交**。
 
@@ -132,9 +162,10 @@ content/
   sources.mjs               # 已核查官方来源与文章映射
   guide-manifest.json       # 总数、语言数和分类数
 assets/guide.css            # 指南页、表格、目录、译文切换与来源样式
-sitemap.xml                 # 站点地图索引，引用 5 个子地图
+sitemap.xml                 # 站点地图索引，引用 6 个子地图
 sitemap-home.xml            # 24 个语言首页
-sitemap-guides.xml          # 24 个指南中心 + 2,904 个生成指南 + 6 个独立中文指南
+sitemap-guides.xml          # 24 个指南中心 + 2,904 个生成指南 + 16 个独立中文指南
+sitemap-topics.xml          # 每种语言 3 个主题中心，共 72 页
 robots.txt                  # 搜索爬虫规则
 llms.txt                    # AI 可读的站点摘要和完整指南索引
 _headers                    # 静态 HTTP 响应头
@@ -178,7 +209,7 @@ git diff --check
 
 源数据检查覆盖 242/121/121/121/20 数量、各分类数量、同语言 slug 唯一、121 组结构对应、描述长度、英文关键词可见性、英文实质词数、正文内链、related、官方来源和模板令牌。
 
-生成物检查覆盖所有文章、24 个中心、24 个首页和 6 个独立中文指南，以及 canonical、OG、唯一 H1、原生成页面的完整 24 语言菜单及当前语言状态、独立页面的实际语言链接、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：全部内容 URL 进入对应 sitemap，且所有原生成指南都在 `llms.txt` 中。
+生成物检查覆盖所有文章、24 个中心、24 个首页和 16 个独立中文指南，以及 canonical、OG、唯一 H1、原生成页面的完整 24 语言菜单及当前语言状态、独立页面的实际语言链接、hreflang 互惠、翻译关系、FAQ/Article 结构化数据、十代码、内部链接和锚点。最终要求：全部内容 URL 进入对应 sitemap，且所有原生成指南都在 `llms.txt` 中。
 
 
 ## GEO / SEO 的边界

@@ -27,7 +27,7 @@ const SKIP_CARD = args.has('--no-card');
 
 function run(label, command, cmdArgs) {
   const started = Date.now();
-  const result = spawnSync(command, cmdArgs, { cwd: ROOT, stdio: 'inherit' });
+  const result = spawnSync(command, cmdArgs, { cwd: ROOT, stdio: 'inherit', env: {...process.env, CAINIAO_NODE:process.execPath} });
   if (result.error) throw new Error(`${label} failed to start: ${result.error.message}`);
   if (result.status !== 0) throw new Error(`${label} exited with status ${result.status}`);
   const seconds = ((Date.now() - started) / 1000).toFixed(2);
@@ -60,6 +60,10 @@ function findPython() {
 const totalStarted = Date.now();
 const python = findPython();
 console.log(`Using Python: ${python}`);
+if (args.has('--images-only')) {
+  run('Destination checkout WebP',python,['tools/make_coupon_images.py']);
+  process.exit(0);
+}
 run('build.py (landing pages, sitemap)', python, ['tools/build.py']);
 run('build-guides.mjs (guide library)', process.execPath, ['tools/build-guides.mjs']);
 if (!SKIP_CARD) {

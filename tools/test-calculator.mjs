@@ -23,8 +23,8 @@ test('localized markup, currency options and native validation', () => {
 });
 
 // Exercise the actual deferred script with a minimal form, without building pages.
-function fixture(lang = 'en', legacy = false, currency = 'CNY') {
-  const html = calculatorFor(lang, currency);
+function fixture(lang = 'en', legacy = false, currency = 'CNY', market = '') {
+  const html = calculatorFor(lang, currency, market);
   const fields = {};
   const handlers = {};
   const output = {};
@@ -35,6 +35,11 @@ function fixture(lang = 'en', legacy = false, currency = 'CNY') {
   for (const [, name, step] of html.matchAll(/<input name="(\w+)"[^>]*step="([\d.]+)"/g)) {
     const control = fields[name] = { value: '' };
     if (!legacy && step === '0.01') units.push({ closest: () => ({ control }) });
+  }
+  if (market==='canada') {
+    const [,complete,partial]=html.match(/data-complete="([^"]+)" data-partial="([^"]+)"/);
+    fields.goods.closest=()=>({dataset:{complete,partial}});
+    for (const id of ['A','B']) fields[id+'tax']={value:'unknown',addEventListener:(name,fn)=>listen(id+name,fn)};
   }
   const form = {
     dataset: {}, elements: { namedItem: name => fields[name] }, addEventListener: listen,
@@ -140,3 +145,50 @@ for (const [lang, currency, weight, warning, compare, tie, none, short, saved, t
     }
   });
 }
+
+test('Canadian landed costs: missing charges, included taxes, zero fees, discount scope, reset',()=>{
+  const {fields,fill,submit,handlers,output,details}=fixture('zh-CN',false,'CAD','canada');
+  fields.currency.value='CAD'; handlers.change();
+  fill('A',{price:'48',rate:'0'}); fill('B',{price:'36',rate:'0'});
+  fields.goods.value='120';
+  const tax=(id,value)=>{fields[id+'tax'].value=value;handlers[id+'change']();};
+  assert.ok(fields.Aextra.disabled);
+  tax('A','included'); tax('B','excluded');
+  assert.ok(!fields.Bextra.disabled);
+  fields.Bextra.value='10';fields.Bbroker.value='5';
+  submit();
+  assert.match(output.textContent,/已知小计/);
+  assert.doesNotMatch(output.textContent,/更省|同价/);
+  fields.Abroker.value='0';submit();
+  assert.match(output.textContent,/线路 A 更省，预计少付 CAD 3.00/);
+  assert.match(details[0].textContent,/到手成本: CAD 168.00/);
+  assert.match(details[1].textContent,/到手成本: CAD 171.00/);
+  fields.Bdiscount.value='99';submit();
+  assert.match(details[1].textContent,/到手成本: CAD 135.00/);
+  tax('B','included');assert.equal(fields.Bextra.value,'');assert.ok(fields.Bextra.disabled);
+  submit();assert.match(details[1].textContent,/到手成本: CAD 125.00/);
+  tax('B','unknown');submit();assert.match(output.textContent,/已知小计/);
+  tax('B','excluded');submit();assert.match(output.textContent,/已知小计/);
+  fields.Bextra.value='0';fields.goods.value='';submit();assert.match(output.textContent,/已知小计/);
+  handlers.reset();assert.ok(fields.Bextra.disabled);assert.equal(output.textContent,'');
+});
+
+test('Canada-only inputs, source links and lastmod match all localized route pages',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  const sitemap=read('sitemap-coupons.xml');
+  const translations=JSON.parse(read('content/canada-cost.json'));
+  for(const {key,path} of JSON.parse(read('content/languages.json'))){
+    for(const suffix of ['','shipping-calculator/']){
+      const route=path+'coupons/canada/'+suffix;
+      const page=read(route.slice(1)+'index.html');
+      assert.match(page,/id="canada-sources"/);
+      assert.ok(page.includes('"dateModified":"2026-12-25"'));
+      assert.ok(sitemap.includes(route+'</loc><lastmod>2026-12-25</lastmod>'));
+      if(suffix){
+        assert.ok(page.includes(translations[key].partial));
+        for(const name of ['goods','Atax','Btax','Aextra','Bextra','Abroker','Bbroker'])assert.ok(page.includes(`name="${name}"`));
+      }
+    }
+    assert.ok(!read(path.slice(1)+'coupons/australia/shipping-calculator/index.html').includes('name="goods"'));
+  }
+});

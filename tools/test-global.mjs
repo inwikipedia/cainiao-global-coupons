@@ -1,3 +1,4 @@
+import { modifiedAt } from './page-dates.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -48,6 +49,11 @@ test('language navigation on all public pages uses real destinations and accurat
   const all = new Set(sitemapFiles.flatMap(urls));
   for(const path of all){
     const markup=html(path);
+    const prefix=locales.find(l=>l.path!=='/' && path.startsWith(l.path))?.path ?? '/';
+    const destinations=new Set([...markup.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([,href])=>new URL(href,site.site_url+path).href));
+    for(const slug of ['destinations','customs','promotions']) {
+      assert.ok(destinations.has(site.site_url+prefix+slug+'/'),`${path} missing local ${slug} navigation`);
+    }
     if(standaloneGuidePaths.includes(path)) {
       assert.match(markup,/<html lang="zh-CN">/,path);
       assert.equal([...markup.matchAll(/<a\b[^>]*class=(["'])language-tab\1/g)].length,0,path);
@@ -127,10 +133,10 @@ test('localized indexes include all same-language pages with exact destinations'
 
 test('core pages, country topics and starter guide always switch to the same topic',()=>{
   const relative=urls('sitemap-tools.xml').concat(urls('sitemap-help.xml')).filter(p=>/^\/(tools|help)\//.test(p));
-  relative.push('/','/about/','/guides/','/guides/china-consolidation-shipping-guide/');
+  relative.push('/','/destinations/','/customs/','/promotions/','/about/','/guides/','/guides/china-consolidation-shipping-guide/');
   for (const d of site.destinations) relative.push(`/coupons/${d.slug}/`,`/coupons/${d.slug}/shipping-calculator/`);
   relative.push(...urls('sitemap-coupons.xml').filter(p=>p.startsWith('/coupons/') && !relative.includes(p)));
-  assert.equal(relative.length,61);
+  assert.equal(relative.length,64);
   for (const l of locales) for(const suffix of relative){
     const url=l.path+suffix.slice(1), page=html(url);
     const links=[...page.matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)"/g)];
@@ -172,7 +178,18 @@ test('all generated guide translations preserve article sections, questions, tab
       const actual=shape(page);
       assert.deepEqual(actual,expected,url);
       assert.doesNotMatch(page,/\{\{[^{}]+\}\}|\uFFFD/);
-      assert.equal([...page.matchAll(/<code class="cs-code"/g)].length,10,url);
+      const destination=site.destinations.find(d=>{
+        const name=d.slug==='united-states'?'us':d.slug;
+        return ['route-comparison','customs-and-duties','shopping-festival-calendar','shopping-holiday-calendar'].some(t=>slug===`${name}-${t}`) || slug===`taobao-shipping-to-${name}`;
+      });
+      assert.match(page,/<(?:section|aside) class="(?:code-strip|codebox|cta-panel)" id="codes"/,url);
+      const expectedCodes=slug==='cainiao-promo-codes-explained'?site.destinations.map(d=>d.code):destination?[destination.code]:[];
+      assert.deepEqual([...page.matchAll(/data-copy="([^"]+)"/g)].map(m=>m[1]),expectedCodes,url);
+      if (destination) {
+        const landing=url.split('guides/')[0]+'coupons/'+destination.slug+'/';
+        assert.ok(page.includes(`href="${landing}"`),url);
+        assert.ok(html(landing).includes(`href="${url}"`),landing);
+      }
       for (const [,href,lang] of page.matchAll(/<a class="language-tab" href="([^"]+)" hreflang="([^"]+)"/g)) {
         const locale=locales.find(l=>l.hreflang===lang);
         const target=locale.path+'guides/'+slug+'/';
@@ -182,14 +199,62 @@ test('all generated guide translations preserve article sections, questions, tab
   }
 });
 
-test('localized guide directories list every available article in that language',()=>{
-  const all=urls('sitemap-guides.xml');
-  for(const {path,key} of locales.slice(2)){
+test('22 localized guide hubs link to nine named, focusable categories in reading order',()=>{
+  const local=locales.filter(l=>!['/','/en/'].includes(l.path));
+  assert.equal(local.length,22);
+  for(const {path,key,hreflang} of local){
+    const hub=path+'guides/', page=html(hub);
+    const rtl=['ar','ur'].includes(key);
+    assert.ok(page.includes(`<html lang="${hreflang}"${rtl?' dir="rtl"':''}>`),hub);
+    const title=page.match(/<h1>([^<]+)<\/h1>/)?.[1];
+    const nav=page.match(/<nav class="hub-nav" aria-label="([^"]+)">([\s\S]*?)<\/nav>/);
+    assert.ok(nav && title && nav[1]===title,hub);
+    const links=[...nav[2].matchAll(/<a href="#([\w-]+)">([^<]+)<\/a>/g)].map(([,id,label])=>[id,label]);
+    const sections=[...page.matchAll(/<section id="([\w-]+)" tabindex="-1" aria-labelledby="\1-title"><h2 id="\1-title">([^<]+)<\/h2><div class="local-library">/g)];
+    assert.equal(sections.length,9,hub);
+    assert.ok(nav.index<sections[0].index,hub);
+    assert.deepEqual(links,sections.map(([,id,label])=>[id,label]),hub);
+    for(const [id] of links){
+      assert.equal(page.split(` id="${id}"`).length-1,1,hub+'#'+id);
+      assert.equal(page.split(` id="${id}-title"`).length-1,1,hub+'#'+id+'-title');
+    }
+  }
+});
+
+test('guide hubs list each local article once and hub-grid dates preserve publication separately from sitemap revisions',()=>{
+  const schedule=JSON.parse(read('/content/article-schedule.json'));
+  const lastmod=new Map();
+  for(const [,entry] of read('/sitemap-guides.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)){
+    const loc=entry.match(/<loc>([^<]+)<\/loc>/)[1];
+    lastmod.set(new URL(loc).pathname,entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]);
+  }
+  for(const {path} of locales){
     const hub=path+'guides/';
-    const expected=all.filter(url=>url.startsWith(hub)&&url!==hub).sort();
-    const sectionLinks=[...html(hub).matchAll(/<div class="local-library">([\s\S]*?)<\/div>/g)]
-      .flatMap(([,links])=>[...links.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]));
-    assert.deepEqual(sectionLinks.sort(),expected,key);
+    const expected=[...lastmod.keys()].filter(url=>url.startsWith(hub)&&url!==hub);
+    assert.ok(expected.length,hub);
+    const page=html(hub);
+    assert.doesNotMatch(page,/class="guide-footer-note"/,hub);
+    const links=[];
+    if(hub!=='/guides/' && hub!=='/en/guides/'){
+      for(const [,list] of page.matchAll(/<div class="local-library">([\s\S]*?)<\/div>/g)){
+        for(const [,href] of list.matchAll(/<a href="([^"]+)"/g)) links.push(href);
+      }
+    }
+    for(const [,grid] of page.matchAll(/<div\b[^>]*class="[^"]*\bhub-grid\b[^"]*"[^>]*>([\s\S]*?)<\/section>/g)){
+      for(const [,href,card] of grid.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)){
+        const url=new URL(href,site.site_url+hub).pathname;
+        links.push(url);
+        const date=schedule[contentFile(url)];
+        assert.ok(date,`Missing schedule: ${url}`);
+        const times=[...card.matchAll(/<time\b[^>]*>/g)];
+        assert.equal(times.length,1,`Expected one time per card: ${url}`);
+        const datetime=times[0][0].match(/\sdatetime="([^"]+)"/)?.[1];
+        assert.equal(card.match(/<time\b[^>]*>([^<]+)<\/time>/)?.[1],date,`Visible date: ${url}`);
+        assert.equal(datetime,date,`Card date differs from schedule: ${url}`);
+        assert.equal(modifiedAt(url,date),lastmod.get(url),`Revision differs from sitemap: ${url}`);
+      }
+    }
+    assert.deepEqual(links.sort(),expected.sort(),hub);
   }
 });
 
@@ -232,5 +297,40 @@ test('regional shopping calendars preserve every date and English event name in 
       assert.equal(en.replaceAll('&#39;',"'").replaceAll('&amp;','&'),originalName,url+' '+i);
       if(key!=='ja') assert.doesNotMatch(label,/\p{Script=Han}/u,url+' '+i);
     });
+  }
+});
+
+test('topic hubs connect local entry pages, tools, restrictions and calendar guides',()=>{
+  const allTopics=urls('sitemap-topics.xml');
+  const llms=read('/llms.txt');
+  assert.equal(allTopics.length,72);
+  for(const {path} of locales){
+    const hubs=['destinations/','customs/','promotions/'].map(name=>path+name);
+    const links=url=>new Set([...html(url).matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([,href])=>new URL(href,site.site_url+url).pathname));
+    for(const from of [path,path+'guides/',path+'tools/',path+'help/',path+'help/restrictions/',...hubs]){
+      const targets=links(from);
+      for(const hub of hubs) assert.ok(targets.has(hub),`${from} → ${hub}`);
+    }
+    for(const url of hubs){
+      assert.ok(allTopics.includes(url) && llms.includes(`](${site.site_url+url})`),url);
+      const page=html(url);
+      const data=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      assert.equal(data['@type'],'CollectionPage');
+      const items=data.mainEntity.itemListElement;
+      assert.ok(items.length>=8,url);
+      const targets=links(url);
+      for(const [i,item] of items.entries()){
+        assert.equal(item.position,i+1);
+        assert.ok(targets.has(new URL(item.url).pathname),item.url);
+      }
+    }
+    const markets=links(hubs[0]), tools=links(path+'tools/');
+    for(const {slug} of site.destinations){
+      const root=path+'coupons/'+slug+'/';
+      assert.ok(markets.has(root) && markets.has(root+'shipping-calculator/') && tools.has(root+'shipping-calculator/'),root);
+    }
+    assert.ok(links(hubs[1]).has(path+'help/restrictions/'));
+    assert.ok(links(path+'help/restrictions/').has(path+'guides/customs-documents/'));
+    assert.ok(links(hubs[2]).has(path+'guides/verify-destination-promo-code/'));
   }
 });
