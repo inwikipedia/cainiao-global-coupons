@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">加拿大集运｜CAONLY 运费 8 折结算指南</title>
+  <desc id="desc">确认收货地为加拿大，输入 CAONLY 并核对运费明细。100 元符合条件的运费，乘以 0.8，折后为 80 元。</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0A2242"/><stop offset="1" stop-color="#102D59"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#9BC1FF" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect width="1200" height="720" fill="#0B2243"/>
+  <rect width="1200" height="720" fill="url(#background)"/>
+  <rect x="640" width="560" height="720" fill="url(#grid)"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+    <path d="M64 67h18" stroke="#FF7971" stroke-width="4" stroke-linecap="round"/>
+    <text x="98" y="75" fill="#CCDFFF" font-size="21" font-weight="700">菜鸟集运 · 加拿大</text>
+    <text x="1136" y="75" fill="#91AAD1" font-family="Consolas, monospace" font-size="17" letter-spacing="3" text-anchor="end">CA / CHECKOUT</text>
+    <path d="M64 101h1072" stroke="#395478"/>
+
+    <text x="64" y="190" fill="#F8FAFF" font-size="58" font-weight="700">加拿大集运</text>
+    <text x="64" y="279" fill="#F8FAFF" font-size="60" font-weight="700">运费<tspan fill="#FFC2A4" font-size="79"> 8 折</tspan></text>
+    <text x="67" y="332" fill="#ADC4EC" font-size="21">国际运费结算指南</text>
+
+    <rect x="64" y="369" width="404" height="99" rx="16" fill="#193960" stroke="#4D6FA3"/>
+    <text x="88" y="399" fill="#AABFE2" font-size="16" font-weight="700">优惠码</text>
+    <text x="88" y="445" fill="#FFF" font-family="Consolas, monospace" font-weight="700" font-size="44" letter-spacing="4">CAONLY</text>
+    <path d="M412 413h17v17h-17z M411 424h-7v-19h19v7" fill="none" stroke="#AFC7F7" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <rect x="536" y="138" width="600" height="330" rx="24" fill="#F3F7FE"/>
+    <rect x="564" y="162" width="100" height="34" rx="8" fill="#E4EDFF"/>
+    <text x="614" y="185" text-anchor="middle" fill="#254B83" font-size="17" font-weight="700">运费试算</text>
+    <text x="1107" y="186" text-anchor="end" fill="#546881" font-family="Consolas, monospace" font-size="18" letter-spacing="2">CNY</text>
+    <text x="566" y="245" fill="#4A5E78" font-size="21">符合条件的运费</text>
+    <text x="1107" y="245" text-anchor="end" fill="#162D4F" font-size="27" font-weight="700">¥100</text>
+    <path d="M566 268h541" stroke="#D7E1F0"/>
+    <text x="566" y="311" fill="#142D51" font-size="23" font-weight="700">折后运费</text>
+    <text x="1107" y="327" text-anchor="end" fill="#104FA4" font-size="59" font-weight="700">¥80</text>
+    <text x="566" y="353" fill="#536A88" font-size="17">100 × 0.8 = 80</text>
+    <rect x="564" y="381" width="544" height="57" rx="10" fill="#E4EDFF"/>
+    <text x="583" y="416" fill="#29476D" font-size="18">税费、清关费等单独核对，以结算明细为准。</text>
+
+    <path d="M64 511h1072" stroke="#395478"/>
+    <g fill="#F8FAFF" font-size="23" font-weight="700">
+      <text x="64" y="584">确认收货地</text><text x="437" y="584">输入 CAONLY</text><text x="808" y="584">核对折后金额</text>
+    </g>
+    <g fill="#FFBDA4" font-family="Consolas, monospace" font-size="17" font-weight="700" letter-spacing="2">
+      <text x="64" y="550">01</text><text x="437" y="550">02</text><text x="808" y="550">03</text>
+    </g>
+    <g fill="#ABC0E2" font-size="18">
+      <text x="64" y="620">选择寄往加拿大的包裹</text><text x="437" y="620">在国际运费结算页使用</text><text x="808" y="620">展开优惠明细，再付款</text>
+    </g>
+    <path d="M397 542v83m374-83v83" stroke="#395478"/>
+  </g>
+</svg>

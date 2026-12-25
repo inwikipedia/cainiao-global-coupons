@@ -2,7 +2,7 @@
 import json
 from io import BytesIO
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 assets = ROOT / 'assets' / 'coupon-images'
@@ -16,13 +16,17 @@ for market in site['destinations']:
         continue  # Never republish a graphic for a different code.
     source = ROOT / 'public' / entry['file']
     with Image.open(source) as im:
-        if im.size != (1672, 941):
+        if im.size != tuple(entry.get('sourceSize', [1672, 941])):
             raise ValueError(f'Check the new image dimensions: {source}')
         for width in (640, 1280):
             target = assets / f"{market['slug']}-{entry['code'].lower()}-{width}.webp"
             buf = BytesIO()
-            im.convert('RGB').resize((width, width * 9 // 16), Image.Resampling.LANCZOS).save(
-                buf, 'WEBP', quality=89, method=6)
+            size = (width, width * 9 // 16)
+            rgb = im.convert('RGB')
+            # The illustrated guide has safe margins; crop its background to 16:9 without stretching text.
+            scaled = (ImageOps.fit(rgb, size, Image.Resampling.LANCZOS) if entry.get('kind') == 'shipping-guide'
+                      else rgb.resize(size, Image.Resampling.LANCZOS))
+            scaled.save(buf, 'WEBP', quality=89, method=6)
             data = buf.getvalue()
             total += len(data)
             if not target.exists() or target.read_bytes() != data:

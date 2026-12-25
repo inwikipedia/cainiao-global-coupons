@@ -76,6 +76,11 @@ test('each Chinese coupon page has one matching responsive checkout image and im
     assert.ok(figure?.includes(`src="${src}"`) && figure.includes(`${src.replace('1280','640')} 640w`),url);
     const alt=figure.match(/alt="([^"]+)"/)?.[1];
     assert.ok(alt?.includes(zh) && alt.includes(code),url);
+    if(slug==='canada') {
+      assert.match(alt,/结算指南.*100 元.*80 元/);
+      assert.match(figure,/运费试算/);
+      assert.doesNotMatch(figure,/红框|界面示例/);
+    }
     for (const width of [640,1280]) {
       const file=readFileSync(new URL('..'+src.replace('1280',width),import.meta.url));
       assert.equal(file.toString('ascii',8,12),'WEBP');

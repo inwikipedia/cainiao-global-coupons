@@ -8,8 +8,10 @@
     "code": "USONLY"
   },
   "canada": {
-    "file": "cainiao-coupons -canada-caonly.png",
-    "code": "CAONLY"
+    "file": "cainiao-caonly-checkout-guide.png",
+    "code": "CAONLY",
+    "kind": "shipping-guide",
+    "sourceSize": [1200, 720]
   },
   "japan": {
     "file": "cainiao-coupons -jp-jponly.png",
