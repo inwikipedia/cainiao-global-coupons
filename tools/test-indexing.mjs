@@ -23,3 +23,12 @@ test('JSONL, foreign property, duplicate entries and URLs outside sitemap',()=>{
   assert.throws(()=>summarize(pages,[{url:'https://example.org/',status:'pass'}]),/Wrong/);
   assert.throws(()=>inspectionRows('[{}]'),/inspectionUrl/);
 });
+
+test('pasted Search Console TSV preserves dates and flags publication after a crawl',()=>{
+  const rows=issueRows(`URL\tLast crawled\n \n${a}\t2026/1/3\n \n这些 先分析`);
+  assert.equal(rows[0].lastCrawl,'2026-01-03');
+  const sample=new Map([[a,{language:'zh',family:'guides',published:'2026-01-04',modified:'2026-02-05'}]]);
+  assert.equal(summarize(sample,rows).totals.publishedAfterCrawl,1);
+  assert.throws(()=>issueRows(`URL\tLast crawled\n${a}\t2026/2/29`),/Invalid crawl date/);
+  assert.equal(issueRows(`URL\tLast crawled\n${a}\t`)[0].lastCrawl,undefined);
+});
