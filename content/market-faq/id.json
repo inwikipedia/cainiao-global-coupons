@@ -1,0 +1,12 @@
+{
+  "australia": ["Apa yang perlu dicek sebelum mengirim furnitur kayu ke Australia?","Tanyakan jenis kayu dan bahan kemasan, termasuk peti atau palet, kepada penjual. Kirim foto furnitur dan kemasannya ke pihak ekspedisi untuk diperiksa sebelum pengiriman."],
+  "united-states": ["Kapan batas terakhir asrama di AS menerima paket sebelum libur?","Tanyakan tanggal dan jam terakhir penerimaan paket ke petugas asrama. Jika paket mungkin tiba setelahnya, minta saran alamat alternatif."],
+  "canada": ["Bagaimana cara mengecek biaya jasa pengurusan pabean untuk kiriman ke Kanada?","Minta pihak ekspedisi mencantumkan biaya jasa pengurusan pabean di baris terpisah dari bea dan pajak impor. Tanyakan siapa yang akan menagih biaya jasa tersebut."],
+  "japan": ["Bagaimana menulis nama gedung dan nomor unit di Jepang?","Minta penerima mengirimkan nama gedung dalam tulisan Jepang beserta nomor unit. Salin persis seperti yang diberikan, termasuk nama blok jika ada."],
+  "singapore": ["Bisakah pengambilan paket di Singapura diwakilkan?","Tanyakan kepada petugas titik pengambilan apakah wakil boleh mengambil paket serta bentuk surat kuasa atau bukti identitas yang perlu dibawa."],
+  "thailand": ["Bagaimana memastikan ejaan alamat di Thailand sudah benar?","Minta penerima menuliskan alamat dalam aksara Thai. Cocokkan ejaan nama jalan, distrik, dan provinsi serta periksa kode posnya."],
+  "taiwan": ["Bagaimana jika data penerima di Taiwan tidak cocok?","Minta penerima mencocokkan nama dan nomor telepon pada pesanan dengan data pengiriman. Jika ada perbedaan, hubungi pihak ekspedisi untuk memperbaikinya sebelum paket dikirim."],
+  "malaysia": ["Perlukah meminta tarif baru jika alamat berubah dari Semenanjung Malaysia ke Sarawak?","Berikan alamat lengkap dan kode pos baru kepada pihak ekspedisi. Minta penawaran baru dan pastikan alamat tersebut terjangkau sebelum menyetujui perubahan."],
+  "russia": ["Bagaimana mengetahui batas waktu pengambilan paket di Rusia?","Cek tanggal dan jam terakhir pada notifikasi kedatangan serta jam buka titik pengambilan. Jika tidak sempat, tanyakan kemungkinan perpanjangan sebelum batas waktu berakhir."],
+  "united-kingdom": ["Bolehkah kemasan barang pecah belah dilepas sebelum dikirim ke Inggris?","Minta foto setiap lapisan kemasan dari gudang. Pertahankan kotak asli, bantalan, dan pelindung sudut jika barang bisa bergeser atau saling berbenturan tanpa kemasan tersebut."]
+}

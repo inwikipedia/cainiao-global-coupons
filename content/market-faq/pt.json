@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "O que verificar antes de enviar móveis de madeira para a Austrália?",
+    "Peça ao vendedor que identifique se o móvel é de madeira maciça ou de painéis de madeira e envie fotos da embalagem. Se houver caixote ou palete de madeira, confirme com a transportadora quais informações ela precisa sobre o material."
+  ],
+  "united-states": [
+    "Até quando a residência estudantil nos Estados Unidos recebe encomendas?",
+    "Pergunte ao setor de encomendas em que dia e horário ele encerra o recebimento antes das férias. Se a entrega puder ocorrer depois, combine outro endereço antes do envio."
+  ],
+  "canada": [
+    "Como identificar a taxa de assessoria aduaneira no Canadá?",
+    "Peça que os honorários do despachante aduaneiro apareçam em uma linha separada dos tributos de importação. Se não constarem na cotação, confirme se estão incluídos ou se serão cobrados à parte."
+  ],
+  "japan": [
+    "Como informar o nome do prédio e o número do apartamento no Japão?",
+    "Copie o nome do prédio em japonês conforme o endereço fornecido pelo destinatário e acrescente o número do apartamento. Confira na prévia da etiqueta se os dois dados aparecem por inteiro."
+  ],
+  "singapore": [
+    "Como autorizar outra pessoa a retirar minha encomenda em Singapura?",
+    "Consulte o ponto de retirada para saber se aceita a retirada por terceiros e qual autorização ou documento de identificação a pessoa deve apresentar. Confirme o procedimento antes de ela sair de casa."
+  ],
+  "thailand": [
+    "Como conferir a grafia de um endereço na Tailândia?",
+    "Peça ao destinatário o endereço escrito em tailandês e confira se o subdistrito, o distrito e a província correspondem ao código postal. Se o formulário só aceitar o alfabeto latino, peça que ele confirme essa versão também."
+  ],
+  "taiwan": [
+    "O que fazer se os dados do destinatário em Taiwan não coincidirem?",
+    "Compare o nome e o telefone do pedido com os dados que o destinatário usa para se identificar. Se houver divergência, pergunte à transportadora como corrigir os dados antes do envio."
+  ],
+  "malaysia": [
+    "Preciso de outra cotação se mudar a entrega de Kuala Lumpur para Sabah?",
+    "Solicite uma nova cotação com o endereço completo e o código postal de destino. Antes de confirmar a alteração, confira se há mudança de serviço ou taxa de redirecionamento."
+  ],
+  "russia": [
+    "Como consultar o prazo de retirada de uma encomenda na Rússia?",
+    "Veja o aviso de chegada e confirme com o ponto de retirada a data e o horário limite. Se não puder ir a tempo, pergunte antes do vencimento se é possível prorrogar o prazo."
+  ],
+  "united-kingdom": [
+    "Posso retirar a embalagem de um item frágil antes do envio ao Reino Unido?",
+    "Peça ao armazém fotos do interior da caixa para ver como o produto está preso. Se a remoção deixar a peça solta ou exposta, mantenha a caixa original e as proteções."
+  ]
+}

@@ -377,3 +377,27 @@ test('market decision profiles cover the live registry and point to real localiz
   assert.throws(()=>validateMarkets(site,patch({exampleNumbers:[9999999]})),/missing example value/);
   assert.throws(()=>validateMarkets(site,patch({nextGuide:''})),/Incomplete market profile/);
 });
+
+test('240 destination-specific FAQ entries agree with the visible text and local language',()=>{
+  const decode=text=>text.replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&');
+  for(const {key,path} of locales) {
+    const entries=JSON.parse(read(`/content/market-faq/${key}.json`));
+    assert.deepEqual(Object.keys(entries).sort(),site.destinations.map(d=>d.slug).sort());
+    assert.equal(new Set(Object.values(entries).map(([q])=>q)).size,site.destinations.length,key);
+    assert.equal(new Set(Object.values(entries).map(([,a])=>a)).size,site.destinations.length,key);
+    for(const {slug} of site.destinations){
+      const url=path+'coupons/'+slug+'/', markup=html(url);
+      const schemas=[...markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).filter(v=>v['@type']==='FAQPage');
+      assert.equal(schemas.length,1,url);
+      const [faq]=schemas;
+      assert.equal(faq['@id'],site.site_url+url+'#destination-faq');
+      assert.equal(faq.inLanguage,markup.match(/<html lang="([^"]+)"/)[1]);
+      assert.equal(faq.mainEntity.length,1);
+      const question=faq.mainEntity[0];
+      const visible=markup.match(/id="destination-faq"[^>]*><h2[^>]*>[^<]+<\/h2><h3>([^<]+)<\/h3><p>([^<]+)<\/p>/);
+      assert.ok(visible,url);
+      assert.deepEqual(visible.slice(1).map(decode),entries[slug],url);
+      assert.deepEqual([question.name,question.acceptedAnswer.text],entries[slug],url);
+    }
+  }
+});

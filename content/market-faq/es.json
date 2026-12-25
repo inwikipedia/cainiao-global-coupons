@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "¿Qué debo revisar antes de enviar muebles de madera a Australia?",
+    "Pide al vendedor que indique si el mueble es de madera maciza o de tablero y que envíe fotos del embalaje. Si usa un cajón o un palé de madera, consulta con el transportista qué datos necesita sobre ese material."
+  ],
+  "united-states": [
+    "¿Hasta cuándo reciben paquetes en mi residencia universitaria en Estados Unidos?",
+    "Pregunta en la oficina de paquetería qué día y a qué hora deja de recibir envíos antes de las vacaciones. Si tu paquete puede llegar después, acuerda otra dirección antes de enviarlo."
+  ],
+  "canada": [
+    "¿Cómo identifico el cargo por gestión aduanera en Canadá?",
+    "Pide un desglose que separe los honorarios del agente de aduanas de los aranceles e impuestos. Si no aparecen, pregunta si están incluidos o si se facturan aparte."
+  ],
+  "japan": [
+    "¿Cómo escribo el nombre del edificio y el número de apartamento en Japón?",
+    "Copia el nombre del edificio en japonés tal como figura en la dirección del destinatario y añade el número de apartamento. Comprueba en la vista previa de la etiqueta que se vean ambos datos completos."
+  ],
+  "singapore": [
+    "¿Cómo autorizo a otra persona a recoger mi paquete en Singapur?",
+    "Pregunta al punto de recogida si admite que vaya otra persona y qué autorización o identificación debe presentar. Confirma el trámite antes de que se desplace."
+  ],
+  "thailand": [
+    "¿Cómo evito errores al escribir una dirección de Tailandia?",
+    "Pide al destinatario la dirección en tailandés y comprueba que el subdistrito, el distrito y la provincia coincidan con el código postal. Si el formulario solo acepta letras latinas, pídele que confirme también esa versión."
+  ],
+  "taiwan": [
+    "¿Qué hago si no coinciden los datos del destinatario en Taiwán?",
+    "Compara el nombre y el teléfono del pedido con los que usa el destinatario para identificarse. Si hay diferencias, consulta con el transportista cómo corregirlas antes del envío."
+  ],
+  "malaysia": [
+    "¿Sigue siendo válido el presupuesto si cambio la entrega de Kuala Lumpur a Sabah?",
+    "Pide una nueva cotización con la dirección completa y el código postal de destino. Antes de confirmar el cambio, comprueba si cambia el servicio disponible o si hay gastos de redirección."
+  ],
+  "russia": [
+    "¿Cómo sé cuándo vence el plazo de recogida en Rusia?",
+    "Revisa el aviso de llegada y confirma con el punto de recogida la fecha y hora límite. Si no puedes acudir a tiempo, pregunta antes del vencimiento si es posible ampliar el plazo."
+  ],
+  "united-kingdom": [
+    "¿Puedo quitar el embalaje de un artículo frágil antes de enviarlo al Reino Unido?",
+    "Pide al almacén fotos del interior para comprobar si la caja original sujeta la pieza. Si al quitarla el artículo puede moverse o quedar expuesto, conserva la caja y los protectores."
+  ]
+}

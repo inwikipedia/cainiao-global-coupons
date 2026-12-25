@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "Co sprawdzić przed wysyłką drewnianych mebli do Australii?",
+    "Poproś sprzedawcę o zdjęcia opakowania i informację, czy mebel wykonano z litego drewna, czy z płyt drewnopochodnych. Jeśli użyto drewnianej skrzyni lub palety, zapytaj przewoźnika, jakie dane o tym materiale są potrzebne."
+  ],
+  "united-states": [
+    "Do kiedy akademik w USA przyjmuje paczki przed przerwą w zajęciach?",
+    "Zapytaj w punkcie odbioru przesyłek w akademiku, którego dnia i o której godzinie kończy się przyjmowanie paczek. Jeśli przesyłka może dotrzeć później, ustal inny adres przed nadaniem."
+  ],
+  "canada": [
+    "Jak rozpoznać opłatę za pośrednictwo celne w Kanadzie?",
+    "Poproś o wykazanie wynagrodzenia agencji celnej w osobnej pozycji, niezależnie od cła i podatków. Jeśli go nie widzisz, zapytaj, czy jest wliczone w cenę, czy będzie naliczone osobno."
+  ],
+  "japan": [
+    "Jak wpisać nazwę budynku i numer mieszkania w Japonii?",
+    "Przepisz japońską nazwę budynku dokładnie tak, jak podał ją odbiorca, i dopisz numer mieszkania. Na podglądzie etykiety sprawdź, czy oba elementy są widoczne w całości."
+  ],
+  "singapore": [
+    "Jak upoważnić inną osobę do odbioru paczki w Singapurze?",
+    "Zapytaj w punkcie odbioru, czy ktoś może odebrać paczkę w Twoim imieniu. Zanim ta osoba wyruszy, ustal, jakie upoważnienie lub dokument tożsamości ma okazać."
+  ],
+  "thailand": [
+    "Jak sprawdzić pisownię adresu w Tajlandii?",
+    "Poproś odbiorcę o adres zapisany po tajsku i sprawdź, czy podokręg, okręg i prowincja odpowiadają kodowi pocztowemu. Jeśli formularz przyjmuje tylko litery łacińskie, poproś też o potwierdzenie tej wersji adresu."
+  ],
+  "taiwan": [
+    "Co zrobić, gdy dane odbiorcy na Tajwanie się nie zgadzają?",
+    "Porównaj imię, nazwisko i numer telefonu w zamówieniu z danymi używanymi przez odbiorcę do potwierdzenia tożsamości. W razie rozbieżności zapytaj przewoźnika, jak poprawić dane przed nadaniem."
+  ],
+  "malaysia": [
+    "Czy po zmianie adresu z Kuala Lumpur na stan Sabah trzeba ponowić wycenę?",
+    "Poproś o nową wycenę na podstawie pełnego adresu i kodu pocztowego odbiorcy. Przed zatwierdzeniem zmiany sprawdź dostępność wybranej usługi i ewentualną opłatę za przekierowanie."
+  ],
+  "russia": [
+    "Jak sprawdzić termin odbioru paczki w Rosji?",
+    "Sprawdź powiadomienie o dostawie i potwierdź w punkcie odbioru ostatni dzień oraz godzinę odbioru. Jeśli nie zdążysz, zapytaj o możliwość przedłużenia terminu, zanim upłynie."
+  ],
+  "united-kingdom": [
+    "Czy przed wysyłką do Wielkiej Brytanii można rozpakować delikatny przedmiot?",
+    "Poproś magazyn o zdjęcia wnętrza pudełka, żeby sprawdzić, co unieruchamia przedmiot. Jeśli po rozpakowaniu mógłby się przesuwać lub stracić ochronę, zachowaj oryginalne pudełko i wkładki ochronne."
+  ]
+}

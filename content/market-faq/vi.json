@@ -1,0 +1,12 @@
+{
+  "australia": ["Cần kiểm tra gì trước khi gửi đồ nội thất bằng gỗ sang Úc?","Hỏi người bán về loại gỗ và vật liệu đóng gói, kể cả thùng và pallet. Gửi ảnh món đồ và bao bì cho đơn vị vận chuyển kiểm tra trước khi gửi."],
+  "united-states": ["Ký túc xá ở Mỹ nhận hộ bưu kiện đến khi nào trước kỳ nghỉ?","Hỏi bộ phận nhận thư của ký túc xá về ngày và giờ cuối cùng nhận hộ bưu kiện. Nếu hàng có thể đến muộn, hãy hỏi xem có địa chỉ nào khác nhận thay được không."],
+  "canada": ["Làm sao nhận biết phí dịch vụ khai thuê hải quan khi gửi hàng sang Canada?","Yêu cầu đơn vị vận chuyển ghi phí dịch vụ khai thuê hải quan thành một mục riêng, tách khỏi các khoản thuế nhập khẩu và thuế khác. Hỏi rõ bên nào sẽ thu phí dịch vụ này."],
+  "japan": ["Ghi tên tòa nhà và số phòng ở Nhật Bản thế nào?","Nhờ người nhận cung cấp tên tòa nhà bằng tiếng Nhật kèm số phòng. Chép nguyên văn cả tên khu nhà nếu có và kiểm tra lại số phòng trước khi gửi."],
+  "singapore": ["Có thể nhờ người khác lấy hàng hộ ở Singapore không?","Hỏi điểm nhận hàng xem có cho phép nhận thay không, cần ủy quyền theo hình thức nào và người nhận thay cần mang giấy tờ gì."],
+  "thailand": ["Làm sao kiểm tra cách viết địa chỉ ở Thái Lan?","Nhờ người nhận gửi địa chỉ bằng chữ Thái. Đối chiếu cách viết tên đường, quận hoặc huyện và tỉnh, rồi kiểm tra mã bưu chính."],
+  "taiwan": ["Thông tin người nhận ở Đài Loan không khớp thì làm gì?","Nhờ người nhận đối chiếu họ tên và số điện thoại trên đơn hàng với thông tin vận chuyển. Nếu có sai lệch, liên hệ đơn vị vận chuyển để sửa trước khi gửi."],
+  "malaysia": ["Đổi địa chỉ từ bán đảo Malaysia sang Sarawak có cần báo giá lại không?","Gửi địa chỉ đầy đủ và mã bưu chính mới cho đơn vị vận chuyển. Hãy yêu cầu báo giá lại và xác nhận địa chỉ mới nằm trong vùng giao hàng trước khi đồng ý đổi."],
+  "russia": ["Làm sao biết hạn lấy hàng tại điểm nhận ở Nga?","Xem ngày giờ hết hạn trong thông báo hàng đến và đối chiếu với giờ mở cửa của điểm nhận. Nếu không kịp đến lấy, hãy hỏi về việc gia hạn trước khi hết hạn."],
+  "united-kingdom": ["Có nên bỏ bao bì của hàng dễ vỡ khi gửi sang Anh không?","Nhờ kho chụp ảnh từng lớp bao bì. Nếu bỏ hộp gốc khiến hàng dễ xê dịch hoặc va vào nhau, hãy giữ cả hộp, lớp đệm và miếng bảo vệ góc."]
+}

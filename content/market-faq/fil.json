@@ -1,0 +1,12 @@
+{
+  "australia": ["Ano ang dapat suriin bago magpadala ng muwebles na kahoy sa Australia?","Itanong sa nagbebenta ang uri ng kahoy at ang materyales ng balot, kahon o paleta. Ipasuri sa courier ang mga larawan ng muwebles at pagkakabalot nito bago ipadala."],
+  "united-states": ["Hanggang kailan tatanggap ng pakete ang dorm sa US bago magbakasyon?","Itanong sa mailroom ng dorm ang huling araw at oras ng pagtanggap ng mga pakete. Kung posibleng mahuli ang dating, magtanong kung saan pa puwedeng ipadala ang pakete."],
+  "canada": ["Paano makikita ang bayad sa customs broker para sa padala sa Canada?","Hilinging ilista nang hiwalay sa mga taripa at buwis sa pag-angkat ang bayad sa serbisyo ng customs broker. Itanong din kung sino ang maniningil para sa serbisyong ito."],
+  "japan": ["Paano isusulat ang pangalan ng gusali at numero ng kuwarto sa Japan?","Hingin sa tatanggap ang pangalan ng gusali na nakasulat sa wikang Hapon at ang numero ng kuwarto. Kopyahin ang mga ito nang eksakto, pati ang pangalan ng bloke kung mayroon."],
+  "singapore": ["Puwede bang ibang tao ang kumuha ng pakete ko sa Singapore?","Itanong sa pickup point kung puwedeng magpadala ng kinatawan, paano siya bibigyan ng pahintulot at anong ID ang kailangan niyang dalhin."],
+  "thailand": ["Paano masisiguro ang tamang baybay ng address sa Thailand?","Hilingin sa tatanggap na isulat ang address sa alpabetong Thai. Itugma ang baybay ng kalye, distrito at probinsya, at suriin ang postal code."],
+  "taiwan": ["Paano kung hindi tugma ang detalye ng tatanggap sa Taiwan?","Ipakumpara sa tatanggap ang pangalan at numero ng telepono sa order at sa detalye ng pagpapadala. Kung may mali, makipag-ugnayan sa courier para maitama ito bago ipadala ang pakete."],
+  "malaysia": ["Paano kung sa Sarawak na ipapadala ang pakete sa halip na sa Peninsular Malaysia?","Ibigay sa courier ang bagong address at postcode. Humingi ng bagong tantiya sa gastos at tiyaking sakop ang lugar bago kumpirmahin ang pagbabago."],
+  "russia": ["Paano malalaman ang huling araw ng pagkuha ng pakete sa Russia?","Tingnan ang takdang petsa at oras sa abiso ng pagdating at ihambing sa oras ng operasyon ng pickup point. Kung hindi ka aabot, itanong agad kung puwedeng palawigin ang palugit."],
+  "united-kingdom": ["Puwede bang alisin ang balot ng babasagin bago ipadala sa UK?","Humingi sa bodega ng larawan ng bawat patong ng balot. Panatilihin ang orihinal na kahon, sapin at proteksiyon sa mga sulok kung maaaring gumalaw o magbanggaan ang mga laman kapag inalis ang balot."]
+}

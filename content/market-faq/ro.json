@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "Ce verific înainte de a trimite mobilă din lemn în Australia?",
+    "Cere vânzătorului fotografii cu ambalajul și întreabă dacă mobila este din lemn masiv sau din plăci pe bază de lemn. Dacă folosește o ladă sau un palet din lemn, întreabă transportatorul ce informații îi trebuie despre material."
+  ],
+  "united-states": [
+    "Până când primește căminul studențesc din SUA colete înainte de vacanță?",
+    "Întreabă la biroul de primire a coletelor în ce zi și la ce oră se încheie programul înainte de vacanță. Dacă pachetul ar putea ajunge mai târziu, stabilește o altă adresă înainte de expediere."
+  ],
+  "canada": [
+    "Cum identific în ofertă comisionul de vămuire pentru Canada?",
+    "Cere ca onorariul comisionarului vamal să fie trecut separat de taxele vamale și impozitele la import. Dacă nu apare, întreabă dacă este inclus în preț sau se facturează separat."
+  ],
+  "japan": [
+    "Cum trec numele clădirii și numărul apartamentului în Japonia?",
+    "Copiază numele clădirii în japoneză exact cum l-a scris destinatarul și adaugă numărul apartamentului. Verifică în previzualizarea etichetei dacă ambele informații apar integral."
+  ],
+  "singapore": [
+    "Cum împuternicesc pe altcineva să ridice coletul în Singapore?",
+    "Întreabă la punctul de ridicare dacă o altă persoană poate prelua coletul în numele tău. Înainte să plece, află ce împuternicire sau act de identitate trebuie să prezinte."
+  ],
+  "thailand": [
+    "Cum verific scrierea unei adrese din Thailanda?",
+    "Cere destinatarului adresa scrisă în thailandeză și verifică dacă subdistrictul, districtul și provincia corespund codului poștal. Dacă formularul acceptă doar litere latine, roagă-l să confirme și această versiune."
+  ],
+  "taiwan": [
+    "Ce fac dacă datele destinatarului din Taiwan nu coincid?",
+    "Compară numele și numărul de telefon din comandă cu datele folosite de destinatar pentru confirmarea identității. Dacă diferă, întreabă transportatorul cum le poți corecta înainte de expediere."
+  ],
+  "malaysia": [
+    "Cer o nouă ofertă dacă schimb destinația din Kuala Lumpur în Sabah?",
+    "Solicită o nouă ofertă pe baza adresei complete și a codului poștal de destinație. Înainte de a confirma schimbarea, verifică dacă serviciul ales rămâne disponibil și dacă se percepe o taxă de redirecționare."
+  ],
+  "russia": [
+    "Cum aflu termenul de ridicare a coletului în Rusia?",
+    "Verifică notificarea de sosire și confirmă la punctul de ridicare data și ora limită. Dacă nu poți ajunge la timp, întreabă înainte de expirarea termenului dacă îl poți prelungi."
+  ],
+  "united-kingdom": [
+    "Pot scoate ambalajul unui obiect fragil înainte de expedierea în Regatul Unit?",
+    "Cere depozitului fotografii cu interiorul cutiei ca să vezi cum este fixat obiectul. Dacă fără ambalaj s-ar putea mișca sau ar rămâne expus, păstrează cutia originală și protecțiile interioare."
+  ]
+}
