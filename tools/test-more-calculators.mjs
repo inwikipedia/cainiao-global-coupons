@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { renderLocalTool } from './local-tools.mjs';
 import { calculatorFor } from '../content/my-calculator.mjs';
 import { calculatorText } from '../content/calculator-i18n.mjs';
 
@@ -55,6 +56,31 @@ test('each configured hreflang produces a complete, distinct form, including reg
   for (const [variant, canonical] of [['zh-Hant-HK','zh-TW'], ['ZH_hans_CN','zh-CN'], ['pa-PK','pa-Arab'], ['pa-Guru-IN','pa'], ['ar-SA','ar'], ['my-MM','my'], ['km-KH','km'], ['unknown','zh-CN']]) {
     assert.equal(calculatorFor(variant), calculatorFor(canonical));
   }
+});
+
+test('Spanish standalone tools use decimal commas for display, not numeric control values', () => {
+  const render = slug => renderLocalTool(slug, 'es', { destinations: [] }, s => s);
+  const html = render('consolidation-calculator');
+  assert.ok(html.includes('<option value="0.5">0,5 kg</option>'));
+  const input = html.match(/<input type="number"[^>]*name="aKg"[^>]*>/)[0];
+  assert.equal(Number(input.match(/value="([^"]+)"/)[1]), 1.2);
+  assert.ok(input.includes('min="0.001"'));
+  assert.match(render('discount-calculator'), /step="0\.01"[^>]*placeholder="500,00"/);
+
+  // The underlying scripts supply en-US measurements and fixed-point amounts.
+  const weight = { textContent: '1,234.5 kg' };
+  const cost = { textContent: 'CNY 12.50' };
+  const form = {
+    lang: html.match(/lang="([^"]+)" data-local-tool/)[1],
+    hasAttribute: name => name === 'data-extra', addEventListener() {},
+    querySelector: () => ({ textContent: '' }),
+    querySelectorAll: selector => selector.startsWith('[data-cost]') ? [cost] : [weight],
+  };
+  runInNewContext(readFileSync(new URL('../assets/local-tools.js', import.meta.url), 'utf8'), {
+    document: { querySelector: () => form }, window: { addEventListener() {} },
+  });
+  assert.equal(weight.textContent, new Intl.NumberFormat('es').format(1234.5) + ' kg');
+  assert.match(cost.textContent, /^12,50\sCNY$/);
 });
 
 // Locale, tie, no coupon, shortfall, savings, estimated total, cheaper route.

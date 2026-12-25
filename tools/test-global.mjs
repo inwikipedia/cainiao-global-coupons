@@ -497,3 +497,28 @@ test('nine destination import decisions link to the correct jurisdiction and Tha
     assert.doesNotMatch(page, /\bGST\b/);
   }
 });
+
+test('destination calculators bind currencies and units to the right fields across 24 languages',()=>{
+  const profiles=JSON.parse(read('/content/market-profiles.json'));
+  for (const {key,path} of locales) for (const {slug,currency} of site.destinations){
+    const root=`${path}coupons/${slug}/`;
+    const page=html(`${root}shipping-calculator/`);
+    const currencies=page.match(/<select name="currency">([\s\S]*?)<\/select>/)?.[1]??'';
+    assert.deepEqual([...currencies.matchAll(/<option value="([A-Z]{3})">\1<\/option>/g)].map(m=>m[1]),['CNY',currency],root);
+    const fields=new Map([...page.matchAll(/<label><span>((?:(?!<\/label>)[\s\S])+?)<\/span>\s*<input name="([AB][a-z]+)"[^>]*>/g)].map(m=>[m[2],m[1]]));
+    for (const route of ['A','B']) {
+      for(const name of ['weight','base','step']) assert.match(fields.get(route+name)??'',/\(kg\)/,`${root} ${route}${name}`);
+      for(const name of ['fees','price','rate','limit','discount']) assert.match(fields.get(route+name)??'',/\(<span data-unit>CNY<\/span>\)/,`${root} ${route}${name}`);
+      if(slug==='canada'){
+        const tax=page.match(new RegExp(`<select name="${route}tax">([\\s\\S]*?)<\\/select>`))?.[1]??'';
+        assert.deepEqual([...tax.matchAll(/<option value="([a-z]+)">/g)].map(m=>m[1]),['unknown','included','excluded'],root);
+        for(const name of ['extra','broker']) assert.match(fields.get(route+name)??'',/<span data-unit>CNY<\/span>/,root);
+      }
+    }
+    const landing=html(root);
+    const canadaDetails=slug==='canada'&&['zh','en','zh-tw','fr-ca'].includes(key);
+    const text=(canadaDetails?landing.match(/id="landed-cost">[^<]+<\/h2><p>([^<]+)<\/p>/)?.[1]:landing.match(/<section id="quote-example">([\s\S]*?)<\/section>/)?.[1])??'';
+    const amounts=(text.replace(/<[^>]+>/g,'').replace(/(\d)[, .\u00a0\u202f](?=\d{3}\b)/g,'$1').match(/\d+/g)??[]).map(Number);
+    for(const n of canadaDetails?[120,48,36,10,5,168,171,3]:profiles[slug].exampleNumbers) assert.ok(amounts.includes(n),`${root} missing ${n}`);
+  }
+});

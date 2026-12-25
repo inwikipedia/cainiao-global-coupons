@@ -2,7 +2,7 @@
   // Loaded after the calculator. Keep its arithmetic, validation and event handling intact.
   const form = document.querySelector('[data-local-tool]');
   if (!form) return;
-  const locale = form.lang === 'es' ? 'es-US' : form.lang;
+  const locale = form.lang;
   const number = new Intl.NumberFormat(locale, { maximumSignificantDigits: 8 });
   const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'CNY', currencyDisplay: 'code' });
   const error = form.querySelector('.tool-error');

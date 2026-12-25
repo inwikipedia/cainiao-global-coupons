@@ -17,7 +17,8 @@ export function renderLocalTool(slug, lang, site, esc) {
   const t = dictionary(lang);
   if (!slug || slug === 'shipping-calculator' || !Object.hasOwn(t.catalog, slug)) return '';
   const { path, hreflang } = languages.get(lang);
-  const format = new Intl.NumberFormat(lang === 'es' ? 'es-US' : hreflang);
+  // Localize display text only. Number inputs and option values use HTML decimal points.
+  const format = new Intl.NumberFormat(hreflang);
   const vol = t.catalog['volumetric-weight'].title;
   const billed = t.catalog['chargeable-weight'].title;
   const measure = (label, unit) => `${label} <bdi>(${unit})</bdi>`;
@@ -55,7 +56,7 @@ ${basic ? '' : `      <p>${t.sample}</p>`}
     case 'discount-calculator': {
       const options = site.destinations.map(d => `<option value="${esc(d.code)}" data-guide="${path}coupons/${esc(d.slug)}/">${esc(d[lang])}</option>`).join('');
       return form('basic', `<label>${t.destination}<select name="destination">${options}</select></label>` +
-        number('amount', measure(t.fee, 'CNY'), '', 0.01, 9999999, 0.01, '500.00'),
+        number('amount', measure(t.fee, 'CNY'), '', 0.01, 9999999, 0.01, lang === 'es' ? '500,00' : '500.00'),
         result(t.afterDiscount, ' data-result="total"') + result(t.saved, ' data-result="saved"'),
         t.discountNote,
         `<div class="offer"><code dir="ltr"></code><button type="button" class="copy" data-copy="">${t.copy}</button><a data-guide-link>${t.how} →</a></div>`);
