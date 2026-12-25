@@ -401,3 +401,17 @@ test('240 destination-specific FAQ entries agree with the visible text and local
     }
   }
 });
+
+test('checkout examples link to their own tool and next guide in all three editions',async()=>{
+  const {checkoutCases}=await import('../content/checkout-cases.mjs');
+  assert.equal(Object.keys(checkoutCases).length,8);
+  for(const [slug,study] of Object.entries(checkoutCases)) for(const prefix of ['/','/en/','/zh-tw/']) {
+    const path=`${prefix}guides/${slug}/`,page=html(path);
+    assert.equal(page.split('id="worked-case"').length,2,path);
+    assert.ok(page.includes('href="#worked-case"'),path);
+    const block=page.split('id="worked-case"')[1].split('</section>')[0];
+    assert.ok(block.includes(`href="${prefix}tools/${study.tool}/"`),path);
+    assert.ok(block.includes(`href="${prefix}guides/${study.guide}/"`),path);
+    assert.ok(block.includes('<strong>'),path);
+  }
+});

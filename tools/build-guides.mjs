@@ -4,7 +4,8 @@ import {checkoutImage} from './checkout-image.mjs';
 import { validateVerification, directoryEvidence } from './code-verification.mjs';
 import { starterSlug } from '../content/starters.mjs';
 import { articlePeers, editions, translated, populate, uiLibrary } from '../content/editions.mjs';
-import { articleKeywords, guideMarket, directoryGuide, sectionLinks } from './article-semantics.mjs';
+import { caseFor } from '../content/checkout-cases.mjs';
+import { caseStudy, articleKeywords, guideMarket, directoryGuide, sectionLinks } from './article-semantics.mjs';
 import { renderArticleBody } from './article-body.mjs';
 import { traditionalArticle, traditional } from './traditional.mjs';
 import { copyFor, otherLocales, versions, direction } from '../content/global.mjs';
@@ -354,11 +355,11 @@ function sectionsHtml(g, links) {
   }).join('\n');
 }
 
-function tocHtml(g) {
+function tocHtml(g,study) {
   const lang = g.lang;
   return `<aside class="toc" aria-label="${lang === 'en' ? 'On this page' : '本页目录'}">
 <p class="toc-title">${lang === 'en' ? 'On this page' : '本页目录'}</p>
-<ol>${g.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h)}</a></li>`).join('')}</ol>
+<ol>${study ? `<li><a href="#worked-case">${esc(study.heading)}</a></li>` : ''}${g.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h)}</a></li>`).join('')}</ol>
 <div class="toc-cta"><a href="${relLink(urlFor(g), lang === 'en' ? '/en/' : '/')}#codes">${lang === 'en' ? 'See all destination codes →' : '查看全部目的地优惠码 →'}</a></div>
 </aside>`;
 }
@@ -401,6 +402,7 @@ function renderGuide(g) {
   const alternates = alternatesFor(g);
   const sources = sourceObjects(g);
   const mins = minutesFor(g);
+  const study=caseFor(g);
   const market = guideMarket(g,SITE_DATA.destinations);
   const links = sectionLinks({g, key:g.lang, prefix:homeUrl, market, sources, esc,
     codes:g.lang==='en'?'Shipping promo code':'集运优惠码', related:g.lang==='en'?'See also':'延伸阅读',
@@ -500,13 +502,13 @@ ${articleArt(g.slug)}<span class="pillar-badge">${esc(PILLARS[g.pillar][g.lang])
 ${translation ? `<a class="translation-link" href="${relLink(url, urlFor(translation))}" hreflang="${translation.lang === 'en' ? 'en' : 'zh-CN'}" lang="${translation.lang === 'en' ? 'en' : 'zh-CN'}">${g.lang === 'en' ? '阅读本文中文版' : 'Read this guide in English'} <span aria-hidden="true">→</span></a>` : ''}
 </div></div>
 <div class="wrap guide-layout">
-${tocHtml(g)}
+${tocHtml(g,study)}
 <div class="guide-body">
 ${g.pillar === 'unboxing' ? `<p><strong>${g.lang === 'en' ? 'Filming template' : '拍摄脚本'}</strong> · ${g.lang === 'en' ? 'This planning example is not a purchase, delivery or product test by cainiao集运.' : '本文为拍摄与选品规划示例，不代表本站已购买、收货或实测。'}</p>` : ''}
 ${takeaways}
 ${diagram(g)}
 <div class="prose">
-${sectionsHtml(g, links)}
+${caseStudy(g,study,esc,slug=>bySlug.get(slug)[g.lang].title)}${sectionsHtml(g, links)}
 ${codebox(g)}
 </div>
 ${sourcesHtml(g)}
