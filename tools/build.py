@@ -36,6 +36,7 @@ N=len(D['destinations'])
 # Use the same fail-closed validation even when the homepage builder runs alone.
 subprocess.run([os.environ.get('CAINIAO_NODE','node'),str(ROOT/'tools/code-verification.mjs')],
                check=True,stdout=subprocess.DEVNULL)
+SITE_NAV=json.loads(subprocess.check_output([os.environ.get('CAINIAO_NODE','node'),str(ROOT/'tools/site-navigation.mjs')]))
 HOME_DATES=json.loads(subprocess.check_output([os.environ.get('CAINIAO_NODE','node'),str(ROOT/'tools/page-dates.mjs')]))
 GUIDE_MANIFEST=json.loads((ROOT/'content'/'guide-manifest.json').read_text(encoding='utf-8'))
 GUIDE_COUNT=GUIDE_MANIFEST['total']+GUIDE_MANIFEST['languages']['zh']+len(list((ROOT/'content/start').glob('*.json')))+len(list((ROOT/'content/editions').glob('*/*.json')))
@@ -268,7 +269,6 @@ def build(locale):
  # Relative paths keep the site working both at a domain root and under a
  # hosting subpath such as https://user.github.io/repo/
  P='' if locale=='zh' else '../'
- home='./'
  def rel(l):return (P or './') if l=='zh' else P+PATHS[l].lstrip('/')
  guides='./guides/'
  ui=UI.get(locale)
@@ -328,9 +328,7 @@ def build(locale):
 <link rel="stylesheet" href="{P}assets/site-search.css"><script defer src="{P}assets/search-index.js"></script><script defer src="{P}assets/site-search.js"></script>""" if widget else ''
  if not widget:
   tool_assets=f'<script defer src="{P}assets/shipping-math.js"></script><script defer src="{P}assets/quick-savings.js"></script>'
- tool_nav=f'<a class="nav-link st-nav" href="{PATHS[locale]}help/">{"帮助" if locale=="zh" else "Help"}</a><a class="nav-link st-nav" href="{PATHS[locale]}tools/">{"集运工具" if locale=="zh" else "Tools"}</a>' if widget else ''
  if ui:
-  tool_nav=f'<a class="nav-link st-nav" href="{current}help/">{h(ui["help"])}</a><a class="nav-link st-nav" href="{current}tools/">{h(ui["tools"])}</a>'
   tool_assets+=f'<link rel="stylesheet" href="{P}assets/site-search.css"><script defer src="{P}assets/search/{locale}.js"></script><script defer src="{P}assets/site-search.js"></script>'
  markup=f'''<!doctype html>
 <html lang="{LANG[locale]}"{direction}>
@@ -364,12 +362,11 @@ def build(locale):
 <link rel="stylesheet" href="{P}assets/locale-flags.css">
 <script type="application/ld+json">{data}</script>
 {tool_assets}<script src="{P}assets/app.js?v=20261216" defer></script>
+{SITE_NAV[locale]['styles']}
 </head>
 <body data-copied="{h(t['copied'])}" data-copy-failed="{h(t['copy_failed'])}">
 <div class="topline"></div>
-<header class="wrap"><nav class="nav" aria-label="Main navigation">
-<a class="brand" href="{home}"><img class="brand-logo" src="{P}{h(LOGO.lstrip('/'))}" width="38" height="38" alt=""><span class="brand-name">{h(SITE_NAME)}<small>CAINIAO SHIPPING GUIDE</small></span></a>
-<div class="nav-right">{tool_nav}<a class="nav-link" href="#codes">{h(t['nav_codes'])}</a><a class="nav-link" href="{guides}">{h(t['nav_guides'])}</a><a class="nav-link" href="#how">{h(t['nav_how'])}</a></div></nav>
+<header class="wrap">{SITE_NAV[locale]['markup']}
 <div class="locale-menu"><a class="rss-subscribe" href="/coupons.xml">{rss_label}</a><div class="locale-shortcuts">{shortcuts}</div>
 <details><summary aria-label="{menu} ({len(LOCALES)})"><span class="locale-globe" aria-hidden="true"></span><span class="locale-label">{menu}</span>{len(LOCALES)}</summary>
 <nav class="language-tabs" aria-label="{menu}">{tabs}</nav></details></div>

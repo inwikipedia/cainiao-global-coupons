@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { siteNavigation, siteNavigationBlock, siteNavigationStyles } from './site-navigation.mjs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkDay, modifiedAt, pageDates } from './page-dates.mjs';
@@ -55,7 +56,7 @@ export function scheduledDate(url, schedule) {
 // A factual revision must not move the original publication date.
 export const standaloneModified = url => modifiedAt(url);
 
-export function syncStandaloneGuideDates(writeFile) {
+export function syncStandaloneGuides(writeFile) {
   for (const url of standaloneGuidePaths) {
     const file = fileURLToPath(new URL('../' + contentFile(url), import.meta.url));
     const html = readFileSync(file, 'utf8');
@@ -70,7 +71,13 @@ export function syncStandaloneGuideDates(writeFile) {
       .replace(/("date(?:Published|Modified)"\s*:\s*")\d{4}-\d{2}-\d{2}(")/g, replaceDate)
       .replace(/(更新日期[：:]\s*)\d{4}-\d{2}-\d{2}()/g, replaceDate);
     if (replacements < (url.endsWith('.html') ? 5 : 2)) throw new Error(`Expected all publication date signals in ${contentFile(url)}`);
-    writeFile(file, updated);
+    const styles = siteNavigationStyles(url);
+    const navigation = siteNavigation(url, 'zh');
+    const withStyles = updated.includes(styles) ? updated : updated.replace('</head>', styles + '\n</head>');
+    const withNavigation = siteNavigationBlock.test(withStyles)
+      ? withStyles.replace(siteNavigationBlock, () => navigation)
+      : withStyles.replace('<body>', '<body>' + navigation + '\n');
+    writeFile(file, withNavigation);
   }
 }
 

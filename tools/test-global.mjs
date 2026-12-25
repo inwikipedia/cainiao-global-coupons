@@ -45,6 +45,33 @@ test('V3 language groups, destinations, RTL, canonical and home alternates',()=>
   }
 });
 
+test('all public pages use their language homepage main navigation',()=>{
+  const paths = sitemapFiles.flatMap(urls);
+  const homeLinks = new Map();
+  function navigation(path) {
+    const page = html(path);
+    const navs = [...page.matchAll(/<nav class="site-navigation">([\s\S]*?)<\/nav>/g)];
+    assert.equal(navs.length, 1, path);
+    assert.ok(navs[0].index < page.indexOf('<main'), path);
+    const style = page.match(/<link rel="stylesheet" href="([^"]*site-navigation\.css)">/);
+    assert.ok(style, path);
+    assert.equal(new URL(style[1], site.site_url + path).pathname, '/assets/site-navigation.css', path);
+    return [...navs[0][1].matchAll(/<a\b[^>]* href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+      .map(([,href,label]) => [new URL(href, site.site_url + path).href, label.replace(/<[^>]+>/g, '')]);
+  }
+  for (const { path } of locales) {
+    const targets = ['', 'help/', 'tools/', '#codes', 'guides/', '#how'];
+    const links = navigation(path);
+    assert.deepEqual(links.map(([href]) => href), targets.map(target => site.site_url + path + target));
+    for (const id of ['codes', 'how']) assert.ok(html(path).includes(`id="${id}"`), path + '#' + id);
+    homeLinks.set(path, links);
+  }
+  for (const path of paths) {
+    const prefix = locales.find(l => l.path !== '/' && path.startsWith(l.path))?.path ?? '/';
+    assert.deepEqual(navigation(path), homeLinks.get(prefix), path);
+  }
+});
+
 test('language navigation on all public pages uses real destinations and accurate language markers',()=>{
   const all = new Set(sitemapFiles.flatMap(urls));
   for(const path of all){
