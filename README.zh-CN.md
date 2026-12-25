@@ -27,6 +27,12 @@
 - 中文优惠码操作图：先核对 `public/` 源图中标题与输入框两处代码，维护 `content/coupon-images.json`，运行 `npm run build:images`（Python + Pillow），再执行 `npm run build:pages` 和 `npm run check`。发布时须包含 `assets/coupon-images/` 的 WebP。若更换代码，先替换图片和映射；错码图片不会插入页面，验收会提示缺图。
 - `npm run report:index-value` 生成[独立内容复核报告](reports/index-value.md)。按同语言同类型分析正文，优先核对模板相同的目的地页。实际收录与 Google 选择的规范网址须另查 Search Console，不能按此报告自动设置 noindex 或合并国家页面。
 
+### 图片搜索表现
+
+- `npm run check:images` 检查图片尺寸、正文及图片 Sitemap。发布后用 `npm run check:images:live` 检查公网响应；可访问不等于实际收录。
+- Search Console → 效果 → 搜索结果 → 搜索类型 **图片** → 网页。选单个时间段，导出 CSV 并解压。使用 `npm run report:images -- "D:/private/current/Pages.csv" "D:/private/previous/Pages.csv"` 比较两个相同长度、相同过滤条件的周期，第二个文件可省略。文件一般不包含搜索类型，请在导出前确认。
+- 指标按 10 个简中落地页精确匹配，不是每个 WebP 的统计。`null` 表示缺行或指标不可算。原始导出应保存在仓库外，报告仅输出到本地控制台。
+
 ### 内链、搜索意图与发布检查
 
 - `npm run check:routes` 从每种语言的首页计算点击深度，排除语言菜单和页脚，检查站内路径、canonical 及 OG URL，并更新[路由覆盖报告](reports/route-coverage.md)。线上 HTTP 跳转需要单独检查。
