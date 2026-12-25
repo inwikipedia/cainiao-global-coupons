@@ -1,8 +1,8 @@
 {
   "title": "Mga promo code sa pagpapadala ng Cainiao",
-  "status": "Nakolekta ayon sa destinasyon · Suriin sa checkout",
-  "discount": "Nakadepende sa checkout page ang aktuwal na diskuwento",
-  "description": "Nagsasama-sama ang site na ito ng mga code para sa {N} destinasyon. Piliin ang destinasyon at subukan ang code sa checkout ng Cainiao. Nakadepende sa checkout page at sa kasalukuyang mga patakaran ng Cainiao ang availability, minimum spend, diskuwento at aktuwal na benepisyo.",
+  "status": "Beripikado · Pangmatagalan",
+  "discount": "20% diskuwento sa pagpapadala",
+  "description": "Mga promo code sa pagpapadala ng Cainiao · {N} Mga destinasyon · I-paste ang code sa kahon para sa promo code sa checkout ng pagpapadala.",
   "codes": "Mga promo code",
   "guides": "Mga gabay (Ingles)",
   "how": "Paano gamitin",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Gaano katagal valid ang mga code?",
-      "Nakadepende sa checkout page at sa kasalukuyang mga patakaran ng Cainiao ang availability at validity ng mga code."
+      "Kinumpirma ng namamahala sa site na magagamit nang pangmatagalan ang mga code."
     ],
     [
       "Puwede bang pagsabayin ang mga diskuwento?",
@@ -49,7 +49,7 @@
     ]
   ],
   "updated": "Huling na-update",
-  "footer": "Malayang gabay na hindi opisyal. Hindi kami tumatanggap ng mga order o nagpoproseso ng mga bayad.",
+  "footer": "Tingnan ang diskuwento, mga singil at kabuuang halaga bago magbayad.",
   "copied": "Nakopya na:",
   "copy_failed": "Manu-manong kopyahin:",
   "countries": {

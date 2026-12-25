@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Calculateur de rabais",
-      "desc": "Trouvez le code de référence de votre destination et faites un calcul hypothétique avec un rabais de 20 % sur les frais d’expédition admissibles. Il ne s’agit pas d’un rabais fixe promis par un code de référence quelconque ; le rabais réel, les conditions d’application et l’admissibilité se déterminent à la page de paiement de Cainiao."
+      "desc": "Trouvez le code de votre destination et estimez le rabais de 20 % sur les frais admissibles."
     },
     "consolidation-calculator": {
       "title": "Envois séparés ou groupés",
@@ -80,7 +80,7 @@
   "invalid": "Vérifiez la valeur",
   "integer": "Nombre entier",
   "decimals": "Deux décimales au maximum",
-  "discountNote": "Cet exemple mathématique suppose un rabais de 20 % sur les frais admissibles ; il ne s’agit pas d’un rabais fixe promis par un code de référence quelconque. Les suppléments ne sont pas inclus ; le rabais réel, les limites, les conditions d’application et l’admissibilité se déterminent à la page de paiement de Cainiao.",
+  "discountNote": "Seuls les frais admissibles donnent droit au rabais. Vérifiez les suppléments, les limites et les conditions au paiement.",
   "rule": "Pour chaque boîte, retenez le plus élevé des poids réel et volumétrique et arrondissez selon les règles du transporteur.",
   "mergeNote": "Poids réel groupé : A + B, sans variation du poids de l’emballage. Un écart positif favorise l’envoi groupé, un écart négatif les envois séparés.",
   "repackNote": "Incluez l’emballage et mesurez les dimensions extérieures. La réduction se calcule par rapport au poids facturable initial. Une valeur négative indique une hausse.",

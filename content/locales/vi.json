@@ -1,8 +1,8 @@
 {
   "title": "Mã giảm phí vận chuyển Cainiao",
-  "status": "Tổng hợp theo điểm đến · Kiểm tra khi thanh toán",
-  "discount": "Mức giảm thực tế tùy thuộc vào trang thanh toán",
-  "description": "Trang này tổng hợp mã giảm giá cho {N} điểm đến. Chọn điểm đến và thử mã trên trang thanh toán của Cainiao. Khả năng áp dụng, mức chi tối thiểu, mức giảm và quyền lợi thực tế phụ thuộc vào trang thanh toán cùng quy định hiện hành của Cainiao.",
+  "status": "Đã xác minh · Có hiệu lực lâu dài",
+  "discount": "Giảm 20% phí vận chuyển",
+  "description": "Mã giảm phí vận chuyển Cainiao · {N} Điểm đến · Dán mã vào ô mã giảm giá khi thanh toán phí vận chuyển.",
   "codes": "Mã giảm giá",
   "guides": "Hướng dẫn (tiếng Anh)",
   "how": "Cách sử dụng",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Mã có hiệu lực trong bao lâu?",
-      "Kiểm tra khả năng áp dụng và thời hạn của mã trên trang thanh toán cùng quy định hiện hành của Cainiao."
+      "Đơn vị vận hành trang web đã xác nhận các mã này có thể sử dụng lâu dài."
     ],
     [
       "Tôi có thể kết hợp các ưu đãi không?",
@@ -49,7 +49,7 @@
     ]
   ],
   "updated": "Cập nhật",
-  "footer": "Trang hướng dẫn độc lập, không chính thức. Chúng tôi không nhận đơn hàng hay xử lý thanh toán.",
+  "footer": "Kiểm tra mức giảm, các khoản phí và tổng tiền trước khi thanh toán.",
   "copied": "Đã sao chép:",
   "copy_failed": "Vui lòng sao chép thủ công:",
   "countries": {

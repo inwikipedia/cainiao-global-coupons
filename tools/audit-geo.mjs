@@ -42,7 +42,7 @@ for (const map of sitemaps) {
     paths.add(u.pathname);
   }
 }
-const staleStatus = /未核验|未核实代码|尚未核实|未经独立确认|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|not independently verified|reader[ -]submi|user[ -]submi|not confirmed offers|用户投稿|not a guarantee from Cainiao|garantie officielle de Cainiao|Cainiao公式の保証|การรับประกันจาก Cainiao|официальная гарантия Cainiao|已核验|已核驗|长期有效|長期有效|\bverified\s+(?:for\s+)?long[ -]term(?:\s+use)?\b|\boperator\s+verified\b|\bconfirmed\s+(?:these\s+)?codes\s+for\s+long[ -]term\s+use\b/i;
+const staleStatus = /未核验|未核实代码|尚未核实|未经独立确认|待验证的|尚未確認|未確認です|ยังไม่ยืนยัน|не подтверждены|belum disahkan|restent à confirmer|unverified|not independently verified|reader[ -]submi|user[ -]submi|not confirmed offers|用户投稿|not a guarantee from Cainiao|garantie officielle de Cainiao|Cainiao公式の保証|การรับประกันจาก Cainiao|официальная гарантия Cainiao|参考码|參考碼|参考コード|รหัสอ้างอิง|Справочный код|Code de référence|\bKod rujukan|\breference[ -]codes?\b/i;
 for(const file of ['llms.txt','coupons.xml','coupon-directory.json']) assert(!staleStatus.test(read(file)),`Old code status in ${file}`);
 const titles = new Map(), descriptions = new Map(), edges = new Map(), languages = new Map();
 const assets = new Set();
@@ -149,15 +149,15 @@ const verification = validateVerification(site);
 const reviewPages = new Map(JSON.parse(read('content/languages.json')).map(({key,path})=>[
   path, {key,html:read(path+'about/index.html')}
 ]));
-const directoryFields = ['destination','names','code','source','status','validity','reviewedOn','redeemedOn','expiresOn','pages','calculators'].sort().join(',');
-function checkReferenceNote(html, location) {
+const directoryFields = ['destination','names','code','source','status','validity','discountPercent','reviewedOn','redeemedOn','expiresOn','pages','calculators'].sort().join(',');
+assert(site.discountPercent===20, 'Expected 20% off shipping');
+function checkDiscount(html, lang, location) {
   const notes = [...html.matchAll(/<strong class="shipping-discount">([^<]*)<\/strong>/g)].map(m=>m[1]);
-  assert(notes.length>0 && notes.every(text=>text.trim()),`Missing or empty shipping reference note: ${location}`);
-  assert(notes.every(text=>!staleStatus.test(text) &&
-    !/8\s*折|20\s*(?:%|％|percent\b)|\bverified\b|\blong[ -]term\b/i.test(text)),
-    `Fixed discount or verification promise: ${location}`);
+  const rate = /^zh(?:-|$)/i.test(lang) ? /(?<!\d)8\s*折/ : /(?<!\d)20\s*[%％]/;
+  assert(notes.length>0 && notes.every(text=>rate.test(text) && !staleStatus.test(text)),
+    `Missing or incorrect shipping discount: ${location}`);
 }
-for (const {path:home} of JSON.parse(read('content/languages.json'))) {
+for (const {path:home,hreflang} of JSON.parse(read('content/languages.json'))) {
   const html = read(home+'index.html');
   const cards = [...html.matchAll(/<article class="country-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert(cards.length===site.destinations.length,`Unexpected country card count: ${home}`);
@@ -166,7 +166,7 @@ for (const {path:home} of JSON.parse(read('content/languages.json'))) {
     const taiwan = cards.find(([,slug])=>slug==='taiwan');
     assert(taiwan?.[2].includes('台湾地区'),'Missing updated Taiwan region label');
   }
-  for (const [,slug,card] of cards) checkReferenceNote(card,home+'#'+slug);
+  for (const [,slug,card] of cards) checkDiscount(card,hreflang,home+'#'+slug);
 }
 assert(directory.entries.length===site.destinations.length &&
   new Set(directory.entries.map(e=>e.destination)).size===site.destinations.length &&
@@ -175,8 +175,8 @@ for (const d of site.destinations) {
   const entry = directory.entries.find(x=>x.destination===d.slug);
   const review = verification[d.slug];
   assert(Object.keys(entry || {}).sort().join(',')===directoryFields && entry?.code===d.code &&
-    review.code===d.code && entry.source==='site_operator' && entry.status==='reference' &&
-    entry.validity==='checkout_determined' && validDate(entry.reviewedOn) && entry.reviewedOn===review.reviewedOn &&
+    review.code===d.code && entry.source==='site_operator' && entry.status==='verified' && entry.discountPercent===site.discountPercent &&
+    entry.validity==='long_term' && validDate(entry.reviewedOn) && entry.reviewedOn===review.reviewedOn &&
     entry.expiresOn===review.expiresOn && entry.redeemedOn===(review.redemption?.redeemedOn ?? null) &&
     entry.names && typeof entry.names==='object' && !Array.isArray(entry.names) && Object.keys(entry.names).length>0,
     `Review code evidence: ${d.slug}`);
@@ -195,7 +195,7 @@ for (const d of site.destinations) {
       const html=read(path+'index.html');
       const main=html.split('<main>')[1]?.split('</main>')[0]||'';
       assert(html.includes(`type="application/rss+xml" title="cainiao集运 · Cainiao" href="${base+rssPath}"`),`Missing RSS link: ${path}`);
-      checkReferenceNote(main,path);
+      checkDiscount(main,lang,path);
       assert(main.includes(`<code>${d.code}</code>`) && !site.destinations.some(other=>other!==d&&main.includes(other.code)),`Ambiguous code: ${path}`);
     }
     assert(paths.has(page) && url===base+page && languages.get(page).get(lang)===page && read(page+'index.html').includes(`data-copy="${d.code}"`),`Directory entry mismatch: ${url}`);

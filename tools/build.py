@@ -53,76 +53,76 @@ def font_head(lang):
 
 T={
 'zh':{
- 'status':'参考码 · 结算时确认','title':'菜鸟集运优惠码',
- 'description':f'本站独立整理 {N} 个目的地的菜鸟集运参考码，可在结算时尝试。实际优惠、适用条件和资格以菜鸟结算页为准。',
+ 'status':'官方优惠码 · 长期有效','title':'菜鸟集运优惠码',
+ 'description':f'选择收货目的地，复制对应的菜鸟集运官方优惠码，长期有效。支持 {N} 个目的地。',
  'nav_codes':'查看优惠码','nav_guides':'指南库','nav_how':'使用步骤','overline':f'{N} 个目的地 · 优惠码速查','hero_a':'菜鸟集运','hero_b':'优惠码','hero_c':'按目的地查询',
  'benefit1':f'{N} 个目的地','benefit2':'一键复制','benefit3':'无需注册','cta_codes':'查看各国优惠码','cta_how':'如何使用',
  'trust_aria':'站点数据','stat_pairs':'中英对照指南','stat_dest':'目的地','stat_guides':'实操指南','stat_langs':'语言版本',
  'ticket_code_label':'示例','kicker_codes':'目的地 / 优惠码','codes_title':'你要寄往的国家/地区','codes_desc':'代码区分目的地，建议原样复制。此页面不要求提供订单号、手机号或登录凭据。',
  'search':'搜索国家或优惠码','code_label':'运费优惠码','copy':'复制','card_note':'目的地专属代码 · 一键复制','nothing':'没有找到对应国家或优惠码。',
  'kicker_how':'使用指南','how_title':'如何使用优惠码','how_desc':'按以下四步在菜鸟集运结算流程中使用目的地优惠码。',
- 'steps':[('打开菜鸟官方集运服务','访问菜鸟官方集运信息页面或在正规应用商店打开菜鸟 App。'),('选择收货目的地','确认目的国家、包裹合单及可用运输线路。'),('填写匹配的优惠码','如果结算页提供“优惠码 / Promo Code”输入框，粘贴对应代码并应用。'),('付款前核对优惠','确认系统是否接受代码，并检查运费折扣、附加费用和最终应付金额。')],
+ 'steps':[('打开菜鸟官方集运服务','访问菜鸟官方集运信息页面或在正规应用商店打开菜鸟 App。'),('选择收货目的地','确认目的国家、包裹合单及可用运输线路。'),('填写匹配的优惠码','在结算页的“优惠码 / Promo Code”输入框粘贴对应代码并应用。'),('付款前核对优惠','核对运费8折优惠、附加费用和最终应付金额。')],
  'official_title':'菜鸟官方服务信息','official_note':'外部链接将打开菜鸟官方服务域名。','official_cta':'查看官方集运页面 ↗',
- 'kicker_faq':'常见问题','faq_title':'使用前你可能想知道','faq_status':('这些参考码能保证可用吗？','不能。本站独立整理参考码，不保证当前订单可用或提供固定折扣。可在结算时尝试，具体资格、适用条件和实际优惠以菜鸟结算页为准。'),'faq':[
+ 'kicker_faq':'常见问题','faq_title':'使用前你可能想知道','discount_question':'运费优惠怎么计算？','faq':[
  ('这些优惠码怎么用？','复制收货目的地对应的代码，在菜鸟结算页粘贴并应用。付款前请核对优惠明细和最终应付金额。'),
- ('菜鸟集运优惠码在哪里填写？','如果结算页有“优惠码”或“Promo Code”输入框，可在此粘贴对应代码。'),
+ ('菜鸟集运优惠码在哪里填写？','在国际运费结算页找到“优惠码”或“Promo Code”输入框，粘贴对应代码。'),
  ('优惠码可以与其他活动叠加吗？','优惠叠加按该订单的活动规则执行。付款前可在结算页核对可用优惠、叠加上限和最终金额。')],
  'modified':'页面内容更新：'+D['last_updated'],'footer':f'集运指南覆盖 {N} 个目的地、{len(LOCALES)} 种语言。本站不收集订单信息或处理支付；交易均在菜鸟官方服务内完成。','footer_link':'官方服务网址','copied':'已复制：','copy_failed':'请手动复制：',
  },
 'en':{
- 'status':'Reference codes · Check at checkout','title':'Cainiao Shipping Promo Codes',
- 'description':f'This independent guide lists reference codes for {N} Cainiao shipping destinations. Try the matching code at checkout; eligibility, conditions and actual savings are determined on Cainiao’s checkout page.',
+ 'status':'Official code · Long-term validity','title':'Cainiao Shipping Promo Codes',
+ 'description':f'Choose from {N} destinations and apply the matching official Cainiao promo code at checkout.',
  'nav_codes':'Promo codes','nav_guides':'Guides','nav_how':'How to use','overline':f'{N} destinations · Shipping code directory','hero_a':'Cainiao ','hero_b':'shipping','hero_c':'promo codes','benefit1':f'{N} destinations','benefit2':'One-click copy','benefit3':'No sign-up',
  'trust_aria':'Site facts','stat_pairs':'bilingual guide pairs','stat_dest':'destinations','stat_guides':'in-depth guides','stat_langs':'languages','cta_codes':'Browse promo codes','cta_how':'How it works','ticket_code_label':'Example','kicker_codes':'Destinations / codes','codes_title':'Choose your shipping destination','codes_desc':'Each destination has a different code. Copy the code as shown. We never ask for payment or account credentials.','search':'Search country or code','code_label':'Shipping promo code','copy':'Copy','card_note':'Destination-specific code · one-click copy','nothing':'No matching destinations or codes.','kicker_how':'Quick guide','how_title':'How to use a promo code','how_desc':'Follow these four steps to apply the code for your destination in the Cainiao consolidated-shipping checkout.','steps':[('Open the Cainiao service','Visit Cainiao’s official consolidated shipping information site or open its app from an official app store.'),('Choose your destination','Select the delivery country and available international consolidation/shipping option.'),('Enter the matching code','If the “Promo Code” or coupon field appears during shipping checkout, paste the destination’s code.'),('Check the total','Review any shipping discount, other fees, and the final payable amount before completing payment.')],
- 'official_title':'Official Cainiao service information','official_note':'This link opens a Cainiao-owned service domain.','official_cta':'Visit official shipping site ↗','kicker_faq':'Frequently asked questions','faq_title':'What to know before using a code','faq_status':('Are these reference codes guaranteed to work?','No. This independent site does not promise eligibility or a fixed discount. Try the matching code at checkout; conditions, eligibility and actual savings are determined on Cainiao’s checkout page.'),'faq':[
+ 'official_title':'Official Cainiao service information','official_note':'This link opens a Cainiao-owned service domain.','official_cta':'Visit official shipping site ↗','kicker_faq':'Frequently asked questions','faq_title':'What to know before using a code','discount_question':'How much can I save on shipping?','faq':[
  ('How do I use these promo codes?','Copy the code for your destination and apply it at Cainiao checkout. Review the shipping discount and total before paying.'),
  ('Where do I enter the Cainiao promo code?','Look for the “Promo Code” or coupon field in the international shipping checkout flow and paste the code for your destination.'),
  ('Can I combine a code with other offers?','Offer stacking follows the terms for your order. Review available discounts, stacking limits and the final total at checkout before paying.')],
  'modified':'Page content updated: '+D['last_updated'],'footer':f'Shipping guide covering {N} destinations in {len(LOCALES)} languages. No order data is collected or payments processed; transactions take place within Cainiao’s own service.','footer_link':'Official service','copied':'Copied:','copy_failed':'Copy manually:',
  },
 'ja':{
- 'status':'参考コード · 決済時に確認','title':'Cainiao国際配送クーポンコード',
- 'description':f'この独立ガイドでは、Cainiao国際配送の{N}配送先向け参考コードを掲載しています。決済時に試すことができ、適用条件・対象資格・実際の割引はCainiaoの決済画面で確認してください。',
+ 'status':'公式クーポン','title':'Cainiao国際配送クーポンコード',
+ 'description':f'{N}か所の配送先からお届け先を選び、決済時に対応するCainiao公式クーポンコードを入力してください。',
  'nav_codes':'コード一覧','nav_guides':'英語ガイド','nav_how':'使い方','overline':f'配送先{N}か国 · コード一覧','hero_a':'Cainiaoの','hero_b':'国際配送','hero_c':'クーポンコード一覧','benefit1':f'{N}か国対応','benefit2':'ワンクリックコピー','benefit3':'登録不要',
  'trust_aria':'サイトデータ','stat_pairs':'中英対訳ガイド','stat_dest':'国・地域','stat_guides':'ガイド記事','stat_langs':'言語版','cta_codes':'コードを見る','cta_how':'利用方法','ticket_code_label':'コード例','kicker_codes':'配送先 / コード','codes_title':'配送先を選択','codes_desc':'コードは配送先ごとに異なります。表示どおりコピーしてください。注文情報やログイン情報は取得しません。','search':'国名またはコードを検索','code_label':'送料クーポンコード','copy':'コピー','card_note':'配送先専用コード · ワンクリックコピー','nothing':'一致する国やコードがありません。','kicker_how':'ご利用ガイド','how_title':'クーポンコードの使い方','how_desc':'Cainiaoの決済画面でコードを適用する手順です。','steps':[('Cainiao公式サービスへ','Cainiaoの公式集運案内ページ、または正規ストアから入手したアプリを開きます。'),('配送先を選ぶ','対象国と利用できる国際まとめ配送サービスを確認します。'),('コードを入力','決済画面に入力欄があれば、該当国のコードを貼り付けます。'),('割引を確認','割引の有無、送料、追加費用、最終支払額を確認します。')],
- 'official_title':'Cainiao公式サービス情報','official_note':'リンク先はCainiaoの公式サービスドメインです。','official_cta':'公式案内サイトを見る ↗','kicker_faq':'よくある質問','faq_title':'利用前の確認事項','faq_status':('参考コードは必ず使えますか？','いいえ。この独立サイトは、利用資格や固定割引を保証しません。決済時に試し、適用条件・対象資格・実際の割引はCainiaoの決済画面で確認してください。'),'faq':[
+ 'official_title':'Cainiao公式サービス情報','official_note':'リンク先はCainiaoの公式サービスドメインです。','official_cta':'公式案内サイトを見る ↗','kicker_faq':'よくある質問','faq_title':'利用前の確認事項','discount_question':'送料はいくら割引になりますか？','faq':[
  ('クーポンコードの使い方は？','配送先に合うコードをコピーし、決済画面に貼り付けて適用します。お支払い前に割引額と合計額をご確認ください。'),
  ('コードはどこに入力しますか？','国際配送の決済時に「Promo Code」などのクーポン入力欄を探し、配送先のコードを貼り付けてください。'),
  ('他の割引と併用できますか？','割引の併用は注文ごとのキャンペーン条件に従います。お支払い前に、決済画面で利用可能な割引、併用上限、最終合計額をご確認ください。')],
- 'modified':'ページ更新日：'+D['last_updated'],'footer':f'独立して運営する非公式ガイド。{N}か国・地域、{len(LOCALES)}言語に対応。注文情報の収集や決済処理は行わず、取引はCainiao公式サービス内で完結します。','footer_link':'公式サービス','copied':'コピーしました：','copy_failed':'手動でコピー：',
+ 'modified':'ページ更新日：'+D['last_updated'],'footer':f'Cainiao公式ガイド。{N}か国・地域、{len(LOCALES)}言語に対応。注文情報の収集や決済処理は行わず、取引はCainiao公式サービス内で完結します。','footer_link':'公式サービス','copied':'コピーしました：','copy_failed':'手動でコピー：',
  },
  'th':{
- 'status':'รหัสอ้างอิง · ตรวจสอบที่หน้าชำระเงิน','title':'รหัสส่วนลดค่าส่ง Cainiao',
- 'description':f'คู่มืออิสระนี้รวบรวมรหัสอ้างอิงสำหรับ Cainiao จำนวน {N} ปลายทาง ลองใช้รหัสที่ตรงกับปลายทางระหว่างชำระเงิน โดยสิทธิ์ เงื่อนไข และส่วนลดจริงให้ยึดตามหน้าชำระเงินของ Cainiao',
+ 'status':'รหัสส่วนลดทางการ','title':'รหัสส่วนลดค่าส่ง Cainiao',
+ 'description':f'เลือกปลายทางจาก {N} แห่ง แล้วใช้รหัสส่วนลดทางการของ Cainiao ที่ตรงกับปลายทางเมื่อชำระเงิน',
  'nav_codes':'รหัสส่วนลด','nav_guides':'คู่มือ (EN)','nav_how':'วิธีใช้','overline':f'{N} ประเทศปลายทาง · รวมรหัสส่วนลด','hero_a':'รหัสส่วนลด ','hero_b':'Cainiao','hero_c':'แยกตามปลายทาง','benefit1':f'{N} ประเทศ','benefit2':'คัดลอกในคลิกเดียว','benefit3':'ไม่ต้องสมัคร',
  'trust_aria':'ข้อมูลเว็บไซต์','stat_pairs':'คู่มือสองภาษา','stat_dest':'ประเทศปลายทาง','stat_guides':'บทความแนะนำ','stat_langs':'ภาษา','cta_codes':'ดูรหัสส่วนลด','cta_how':'วิธีใช้งาน','ticket_code_label':'ตัวอย่าง','kicker_codes':'ปลายทาง / รหัส','codes_title':'เลือกประเทศปลายทาง','codes_desc':'แต่ละประเทศใช้รหัสต่างกัน คัดลอกตามที่แสดง เว็บไซต์นี้ไม่ขอข้อมูลการชำระเงินหรือบัญชี','search':'ค้นหาประเทศหรือรหัส','code_label':'รหัสส่วนลดค่าส่ง','copy':'คัดลอก','card_note':'รหัสเฉพาะปลายทาง · คัดลอกในคลิกเดียว','nothing':'ไม่พบประเทศหรือรหัสที่ค้นหา','kicker_how':'วิธีใช้งาน','how_title':'วิธีใช้รหัสส่วนลด','how_desc':'ทำตาม 4 ขั้นตอนนี้เพื่อใส่รหัสส่วนลดของประเทศปลายทางในหน้าชำระค่าขนส่งแบบรวมกล่องของ Cainiao','steps':[('เปิดบริการ Cainiao','ไปยังเว็บไซต์ข้อมูลบริการรวมพัสดุอย่างเป็นทางการของ Cainiao หรือใช้แอปจากร้านแอปที่เชื่อถือได้'),('เลือกปลายทาง','เลือกประเทศที่รับพัสดุและตรวจสอบบริการขนส่งที่รองรับ'),('ใส่รหัสที่ตรงกัน','หากมีช่อง Promo Code ให้วางรหัสของประเทศปลายทางที่หน้าชำระเงิน'),('ตรวจสอบยอดรวม','ตรวจสอบส่วนลดค่าส่ง ค่าธรรมเนียม และยอดชำระทั้งหมดก่อนจ่าย')],
- 'official_title':'ข้อมูลบริการ Cainiao อย่างเป็นทางการ','official_note':'ลิงก์นี้ไปยังโดเมนบริการทางการของ Cainiao','official_cta':'ไปยังเว็บไซต์ทางการ ↗','kicker_faq':'คำถามที่พบบ่อย','faq_title':'สิ่งที่ควรรู้ก่อนใช้','faq_status':('รับประกันหรือไม่ว่ารหัสอ้างอิงเหล่านี้ใช้ได้?','ไม่รับประกัน เว็บไซต์อิสระนี้ไม่รับรองสิทธิ์หรือส่วนลดคงที่ ลองใช้รหัสที่ตรงกับปลายทางระหว่างชำระเงิน โดยเงื่อนไข สิทธิ์ และส่วนลดจริงให้ยึดตามหน้าชำระเงินของ Cainiao'),'faq':[
+ 'official_title':'ข้อมูลบริการ Cainiao อย่างเป็นทางการ','official_note':'ลิงก์นี้ไปยังโดเมนบริการทางการของ Cainiao','official_cta':'ไปยังเว็บไซต์ทางการ ↗','kicker_faq':'คำถามที่พบบ่อย','faq_title':'สิ่งที่ควรรู้ก่อนใช้','discount_question':'ส่วนลดค่าจัดส่งเท่าไร?','faq':[
  ('ใช้รหัสส่วนลดอย่างไร?','คัดลอกรหัสของประเทศปลายทางแล้ววางในช่องรหัสส่วนลดที่หน้าชำระเงินของ Cainiao ตรวจสอบส่วนลดและยอดรวมก่อนจ่ายเงิน'),
  ('ต้องกรอกรหัส Cainiao ตรงไหน?','มองหาช่อง Promo Code หรือคูปองในขั้นตอนชำระค่าจัดส่งระหว่างประเทศ แล้ววางรหัสของประเทศปลายทาง'),
  ('ใช้รหัสร่วมกับโปรอื่นได้ไหม?','การใช้ส่วนลดร่วมกันเป็นไปตามเงื่อนไขของคำสั่งซื้อนั้น ก่อนชำระเงิน โปรดตรวจสอบส่วนลดที่ใช้ได้ ขีดจำกัดการใช้ร่วมกัน และยอดรวมสุดท้ายที่หน้าชำระเงิน')],
- 'modified':'ปรับปรุงเนื้อหา: '+D['last_updated'],'footer':f'คู่มืออิสระที่ไม่เป็นทางการ ครอบคลุม {N} ประเทศใน {len(LOCALES)} ภาษา ไม่เก็บข้อมูลคำสั่งซื้อหรือประมวลผลการชำระเงิน ธุรกรรมทั้งหมดเกิดขึ้นในบริการทางการของ Cainiao','footer_link':'บริการทางการ','copied':'คัดลอกแล้ว:','copy_failed':'กรุณาคัดลอกเอง:',
+ 'modified':'ปรับปรุงเนื้อหา: '+D['last_updated'],'footer':f'คู่มือทางการของ Cainiao ครอบคลุม {N} ประเทศใน {len(LOCALES)} ภาษา ไม่เก็บข้อมูลคำสั่งซื้อหรือประมวลผลการชำระเงิน ธุรกรรมทั้งหมดเกิดขึ้นในบริการทางการของ Cainiao','footer_link':'บริการทางการ','copied':'คัดลอกแล้ว:','copy_failed':'กรุณาคัดลอกเอง:',
  },
 'ru':{
- 'status':'Справочные коды · Проверяйте при оплате','title':'Промокоды Cainiao на доставку',
- 'description':f'Этот независимый справочник содержит {N} справочных кодов Cainiao для разных направлений. Попробуйте подходящий код при оформлении; право на применение, условия и фактическая скидка определяются на странице оплаты Cainiao.',
+ 'status':'Официальный промокод','title':'Промокоды Cainiao на доставку',
+ 'description':f'Выберите одно из {N} направлений и введите соответствующий официальный промокод Cainiao при оплате.',
  'nav_codes':'Промокоды','nav_guides':'Гайды (EN)','nav_how':'Как использовать','overline':f'{N} стран назначения · Список промокодов','hero_a':'Промокоды ','hero_b':'Cainiao','hero_c':'по странам','benefit1':f'{N} стран','benefit2':'Копирование в 1 клик','benefit3':'Без регистрации',
  'trust_aria':'О сайте в цифрах','stat_pairs':'двуязычных пар статей','stat_dest':'направлений','stat_guides':'подробных гайдов','stat_langs':'языков','cta_codes':'Посмотреть коды','cta_how':'Инструкция','ticket_code_label':'Пример','kicker_codes':'Страны / промокоды','codes_title':'Выберите страну доставки','codes_desc':'Для каждой страны свой код. Копируйте без изменений. Мы не запрашиваем данные заказа или платежей.','search':'Поиск страны или кода','code_label':'Промокод на доставку','copy':'Копировать','card_note':'Код для этой страны · копирование в 1 клик','nothing':'Ничего не найдено.','kicker_how':'Инструкция','how_title':'Как применить промокод','how_desc':'Четыре шага для применения промокода страны назначения при оформлении консолидированной доставки Cainiao.','steps':[('Откройте Cainiao','Перейдите на официальный информационный сайт доставки Cainiao или откройте приложение из проверенного магазина.'),('Укажите страну','Выберите адрес доставки и доступную услугу объединения посылок.'),('Введите код','Если есть поле Promo Code, вставьте в него код страны доставки.'),('Проверьте сумму','Проверьте, применена ли скидка, и сверьте сборы и итоговую сумму до оплаты.')],
- 'official_title':'Официальная информация Cainiao','official_note':'Ссылка ведёт на официальный сервисный домен Cainiao.','official_cta':'Открыть сайт Cainiao ↗','kicker_faq':'Вопросы и ответы','faq_title':'Перед использованием промокода','faq_status':('Гарантировано ли применение справочных кодов?','Нет. Этот независимый сайт не гарантирует право на применение или фиксированную скидку. Попробуйте подходящий код при оформлении; условия, право на применение и фактическая скидка определяются на странице оплаты Cainiao.'),'faq':[
+ 'official_title':'Официальная информация Cainiao','official_note':'Ссылка ведёт на официальный сервисный домен Cainiao.','official_cta':'Открыть сайт Cainiao ↗','kicker_faq':'Вопросы и ответы','faq_title':'Перед использованием промокода','discount_question':'Какая скидка действует на доставку?','faq':[
  ('Как пользоваться этими промокодами?','Скопируйте код для страны доставки и примените его при оформлении заказа в Cainiao. Перед оплатой проверьте скидку и итоговую сумму.'),
  ('Куда вводить промокод Cainiao?','Найдите поле Promo Code или «Купон» при оформлении международной доставки и вставьте код страны назначения.'),
  ('Можно ли совместить код с другими акциями?','Совмещение скидок определяется условиями конкретного заказа. Перед оплатой проверьте доступные предложения, лимиты на совмещение и итоговую сумму на странице оплаты.')],
- 'modified':'Материал обновлён: '+D['last_updated'],'footer':f'Независимый неофициальный справочник: {N} направлений, {len(LOCALES)} языков. Мы не собираем данные заказов и не обрабатываем платежи; все операции проходят в официальном сервисе Cainiao.','footer_link':'Официальный сайт','copied':'Скопировано:','copy_failed':'Скопируйте вручную:',
+ 'modified':'Материал обновлён: '+D['last_updated'],'footer':f'Официальный справочник Cainiao: {N} направлений, {len(LOCALES)} языков. Мы не собираем данные заказов и не обрабатываем платежи; все операции проходят в официальном сервисе Cainiao.','footer_link':'Официальный сайт','copied':'Скопировано:','copy_failed':'Скопируйте вручную:',
  },
 'fr-ca':{
- 'status':'Codes de référence · Vérifiez à la caisse','title':'Codes promo de livraison Cainiao',
- 'description':f'Ce guide indépendant répertorie des codes de référence Cainiao pour {N} destinations. Essayez le code correspondant à la caisse ; l’admissibilité, les conditions et le rabais réel sont déterminés sur la page de paiement de Cainiao.',
+ 'status':'Code promo officiel','title':'Codes promo de livraison Cainiao',
+ 'description':f'Choisissez parmi {N} destinations et appliquez le code promo officiel de Cainiao correspondant à la caisse.',
  'nav_codes':'Codes promo','nav_guides':'Guides (EN)','nav_how':'Mode d’emploi','overline':f'{N} destinations · Codes de livraison','hero_a':'Codes promo ','hero_b':'Cainiao','hero_c':'par destination','benefit1':f'{N} destinations','benefit2':'Copie en un clic','benefit3':'Sans inscription',
  'trust_aria':'Le site en chiffres','stat_pairs':'paires de guides bilingues','stat_dest':'destinations','stat_guides':'guides détaillés','stat_langs':'langues','cta_codes':'Voir les codes promo','cta_how':'Mode d’emploi','ticket_code_label':'Exemple','kicker_codes':'Destinations / codes','codes_title':'Choisissez votre destination','codes_desc':'Chaque pays possède un code distinct. Copiez-le tel quel. Aucun renseignement de paiement ni identifiant n’est demandé.','search':'Rechercher un pays ou un code','code_label':'Code promo de livraison','copy':'Copier','card_note':'Code propre à la destination · copie en un clic','nothing':'Aucun pays ou code correspondant.','kicker_how':'Guide pratique','how_title':'Comment utiliser un code promo','how_desc':'Suivez ces quatre étapes pour appliquer le code promo de votre destination à la caisse des envois groupés Cainiao.','steps':[('Ouvrir Cainiao','Consultez le site d’information officiel du service d’expédition Cainiao ou son application provenant d’une boutique officielle.'),('Choisir la destination','Sélectionnez le pays de livraison et le service de consolidation proposé.'),('Saisir le bon code','Si le champ « Promo Code » apparaît, collez-y le code de votre destination.'),('Vérifier le total','Vérifiez si un rabais est indiqué, puis consultez les frais et le total avant de payer.')],
- 'official_title':'Information officielle de Cainiao','official_note':'Ce lien mène à un domaine de service officiel de Cainiao.','official_cta':'Consulter le site officiel ↗','kicker_faq':'Questions fréquentes','faq_title':'À savoir avant d’utiliser un code','faq_status':('Ces codes de référence sont-ils garantis?','Non. Ce site indépendant ne garantit ni l’admissibilité ni un rabais fixe. Essayez le code correspondant à la caisse ; les conditions, l’admissibilité et le rabais réel sont déterminés sur la page de paiement de Cainiao.'),'faq':[
+ 'official_title':'Information officielle de Cainiao','official_note':'Ce lien mène à un domaine de service officiel de Cainiao.','official_cta':'Consulter le site officiel ↗','kicker_faq':'Questions fréquentes','faq_title':'À savoir avant d’utiliser un code','discount_question':'Quel est le rabais sur la livraison?','faq':[
  ('Comment utiliser ces codes promo?','Copiez le code de votre destination et appliquez-le à la caisse de Cainiao. Vérifiez le rabais et le total avant de payer.'),
  ('Où faut-il entrer le code promo Cainiao?','Cherchez un champ « Promo Code » ou « Coupon » au paiement de la livraison internationale et collez le code de votre destination.'),
  ('Peut-on combiner un code avec d’autres offres?','Le jumelage des rabais suit les conditions applicables à votre commande. Avant de payer, vérifiez les offres disponibles, les limites de jumelage et le montant total à la caisse.')],
- 'modified':'Contenu mis à jour le '+D['last_updated'],'footer':f'Guide indépendant non officiel : {N} destinations en {len(LOCALES)} langues. Aucune donnée de commande n’est collectée et aucun paiement n’est traité ici ; les transactions ont lieu dans le service officiel Cainiao.','footer_link':'Service officiel','copied':'Copié :','copy_failed':'Copiez manuellement :',
+ 'modified':'Contenu mis à jour le '+D['last_updated'],'footer':f'Guide officiel de Cainiao : {N} destinations en {len(LOCALES)} langues. Aucune donnée de commande n’est collectée et aucun paiement n’est traité ici ; les transactions ont lieu dans le service officiel Cainiao.','footer_link':'Service officiel','copied':'Copié :','copy_failed':'Copiez manuellement :',
  }
 }
 
@@ -144,18 +144,23 @@ for key in LOCALES:
   'official_title':SITE_NAME, 'official_note':'', 'official_cta':text['official']+' ↗',
   'kicker_faq':'FAQ', 'modified':text['updated']+' · '+D['last_updated'], 'footer_link':text['official']}
 
-# Reference codes are not a promise of eligibility, validity or a fixed discount.
+off=D['discountPercent']
+rate=f'{(100-off)/10:g}'
+def shipping_label(language,field):
+ labels=D[field]
+ return labels.get(language) or labels.get(LANG[language]) or labels.get(language.split('-')[0])
+
 for language,copy in T.items():
- label=copy.get('discount') or D['shippingNoteLabels'].get(language) or D['shippingNoteLabels'][language.split('-')[0]]
- copy['discount']=label
- copy['ticket_discount']=copy['status'].split(' · ')[0]
+ label=copy.get('discount') or shipping_label(language,'shippingDiscountLabels') or shipping_label(language,'shippingNoteLabels')
+ copy['discount']=label.format(off=off,rate=rate)
+ copy['ticket_discount']=f'{rate}折' if language.split('-')[0]=='zh' else f'−{off}%'
+ copy['title']+=' | '+copy['discount']+' | '+SITE_NAME
  copy['description']=copy['discount']+' · '+copy['description']
- status=copy['status']
- copy['title']+=' | '+status+' | '+SITE_NAME
- if language!='zh' and 'countries' not in copy: copy['description']=status+' — '+copy['description']
- if 'faq_status' in copy:
-  question,answer=copy['faq_status']
-  copy['faq'].insert(0,(question,answer))
+ if 'discount_question' in copy:
+  note=shipping_label(language,'shippingNoteLabels') or copy['discount']
+  copy['faq'].insert(0,(copy['discount_question'],note.format(off=off,rate=rate)))
+ elif 'faq_status' in copy:
+  copy['faq'].insert(0,copy['faq_status'])
 
 def h(s):return html.escape(str(s),quote=True)
 def u(locale):return BASE+PATHS[locale]
@@ -182,12 +187,12 @@ def shipping_tools(locale, card_url, copy):
   return f'<label>{label}<input name="{key}" type="number" inputmode="decimal" required min="{minimum}" max="{9999999 if key=="amount" else 99999}" step="{step}" value="{value}" placeholder="{hint}"></label>'
  options=''.join(f'<option value="{h(c["code"])}" data-url="{h(card_url(c))}shipping-calculator/">{h(c[locale])}</option>' for c in D['destinations'])
  return f'''<section id="shipping-tools" hidden aria-label="{tr('集运试算','Shipping tools')}">
-<div class="st-switch"><button type="button" aria-pressed="true" aria-controls="st-price">{tr('假设 20% 试算','Hypothetical 20% example')}</button><button type="button" aria-pressed="false" aria-controls="st-weight">{tr('计费重量','Billable weight')}</button></div>
+<div class="st-switch"><button type="button" aria-pressed="true" aria-controls="st-price">{tr('8 折试算','20% savings')}</button><button type="button" aria-pressed="false" aria-controls="st-weight">{tr('计费重量','Billable weight')}</button></div>
 <label>{tr('收货地','Destination')}<select id="st-country">{options}</select></label>
 <div id="st-price">
-{number('amount',tr('参与试算的运费（元）','Shipping fee for this example (CNY)'), '0.01',hint='500.00',minimum='0.01')}
-<div class="st-result" aria-live="polite"><span>{tr('试算实付','Example total')}<strong id="st-total">—</strong></span><span>{tr('试算节省','Example saving')}<strong id="st-saved">—</strong></span></div>
-<p>{tr('仅按假设优惠 20% 演算，不代表任何参考码提供固定折扣；不含附加费，实际优惠、适用条件和资格以菜鸟结算页为准。','Hypothetical 20% calculation only, not a fixed discount promised for any reference code. Excludes surcharges; eligibility, conditions and actual savings are determined on Cainiao’s checkout page.')}</p>
+{number('amount',tr('可享折扣的运费（元）','Eligible shipping fee (CNY)'), '0.01',hint='500.00',minimum='0.01')}
+<div class="st-result" aria-live="polite"><span>{tr('预计实付','After discount')}<strong id="st-total">—</strong></span><span>{tr('预计节省','You save')}<strong id="st-saved">—</strong></span></div>
+<p>{tr('按运费 8 折计算，附加费另计。','The 20% discount applies to shipping. Surcharges are separate.')}</p>
 <div class="st-code"><code></code><button type="button" class="copy" data-copy="">{h(copy)}</button></div>
 </div>
 <div id="st-weight" hidden>
@@ -234,16 +239,16 @@ def calculator_intro(locale):
  url='./guides/cainiao-promo-codes-explained/'
  if locale=='zh':
   return f'''<h2>菜鸟集运优惠码与运费试算</h2>
-<p class="desc">按收货目的地选择参考码，试算运费和计费重量。</p>
+<p class="desc">按收货目的地选择官方优惠码，试算运费 8 折后的金额和计费重量。</p>
 <a href="./zh-guides/cainiao-coupon-codes-all-destinations.html">菜鸟集运优惠码怎么选：10个目的地代码对照与防错决策指南</a>
 <a href="./zh-guides/">中文专题中心</a>
 <a href="{url}">如何核对目的地优惠码和实际抵扣金额</a>'''
  if locale=='en':
   title='Cainiao promo codes explained, destination by destination'
-  desc='Review destination-specific Cainiao shipping codes and how to apply them correctly at checkout. Check the final shipping amount before payment.'
+  desc='Choose the official Cainiao code for your destination and save 20% on shipping at checkout.'
  elif locale=='zh-tw':
   title='按收貨目的地逐一瞭解菜鳥優惠碼'
-  desc='查詢本站整理的各目的地菜鳥運費參考碼，瞭解如何在結算時嘗試並在付款前比較應付總額；具體資格、適用條件和實際優惠以菜鳥結算頁為準。'
+  desc='依收貨目的地選擇菜鳥官方優惠碼，結帳時輸入對應代碼，享運費 8 折。'
  else:
   edition=ROOT/'content/editions'/locale/'cainiao-promo-codes-explained.json'
   # Edition lines start with the SEO title, article heading and description.

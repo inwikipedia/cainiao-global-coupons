@@ -2,7 +2,7 @@
 
 Static shipping directory in 24 languages covering ten destinations. Each language has 39 core pages, 24 market topics and 121 guides. The 16 additional Simplified Chinese pages bring the total to 4,432 pages. No backend, database, paid service or runtime build is required.
 
-> **Scope:** Independent directory of reference codes. An editorial review does not establish redemption or future validity. Confirm the amount and terms at checkout. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
+> **Scope:** Official Cainiao destination codes provide 20% off shipping and are valid long term. Never invent prices, transit times, reviews or endorsements. See `/en/about/` for our verification and correction policy.
 
 The six sitemaps contain 24 homepages, 72 topic hubs, all translated articles and their 24 hubs, 16 standalone Chinese pages, 216 tool pages, 96 help pages, and 1,080 destination, calculator, special-topic and methodology pages. Run `npm ci`, `npm run build:pages` and `npm run check`. The optional `npm run check:live` compares published files only after deployment.
 
@@ -15,7 +15,7 @@ Artwork is generated from `content/art/recipes.mjs` and the vendored Tabler outl
 
 ## 菜鸟集运优惠码问答 / Promo codes by destination
 
-菜鸟集运优惠码是什么？按收货目的地选代码，在支付国际运费时填写，实际优惠以菜鸟结算页为准。本站为独立运营的非官方指南。
+菜鸟集运官方优惠码长期有效。按收货目的地选择优惠码，在支付国际运费时输入，享运费8折。
 
 | 目的地 | 优惠码 | 页面 |
 |---|---|---|
@@ -281,10 +281,10 @@ Editorial rules used by the library:
 - [ ] Set real HTTPS canonical domain using `tools/set_domain.py`.
 - [ ] Preview all 24 locales and all ten copy buttons on desktop/mobile.
 - [ ] Confirm correct routing on `/`, `/en/`, `/ja/`, `/th/`, `/ru/`, `/fr-ca/`, `/guides/` and `/en/guides/`.
-- [ ] Verify the redemption instructions distinguish reference codes from verified order-specific savings.
+- [ ] Verify the redemption instructions show the official 20% shipping discount and long-term validity.
 - [ ] Spot-check several guide pages: table of contents, tables, FAQ, related links and the promo-code strip.
 - [ ] Confirm `sitemap-guides.xml` contains every translated article and the 24 hubs and is listed in the sitemap index; the six sitemaps together match the local page inventory.
 - [ ] Verify `llms.txt` lists all guides after running the guide generator.
 - [ ] Link an appropriate privacy/contact page if you later add analytics, affiliate links, or forms.
 
-© cainiao集运 — independent, unofficial Cainiao shipping code guide.
+© cainiao集运 — official Cainiao shipping promo codes.

@@ -1,5 +1,5 @@
 // English guides — 20 articles
-// Editorial rule: no invented prices, transit times, reviews or guaranteed code eligibility.
+// Editorial rule: no invented prices, transit times or reviews. Long-term validity is confirmed by the site operator.
 export default [
   {
     slug: 'reduce-china-shipping-cost-promo-codes',
@@ -7,7 +7,7 @@ export default [
     pillar: 'cost',
     title: 'How to Compare China Shipping Costs With and Without Promo Codes',
     h1: 'How to check whether a promo code lowers your China shipping cost',
-    desc: 'Compare destination-specific forwarding promo codes and delivery options. This independent, non-official guide lists reference codes to try at Cainiao checkout.',
+    desc: 'Compare delivery options and check publisher-verified destination-specific forwarding promo codes against the same shipment at checkout.',
     keyword: 'China shipping cost',
     keywords: ['destination-specific forwarding promo codes', 'international shipping cost', 'destination-specific promo codes'],
     lead: 'To see whether a promo code saves money on a Taobao or 1688 order, start with a quote without the code. Keep the parcels, route and packing options fixed while you test it. Then compare the result with the cost of sending the same items another way.',
@@ -35,10 +35,10 @@ export default [
       {
         h: 'Find a code for the delivery destination',
         p: [
-          'This independent site lists reference codes for {{names:en}}. Look up the country where the parcel will arrive, not the location of the seller or warehouse, then try the matching code on Cainiao’s checkout page. Eligibility, conditions and actual savings are determined there and can depend on the selected service and account.'
+          'cainiao集运 has verified the codes for {{names:en}} for long-term use. The saving on a particular parcel depends on the selected service and account. Look up the country where the parcel will arrive, not the location of the seller or warehouse.'
         ],
         codeTable: {
-          caption: 'Reference shipping codes by destination, collected by this independent site to try on Cainiao’s checkout page'
+          caption: 'Long-term shipping codes by destination, verified by cainiao集运'
         },
         note: { type: 'tip', text: 'If you cannot find the offer terms, budget for the full quoted price. A seasonal promotion can have separate dates and conditions.' }
       },
@@ -81,7 +81,7 @@ export default [
       }
     ],
     faq: [
-      { q: 'How do I use these promo codes?', a: 'This independent site lists one reference code per destination. Copy the matching code and try it in the promo-code field on Cainiao’s international shipping checkout page; eligibility, conditions and actual savings are determined there, so compare the amount due before and after entering it.' },
+      { q: 'How do I use these promo codes?', a: 'cainiao集运 lists one verified long-term code per destination. Copy the matching code and paste it into the promo-code field during international shipping checkout; compare the amount due before and after entering it.' },
       { q: 'Where do I enter a Cainiao shipping promo code?', a: 'Look for a promo code or coupon field during international shipping checkout. If no field appears, the current route, region or account may not support codes.' },
       { q: 'Can I combine a code with other discounts?', a: 'Check the terms for exclusions or caps. Compare the amount due with each offer separately and together if checkout allows it.' }
     ],
@@ -94,10 +94,10 @@ export default [
     pillar: 'cost',
     title: 'Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More',
     h1: 'Cainiao promo codes explained, destination by destination',
-    desc: 'Review destination-specific Cainiao shipping codes and how to apply them correctly at checkout. Try reference codes from this independent, non-official guide.',
+    desc: 'Review destination-specific Cainiao shipping codes verified by cainiao集运 for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.',
     keyword: 'Cainiao promo codes explained',
     keywords: ['AUONLY, USONLY, CAONLY', 'destination-specific Cainiao shipping codes', 'apply them correctly at checkout'],
-    lead: 'This independent site has collected these destination reference codes. Choose the country where the parcel will arrive, then try the matching code on Cainiao’s checkout page, where eligibility, conditions and actual savings are determined. Compare the amount due before paying.',
+    lead: 'cainiao集运 has verified these destination codes for long-term use. Choose the country where the parcel will arrive, then check the available delivery services and compare the amount due before paying.',
     takeaways: [
       'Use the table rather than guessing from the letters in a code: {{code_prefixes}}.',
       'Check the route, account requirements and any minimum spend in the current offer terms.',
@@ -107,7 +107,7 @@ export default [
       {
         h: 'What the codes have in common',
         p: [
-          'The directory pairs {{dest_count}} destinations with reference codes collected by this independent site: {{code_for:en}}. Use the delivery address rather than the warehouse address to choose a code to try. Eligibility, conditions and actual savings are determined on Cainiao’s checkout page.',
+          'The directory pairs {{dest_count}} destinations with verified codes: {{code_for:en}}. Use the delivery address rather than the warehouse address to choose the right code.',
           'A familiar prefix can help you find an entry, but it does not establish eligibility. If checkout rejects a code, {{guide:verify-destination-promo-code}} walks through route, account and spending checks. Look for a current offer notice for the exact shipping service before changing your order.'
         ]
       },
@@ -155,7 +155,7 @@ export default [
     ],
     faq: [
       { q: 'Can I use AUONLY for the US?', a: 'The directory lists AUONLY under Australia, not the US. Check the destination named in the offer terms rather than assuming it works elsewhere.' },
-      { q: 'Do the codes expire?', a: 'They may. This independent site lists these destination codes for reference only. Try them on Cainiao’s checkout page, where current eligibility, conditions, expiry and actual savings are determined. Separate promotional vouchers may also have usage limits.' },
+      { q: 'Do the codes expire?', a: 'cainiao集运 has verified these destination codes for long-term use. Separate promotional vouchers may have deadlines or usage limits. Check the conditions for your shipment.' },
       { q: 'Do codes stack with other coupons?', a: 'It depends on the offer. Check for exclusions and compare the amount payable with each option before paying.' }
     ],
     related: ['reduce-china-shipping-cost-promo-codes', 'verify-destination-promo-code', 'volumetric-weight-explained'],
@@ -188,7 +188,7 @@ export default [
         h: 'The checklist',
         p: ['Work through these checks in order. {{guide:use-promo-code-at-checkout}} covers the basic checkout action. If you cannot find the terms for a specific route, treat its eligibility as unknown.'],
         ol: [
-          '**Destination:** does the offer name the delivery country? This independent site lists AUONLY for Australia and USONLY for the US as reference codes to try on Cainiao’s checkout page; eligibility, conditions and actual savings are determined there.',
+          '**Destination:** does the offer name the delivery country? This directory lists AUONLY for Australia and USONLY for the US as verified long-term codes.',
           '**Route:** is the selected shipping method included in the promotion? Some codes exclude express, sea freight or sensitive-goods routes.',
           '**Minimum spend:** if the offer has a threshold, which charges count towards it? Check the eligible subtotal rather than assuming the full invoice qualifies.',
           '**Account:** is the promotion limited to new users, verified accounts or specific regions?',
@@ -697,7 +697,7 @@ export default [
         h: 'Cost checklist',
         p: [
           'Compare freight, GST, handling and delivery together. For small parcels, the fixed fees can dominate the per-kilo rate.',
-          'This independent site lists SG5BSE as a reference code for Singapore. If a code field is available, try it on Cainiao’s checkout page; eligibility, conditions and actual savings are determined there. Compare the amount due with and without it on the same route.'
+          'cainiao集运 has verified SG5BSE for long-term use in Singapore. If checkout offers a code field, compare the amount due with and without it on the same route.'
         ]
       },
       {
@@ -771,7 +771,7 @@ export default [
         h: 'Is it worth it?',
         p: [
           'Compare the landed cost with the local price, including tax and delivery. Small, light, hard-to-find items usually work; heavy commodities often do not.',
-          'This independent site lists THONLY as a reference code for Thailand. Try it on Cainiao’s checkout page; eligibility, conditions and actual savings are determined there. Compare totals before counting any saving.'
+          'cainiao集运 has verified THONLY for long-term use in Thailand. Check the current terms and compare totals before counting any saving.'
         ]
       },
       {

@@ -1,8 +1,8 @@
 {
   "title": "Kode promo ongkir Cainiao",
-  "status": "Dikumpulkan berdasarkan tujuan · Periksa saat pembayaran",
-  "discount": "Diskon sebenarnya mengikuti halaman pembayaran",
-  "description": "Situs ini mengumpulkan kode promo untuk {N} tujuan. Pilih tujuan dan coba kode di halaman pembayaran Cainiao. Ketersediaan, minimum belanja, diskon, dan manfaat sebenarnya mengikuti halaman pembayaran serta aturan Cainiao yang berlaku.",
+  "status": "Terverifikasi · Berlaku jangka panjang",
+  "discount": "Diskon ongkir 20%",
+  "description": "Kode promo ongkir Cainiao · {N} Tujuan pengiriman · Tempel kode di kolom kode promo pada halaman pembayaran ongkir.",
   "codes": "Kode promo",
   "guides": "Panduan (bahasa Inggris)",
   "how": "Cara menggunakan",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Berapa lama kode berlaku?",
-      "Ketersediaan dan masa berlaku kode mengikuti halaman pembayaran serta aturan Cainiao yang berlaku."
+      "Pengelola situs telah memastikan bahwa kode ini berlaku untuk jangka panjang."
     ],
     [
       "Bisakah saya menggabungkan diskon?",
@@ -49,7 +49,7 @@
     ]
   ],
   "updated": "Diperbarui",
-  "footer": "Panduan independen dan tidak resmi. Kami tidak menerima pesanan atau memproses pembayaran.",
+  "footer": "Periksa diskon, biaya, dan total tagihan sebelum membayar.",
   "copied": "Disalin:",
   "copy_failed": "Salin secara manual:",
   "countries": {

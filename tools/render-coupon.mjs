@@ -12,31 +12,21 @@ import { languageMenu } from '../content/language-menu.mjs';
 import { articleArt } from './article-art.mjs';
 import { fontHead } from '../content/fonts.mjs';
 const labels = {
-  'zh-CN':['简体中文','复制','已复制','请手动复制','参考码，可在结算时尝试。适用条件和实际优惠以菜鸟结算页为准。','菜鸟集运服务信息','其他目的地优惠码'],
-  en:['English','Copy','Copied','Copy manually','Reference code to try at checkout. Eligibility and actual savings are determined on Cainiao’s checkout page.','Cainiao shipping information','All destinations'],
-  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','Kod rujukan untuk dicuba semasa pembayaran. Kelayakan dan diskaun sebenar ditentukan pada halaman pembayaran Cainiao.','Maklumat penghantaran Cainiao','Semua destinasi']
+  'zh-CN':['简体中文','复制','已复制','请手动复制','','菜鸟集运服务信息','其他目的地优惠码'],
+  en:['English','Copy','Copied','Copy manually','','Cainiao shipping information','All destinations'],
+  'ms-MY':['Bahasa Melayu','Salin','Disalin','Salin secara manual','','Maklumat penghantaran Cainiao','Semua destinasi']
 };
-
-const identityNotes = {
-  'zh-CN':'在菜鸟集运结算页核对费用并完成支付。',
-  'zh-TW':'獨立營運的非官方指南；交易均在菜鳥官方服務內完成。',
-  en:'Check your shipping total and pay through Cainiao.',
-  ja:'独立して運営する非公式ガイド。取引はCainiao公式サービス内で行われます。',
-  th:'คู่มืออิสระที่ไม่เป็นทางการ ธุรกรรมเกิดขึ้นในบริการทางการของ Cainiao',
-  ru:'Независимый неофициальный справочник; операции проходят в официальном сервисе Cainiao.',
-  'fr-CA':'Guide indépendant non officiel; les transactions ont lieu dans le service officiel Cainiao.',
-  'ms-MY':'Panduan bebas yang tidak rasmi; semua transaksi berlaku dalam perkhidmatan rasmi Cainiao.'
-};
-const identityNote = lang => identityNotes[lang] ?? identityNotes[lang.split('-')[0]] ?? identityNotes.en;
 
 const text = p => p.labels ?? labels[p.lang] ?? labels[p.lang.split('-')[0]];
 
 export function shippingDiscount(site, lang) {
-  const labels = site.shippingNoteLabels;
-  return labels[lang] ?? labels[lang.split('-')[0]] ?? copyFor(lang)?.discount ?? labels.en;
+  const labels = site.shippingDiscountLabels;
+  return (labels[lang] ?? labels[lang.split('-')[0]] ?? copyFor(lang)?.discount ?? labels.en)
+    .replace('{off}',site.discountPercent).replace('{rate}',(100-site.discountPercent)/10);
 }
 
-export const codeNote = (page, site) => `${shippingDiscount(site, page.lang)} · ${text(page)[4]}`;
+const validity = lang => lang === 'zh-CN' ? '官方优惠码 · 长期有效' : lang.startsWith('en') ? 'Official code · Long-term validity' : copyFor(lang).status;
+export const codeNote = (page, site) => shippingDiscount(site, page.lang)+' · '+validity(page.lang);
 
 // Translation sets must never mix a calculator, a tutorial and a landing page.
 export function localizedLinks(page, pages) {
@@ -69,7 +59,7 @@ export function appDownload(site,lang,d,esc) {
 
 export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
   const {lang, d, url, title, description, html} = page;
-  const [,copy,copied,failed,note,official,all] = text(page);
+  const [,copy,copied,failed,,official,all] = text(page);
   const base = site.site_url.replace(/\/+$/, '');
   const brand = site.site_name;
   const canonical = base + url;
@@ -143,13 +133,13 @@ ${fontHead(lang)}
 ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <div class="trail">${crumbs.map((p,i)=>i===crumbs.length-1 ? `<span aria-current="page">${esc(p.title)}</span>` : `<a href="${p.url}">${esc(p.title)}</a>`).join(' / ')}</div>
 <header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d[key])} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
-<div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
+<div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${esc(validity(lang))}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
 <article>${checkoutFigure(page,image,esc)}${campaignNotice(url,key,home,esc)}${body}${faq.html}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
 ${reading}<nav class="links" aria-label="${esc(ui?.guides ?? (en?'Topics':'集运专题'))}">${topicLinks(key,home,esc)}</nav></main><footer class="directory-footer">
 ${destinations.length?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}
 <nav><a href="${home}#codes">← ${all}</a>${about}<a href="${esc(site.official_info_url)}">${official} ↗</a></nav>
-<p class="independent-note">${esc(local?.footer ?? identityNote(lang))}</p>
+<p class="independent-note">${esc(local?.footer ?? (zh ? '在菜鸟集运结算页输入优惠码并完成支付。' : 'Apply your code at Cainiao shipping checkout.'))}</p>
 </footer><div id="toast" class="toast" role="status"></div></body></html>\n`;
 }

@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Calculadora de descuentos",
-      "desc": "Busca el código de referencia de tu destino y haz un cálculo hipotético con un 20% de descuento en los gastos de envío elegibles. No es un descuento fijo prometido por ningún código de referencia; el descuento real, las condiciones de aplicación y la elegibilidad se rigen por la página de pago de Cainiao."
+      "desc": "Busca el código de tu destino y calcula el 20% de descuento en los gastos de envío elegibles."
     },
     "consolidation-calculator": {
       "title": "Envíos juntos o separados",
@@ -80,7 +80,7 @@
   "invalid": "Revisa el valor",
   "integer": "Número entero",
   "decimals": "Máximo dos decimales",
-  "discountNote": "Este ejemplo matemático supone un 20% de descuento en los cargos elegibles; no es un descuento fijo prometido por ningún código de referencia. No incluye recargos; el descuento real, los límites, las condiciones de aplicación y la elegibilidad se rigen por la página de pago de Cainiao.",
+  "discountNote": "El descuento solo se aplica a los cargos elegibles. Revisa los recargos, los límites y las condiciones al pagar.",
   "rule": "Para cada caja, redondea hacia arriba el mayor entre el peso real y el volumétrico según las reglas de la empresa de envíos.",
   "mergeNote": "El peso real combinado es A + B, sin cambios en el peso del empaque. Una diferencia positiva favorece el envío combinado y una negativa, los envíos separados.",
   "repackNote": "Incluye el empaque y usa las dimensiones exteriores. La reducción se calcula sobre el peso facturable original. Un valor negativo indica un aumento.",

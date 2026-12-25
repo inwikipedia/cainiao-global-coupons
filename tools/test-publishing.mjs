@@ -26,6 +26,20 @@ for (const [path,type,field] of [
 
 test('published mappings agree in every locale', () => assert.deepEqual(auditMappings(),[]));
 
+test('each directory entry must carry the verified long-term 20% offer', () => {
+  const errors = auditMappings(file => {
+    const text = read(file);
+    if (file !== 'coupon-directory.json') return text;
+    const directory = JSON.parse(text);
+    Object.assign(directory.entries.find(e=>e.destination==='canada'), {
+      status:'reference', validity:'checkout_determined', discountPercent:80
+    });
+    return JSON.stringify(directory);
+  });
+  for (const field of ['status','validity','discountPercent'])
+    assert.ok(errors.some(e=>e.startsWith(`directory canada ${field}:`)),field);
+});
+
 test('even synchronized source and verification swaps are rejected', () => {
   const errors = auditMappings(file => file === 'site-data.json'
     ? read(file).replaceAll(/AUONLY|USONLY/g, c=>c==='AUONLY'?'USONLY':'AUONLY') : read(file));

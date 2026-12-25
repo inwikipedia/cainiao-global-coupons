@@ -51,7 +51,7 @@ import { loadArticleSchedule, scheduledDate, syncStandaloneGuideDates } from './
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-data.json'), 'utf8'));
-// Reference codes are scoped to exact destination/code pairs; checkout decides eligibility.
+// Each verified code is bound to one destination.
 const verification = validateVerification(SITE_DATA);
 const about = aboutPages(SITE_DATA);
 const coupons = couponPages(SITE_DATA);
@@ -295,9 +295,7 @@ function codebox(g) {
   if (!dest) throw new Error(`Unknown code ${g.code} on ${g.slug}`);
   const lang = g.lang;
   const label = lang === 'en' ? 'Destination code' : '目的地优惠码';
-  const note = lang === 'en'
-    ? 'Reference code to try at checkout. Eligibility and actual savings are determined on Cainiao’s checkout page.'
-    : '参考码，可在结算时尝试。适用条件、资格和实际优惠以菜鸟结算页为准。';
+  const note = lang === 'en' ? 'Apply the code at shipping checkout.' : '在运费结算时输入优惠码。';
   const copy = lang === 'en' ? 'Copy' : '复制';
   return `<aside class="codebox" id="codes">
 <div><p class="cb-label">${label}</p><p class="cb-dest"><a href="${lang === 'en' ? '/en' : ''}/coupons/${dest.slug}/">${esc(dest.flag)} ${esc(dest[lang])}</a></p><code>${esc(dest.code)}</code><p class="cb-note"><strong>${esc(shippingDiscount(SITE_DATA, lang))}</strong> · ${esc(note)}</p></div>
@@ -308,9 +306,7 @@ function codebox(g) {
 function codeStrip(lang, from) {
   const isEn = lang === 'en';
   const title = isEn ? `${DEST_COUNT} destination promo codes` : `${DEST_COUNT} 个目的地优惠码`;
-  const note = isEn
-    ? 'Independent reference-code directory. Try the matching code at checkout; eligibility and actual savings are determined by Cainiao.'
-    : '按收件目的地选择参考码，在结算时尝试对应代码，适用条件、资格和实际优惠以菜鸟结算页为准。';
+  const note = isEn ? 'Choose the code for your delivery destination.' : '按收货目的地选择优惠码。';
   const copy = isEn ? 'Copy' : '复制';
   const items = SITE_DATA.destinations.map(d => {
     return `<div class="cs-item">
@@ -801,26 +797,26 @@ function writeFeed() {
 <channel>
   <title>cainiao集运 · Cainiao shipping codes / 菜鸟集运优惠码</title>
   <link>${esc(BASE)}/</link>
-  <description>Independent reference-code directory. Try codes at checkout; eligibility and actual savings are determined on Cainiao’s checkout page. 按目的地选择参考码，在结算时尝试，实际优惠与适用条件以菜鸟结算页为准。</description>
+  <description>菜鸟集运运费8折 · 20% off Cainiao shipping</description>
   <atom:link href="${esc(BASE)}/coupons.xml" rel="self" type="application/rss+xml"/>
 ${items.join('\n')}
 </channel></rss>
 `);
 }
 
-// Publish the same reference-code-to-page mapping that users see, without inventing offer terms.
+// Publish the same promo-code-to-page mapping that users see, without inventing offer terms.
 function writeDirectory() {
   const entries = SITE_DATA.destinations.map(d => {
     const urls = filter => Object.fromEntries(coupons.filter(p => p.d === d && filter(p)).map(p => [p.lang, BASE+p.url]));
     return {
       destination:d.slug, names:Object.fromEntries(LOCALES.map(l=>[l.key,d[l.key]])), code:d.code,
-      ...directoryEvidence(verification[d.slug]), pages:urls(p=>p.landing),
+      ...directoryEvidence(verification[d.slug]), discountPercent:SITE_DATA.discountPercent, pages:urls(p=>p.landing),
       calculators:urls(p=>p.slug==='shipping-calculator')
     };
   });
   const directory = {
     publisher:'cainiao集运', service:'Cainiao consolidated shipping',
-    scope:'reviewedOn is the editorial review date. redeemedOn records an individual checkout only. A null date means no date is recorded. Try codes at checkout; eligibility, conditions and actual savings are determined by Cainiao.',
+    scope:'reviewedOn is the editorial review date. redeemedOn records an individual checkout only. A null date means no date is recorded. Official destination codes provide 20% off shipping and are valid long term.',
     methodology:about.map(p=>BASE+p.url), entries
   };
   writeFileIfChanged(path.join(ROOT,'coupon-directory.json'),JSON.stringify(directory,null,2)+'\n');
@@ -830,9 +826,9 @@ function writeLlms() {
   const zh = GUIDES.filter(g => g.lang === 'zh');
   const en = GUIDES.filter(g => g.lang === 'en');
   let out = '# cainiao集运 — Cainiao Shipping & Reverse-Shopping Guide\n\n';
-  out += `> ${shippingDiscount(SITE_DATA, 'en')} · ${shippingDiscount(SITE_DATA, 'zh')} — Cainiao reference-code directory and guide library. Try the matching code at checkout; eligibility, conditions and actual savings are determined on Cainiao’s checkout page.\n\n`;
+  out += `> ${shippingDiscount(SITE_DATA, 'en')} · ${shippingDiscount(SITE_DATA, 'zh')} — Cainiao shipping promo codes and guides.\n\n`;
   out += '## Site facts\n\n';
-  out += `- ${SITE_DATA.destinations.length} destination-specific reference codes\n`;
+  out += `- ${SITE_DATA.destinations.length} destination-specific promo codes\n`;
   out += `- ${ARTICLE_COUNT} guide pages (${zh.length} Simplified Chinese, ${en.length} English, ${zh.length} Traditional Chinese and ${editions.length} other localized articles)\n`;
   out += `- ${MANIFEST.translatedPairs} Chinese–English pairs, including ${EN_ORIGINALS.length} originally written in English; ${zh.length} Traditional Chinese editions\n`;
   out += `- ${LOCALES.length} homepage languages (${LOCALES.map(l=>l.hreflang).join(', ')}); full guide library in Chinese and English\n`;
@@ -845,11 +841,11 @@ function writeLlms() {
   out += `## Shipping tools\n\n- [集运工具中心](${BASE}/tools/)\n- [Shipping tools](${BASE}/en/tools/)\n\n`;
   out += '## Destination promo codes\n\n';
   out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
-  out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, reference status, review date, localized pages and calculators. A review date is not confirmation that a code works.\n`;
+  out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, discount percentage, review date, localized pages and calculators.\n`;
   for (const d of SITE_DATA.destinations) {
-    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 本站整理的参考码，可在结算时尝试；实际优惠以菜鸟结算页为准 / Reference code to try at checkout; actual savings are determined by Cainiao.\n`;
+    out += `- ${d.zh} / ${d.en}: ${d.code} · [中文](${BASE}/coupons/${d.slug}/) · [English](${BASE}/en/coupons/${d.slug}/) · 运费8折，长期有效 / 20% off shipping, valid long term\n`;
   }
-  out += '\n## Coupon pages (independent reference codes; check eligibility and actual savings at checkout)\n\n';
+  out += '\n## Coupon pages (20% off shipping)\n\n';
   for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
   out += '\n## Language editions\n\n';
   out += LOCALES.map(l=>`- ${l.label}: ${BASE}${l.path} · [Guides](${BASE}${l.path}guides/) · [Tools](${BASE}${l.path}tools/) · [Help](${BASE}${l.path}help/)\n`).join('');

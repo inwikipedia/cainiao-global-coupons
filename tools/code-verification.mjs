@@ -21,6 +21,7 @@ function exactKeys(record, keys, label) {
 // Do not store receipts, customer details or links to private files in the public tree.
 export function validateVerification(site, today=reviewDay()) {
   day(today,'review day');
+  if(site.discountPercent!==20) throw Error('Expected 20% shipping discount');
   const slugs=site.destinations.map(d=>d.slug);
   if (!slugs.length || new Set(slugs).size!==slugs.length || new Set(site.destinations.map(d=>d.code)).size!==slugs.length) throw Error('Duplicate or missing destination/code');
   const records=site.code_verification;
@@ -29,7 +30,7 @@ export function validateVerification(site, today=reviewDay()) {
     const r=records[slug];
     exactKeys(r,['code','source','status','validity','reviewedOn','expiresOn','redemption'],slug);
     if(!code || r.code!==code) throw Error(`${slug}: code changed; review the new code before publishing`);
-    if(r.source!=='site_operator' || r.validity!=='checkout_determined' || r.status!=='reference') throw Error(`${slug}: not publishable (${r.status})`);
+    if(r.source!=='site_operator' || r.validity!=='long_term' || r.status!=='verified') throw Error(`${slug}: not publishable (${r.status})`);
     day(r.reviewedOn,slug);
     if(r.reviewedOn>today) throw Error(`${slug}: future review`);
     if(r.expiresOn!==null) {

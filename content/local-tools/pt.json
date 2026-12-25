@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Calculadora de descontos",
-      "desc": "Encontre o código de referência do destino e faça um cálculo hipotético com 20% de desconto nos custos de envio elegíveis. Não constitui uma promessa de desconto fixo de qualquer código de referência; o desconto real, as condições de aplicação e a elegibilidade seguem o que consta na página de pagamento da Cainiao."
+      "desc": "Encontre o código do destino e estime o desconto de 20% sobre os custos de envio elegíveis."
     },
     "consolidation-calculator": {
       "title": "Envio conjunto ou separado",
@@ -80,7 +80,7 @@
   "invalid": "Verifique o valor",
   "integer": "Número inteiro",
   "decimals": "Até duas casas decimais",
-  "discountNote": "Este exemplo matemático pressupõe 20% de desconto nos custos elegíveis; não constitui uma promessa de desconto fixo de qualquer código de referência. Taxas extras não estão incluídas; o desconto real, os limites, as condições aplicáveis e a elegibilidade estão sujeitos à página de checkout da Cainiao.",
+  "discountNote": "O desconto vale apenas para os custos elegíveis. Confira taxas extras, limites e condições ao pagar.",
   "rule": "Para cada caixa, arredonde para cima o maior entre o peso real e o volumétrico conforme as regras da transportadora.",
   "mergeNote": "O peso real conjunto é A + B, sem alteração no peso da embalagem. Uma diferença positiva favorece o envio conjunto e uma negativa, os envios separados.",
   "repackNote": "Inclua a embalagem e meça as dimensões externas. A redução é relativa ao peso cobrado original. Um valor negativo indica aumento.",

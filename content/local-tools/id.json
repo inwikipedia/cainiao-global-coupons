@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Kalkulator kode promo",
-      "desc": "Cari kode referensi untuk tujuan Anda dan buat perhitungan hipotetis dengan diskon 20% untuk ongkir yang memenuhi syarat. Ini bukan diskon tetap yang dijanjikan oleh kode referensi mana pun; diskon sebenarnya, ketentuan penerapan, dan kelayakan mengacu pada halaman pembayaran Cainiao."
+      "desc": "Cari kode tujuan dan perkirakan diskon 20% untuk ongkir yang memenuhi syarat."
     },
     "consolidation-calculator": {
       "title": "Kirim terpisah atau digabung",
@@ -80,7 +80,7 @@
   "invalid": "Periksa nilai",
   "integer": "Bilangan bulat",
   "decimals": "Maksimal dua angka desimal",
-  "discountNote": "Contoh matematis ini mengasumsikan diskon 20% untuk biaya yang memenuhi syarat; ini bukan diskon tetap yang dijanjikan oleh kode referensi mana pun. Biaya tambahan tidak termasuk; diskon sebenarnya, batas, ketentuan yang berlaku, dan kelayakan mengacu pada halaman checkout Cainiao.",
+  "discountNote": "Diskon hanya berlaku untuk ongkir yang memenuhi syarat. Periksa biaya tambahan, batas diskon, dan ketentuan saat membayar.",
   "rule": "Untuk setiap kotak, ambil nilai terbesar antara berat aktual dan volumetrik, lalu bulatkan ke atas sesuai aturan ekspedisi.",
   "mergeNote": "Berat aktual gabungan adalah A + B tanpa perubahan berat kemasan. Selisih positif berarti lebih murah digabung, sedangkan selisih negatif berarti lebih murah dikirim terpisah.",
   "repackNote": "Sertakan berat kemasan dan gunakan dimensi luar. Penurunan dihitung dari berat awal yang ditagihkan. Nilai negatif berarti kenaikan.",

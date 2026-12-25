@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Calculator de reduceri",
-      "desc": "Găsește codul de referință pentru destinație și fă un calcul ipotetic cu o reducere de 20% pentru costurile de transport eligibile. Aceasta nu este o reducere fixă promisă de niciun cod de referință; reducerea reală, condițiile de aplicare și eligibilitatea sunt cele afișate pe pagina de plată Cainiao."
+      "desc": "Găsește codul destinației și estimează reducerea de 20% pentru costurile de transport eligibile."
     },
     "consolidation-calculator": {
       "title": "Expediere separată sau grupată",
@@ -80,7 +80,7 @@
   "invalid": "Verifică valoarea",
   "integer": "Număr întreg",
   "decimals": "Cel mult două zecimale",
-  "discountNote": "Acest exemplu matematic presupune o reducere de 20% pentru costurile eligibile; nu este o reducere fixă promisă de niciun cod de referință. Taxele suplimentare nu sunt incluse; reducerea reală, limitele, condițiile aplicabile și eligibilitatea se stabilesc conform paginii de plată Cainiao.",
+  "discountNote": "Reducerea se aplică doar costurilor eligibile. Verifică taxele suplimentare, limitele și condițiile la plată.",
   "rule": "Pentru fiecare cutie, rotunjește în sus greutatea mai mare dintre cea reală și cea volumetrică, conform regulilor transportatorului.",
   "mergeNote": "Greutatea reală grupată este A + B, fără modificări ale greutății ambalajului. O diferență pozitivă favorizează expedierea grupată, iar una negativă pe cea separată.",
   "repackNote": "Include ambalajul și măsoară dimensiunile exterioare. Reducerea se raportează la greutatea facturabilă inițială. O valoare negativă indică o creștere.",

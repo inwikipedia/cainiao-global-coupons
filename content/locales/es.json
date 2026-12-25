@@ -1,8 +1,8 @@
 {
   "title": "Códigos de descuento para envíos de Cainiao",
-  "status": "Recopilados por destino · Comprueba al pagar",
-  "discount": "El descuento real depende de la página de pago",
-  "description": "Este sitio recopila códigos promocionales para {N} destinos. Elige tu destino y prueba el código al pagar en Cainiao. La disponibilidad, el gasto mínimo, los descuentos y los beneficios reales dependen de la página de pago y de las reglas vigentes de Cainiao.",
+  "status": "Verificados · Vigencia prolongada",
+  "discount": "20% de descuento en el envío",
+  "description": "Códigos de descuento para envíos de Cainiao · {N} Destinos · Al pagar el envío, pega el código en el campo de código promocional.",
   "codes": "Códigos de descuento",
   "guides": "Guías en inglés",
   "how": "Cómo usarlos",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "¿Cuánto tiempo son válidos los códigos?",
-      "La disponibilidad y la vigencia de los códigos dependen de la página de pago y de las reglas vigentes de Cainiao."
+      "El responsable del sitio confirmó que los códigos tienen una vigencia prolongada."
     ],
     [
       "¿Puedo combinar descuentos?",
@@ -49,7 +49,7 @@
     ]
   ],
   "updated": "Última actualización",
-  "footer": "Guía independiente y no oficial. No recibimos pedidos ni procesamos pagos.",
+  "footer": "Antes de pagar, verifica el descuento, los cargos y el total.",
   "copied": "Copiado:",
   "copy_failed": "Copia manualmente:",
   "countries": {

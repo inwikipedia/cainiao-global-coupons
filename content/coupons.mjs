@@ -18,7 +18,7 @@ export function couponPages(site) {
     const {zh:{question,advice},guide} = marketProfiles[d.slug];
     return { d, url:`/coupons/${d.slug}/`, lang:'zh-CN', landing:true,
       title:`菜鸟集运${d.zh}优惠码：${d.code}`,
-      description:`淘宝包裹寄往${d.zh}，可在菜鸟集运运费结算时尝试 ${d.code}。${question}`,
+      description:`淘宝包裹寄往${d.zh}，在菜鸟集运结算时输入 ${d.code}。${question}`,
       html:`<h2>${question}</h2><p>${advice}</p>
       <h2>如何确认 ${d.code} 生效？</h2><ol><li>核对目的地为${d.zh}（${d.en}），选择要合包的商品和配送线路。</li><li>先记录未输入优惠码时的应付金额。如果国际运费结算页提供优惠码栏，粘贴 <strong>${d.code}</strong> 并应用。</li><li>保持包裹和线路不变，对比两次应付总额。若原有优惠被替换，以最终更低的方案为准。</li></ol>
       <p><a href="/guides/${guide}/">延伸阅读：${d.zh}寄送前的${guide.includes('calendar')?'购物节日历':guide.includes('customs')?'关税与清关指南':guide.includes('volume')?'体积重计算':'线路比较'} →</a></p>` };
@@ -61,7 +61,7 @@ export function couponPages(site) {
   }
   const local = [
     ...malaysiaGuides(my.code),
-    {slug:'december-2026',title:'马来西亚菜鸟集运12月优惠｜2026 年 12 月核价指南',description:`双十二之后才入库，${my.code} 还能用吗？按入库、合包和支付三个时间点检查优惠条件。`,html:`<h2>双十二下单，月底合包怎么算？</h2><p>例如 12 月 12 日在淘宝下单、16 日入库、20 日支付国际运费，这三个日期对应不同操作。先看活动条款写的是哪一步，再核对截止时间和时区。商品订单已享折扣，并不能证明国际运费也有优惠。</p><h2>等最后一件，还是先发？</h2><p>假设现在发一箱折后 RM 28，剩余一件单寄 RM 14；等齐后合寄 RM 38，即使合寄时用不了码，仍少付 RM 4。如果等待会产生超过 RM 4 的仓储费，结果就反过来。这是演算示例，并非活动报价。</p><h2>付款前核对</h2><p>查看账户内活动说明的适用地区、线路、门槛及叠加限制，再尝试 ${my.code}。${my.code} 是本站独立非官方指南整理的马来西亚参考码，可在结算时尝试；实际优惠、适用条件和资格以菜鸟结算页为准。双十二活动券的期限及叠加规则需另行查看。</p>`},
+    {slug:'december-2026',title:'马来西亚菜鸟集运12月优惠｜2026 年 12 月核价指南',description:`双十二之后才入库，${my.code} 还能用吗？按入库、合包和支付三个时间点检查优惠条件。`,html:`<h2>双十二下单，月底合包怎么算？</h2><p>例如 12 月 12 日在淘宝下单、16 日入库、20 日支付国际运费，这三个日期对应不同操作。先看活动条款写的是哪一步，再核对截止时间和时区。商品订单已享折扣，并不能证明国际运费也有优惠。</p><h2>等最后一件，还是先发？</h2><p>假设现在发一箱折后 RM 28，剩余一件单寄 RM 14；等齐后合寄 RM 38，即使合寄时用不了码，仍少付 RM 4。如果等待会产生超过 RM 4 的仓储费，结果就反过来。这是演算示例，并非活动报价。</p><h2>付款前核对</h2><p>查看账户内活动说明的适用地区、线路、门槛及叠加限制，再尝试 ${my.code}。${my.code} 是马来西亚8折优惠码，在结算时使用。双十二活动券的期限及叠加规则需另行查看。</p>`},
 
   ];
   const result = [...pages,...extensions,...local.map(p=>({...p,d:my,lang:'zh-CN',url:`/coupons/malaysia/${p.slug}/`})),

@@ -5,7 +5,7 @@ import { checkDiscovery, checkLocations, contentFile, inspect, page, policy, pro
 
 const { destinations, site_url } = JSON.parse(readFileSync(new URL('../site-data.json', import.meta.url), 'utf8'));
 const { code } = destinations.find(d => d.slug === 'malaysia');
-const html = `<head><link href='${page}' rel=canonical><meta content="index, follow" name="robots"></head><body><code>${code}</code></body>`;
+const html = `<head><link href='${page}' rel=canonical><meta content="index, follow" name="robots"></head><body><code>${code}</code>运费8折</body>`;
 const rules = 'User-agent: *\nAllow: /\nUser-agent: Google-Extended\nDisallow: /';
 const robots = (body = rules) => new Response(body, { headers: { 'content-type': 'text/plain' } });
 const coupon = (body = html, headers = {}) => new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8', ...headers } });
@@ -61,6 +61,9 @@ test('requires one self canonical, body text and no applicable noindex', () => {
   const check = body => inspect(body, 'Googlebot').ok;
   for (const fragment of [`<!--${code}-->`, `<script>${code}</script>`, `<div hidden>${code}</div>`, `<b style="display:none">${code}</b>`, `X${code}`, `<a title="${code}"></a>`]) {
     assert.equal(check(html.replace(code, fragment)), false, fragment);
+  }
+  for (const fragment of ['', '参考码 · 运费8折', '运费88折', '<script>8折</script>', '<span hidden>8折</span>']) {
+    assert.equal(check(html.replace('运费8折', fragment)), false, fragment);
   }
   assert.equal(check(html.replace(page, 'https://example.invalid/')), false);
   assert.equal(check(html.replace('</head>', `<link rel=canonical href="${page}"></head>`)), false);
@@ -213,13 +216,13 @@ for (const [file, code, slug] of newStandaloneGuides) {
     ]) assert.ok(html.includes(signal), `${file}: ${signal}`);
 
     const intro = html.match(/<p class=code>([\s\S]*?)<\/p>/)?.[1] || '';
-    assert.ok(intro.includes(`可尝试 ${code}`), file);
-    assert.match(intro, /实际优惠以(?:菜鸟)?结算页(?:显示)?为准/);
+    assert.ok(visibleText(intro).split(/[^A-Z0-9]+/).includes(code), file);
+    assert.match(visibleText(intro), /(?<!\d)8\s*折/);
     assert.ok(html.includes('href="/about/"'));
     assert.equal(standaloneJsonLd(html)['@graph'].find(item=>item['@type']==='Article').publisher['@id'],site_url+'/#organization');
-    assert.ok(html.includes('文中代码为参考码'));
+    assert.match(html, /结算页|结算时/);
     assert.ok(html.includes('https://apps.apple.com/us/app/cainiao-easier-consolidation/id1601564702'));
-    assert.doesNotMatch(html, /已核验|长期有效|保证可用|保证有效|百分百可用|固定\s*(?:8\s*折|20\s*%)|官方(?:认证|授权|发布|核验)/);
+    assert.doesNotMatch(html, /参考码|參考碼|保证可用|保证有效|百分百可用/);
 
     const requiredLinks = [
       `/coupons/${slug}/`,

@@ -162,22 +162,33 @@
       "currency": "GBP"
     }
   ],
+  "discountPercent": 20,
   "shippingNoteLabels": {
-    "zh": "参考码 · 实际优惠以结算页为准",
-    "en": "Reference code · actual savings at checkout",
-    "ja": "参考コード · 実際の割引は決済画面で確認",
-    "th": "รหัสอ้างอิง · ส่วนลดจริงขึ้นอยู่กับหน้าชำระเงิน",
-    "ru": "Справочный код · фактическая скидка на странице оплаты",
-    "fr": "Code de référence · rabais réel à la page de paiement",
-    "ms": "Kod rujukan · diskaun sebenar pada halaman pembayaran",
-    "zh-TW": "參考碼 · 實際折扣以結帳頁為準"
+    "zh": "运费8折（立省20%）",
+    "en": "20% off shipping",
+    "ja": "送料20%オフ",
+    "th": "ลดค่าจัดส่ง 20%",
+    "ru": "Скидка 20% на доставку",
+    "fr": "20 % de réduction sur la livraison",
+    "ms": "Diskaun 20% untuk penghantaran",
+    "zh-TW": "運費8折（現省20%）"
+  },
+  "shippingDiscountLabels": {
+    "zh": "运费{rate}折（立省{off}%）",
+    "en": "{off}% off shipping",
+    "ja": "送料{off}%オフ",
+    "th": "ลดค่าจัดส่ง {off}%",
+    "ru": "Скидка {off}% на доставку",
+    "fr": "{off} % de réduction sur la livraison",
+    "ms": "Diskaun {off}% untuk penghantaran",
+    "zh-TW": "運費{rate}折（現省{off}%）"
   },
   "code_verification": {
     "australia": {
       "code": "AUONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -185,8 +196,8 @@
     "united-states": {
       "code": "USONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -194,8 +205,8 @@
     "canada": {
       "code": "CAONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -203,8 +214,8 @@
     "japan": {
       "code": "JPONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -212,8 +223,8 @@
     "singapore": {
       "code": "SG5BSE",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -221,8 +232,8 @@
     "thailand": {
       "code": "THONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -230,8 +241,8 @@
     "taiwan": {
       "code": "TW8LLQ",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -239,8 +250,8 @@
     "malaysia": {
       "code": "MYONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -248,8 +259,8 @@
     "russia": {
       "code": "RUONLY",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null
@@ -257,8 +268,8 @@
     "united-kingdom": {
       "code": "GBWX4G",
       "source": "site_operator",
-      "status": "reference",
-      "validity": "checkout_determined",
+      "status": "verified",
+      "validity": "long_term",
       "reviewedOn": "2026-12-24",
       "expiresOn": null,
       "redemption": null

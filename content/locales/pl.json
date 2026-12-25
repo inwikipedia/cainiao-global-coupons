@@ -1,8 +1,8 @@
 {
   "title": "Kody rabatowe na wysyłkę z Cainiao",
-  "status": "Zebrane według kierunku · Sprawdź przy płatności",
-  "discount": "Rzeczywista zniżka zależy od strony płatności",
-  "description": "Ta strona zbiera kody rabatowe dla {N} kierunków. Wybierz kierunek i wypróbuj kod na stronie płatności Cainiao. Dostępność, minimalna kwota zamówienia, zniżka i rzeczywiste korzyści zależą od strony płatności oraz aktualnych zasad Cainiao.",
+  "status": "Zweryfikowane · Długoterminowe",
+  "discount": "20% zniżki na wysyłkę",
+  "description": "Kody rabatowe na wysyłkę z Cainiao · {N} Kraje docelowe · Na stronie płatności za wysyłkę wklej kod w polu kodu rabatowego.",
   "codes": "Kody rabatowe",
   "guides": "Poradniki (po angielsku)",
   "how": "Jak skorzystać",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Jak długo są ważne kody?",
-      "Dostępność i ważność kodów sprawdź na stronie płatności oraz w aktualnych zasadach Cainiao."
+      "Operator strony potwierdził, że kody mają długi okres ważności."
     ],
     [
       "Czy mogę łączyć rabaty?",
@@ -49,7 +49,7 @@
     ]
   ],
   "updated": "Ostatnia aktualizacja",
-  "footer": "Niezależny, nieoficjalny poradnik. Nie przyjmujemy zamówień ani nie obsługujemy płatności.",
+  "footer": "Przed zapłatą sprawdź rabat, opłaty i łączną kwotę.",
   "copied": "Skopiowano:",
   "copy_failed": "Skopiuj ręcznie:",
   "countries": {

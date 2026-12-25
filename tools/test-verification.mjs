@@ -10,6 +10,16 @@ function fixture() {
   for(const r of Object.values(s.code_verification)) Object.assign(r,{reviewedOn:'2026-12-24',expiresOn:null,redemption:null});
   return s;
 }
+test('shipping notes match the 20% discount in every configured language',()=>{
+  const {discountPercent,shippingNoteLabels,shippingDiscountLabels}=site();
+  assert.equal(discountPercent,20);
+  assert.deepEqual(Object.keys(shippingNoteLabels).sort(),Object.keys(shippingDiscountLabels).sort());
+  for(const lang of ['zh','zh-TW','en','ja','th','ru','fr','ms']) {
+    const label=shippingDiscountLabels[lang].replace('{off}',discountPercent).replace('{rate}',(100-discountPercent)/10);
+    assert.equal(shippingNoteLabels[lang],label);
+    assert.match(label,lang.startsWith('zh') ? /8折/ : /20\s*%/);
+  }
+});
 test('separate reviews never update a different destination or imply redemption',()=>{
   const s=fixture();
   s.code_verification.canada.reviewedOn=day;
@@ -19,9 +29,11 @@ test('separate reviews never update a different destination or imply redemption'
   assert.equal(directoryEvidence(r.canada).reviewedOn,day);
 });
 test('replacement codes, unknown keys, raw receipts and missing reviews stop publication',()=>{
-  for(const edit of [s=>delete s.code_verification.canada, s=>s.code_verification.extra={},
+  for(const edit of [s=>delete s.discountPercent,s=>s.discountPercent=80,
+    s=>delete s.code_verification.canada, s=>s.code_verification.extra={},
     s=>s.code_verification.canada.receipt='private',s=>s.destinations[0].code='REPLACED',
     s=>s.code_verification.canada.status='needs_review',s=>s.code_verification.canada.status='expired',
+    s=>s.code_verification.canada.status='reference',s=>s.code_verification.canada.validity='checkout_determined',
     s=>s.code_verification.canada.status='guaranteed']) {
     const s=fixture();edit(s);assert.throws(()=>validateVerification(s,day));
   }
@@ -41,7 +53,8 @@ test('historical redemption is bound to the reviewed code and destination, not a
   r.redemption=evidence;
   const entry=directoryEvidence(validateVerification(s,day).canada);
   assert.equal(entry.redeemedOn,evidence.redeemedOn);
-  assert.equal(entry.status,'reference');
+  assert.equal(entry.status,'verified');
+  assert.equal(entry.validity,'long_term');
   assert.ok(!Object.hasOwn(entry,'redemption'));
   for(const change of [{destination:'japan'},{code:'OLD'},{method:'copy_click'},{redeemedOn:day},{orderId:'private'}]){
     r.redemption={...evidence,...change};assert.throws(()=>validateVerification(s,day));

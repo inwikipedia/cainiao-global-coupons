@@ -21,8 +21,8 @@ export function diagram({slug,lang}) {
     caption=t('分寄时各箱分别计费；合箱后要重新测量外箱，并把合包服务费计入总价。','Separate cartons are billed individually. Remeasure the combined box and include any handling fee.');
     tool='consolidation-calculator';
   } else if (/promo-code|pay-shipping-fee/.test(slug)) {
-    body=text(100,79,'¥500',34)+text(201,79,'−',30)+text(300,79,'¥100',34)+text(398,79,'=',30)+text(497,79,'¥400',34)+text(100,134,local?.fee ?? t('可优惠运费','Eligible fee'))+text(300,134,local?`${copyFor(lang).example}: 20%`:t('假设节省 20%','Hypothetical 20% savings'))+text(497,134,local?.afterDiscount ?? t('折后运费','After discount'));
-    caption=t('数学试算示例：假设可优惠运费 500 元减免 20%（即 8 折），则节省 100 元、折后为 400 元；这并非任何参考码承诺的固定优惠，不含其他费用，实际优惠、适用条件和资格以 Cainiao 结算页为准。','Mathematical example: assuming 20% off an eligible fee of CNY 500 saves CNY 100, leaving CNY 400 before other charges. This is not a fixed discount promised by any reference code; the actual discount, applicable conditions and eligibility are subject to the Cainiao checkout page.');
+    body=text(100,79,'¥500',34)+text(201,79,'−',30)+text(300,79,'¥100',34)+text(398,79,'=',30)+text(497,79,'¥400',34)+text(100,134,local?.fee ?? t('可优惠运费','Eligible fee'))+text(300,134,local?'20%':t('节省 20%','20% savings'))+text(497,134,local?.afterDiscount ?? t('折后运费','After discount'));
+    caption=t('示例：可优惠运费 500 元，享 8 折后节省 100 元，折后运费 400 元，不含其他费用。','Example: 20% off CNY 500 saves CNY 100, leaving CNY 400 before other charges.');
     tool='discount-calculator';
   } else if (/first-consolidation|what-is-consolidated|track-international|china-consolidation-shipping|taobao-order-to-overseas|reverse-shopping-beginners/.test(slug)) {
     const stages=stageLabels[lang] ?? t(['入库','合包','国际运输','清关','签收'],['Warehouse','Pack','Transit','Customs','Delivery']);

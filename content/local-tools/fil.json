@@ -10,7 +10,7 @@
     },
     "discount-calculator": {
       "title": "Kalkulador ng promo code",
-      "desc": "Hanapin ang reference code para sa destinasyon at gumawa ng hypothetikal na kalkulasyon na may 20% diskuwento sa sakop na singil sa pagpapadala. Hindi ito fixed na diskuwento na ipinangako ng anumang reference code; ang aktuwal na diskuwento, mga kondisyon ng pag-apply at eligibility ay batay sa checkout page ng Cainiao."
+      "desc": "Hanapin ang code para sa destinasyon at tantiyahin ang 20% diskuwento sa sakop na singil sa pagpapadala."
     },
     "consolidation-calculator": {
       "title": "Sabay o hiwalay na pagpapadala",
@@ -80,7 +80,7 @@
   "invalid": "Suriin ang halaga",
   "integer": "Buong bilang",
   "decimals": "Hanggang dalawang decimal",
-  "discountNote": "Halimbawa ito ng matematikang kalkulasyon na ipinapalagay ang 20% diskuwento sa sakop na singil; hindi ito fixed na diskuwento na ipinangako ng anumang reference code. Hindi kasama ang dagdag na bayarin; ang aktuwal na diskuwento, mga limitasyon, kondisyon ng pag-apply at eligibility ay batay sa checkout page ng Cainiao.",
+  "discountNote": "Sa sakop na singil lang ilalapat ang diskuwento. Tingnan ang dagdag na bayarin, limitasyon at kondisyon sa checkout.",
   "rule": "Sa bawat kahon, i-round up ang mas mataas sa aktuwal na timbang at timbang batay sa laki ayon sa patakaran ng courier.",
   "mergeNote": "Ang pinagsamang timbang ay A + B kung hindi magbabago ang bigat ng balot. Kung positibo ang pagkakaiba, mas mura ang pinagsama. Kung negatibo, mas mura ang hiwalay.",
   "repackNote": "Isama ang bigat ng balot at sukatin ang labas ng kahon. Batay ang bawas sa orihinal na timbang na sisingilin. Ang negatibong halaga ay pagtaas.",

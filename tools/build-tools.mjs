@@ -15,7 +15,7 @@ import { renderExtra } from './extra-tools.mjs';
 export const catalog = [
   ['', '集运工具中心', 'Shipping tools', '从测量包裹到比较报价，按需要选择工具。所有计算都在本机完成。', 'Measure a parcel, compare quotes or check savings. Calculations stay in your browser.'],
   ['shipping-calculator', '国际运费比价', 'Shipping calculator', '输入两条线路的首重、续重和附加费，比较优惠后的总运费。', 'Compare two quotes including first weight, additional weight, fees and discounts.'],
-  ['discount-calculator', '优惠码省钱计算器', 'Promo code calculator', '按收货地查找参考码，以假设减免 20%（即 8 折）试算符合条件的运费；这不是任何参考码承诺的固定优惠，实际优惠、适用条件和资格以 Cainiao 结算页为准。', 'Find the reference code for your destination and run a hypothetical calculation assuming 20% off eligible shipping fees. This is not a fixed discount promised by any reference code; the actual discount, applicable conditions and eligibility are subject to the Cainiao checkout page.'],
+  ['discount-calculator', '优惠码省钱计算器', 'Promo code calculator', '按收货地查找优惠码，用符合条件的运费估算 8 折后的金额。', 'Find your destination code and estimate 20% off eligible shipping fees.'],
   ['consolidation-calculator', '合包与分包比价', 'Consolidation savings', '比较分开发货与合并寄送的总费用，判断合包是否划算。', 'Compare separate shipments with the cost of sending one combined parcel.'],
   ['repacking-calculator', '重新包装计算器', 'Repacking calculator', '比较更换外箱前后的计费重量，判断缩小包装能否减重。', 'Check whether a smaller box would reduce the weight used for billing.'],
   ['volumetric-weight', '体积重计算器', 'Volumetric weight', '输入外箱尺寸和线路除数，将包裹占用的空间换算成公斤。', 'Convert the outside dimensions of a box to kilograms using the route divisor.'],
@@ -40,7 +40,7 @@ function basicForm(slug, lang, site, esc, t) {
     return `<div class="fields"><label>${t('收货地','Destination')}<select name="destination">${options}</select></label>
       ${field('amount',t('可优惠运费（元）','Eligible fee (CNY)'),'500.00','','0.01','0.01')}</div>
       <div class="results" aria-live="polite">${result('total',t('折后运费','After discount'))}${result('saved',t('预计节省','You save'))}</div>
-      <p>${t('这是假设符合条件的运费减免 20%（即 8 折）的数学试算示例，并非任何参考码承诺的固定优惠；不含附加费，实际优惠、优惠上限、适用条件和资格以 Cainiao 结算页为准。','This mathematical example assumes 20% off eligible charges; it is not a fixed discount promised by any reference code. Surcharges are excluded. The actual discount, limits, applicable conditions and eligibility are subject to the Cainiao checkout page.')}</p>
+      <p>${t('只计算可享 8 折的部分，不含附加费。请在结算页确认优惠上限和适用条件。','Only eligible charges receive 20% off. Check limits, surcharges and eligibility at checkout.')}</p>
       <div class="offer"><code></code><button type="button" class="copy" data-copy="">${t('复制优惠码','Copy code')}</button><a data-guide-link>${t('查看用券步骤','How to redeem')} →</a></div>`;
   }
   const billable = slug === 'chargeable-weight';

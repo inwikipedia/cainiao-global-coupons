@@ -24,7 +24,7 @@ const urlFor = g => g.lang === 'en' ? `/en/guides/${g.slug}/` : `/guides/${g.slu
 const fileFor = url => path.join(ROOT, contentFile(url));
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const normalized = value => String(value).toLowerCase().replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
-const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|已核验|已核驗|长期有效|長期有效|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount|\b(?:publisher-verified|operator verified|verified long-term|verified for long-term use|confirmed these codes for long-term use|user-shared codes?)\b/i;
+const BANNED_WORDING = /保证有效|百分百可用|(?:输入|粘贴)即可抵扣运费|自动计算运费折扣|参考码|參考碼|参考コード|รหัสอ้างอิง|Справочный код|Code de référence|\bKod rujukan|\breference[ -]codes?\b|the discount is calculated on the spot|guaranteed (?:discount|savings)|automatically applies the discount|\b(?:user-shared codes?)\b/i;
 const ARTICLE_COUNT = GUIDES.length + ZH_GUIDES.length + editions.length;
 const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/languages.json'), 'utf8'));
 const ARTICLE_SCHEDULE = loadArticleSchedule();

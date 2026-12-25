@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dailyQueue} from './daily-review.mjs';
-const site={destinations:[{slug:'canada',code:'CAONLY'},{slug:'japan',code:'JPONLY'}],code_verification:{}};
-for(const d of site.destinations)site.code_verification[d.slug]={code:d.code,source:'site_operator',status:'reference',validity:'checkout_determined',reviewedOn:'2026-12-24',redemption:null,expiresOn:null};
+const site={discountPercent:20,destinations:[{slug:'canada',code:'CAONLY'},{slug:'japan',code:'JPONLY'}],code_verification:{}};
+for(const d of site.destinations)site.code_verification[d.slug]={code:d.code,source:'site_operator',status:'verified',validity:'long_term',reviewedOn:'2026-12-24',redemption:null,expiresOn:null};
 const now=new Date('2026-12-30T16:00:00Z');
 test('daily queue uses local days, orders sources by deadline and impact, rotates without editing evidence',()=>{
   const original=structuredClone(site);

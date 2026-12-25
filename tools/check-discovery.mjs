@@ -142,8 +142,9 @@ export function inspect(html, product) {
     .replace(/<([\w-]+)\b[^>]*\s(?:hidden\b|aria-hidden=["']true["']|style=["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden))[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
     .replace(/<[^>]*>/g, ' ');
   const visibleCode = text.split(/[^\w-]+/).includes(code);
-  const ok = canonical.length === 1 && canonical[0] === page && visibleCode && !meta.some(v => /\b(noindex|none|nosnippet|nofollow|max-snippet:\s*0)\b/i.test(v));
-  return { canonical, visibleCode, meta, ok };
+  const visibleDiscount = /(?<!\d)8\s*折/.test(text) && !/参考码|參考碼/.test(text);
+  const ok = canonical.length === 1 && canonical[0] === page && visibleCode && visibleDiscount && !meta.some(v => /\b(noindex|none|nosnippet|nofollow|max-snippet:\s*0)\b/i.test(v));
+  return { canonical, visibleCode, visibleDiscount, meta, ok };
 }
 
 async function get(request, url, product) {

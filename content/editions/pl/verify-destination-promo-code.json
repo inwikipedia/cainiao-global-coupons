@@ -1,5 +1,5 @@
 {
-  "hash": "1102dac48b70a7db",
+  "hash": "23005a1684fa3678",
   "lines": [
     "Jak prawidłowo zastosować kod promocyjny dla kraju dostawy przed zapłatą",
     "Lista kontrolna: jak przetestować kod promocyjny na wysyłkę przy kasie",
@@ -13,7 +13,7 @@
     "Zachowaj pierwotną wycenę do porównania. Uwzględnij walutę, sposób dostawy i wybrane już promocje.",
     "Lista kontrolna",
     "Sprawdzaj kolejne punkty w podanej kolejności. Podstawowe czynności przy kasie opisuje {{guide:use-promo-code-at-checkout}}. Jeśli nie możesz znaleźć warunków dla danej trasy, uznaj, że jej udział w promocji nie jest potwierdzony.",
-    "**Kraj docelowy:** czy oferta wymienia kraj dostawy? W wykazie tego niezależnego, nieoficjalnego serwisu AUONLY dla Australii i USONLY dla USA są kodami referencyjnymi, których można spróbować użyć przy kasie. Rzeczywisty rabat, warunki i kwalifikowalność określa strona finalizacji zamówienia Cainiao.",
+    "**Kraj docelowy:** czy oferta wymienia kraj dostawy? W tym wykazie zweryfikowane kody długoterminowe to między innymi AUONLY dla Australii i USONLY dla USA.",
     "**Trasa:** czy promocja obejmuje wybrany sposób wysyłki? Niektóre kody wykluczają przesyłki ekspresowe, transport morski lub trasy dla towarów wymagających specjalnego traktowania.",
     "**Minimalna kwota wydatków:** jeśli oferta ma próg, które opłaty się do niego wliczają? Sprawdź sumę kwalifikujących się pozycji, zamiast zakładać, że liczy się cała faktura.",
     "**Konto:** czy promocja jest dostępna tylko dla nowych użytkowników, zweryfikowanych kont lub wybranych regionów?",

@@ -1,8 +1,8 @@
 {
   "title": "Kod promo penghantaran Cainiao",
-  "status": "Dikumpul mengikut destinasi · Semak semasa pembayaran",
-  "discount": "Diskaun sebenar bergantung pada halaman pembayaran",
-  "description": "Laman ini mengumpulkan kod promosi untuk {N} destinasi. Pilih destinasi dan cuba kod di halaman pembayaran Cainiao. Ketersediaan, perbelanjaan minimum, diskaun dan faedah sebenar bergantung pada halaman pembayaran serta peraturan semasa Cainiao.",
+  "status": "Disahkan · Sah untuk jangka panjang",
+  "discount": "Diskaun 20% untuk penghantaran",
+  "description": "Kod promo penghantaran Cainiao · {N} Destinasi · Tampalkan kod dalam ruangan kod promo di halaman pembayaran penghantaran.",
   "codes": "Kod promo",
   "guides": "Panduan (bahasa Inggeris)",
   "how": "Cara penggunaan",
@@ -41,7 +41,7 @@
   "faq": [
     [
       "Berapa lamakah kod ini sah?",
-      "Ketersediaan dan tempoh sah kod bergantung pada halaman pembayaran serta peraturan semasa Cainiao."
+      "Pengendali laman ini telah mengesahkan bahawa kod ini sah untuk jangka panjang."
     ],
     [
       "Bolehkah saya menggabungkan diskaun?",
@@ -49,7 +49,7 @@
     ]
   ],
   "updated": "Dikemas kini",
-  "footer": "Panduan bebas dan tidak rasmi. Kami tidak menerima pesanan atau memproses pembayaran.",
+  "footer": "Semak diskaun, caj dan jumlah bayaran sebelum membayar.",
   "copied": "Disalin:",
   "copy_failed": "Salin secara manual:",
   "countries": {

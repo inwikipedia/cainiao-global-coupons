@@ -93,6 +93,7 @@ export function auditMappings(read = readFile) {
     code(html, d, `${where} mixed codes`);
   }
   const dir = json('coupon-directory.json');
+  eq(site.discountPercent,20,'site-data discountPercent');
   eq(dir.publisher, site.site_name, 'directory publisher');
   coverage(dir.entries.map(e => e.destination), slugs, 'directory destinations');
   const pages = new Map();
@@ -100,6 +101,9 @@ export function auditMappings(read = readFile) {
     const d = bySlug.get(e.destination);
     if (!d) continue;
     eq(e.code, d.code, `directory ${d.slug}`);
+    eq(e.status,'verified',`directory ${d.slug} status`);
+    eq(e.validity,'long_term',`directory ${d.slug} validity`);
+    eq(e.discountPercent,site.discountPercent,`directory ${d.slug} discountPercent`);
     coverage(Object.keys(e.names), langs.map(l=>l.key), `directory names ${d.slug}`);
     for (const key of ['pages','calculators']) coverage(Object.keys(e[key]), langs.map(l=>locale(l,d.slug)), `directory ${key} ${d.slug}`);
   }
