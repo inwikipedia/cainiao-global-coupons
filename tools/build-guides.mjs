@@ -758,7 +758,7 @@ function marketReading(page) {
 
 function writeCoupons() {
   for (const page of coupons) {
-    writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderCoupon(page, coupons, SITE_DATA, esc, marketReading(page)));
+    writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderCoupon(page, coupons, SITE_DATA, esc, marketReading(page),guideFor));
   }
   for (const page of about) {
     writeFileIfChanged(path.join(ROOT, page.url, 'index.html'), renderAbout(page, about, SITE_DATA, BASE, esc));

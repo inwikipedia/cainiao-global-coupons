@@ -338,11 +338,11 @@ test('topic hubs connect local entry pages, tools, restrictions and calendar gui
 test('localized destination examples are distinct, traceable to their inputs and link to local tools',()=>{
   const profiles=JSON.parse(read('/content/market-profiles.json'));
   const values = new Set();
-  for(const {key,path} of locales.slice(2)) {
+  for(const {key,path} of locales.slice(1)) {
     const examples=JSON.parse(read(`/content/market-copy/${key}.json`));
     for(const {slug} of site.destinations) {
       const url=`${path}coupons/${slug}/`,page=html(url);
-      if(slug==='canada' && ['fr-ca','zh-tw'].includes(key)) {
+      if(slug==='canada' && ['en','fr-ca','zh-tw'].includes(key)) {
         assert.match(page,/id="landed-cost"/);
         assert.doesNotMatch(page,/id="quote-example"/);
         continue;
@@ -357,7 +357,7 @@ test('localized destination examples are distinct, traceable to their inputs and
       assert.ok(fragment.replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&').includes(body),url);
     }
   }
-  assert.equal(values.size,218);
+  assert.equal(values.size,227);
 });
 
 test('market decision profiles cover the live registry and point to real localized articles',async()=>{
@@ -366,6 +366,11 @@ test('market decision profiles cover the live registry and point to real localiz
   const inventory=new Set(generatedGuideUrls());
   for(const {path} of locales) for(const p of Object.values(marketProfiles)) {
     for(const slug of [p.guide,p.nextGuide]) assert.ok(inventory.has(`${path}guides/${slug}/`),`${path} ${slug}`);
+  }
+  for(const {path} of locales) for (const [slug,profile] of Object.entries(marketProfiles)) {
+    const url=`${path}coupons/${slug}/`,page=html(url);
+    assert.ok(page.includes(`data-scenario="${profile.scenario}"><a href="${path}guides/${profile.nextGuide}/"`),url);
+    assert.equal([...page.matchAll(/id="(?:quote-example|landed-cost)"/g)].length,1,url);
   }
   const patch=change=>({...marketProfiles,canada:{...marketProfiles.canada,...change}});
   assert.throws(()=>validateMarkets(site,patch({scenario:marketProfiles.japan.scenario})),/duplicate scenario/);

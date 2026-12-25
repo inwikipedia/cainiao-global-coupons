@@ -1,3 +1,4 @@
+import {marketProfiles} from '../content/market-profiles.mjs';
 import {marketExample} from '../content/market-examples.mjs';
 import {checkoutImage,checkoutFigure} from './checkout-image.mjs';
 import { campaignModified as modifiedAt, campaignNotice } from './campaign-display.mjs';
@@ -73,7 +74,7 @@ function countryFaq(d, esc, lastUpdated) {
   };
 }
 
-export function renderCoupon(page, pages, site, esc, reading='') {
+export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
   const {lang, d, url, title, description, html} = page;
   const [,copy,copied,failed,note,official,all] = text(page);
   const base = site.site_url.replace(/\/+$/, '');
@@ -100,6 +101,16 @@ export function renderCoupon(page, pages, site, esc, reading='') {
     '@type':'ListItem', position:i+1, name:p.title, item:base+p.url
   }))};
   const sectionName = page.heading ?? (en ? `Shipping to ${d.en}` : `${d.zh}集运专题`);
+  let body=html;
+  if (page.landing) {
+    const {nextGuide,scenario}=marketProfiles[d.slug];
+    const guide=guideFor(key,nextGuide);
+    const next=`<p data-scenario="${scenario}"><a href="${home}guides/${nextGuide}/">${esc(guide.title)} →</a></p>`;
+    const example=marketExample(page,esc);
+    body=example ? (zh || en ? html+example+next : example+next+html) : html;
+    body+=canadaPanel(page,esc);
+    if(!example) body+=next;
+  } else body+=canadaPanel(page,esc);
   const image=checkoutImage(page);
   const preview=base+'/assets/social-card.png';
   const imageAlt=esc(`${brand} — ${title}`);
@@ -138,7 +149,7 @@ ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d[key])} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
-<article>${checkoutFigure(page,image,esc)}${campaignNotice(url,key,home,esc)}${zh?html:''}${marketExample(page,esc)}${!zh?html:''}${canadaPanel(page,esc)}</article>
+<article>${checkoutFigure(page,image,esc)}${campaignNotice(url,key,home,esc)}${body}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
 ${reading}${faq.html}<nav class="links" aria-label="${esc(ui?.guides ?? (en?'Topics':'集运专题'))}">${topicLinks(key,home,esc)}</nav></main><footer class="directory-footer">
 ${destinations.length?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}

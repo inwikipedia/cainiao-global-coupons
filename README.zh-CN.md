@@ -15,7 +15,7 @@
 
 ### 目的地决策模型
 
-`content/market-profiles.json` 登记各目的地的决策问题、首选与延伸指南、算例核对数字。`site-data.json` 仍是代码与币种来源。`content/market-copy/<语言>.json` 的每个值是 `[问题, 算例和判断依据]`，英文和简中保留原文，加拿大法语及繁中使用 `canada-market.mjs` 独立成本对比。修改示例时同步检查输入、算式、单位和结果，数字覆盖校验不能代替母语和业务审核。
+`content/market-profiles.json` 登记各目的地的决策问题、首选与延伸指南、算例核对数字。`site-data.json` 仍是代码与币种来源。`content/market-copy/<语言>.json` 的每个值是 `[问题, 算例和判断依据]`，简中使用 `market-examples.mjs`；加拿大简中、英语、法语及繁中使用 `canada-market.mjs` 独立成本对比。修改示例时同步检查输入、算式、单位和结果，数字覆盖校验不能代替母语和业务审核。
 
 ### 主题中心维护
 

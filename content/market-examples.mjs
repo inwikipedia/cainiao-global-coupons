@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { localeFor } from './language-menu.mjs';
-import { copyFor, otherLocales } from './global.mjs';
+import { locales, localeFor } from './language-menu.mjs';
+import { copyFor } from './global.mjs';
 
-const localExamples = new Map(otherLocales.map(({key}) => {
+const localExamples = new Map(locales.filter(l=>l.key!=='zh').map(({key}) => {
   const data=JSON.parse(readFileSync(new URL(`./market-copy/${key}.json`,import.meta.url),'utf8'));
   return [key,data];
 }));
@@ -27,10 +27,10 @@ export function marketExample(page,esc) {
   if (!page.landing) return '';
   const {key}=localeFor(page.lang);
   const example=exampleFor(key,page.d.slug);
-  // English and the dedicated Canadian cost panels already have their own copy.
+  // Four Canadian editions already have a dedicated cost comparison.
   if (!example) return '';
   const local=copyFor(page.lang);
-  const label=key==='zh'?'计算示例：':local.example+' · ';
-  const action=key==='zh'?`用自己的报价比较${page.d.zh}运费`:local.ui.shipping;
+  const label=key==='zh'?'计算示例：':key==='en'?'Example: ':local.example+' · ';
+  const action=key==='zh'?`用自己的报价比较${page.d.zh}运费`:key==='en'?`Compare shipping quotes for ${page.d.en}`:local.ui.shipping;
   return `<section id="quote-example"><h2>${esc(example[0])}</h2><p><strong>${esc(label)}</strong>${esc(example[1])}</p><p><a href="${page.url}shipping-calculator/">${esc(action)} →</a></p></section>`;
 }

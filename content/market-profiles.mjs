@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {otherLocales} from './global.mjs';
+import {locales} from './language-menu.mjs';
 import {exampleFor} from './market-examples.mjs';
 
 // Profiles contain editorial decisions, not a second source of coupon codes or live rates.
@@ -16,8 +16,9 @@ export function validateMarkets(site, profiles=marketProfiles) {
       throw Error(`Incomplete market profile: ${slug}`);
     if(!Array.isArray(record.exampleNumbers) || !record.exampleNumbers.length || !record.exampleNumbers.every(Number.isFinite))
       throw Error(`Invalid worked example: ${slug}`);
-    for(const {key} of otherLocales) {
-      if(slug==='canada' && ['fr-ca','zh-tw'].includes(key)) continue;
+    for(const {key} of locales) {
+      if(key==='zh') continue;
+      if(slug==='canada' && ['en','fr-ca','zh-tw'].includes(key)) continue;
       const row=exampleFor(key,slug);
       if(!Array.isArray(row) || row.length!==2 || row.some(x=>typeof x!=='string'||!x.trim()))
         throw Error(`Missing market copy: ${key}/${slug}`);
