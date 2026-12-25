@@ -13,6 +13,10 @@
 - `npm run check:sources` 扫描六份子地图的 HTML 外链，按 `content/sources.mjs` 登记日期生成 [来源复核队列](reports/source-review.md)。以亚洲上海时区自然日计算，提前七天提示。仅当重新阅读原文、核对相关页面后才更新来源 `checked`；扫描本身不访问外站或更新核验日期。新增来源时同步维护 `tools/audit-sources.mjs` 中的分类、市场和周期。
 - 修改完成后执行 `npm run build:pages` 和 `npm run check`。复核日期只代表资料检查，不代替页面实质修改日期。直接运行首页生成器也需要 Node.js 执行相同的核验检查。
 
+### 目的地决策模型
+
+`content/market-profiles.json` 登记各目的地的决策问题、首选与延伸指南、算例核对数字。`site-data.json` 仍是代码与币种来源。`content/market-copy/<语言>.json` 的每个值是 `[问题, 算例和判断依据]`，英文和简中保留原文，加拿大法语及繁中使用 `canada-market.mjs` 独立成本对比。修改示例时同步检查输入、算式、单位和结果，数字覆盖校验不能代替母语和业务审核。
+
 ### 主题中心维护
 
 `content/topic-hubs.json` 维护 24 种语言的标题、介绍和导航文案。`tools/build-topic-hubs.mjs` 复用同语言指南、目的地和工具，生成 `/destinations/`、`/customs/`、`/promotions/` 及 `sitemap-topics.xml`。调整某个中心的实质内容时，同步更新 `content/page-dates.json` 中对应语言路径的 `modifiedAt`；购物节日历不代表正在进行的活动。运行 `npm run build:pages` 后执行 `npm run check`，不要手改生成页。

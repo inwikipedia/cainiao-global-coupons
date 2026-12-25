@@ -336,12 +336,7 @@ test('topic hubs connect local entry pages, tools, restrictions and calendar gui
 });
 
 test('localized destination examples are distinct, traceable to their inputs and link to local tools',()=>{
-  const inputs = {
-    australia:[88,70,18], 'united-states':[20,10,8,12,18,22,4,7,14,17],
-    canada:[120,48,168,36,10,5,171], japan:[96,90,20,120], singapore:[12,16,3,1,4],
-    thailand:[260,440,80,4,25,540,20], taiwan:[135,270,250,20], malaysia:[55,18,70,73,3],
-    russia:[900,1200,180,1260,1080], 'united-kingdom':[4,60,40,30,6000,12,20,8]
-  };
+  const profiles=JSON.parse(read('/content/market-profiles.json'));
   const values = new Set();
   for(const {key,path} of locales.slice(2)) {
     const examples=JSON.parse(read(`/content/market-copy/${key}.json`));
@@ -356,11 +351,24 @@ test('localized destination examples are distinct, traceable to their inputs and
       assert.ok(heading.trim() && body.trim() && !values.has(body),url);
       values.add(body);
       const numbers=body.replace(/(\d)[, .\u00a0\u202f](?=\d{3}\b)/g,'$1').match(/\d+/g).map(Number);
-      for(const n of inputs[slug]) assert.ok(numbers.includes(n),`${url} missing ${n}`);
+      for(const n of profiles[slug].exampleNumbers) assert.ok(numbers.includes(n),`${url} missing ${n}`);
       const fragment=page.match(/<section id="quote-example">([\s\S]*?)<\/section>/)?.[1];
       assert.ok(fragment?.includes(`href="${url}shipping-calculator/"`),url);
       assert.ok(fragment.replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&').includes(body),url);
     }
   }
   assert.equal(values.size,218);
+});
+
+test('market decision profiles cover the live registry and point to real localized articles',async()=>{
+  const {marketProfiles,validateMarkets}=await import('../content/market-profiles.mjs');
+  validateMarkets(site);
+  const inventory=new Set(generatedGuideUrls());
+  for(const {path} of locales) for(const p of Object.values(marketProfiles)) {
+    for(const slug of [p.guide,p.nextGuide]) assert.ok(inventory.has(`${path}guides/${slug}/`),`${path} ${slug}`);
+  }
+  const patch=change=>({...marketProfiles,canada:{...marketProfiles.canada,...change}});
+  assert.throws(()=>validateMarkets(site,patch({scenario:marketProfiles.japan.scenario})),/duplicate scenario/);
+  assert.throws(()=>validateMarkets(site,patch({exampleNumbers:[9999999]})),/missing example value/);
+  assert.throws(()=>validateMarkets(site,patch({nextGuide:''})),/Incomplete market profile/);
 });

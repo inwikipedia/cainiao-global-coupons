@@ -1,0 +1,170 @@
+{
+  "australia": {
+    "scenario": "remote-delivery",
+    "guide": "australia-route-comparison",
+    "nextGuide": "landed-cost-calculation",
+    "exampleNumbers": [
+      88,
+      70,
+      18
+    ],
+    "zh": {
+      "question": "郊区派送费会抵消优惠吗？",
+      "advice": "用实际收件邮编分别询价，不要套用悉尼市区的报价。若一个方案含末端派送，另一个另收附加费，先把两者换算成送到家门的总价。"
+    }
+  },
+  "united-states": {
+    "scenario": "gift-deadline",
+    "guide": "us-route-comparison",
+    "nextGuide": "black-friday-christmas-delivery-deadline",
+    "exampleNumbers": [
+      20,
+      10,
+      8,
+      12,
+      18,
+      22,
+      4,
+      7,
+      14,
+      17
+    ],
+    "zh": {
+      "question": "寄美国东西海岸，怎么比较报价？",
+      "advice": "把收件州和 ZIP Code 填完整，分别记录经济线和快线的预计送达区间。若要赶节日送礼，先排除到货过晚的线路，再比较折后金额。"
+    }
+  },
+  "canada": {
+    "scenario": "landed-cost",
+    "guide": "canada-customs-and-duties",
+    "nextGuide": "customs-documents",
+    "exampleNumbers": [
+      120,
+      48,
+      168,
+      36,
+      10,
+      5,
+      171
+    ],
+    "zh": {
+      "question": "加拿大订单怎样比较含税与未含税报价？",
+      "advice": "核对收件省份和邮编，再查看账单有没有列出税费及清关服务费。没有列明的费用先标为待确认，不要直接当作零元，也不要把运费折扣套到税费上。"
+    }
+  },
+  "japan": {
+    "scenario": "payment-conversion",
+    "guide": "japan-route-comparison",
+    "nextGuide": "overseas-payment-methods",
+    "exampleNumbers": [
+      96,
+      90,
+      20,
+      120
+    ],
+    "zh": {
+      "question": "日元预算怎样对照人民币运费？",
+      "advice": "先确认日本收件地址的都道府县、邮编和可选配送方式。若运费以人民币结算，先用人民币比较用码前后金额，最后再按支付渠道汇率折算为日元。"
+    }
+  },
+  "singapore": {
+    "scenario": "pickup-travel",
+    "guide": "singapore-route-comparison",
+    "nextGuide": "delivery-and-signing",
+    "exampleNumbers": [
+      12,
+      16,
+      3,
+      1,
+      4
+    ],
+    "zh": {
+      "question": "新加坡自提和送货上门怎么选？",
+      "advice": "填写六位邮编后，如果同时有自提和宅配，检查自提点的包裹尺寸限制与取件时间。把取件往返成本加到自提报价里，再和宅配的券后价比较。"
+    }
+  },
+  "thailand": {
+    "scenario": "storage-wait",
+    "guide": "thailand-route-comparison",
+    "nextGuide": "warehouse-storage-overdue",
+    "exampleNumbers": [
+      260,
+      440,
+      80,
+      4,
+      25,
+      540,
+      20
+    ],
+    "zh": {
+      "question": "曼谷以外的地址能沿用市区报价吗？",
+      "advice": "先按实际府、区和邮编查派送范围。若卖家分批发货，比较等齐合包与分两次寄送的首重费用，并检查等待期间是否产生仓储费。"
+    }
+  },
+  "taiwan": {
+    "scenario": "split-pickup",
+    "guide": "taiwan-shopping-festival-calendar",
+    "nextGuide": "split-shipment-strategy",
+    "exampleNumbers": [
+      135,
+      270,
+      250,
+      20
+    ],
+    "zh": {
+      "question": "台湾超取与宅配如何比价？",
+      "advice": "若结算页提供超商取货，合包前先核对门店可收的重量与边长。两箱超取可能需要支付两次首重，建议与整箱宅配的折后金额一起比较。"
+    }
+  },
+  "malaysia": {
+    "scenario": "east-west-delivery",
+    "guide": "malaysia-shopping-festival-calendar",
+    "nextGuide": "air-vs-sea-freight",
+    "exampleNumbers": [
+      55,
+      18,
+      70,
+      73,
+      3
+    ],
+    "zh": {
+      "question": "西马和东马可以用同一份报价吗？",
+      "advice": "不要用吉隆坡的报价估算寄往沙巴或砂拉越的费用。输入实际邮编后，再分别查看海运、空运是否可选，以及每条线路能否使用同一个码。"
+    }
+  },
+  "russia": {
+    "scenario": "pickup-window",
+    "guide": "russia-route-comparison",
+    "nextGuide": "shipping-address-format",
+    "exampleNumbers": [
+      900,
+      1200,
+      180,
+      1260,
+      1080
+    ],
+    "zh": {
+      "question": "俄罗斯订单选自提点还是送到家？",
+      "advice": "按收件城市和邮编查看实际可用的取件点。若包裹较重，先确认能否搬运和取件期限，再比较宅配差价与自行取件的交通费。"
+    }
+  },
+  "united-kingdom": {
+    "scenario": "cushion-volume",
+    "guide": "volumetric-weight-calculation",
+    "nextGuide": "packing-hacks-volumetric-weight",
+    "exampleNumbers": [
+      4,
+      60,
+      40,
+      30,
+      6000,
+      12,
+      20,
+      8
+    ],
+    "zh": {
+      "question": "英国大件包裹如何避免低估运费？",
+      "advice": "先用完整的英国邮编确认派送区域，再向仓库核对合包后外箱尺寸。羽绒服、靠垫等轻抛货要同时比较实重和线路规定的体积重，不能只用商品净重估价。"
+    }
+  }
+}
