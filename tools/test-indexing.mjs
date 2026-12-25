@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {inventory,issueRows,inspectionRows,summarize} from './report-indexing.mjs';
+import {inventory,issueRows,inspectionRows,summarize,reviewQueues} from './report-indexing.mjs';
 const pages=inventory();
 const [a,b]=pages.keys();
 const result=(inspectionUrl,verdict,googleCanonical)=>({inspectionUrl,inspectionResult:{indexStatusResult:{verdict,googleCanonical}}});
@@ -31,4 +31,13 @@ test('pasted Search Console TSV preserves dates and flags publication after a cr
   assert.equal(summarize(sample,rows).totals.publishedAfterCrawl,1);
   assert.throws(()=>issueRows(`URL\tLast crawled\n${a}\t2026/2/29`),/Invalid crawl date/);
   assert.equal(issueRows(`URL\tLast crawled\n${a}\t`)[0].lastCrawl,undefined);
+});
+
+test('review queues distinguish old crawls, missing dates and URLs absent from the sample',()=>{
+  const c=[...pages.keys()][2];
+  const old='2000-01-01', after=pages.get(b).modified;
+  const absent=new URL('/some-removed-page/',a).href;
+  const rows=[{url:a,status:'issueSample',lastCrawl:old},{url:b,status:'issueSample',lastCrawl:after},
+    {url:c,status:'issueSample'},{url:absent,status:'issueSample',lastCrawl:old}];
+  assert.deepEqual(reviewQueues(pages,rows),{revisionAfterCrawl:1,inspectReasonAndCanonical:1,noCrawlDate:1,outsideSitemap:1,unreported:pages.size-3});
 });

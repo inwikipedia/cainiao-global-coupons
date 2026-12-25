@@ -83,15 +83,34 @@ export function summarize(pages,rows) {
   for(const g of [totals,...groups.values()]) g.unreported=g.total-g.reported;
   return {totals,groups,findings};
 }
+// Disjoint review queues: dates and directives are not observations of Google's current index.
+export function reviewQueues(pages,rows) {
+  summarize(pages,rows); // Validate property and duplicate URLs consistently with reporting.
+  const counts={revisionAfterCrawl:0,inspectReasonAndCanonical:0,noCrawlDate:0,outsideSitemap:0,unreported:pages.size};
+  for(const row of rows){
+    const page=pages.get(row.url);
+    if(!page){counts.outsideSitemap++;continue;}
+    counts.unreported--;
+    const day=row.lastCrawl?.slice(0,10);
+    if(!day) counts.noCrawlDate++;
+    else if(day<page.modified) counts.revisionAfterCrawl++;
+    else counts.inspectReasonAndCanonical++;
+  }
+  return counts;
+}
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [mode,file]=process.argv.slice(2);
-  if(!['--issues','--inspection'].includes(mode)||!file) throw Error('npm run report:indexing -- --issues <Table.csv> | --inspection <results.jsonl>');
+  const [mode,file,output,...unexpected]=process.argv.slice(2);
+  if(!['--issues','--inspection'].includes(mode)||!file||(output!==undefined&&output!=='--counts-only')||unexpected.length) throw Error('npm run report:indexing -- --issues <Table.csv> | --inspection <results.jsonl> [--counts-only]');
   const text=readFileSync(file,'utf8');
   const rows=mode==='--issues'?issueRows(text):inspectionRows(text);
-  const {totals,groups,findings}=summarize(inventory(),rows);
+  const pages=inventory();
+  const {totals,groups,findings}=summarize(pages,rows);
   console.log('网页索引报告仅代表输入样本；unreported 为未提供结果，不是未收录。');
   console.table([totals]);
   console.table(Object.fromEntries([...groups].filter(([,g])=>g.reported)));
-  console.log('需要复查（前 30 项）：',findings.length);
-  console.table(findings.slice(0,30));
+  console.table([reviewQueues(pages,rows)]);
+  if(output!=='--counts-only'){
+    console.log('需要复查（前 30 项）：',findings.length);
+    console.table(findings.slice(0,30));
+  }
 }
