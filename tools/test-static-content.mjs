@@ -50,7 +50,12 @@ test('every published page exposes the same RSS feed in the head and top navigat
   for(const path of sitemapFiles.flatMap(paths)) {
     const html=path.endsWith('/') ? page(path) : read(path);
     const links=[...html.split('</head>')[0].matchAll(/<link rel="alternate" type="application\/rss\+xml"[^>]*href="([^"]+)"/g)];
-    assert.equal(links.length,1,path);
+    const locale=JSON.parse(read('/content/languages.json')).find(l=>path===l.path||path===l.path+'guides/');
+    assert.equal(links.length,locale?2:1,path);
+    if(locale){
+      assert.equal(links[1][1],origin+locale.path+'feed.xml',path);
+      assert.ok(html.includes(`href="${locale.path}feed.xml"`),path);
+    }
     assert.equal(new URL(links[0][1],origin+path).href,origin+'/coupons.xml');
     const anchors=[...html.matchAll(/<a class="rss-subscribe" href="\/coupons\.xml">[^<]*RSS[^<]*<\/a>/g)];
     assert.equal(anchors.length,1,path);
@@ -80,4 +85,35 @@ test('each Chinese coupon page has one matching responsive checkout image and im
     assert.ok(sitemap.split(`<loc>${site_url}${url}</loc>`)[1].split('</url>')[0].includes(`<image:loc>${site_url}${src}</image:loc>`));
     assert.ok(!page('/en'+url).includes('checkout-example'));
   }
+});
+
+test('article feeds cover all localized guides once, preserve publication dates and sort by revision',()=>{
+  const base=JSON.parse(read('/site-data.json')).site_url;
+  const locales=JSON.parse(read('/content/languages.json'));
+  const schedule=JSON.parse(read('/content/article-schedule.json'));
+  const special=JSON.parse(read('/content/page-dates.json'));
+  const sitemap=new Map([...read('/sitemap-guides.xml').matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[url,date]));
+  const seen=new Set();
+  for(const l of locales){
+    const feed=read(l.path+'feed.xml');
+    assert.ok(feed.includes(`<language>${l.hreflang}</language>`));
+    assert.ok(feed.includes(`href="${base+l.path}feed.xml" rel="self"`));
+    const items=[...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+    assert.equal(items.length,l.key==='zh'?136:121);
+    let previous='9999-12-31';
+    for (const [,item] of items){
+      const url=item.match(/<link>([^<]+)<\/link>/)[1];
+      assert.ok(!seen.has(url)&&sitemap.has(url),url);seen.add(url);
+      const path=new URL(url).pathname;
+      assert.ok(path.startsWith(l.path+'guides/') || (l.key==='zh'&&path.startsWith('/zh-guides/')),url);
+      const published=schedule[path.slice(1)+'index.html']??special[path]?.publishedAt;
+      assert.ok(item.includes(`<pubDate>${new Date(published+'T00:00:00Z').toUTCString()}</pubDate>`),url);
+      assert.ok(item.includes(`<guid isPermaLink="true">${url}</guid>`),url);
+      const date=sitemap.get(url);
+      assert.ok(item.includes(`<atom:updated>${date}T00:00:00Z</atom:updated>`) && date<=previous,url);
+      assert.doesNotMatch(item,/\{\{|\[object Object\]|<description><\/description>/);
+      previous=date;
+    }
+  }
+  assert.equal(seen.size,sitemap.size-locales.length-1);
 });

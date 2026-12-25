@@ -24,6 +24,7 @@
 ### RSS、目的地图与独立内容分析
 
 - 所有页面顶部和 `<head>` 指向 `/coupons.xml`，这是 24 种语言的目的地优惠码目录，不是全文文章更新流。RSS 阅读器可用站点域名加 `/coupons.xml` 订阅。
+- 24 种语言首页和指南中心另外提供本语言的文章 RSS：简中 `/feed.xml`（含 15 篇独立专题），英文 `/en/feed.xml`，其他为 `/{语言路径}/feed.xml`。使用固定文章网址作为 GUID，按实质修改日倒序；`pubDate` 是首次发布日期，`atom:updated` 对应 Sitemap 修改日。只有日期的记录统一用 UTC 零点表示。
 - 中文优惠码操作图：先核对 `public/` 源图中标题与输入框两处代码，维护 `content/coupon-images.json`，运行 `npm run build:images`（Python + Pillow），再执行 `npm run build:pages` 和 `npm run check`。发布时须包含 `assets/coupon-images/` 的 WebP。若更换代码，先替换图片和映射；错码图片不会插入页面，验收会提示缺图。
 - `npm run report:index-value` 生成[独立内容复核报告](reports/index-value.md)。按同语言同类型分析正文，优先核对模板相同的目的地页。实际收录与 Google 选择的规范网址须另查 Search Console，不能按此报告自动设置 noindex 或合并国家页面。
 

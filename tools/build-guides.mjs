@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {feedLabel,writeArticleFeeds} from './article-feeds.mjs';
 import {checkoutImage} from './checkout-image.mjs';
 import { validateVerification, directoryEvidence } from './code-verification.mjs';
 import { starterSlug } from '../content/starters.mjs';
@@ -159,6 +160,13 @@ function alternatesFor(g) {
     ...articlePeers(g.slug).map(({lang,url})=>({hreflang:lang,href:BASE+url})),
     {hreflang:'x-default',href:BASE+urlFor(bySlug.get(g.slug).en)}
   ];
+}
+
+function feedHead(key,prefix) {
+  return `<link rel="alternate" type="application/rss+xml" title="${esc(feedLabel(key))} · RSS" href="${BASE}${prefix}feed.xml">`;
+}
+function feedLink(key,prefix) {
+  return `<a class="rss-subscribe" href="${prefix}feed.xml">${esc(feedLabel(key))} · RSS</a>`;
 }
 
 function hubAlternates() {
@@ -608,7 +616,7 @@ function renderHub(lang) {
     ogType: 'website',
     extraLd: ld,
     from: url,
-    alternates: hubAlternates(), extraHead: searchAssets
+    alternates: hubAlternates(), extraHead: feedHead(lang,isEn?'/en/':'/')+searchAssets
   })}
 <body class="guide-page">
 ${nav(url, lang)}
@@ -621,7 +629,7 @@ ${illustration('guides')}<span class="pillar-badge">${isEn ? 'Guide library' : '
 <div class="hub-stats"><div class="hub-stat"><strong>${MANIFEST.translatedPairs}</strong><span>${isEn ? 'bilingual guide pairs' : '中英对照指南'}</span></div><div class="hub-stat"><strong>${list.length}</strong><span>${isEn ? 'in-depth guides' : '篇实操指南'}</span></div><div class="hub-stat"><strong>${DEST_COUNT}</strong><span>${isEn ? 'destinations' : '个目的国家'}</span></div><div class="hub-stat"><strong>0</strong><span>${isEn ? 'sign-ups required' : '注册门槛'}</span></div></div>
 </div></section>
 <div class="wrap"><div data-site-search></div>
-<nav class="hub-nav">${topicLinks(lang,isEn?'/en/':'/',esc)}</nav>
+<nav class="hub-nav">${topicLinks(lang,isEn?'/en/':'/',esc)}${feedLink(lang,isEn?'/en/':'/')}</nav>
 <nav class="guide-actions"><a href="${isEn?'/en':''}/tools/">${isEn?'Shipping tools':'集运工具'} →</a><a href="${isEn?'/en':''}/help/">${isEn?'Shipping help':'集运帮助'} →</a>${isEn?'':'<a href="/zh-guides/">中文专题指南 →</a>'}</nav>
 <nav class="hub-nav" aria-label="${isEn ? 'Jump to section' : '跳转到分类'}" style="margin-top:34px">${pillars.map(p => `<a href="#${p}">${esc(topics[p][isEn ? 1 : 0])}</a>`).join('')}<a href="#codes">${isEn ? 'Promo codes' : '优惠码速查'}</a></nav>
 ${sections}
@@ -706,12 +714,12 @@ function renderLocalHub({key,path:rootPath,hreflang:lang}) {
   const shortcuts=categories.map(({id,label})=>`<a href="#${id}">${label}</a>`).join('');
   const library=categories.map(({id,label,rows})=>`<section id="${id}" tabindex="-1" aria-labelledby="${id}-title"><h2 id="${id}-title">${label}</h2><div class="local-library">${rows.map(e=>`<a href="${e.url}">${esc(e.title)}</a>`).join('')}</div></section>`).join('');
   const ld=jsonLd({'@context':'https://schema.org','@type':'CollectionPage',publisher:publisher(SITE_DATA),dateModified:modifiedAt(url),name:title,description:desc,url:canonical,inLanguage:lang,mainEntity:{'@type':'ItemList',itemListElement:localEntries.map((e,i)=>({'@type':'ListItem',position:i+1,name:e.title,url:BASE+e.url}))}});
-  const html=`${head({lang,title,desc,canonical,ogType:'website',from:url,alternates:hubAlternates(),extraLd:ld,extraHead:searchAssetsFor(key)+'<link rel="stylesheet" href="/assets/tools.css">'})}
+  const html=`${head({lang,title,desc,canonical,ogType:'website',from:url,alternates:hubAlternates(),extraLd:ld,extraHead:feedHead(key,rootPath)+searchAssetsFor(key)+'<link rel="stylesheet" href="/assets/tools.css">'})}
 <body class="guide-page"><div class="topline"></div><header class="wrap"><nav class="tools-top"><a class="brand" href="${rootPath}"><img alt="" width="36" height="36" src="${SITE_DATA.logo}">${SITE_NAME}</a><a href="${rootPath}tools/">${esc(u.tools)}</a><a href="${rootPath}help/">${esc(u.help)}</a><a href="${rootPath}#codes">${esc(u.codes)}</a></nav>${languageMenu(lang,versions('guides/'),esc)}</header>
 <main><div class="tools-intro"><div class="wrap intro-layout"><div><a href="${rootPath}">${esc(u.home)}</a><h1>${esc(u.guides)}</h1><p>${esc(start.lead)}</p><a class="start-link" href="${url+starterSlug}/">${esc(start.title)} →</a></div>${illustration('guides')}</div></div>
 <div class="wrap local-guide"><div data-site-search></div>
 <nav class="hub-nav" aria-label="${esc(u.guides)}">${shortcuts}</nav>
-<nav class="guide-actions" style="flex-wrap:wrap">${topicLinks(key,rootPath,esc)}</nav>
+<nav class="guide-actions" style="flex-wrap:wrap">${topicLinks(key,rootPath,esc)}${feedLink(key,rootPath)}</nav>
 <h2>${esc(u.steps)}</h2><ol>${cards}</ol>
 <h2>${esc(u.choose)}</h2><div class="local-markets">${markets}</div>
 ${library}
@@ -937,6 +945,7 @@ buildTopicHubs({site:SITE_DATA, coupons, base:BASE, head, esc, jsonLd, guideFor,
 writeDirectory();
 writeFeed();
 syncStandaloneGuideDates(writeFileIfChanged);
+writeArticleFeeds({site:SITE_DATA,base:BASE,slugs:[...bySlug.keys()],guideFor,schedule:ARTICLE_SCHEDULE,esc,write});
 writeSitemap();
 writeLlms();
 

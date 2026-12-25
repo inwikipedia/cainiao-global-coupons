@@ -338,6 +338,7 @@ def build(locale):
 <meta name="description" content="{h(t['description'])}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="alternate" type="application/rss+xml" title="{h(SITE_NAME)} · Cainiao" href="{h(BASE)}/coupons.xml">
+<link rel="alternate" type="application/rss+xml" title="{h(t['nav_guides'])} · RSS" href="{h(BASE+current)}feed.xml">
 <link rel="describedby" type="application/json" href="/coupon-directory.json">
 <link rel="canonical" href="{h(pageurl)}">
 {alt}
@@ -381,7 +382,7 @@ def build(locale):
 <label class="searchbox">{svg_search()}<span class="sr-only">{h(t['search'])}</span><input id="country-search" type="search" placeholder="{h(t['search'])}" autocomplete="off" spellcheck="false"></label></div>
 <div class="cards">{cards}</div><p class="nothing" id="no-results">{h(t['nothing'])}</p></div></section>
 <div class="wrap cards">{topic_links(locale)}</div>
-<nav class="wrap calculator-intro">{about}</nav>
+<nav class="wrap calculator-intro">{about}<a class="rss-subscribe" href="{current}feed.xml">{h(t['nav_guides'])} · RSS</a></nav>
 <div class="wrap"><div data-site-search></div></div>
 <section class="section calculator-section"><div class="wrap calculator-grid">
 <div class="calculator-intro">{calculator_intro(locale)}</div>

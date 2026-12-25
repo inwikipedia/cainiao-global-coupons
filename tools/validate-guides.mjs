@@ -299,7 +299,7 @@ function validateLinks(pages, errors) {
         continue;
       }
       if (target.origin !== 'https://local.invalid') continue;
-      if (['/coupon-directory.json','/coupons.xml'].includes(target.pathname) || /^\/assets\/coupon-images\/[a-z0-9-]+\.webp$/.test(target.pathname)) {
+      if (['/coupon-directory.json','/coupons.xml'].includes(target.pathname) || LOCALES.some(l=>target.pathname===l.path+'feed.xml') || /^\/assets\/coupon-images\/[a-z0-9-]+\.webp$/.test(target.pathname)) {
         if (!fs.existsSync(path.join(ROOT,target.pathname))) errors.push(`Missing linked asset ${href} on ${page.url}`);
         continue;
       }

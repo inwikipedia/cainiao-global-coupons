@@ -82,3 +82,5 @@ a.rss-subscribe:is(:hover,:focus-visible) { text-decoration:underline; text-unde
 @media (max-width:400px) {
   .locale-menu .rss-subscribe:lang(en) { max-width:6em; white-space:normal; }
 }
+/* Article feed labels may be longer than a narrow mobile viewport. */
+nav a.rss-subscribe[href$="/feed.xml"]{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:start}
