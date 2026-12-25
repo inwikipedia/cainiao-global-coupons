@@ -1,3 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { localeFor } from './language-menu.mjs';
+import { copyFor, otherLocales } from './global.mjs';
+
+const localExamples = new Map(otherLocales.map(({key}) => {
+  const data=JSON.parse(readFileSync(new URL(`./market-copy/${key}.json`,import.meta.url),'utf8'));
+  return [key,data];
+}));
+
 // Each example isolates one decision. The amounts are illustrative inputs, not rates.
 const examples = {
   australia: ['郊区派送费的分界点','同一个澳洲邮编，送到家报价为 88 澳元；另一条线路折后 70 澳元，另计偏远地区派送费。两者相差 18 澳元。附加费低于 18 澳元才有优势，等于 18 澳元时两者同价。询价时要写明收件邮编和是否送到门口。'],
@@ -10,9 +19,18 @@ const examples = {
   russia: ['重件分两次取货的总成本','假设同一俄罗斯收件城市的自提报价 900 卢布，送到家报价 1,200 卢布。两个包裹分批到达，去自提点每次往返 180 卢布，跑两次合计 1,260 卢布。若取件期限允许同时取走，两箱一次带回则为 1,080 卢布。'],
   'united-kingdom': ['靠垫合箱后按几公斤询价？','假设寄往英国的靠垫含包装重 4 千克，外箱 60 × 40 × 30 厘米，报价单采用体积重除数 6,000，取实重和体积重中的较大值。体积重为 12 千克。箱高降至 20 厘米后为 8 千克，询价时应比较 12 千克与 8 千克两个档位，再看换箱费是否值得。']
 };
+export function exampleFor(key,slug) {
+  return key==='zh' ? examples[slug] : localExamples.get(key)?.[slug];
+}
+
 export function marketExample(page,esc) {
-  if (!page.landing || page.lang!=='zh-CN') return '';
-  const data=examples[page.d.slug];
-  if(!data) return ''; // Canada has its own landed-cost module.
-  return `<section id="quote-example"><h2>${esc(data[0])}</h2><p><strong>计算示例：</strong>${esc(data[1])}</p><p><a href="${page.url}shipping-calculator/">用自己的报价比较${esc(page.d.zh)}运费 →</a></p></section>`;
+  if (!page.landing) return '';
+  const {key}=localeFor(page.lang);
+  const example=exampleFor(key,page.d.slug);
+  // English and the dedicated Canadian cost panels already have their own copy.
+  if (!example) return '';
+  const local=copyFor(page.lang);
+  const label=key==='zh'?'计算示例：':local.example+' · ';
+  const action=key==='zh'?`用自己的报价比较${page.d.zh}运费`:local.ui.shipping;
+  return `<section id="quote-example"><h2>${esc(example[0])}</h2><p><strong>${esc(label)}</strong>${esc(example[1])}</p><p><a href="${page.url}shipping-calculator/">${esc(action)} →</a></p></section>`;
 }

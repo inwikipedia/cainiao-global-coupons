@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "De la ce suprataxă dispare economia la livrare?",
+    "Să presupunem că, pentru același cod poștal din Australia, livrarea la domiciliu costă 88 AUD. Cealaltă ofertă este de 70 AUD după reducere, plus o taxă pentru zone izolate. Economisești doar dacă taxa este sub 18 AUD. La 18 AUD, prețurile sunt egale. Când ceri oferta, precizează codul poștal și dacă vrei livrare până la ușă."
+  ],
+  "united-states": [
+    "Ce opțiune alegi ca să ajungă cadoul la timp?",
+    "Să presupunem că darul trebuie să ajungă la Boston înainte de 20 decembrie, iar depozitul estimează că îl va expedia pe 10 decembrie. În zile calendaristice, transportul economic durează 8–12 zile, cu sosire estimată între 18 și 22 decembrie. Cel expres durează 4–7 zile, cu sosire între 14 și 17 decembrie. Dacă termenul e strict, alege transportul expres, chiar dacă cel economic costă cu 12 USD mai puțin. Verifică separat, în ambele cazuri, durata preluării și a formalităților vamale."
+  ],
+  "canada": [
+    "Care este costul total al livrării în Canada?",
+    "Calcul ipotetic fără reduceri, nu o expediere reală, o ofertă curentă sau o cotă legală de impozitare. Pentru același colet și același cod poștal, produsele și transportul în China costă 120 CAD. Varianta A costă 48 CAD, cu toate taxele de import incluse și fără comision suplimentar de vămuire. Total: 168 CAD. La cei 36 CAD din varianta B se adaugă 10 CAD pentru taxele de import și 5 CAD pentru comisionul de vămuire. Total: 171 CAD. Deși transportul costă cu 12 CAD mai puțin, varianta B este cu 3 CAD mai scumpă în total. Verifică provincia de destinație și întreabă transportatorul ce costuri nu sunt incluse. Scade doar reducerea la transport confirmată la plată, fără să o aplici din nou. Pentru alimente, verifică regulile de expediere prin poștă sau curier, nu pe cele pentru bagajele călătorilor."
+  ],
+  "japan": [
+    "Câți yeni economisești cu acest cod?",
+    "Să presupunem că, pentru aceeași comandă cu destinația Osaka, codul reduce transportul de la 96 CNY la 90 CNY. La un curs ipotetic de 20 JPY pentru 1 CNY, economisești 6 × 20 = 120 JPY. Dacă folosești metode de plată diferite, compară separat comisioanele. Nu include diferența de curs în reducerea oferită de cod."
+  ],
+  "singapore": [
+    "Merită să mergi la punctul de ridicare?",
+    "Să presupunem că, pentru același cod poștal din Singapore, livrarea la punctul de ridicare costă 12 SGD, iar cea la domiciliu 16 SGD. Dacă drumul dus-întors costă 3 SGD, economisești doar 1 SGD. Dacă ai nevoie de un taxi pentru o cutie mare și drumul dus-întors depășește 4 SGD, alege livrarea acasă. Înainte de comandă, verifică dimensiunile acceptate și programul punctului de ridicare."
+  ],
+  "thailand": [
+    "Merită să aștepți al doilea colet?",
+    "Să presupunem că trimiți 2 produse la Chiang Mai. Separat, transportul costă 260 THB pentru fiecare, iar împreună 440 THB. Economisești cel mult 80 THB. Dacă așteptarea celui de-al doilea produs înseamnă încă 4 zile de depozitare la 25 THB pe zi, costul total al expedierii comune ajunge la 540 THB, cu 20 THB peste cel al expedierilor separate. Verifică mai întâi când expiră perioada de depozitare gratuită."
+  ],
+  "taiwan": [
+    "Ridici 2 cutii din magazin sau primești 1 acasă?",
+    "Să presupunem că pachetul consolidat depășește dimensiunile acceptate de magazin. Dacă îl împarți în 2 cutii, livrarea la magazin costă 135 TWD pentru fiecare, în total 270 TWD. Livrarea unei singure cutii la domiciliu, la aceeași adresă, costă 250 TWD după reducere. Alege livrarea acasă și economisești 20 TWD. Dacă se percepe o taxă de împărțire a coletului, adaug-o la costul ridicării din magazin."
+  ],
+  "malaysia": [
+    "Ce transport până la ușă costă mai puțin în Sabah?",
+    "Nu folosi oferta pentru Kuala Lumpur dacă trimiți aceeași marfă în Sabah. Să presupunem că, pentru codul poștal din Sabah, transportul maritim costă 55 MYR, iar livrarea locală încă 18 MYR. Totalul de 73 MYR depășește cu 3 MYR prețul de 70 MYR al transportului aerian până la ușă. Înainte de a compara reducerile, verifică dacă ambele servicii acoperă adresa destinatarului."
+  ],
+  "russia": [
+    "Merită să faci 2 drumuri pentru ridicarea coletelor?",
+    "Să presupunem că, în același oraș din Rusia, livrarea la punctul de ridicare costă 900 RUB, iar cea acasă 1200 RUB. Dacă cele 2 colete sosesc separat și fiecare drum dus-întors costă 180 RUB, cu 2 drumuri ajungi la 1260 RUB în total. Verifică termenul de ridicare. Dacă poți lua ambele cutii într-un singur drum, totalul scade la 1080 RUB. Altfel, alege livrarea acasă."
+  ],
+  "united-kingdom": [
+    "Pentru ce greutate ceri oferta de transport a pernelor?",
+    "Să presupunem că pernele trimise în Regatul Unit cântăresc 4 kg cu ambalaj, iar cutia măsoară 60 × 40 × 30 cm. Transportatorul împarte volumul în cm³ la 6000 și facturează greutatea mai mare dintre cea reală și cea volumetrică. Greutatea volumetrică este de 12 kg. Dacă reduci înălțimea la 20 cm, aceasta scade la 8 kg. Compară tarifele pentru 12 kg și 8 kg. Schimbă cutia numai dacă economia depășește taxa de reambalare."
+  ]
+}

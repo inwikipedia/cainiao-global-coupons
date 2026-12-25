@@ -334,3 +334,33 @@ test('topic hubs connect local entry pages, tools, restrictions and calendar gui
     assert.ok(links(hubs[2]).has(path+'guides/verify-destination-promo-code/'));
   }
 });
+
+test('localized destination examples are distinct, traceable to their inputs and link to local tools',()=>{
+  const inputs = {
+    australia:[88,70,18], 'united-states':[20,10,8,12,18,22,4,7,14,17],
+    canada:[120,48,168,36,10,5,171], japan:[96,90,20,120], singapore:[12,16,3,1,4],
+    thailand:[260,440,80,4,25,540,20], taiwan:[135,270,250,20], malaysia:[55,18,70,73,3],
+    russia:[900,1200,180,1260,1080], 'united-kingdom':[4,60,40,30,6000,12,20,8]
+  };
+  const values = new Set();
+  for(const {key,path} of locales.slice(2)) {
+    const examples=JSON.parse(read(`/content/market-copy/${key}.json`));
+    for(const {slug} of site.destinations) {
+      const url=`${path}coupons/${slug}/`,page=html(url);
+      if(slug==='canada' && ['fr-ca','zh-tw'].includes(key)) {
+        assert.match(page,/id="landed-cost"/);
+        assert.doesNotMatch(page,/id="quote-example"/);
+        continue;
+      }
+      const [heading,body]=examples[slug];
+      assert.ok(heading.trim() && body.trim() && !values.has(body),url);
+      values.add(body);
+      const numbers=body.replace(/(\d)[, .\u00a0\u202f](?=\d{3}\b)/g,'$1').match(/\d+/g).map(Number);
+      for(const n of inputs[slug]) assert.ok(numbers.includes(n),`${url} missing ${n}`);
+      const fragment=page.match(/<section id="quote-example">([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(fragment?.includes(`href="${url}shipping-calculator/"`),url);
+      assert.ok(fragment.replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&').includes(body),url);
+    }
+  }
+  assert.equal(values.size,218);
+});

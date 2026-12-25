@@ -138,7 +138,7 @@ ${languageMenu(lang, [page,...peers.filter(p=>p.lang!==lang)], esc)}
 <header>${articleArt(d.slug,'country')}<b>${d.flag} &nbsp; ${esc(d[key])} · Cainiao</b><h1>${esc(title)}</h1><p>${esc(description)}</p>
 <div class="coupon"><code>${esc(d.code)}</code><button class="copy" type="button" data-copy="${esc(d.code)}">${copy}</button><small><strong class="shipping-discount">${esc(shippingDiscount(site, lang))}</strong> · ${note}</small></div>
 ${appDownload(site,lang,d,esc)}</header>
-<article>${checkoutFigure(page,image,esc)}${campaignNotice(url,key,home,esc)}${html}${marketExample(page,esc)}${canadaPanel(page,esc)}</article>
+<article>${checkoutFigure(page,image,esc)}${campaignNotice(url,key,home,esc)}${zh?html:''}${marketExample(page,esc)}${!zh?html:''}${canadaPanel(page,esc)}</article>
 ${related.length ? `<h2>${esc(sectionName)}</h2><div class="links">${links(related)}</div>`:''}
 ${reading}${faq.html}<nav class="links" aria-label="${esc(ui?.guides ?? (en?'Topics':'集运专题'))}">${topicLinks(key,home,esc)}</nav></main><footer class="directory-footer">
 ${destinations.length?`<h2>${all}</h2><div class="links">${links(destinations,true)}</div>`:''}

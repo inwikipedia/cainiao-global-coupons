@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "Przy jakiej dopłacie tańsza dostawa przestaje się opłacać?",
+    "Załóżmy, że dla tego samego kodu pocztowego w Australii dostawa do domu kosztuje 88 AUD. Druga oferta po rabacie to 70 AUD plus dopłata za dostawę do odległej miejscowości. Oszczędzisz tylko wtedy, gdy dopłata wyniesie mniej niż 18 AUD. Przy 18 AUD obie opcje kosztują tyle samo. Prosząc o wycenę, podaj kod pocztowy i zaznacz, czy potrzebujesz dostawy pod drzwi."
+  ],
+  "united-states": [
+    "Którą przesyłkę wybrać, żeby prezent dotarł na czas?",
+    "Załóżmy, że prezent ma dotrzeć do Bostonu przed 20 grudnia, a magazyn planuje nadanie na 10 grudnia. Wysyłka ekonomiczna trwa 8–12 dni kalendarzowych, więc paczka powinna dotrzeć między 18 a 22 grudnia. Ekspresowa trwa 4–7 dni, czyli dostawa wypada między 14 a 17 grudnia. Jeśli termin jest ważny, wybierz ekspres, choć opcja ekonomiczna jest o 12 USD tańsza. W obu przypadkach osobno sprawdź czas odbioru z magazynu i odprawy celnej."
+  ],
+  "canada": [
+    "Która opcja dostawy do Kanady kosztuje mniej łącznie?",
+    "To symulacja bez rabatów, a nie opis rzeczywistej przesyłki, aktualna oferta ani urzędowa stawka podatku. Dla tej samej paczki i tego samego kodu pocztowego zakup i transport w Chinach kosztują 120 CAD. Opcja A za 48 CAD obejmuje całe cło i podatki, bez dopłaty za obsługę odprawy. Razem: 168 CAD. W opcji B do 36 CAD dochodzi 10 CAD cła i podatków oraz 5 CAD za obsługę odprawy. Razem: 171 CAD. Przewóz jest tańszy o 12 CAD, ale za opcję B zapłacisz łącznie o 3 CAD więcej. Sprawdź prowincję odbiorcy i zapytaj przewoźnika, czego nie obejmuje cena. Rabat na wysyłkę odlicz tylko raz i tylko po potwierdzeniu przy płatności. W przypadku żywności sprawdź zasady przesyłek pocztowych lub kurierskich, a nie przewozu w bagażu podróżnego."
+  ],
+  "japan": [
+    "Ile jenów oszczędzisz dzięki kodowi?",
+    "Załóżmy, że dla tego samego zamówienia do Osaki kod obniża koszt wysyłki z 96 CNY do 90 CNY. Przy przykładowym kursie 20 JPY za 1 CNY oszczędzasz 6 × 20 = 120 JPY. Jeśli porównujesz różne metody płatności, sprawdź osobno prowizje. Nie wliczaj różnicy kursowej do rabatu z kodu."
+  ],
+  "singapore": [
+    "Czy opłaca się jechać do punktu odbioru?",
+    "Załóżmy, że dla tego samego kodu pocztowego w Singapurze dostawa do punktu kosztuje 12 SGD, a do domu 16 SGD. Jeśli dojazd w obie strony kosztuje 3 SGD, oszczędzasz tylko 1 SGD. Gdy do przewozu dużego kartonu potrzebujesz taksówki, a przejazd w obie strony kosztuje ponad 4 SGD, wybierz dostawę do domu. Przed zakupem sprawdź dopuszczalne wymiary paczek i godziny otwarcia punktu."
+  ],
+  "thailand": [
+    "Czy warto czekać na drugą paczkę?",
+    "Załóżmy, że wysyłka 2 produktów do Chiang Mai osobno kosztuje po 260 THB, a razem 440 THB. Można zaoszczędzić najwyżej 80 THB. Jeśli oczekiwanie na drugi produkt oznacza 4 dodatkowe dni przechowywania po 25 THB dziennie, łączny koszt wspólnej wysyłki rośnie do 540 THB. To o 20 THB więcej niż za osobne przesyłki. Najpierw sprawdź, kiedy kończy się bezpłatne przechowywanie."
+  ],
+  "taiwan": [
+    "Odebrać 2 paczki w sklepie czy zamówić 1 do domu?",
+    "Załóżmy, że po połączeniu przesyłek karton przekracza limit wymiarów w sklepie. Po podziale na 2 paczki dostawa do sklepu kosztuje po 135 TWD, czyli 270 TWD łącznie. Dostawa 1 kartonu pod ten sam adres domowy kosztuje po rabacie 250 TWD. Wybierz dostawę do domu, a zaoszczędzisz 20 TWD. Ewentualną opłatę za podział dolicz do kosztu odbioru w sklepie."
+  ],
+  "malaysia": [
+    "Jak najtaniej dostarczyć paczkę pod drzwi w stanie Sabah?",
+    "Wyceny dla Kuala Lumpur nie stosuj do tej samej przesyłki kierowanej do stanu Sabah. Załóżmy, że dla kodu pocztowego odbiorcy w Sabah transport morski kosztuje 55 MYR, a lokalne doręczenie dodatkowo 18 MYR. Razem to 73 MYR, o 3 MYR więcej niż transport lotniczy z dostawą pod drzwi za 70 MYR. Zanim porównasz rabaty, potwierdź, że obie usługi obejmują wskazany adres."
+  ],
+  "russia": [
+    "Czy opłaca się 2 razy jechać po paczki?",
+    "Załóżmy, że w tym samym mieście w Rosji dostawa do punktu kosztuje 900 RUB, a do domu 1200 RUB. Jeśli 2 paczki dotrą w różnych terminach, a każdy dojazd w obie strony kosztuje 180 RUB, przy 2 wyjazdach zapłacisz łącznie 1260 RUB. Sprawdź termin odbioru. Jeśli możesz zabrać oba kartony za jednym razem, koszt spadnie do 1080 RUB. W przeciwnym razie wybierz dostawę do domu."
+  ],
+  "united-kingdom": [
+    "Jaką wagę podać do wyceny wysyłki poduszek?",
+    "Załóżmy, że poduszki wysyłane do Wielkiej Brytanii ważą z opakowaniem 4 kg, a karton ma wymiary 60 × 40 × 30 cm. Przewoźnik dzieli objętość w cm³ przez 6000 i nalicza opłatę według większej z dwóch wag: rzeczywistej i gabarytowej. Waga gabarytowa wynosi 12 kg. Po zmniejszeniu wysokości do 20 cm spada do 8 kg. Porównaj ceny dla 12 kg i 8 kg. Zmień karton tylko wtedy, gdy zaoszczędzisz więcej, niż kosztuje przepakowanie."
+  ]
+}

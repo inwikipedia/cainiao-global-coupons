@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "Até quanto vale pagar pela entrega em área remota?",
+    "Suponha que, para o mesmo código postal na Austrália, a entrega em casa custe 88 AUD. Outra opção sai por 70 AUD após o desconto, mais a taxa de área remota. Só há economia se a taxa for inferior a 18 AUD. Com 18 AUD, os preços se igualam. Ao pedir a cotação, informe o código postal e especifique se precisa de entrega na porta."
+  ],
+  "united-states": [
+    "Qual frete dá mais margem para o presente chegar a tempo?",
+    "Suponha que o presente precise chegar a Boston antes de 20 de dezembro e que o armazém preveja o envio para 10 de dezembro. Em dias corridos, o frete econômico leva de 8 a 12 dias, com chegada entre 18 e 22. O expresso leva de 4 a 7 dias, com chegada entre 14 e 17. Se a data for essencial, prefira o expresso, mesmo que o econômico custe 12 USD a menos. Confira à parte os prazos de coleta e desembaraço aduaneiro de ambos."
+  ],
+  "canada": [
+    "Qual opção tem o menor custo total no Canadá?",
+    "Simulação sem descontos, não um envio real, uma cotação vigente ou uma alíquota oficial. Para o mesmo pacote e código postal, a compra e o frete dentro da China somam 120 CAD. A opção A custa 48 CAD, inclui todos os tributos de importação e não cobra taxa extra de desembaraço: total de 168 CAD. A opção B custa 36 CAD, mais 10 CAD em tributos e 5 CAD pelo desembaraço: total de 171 CAD. O frete é 12 CAD mais barato, mas B sai 3 CAD mais cara. Confirme a província de destino e pergunte à transportadora quais despesas ficam de fora. Abata apenas o desconto no frete confirmado no pagamento, sem descontá-lo de novo. Para alimentos, consulte as regras de envio postal ou por transportadora, não as de bagagem de viajantes."
+  ],
+  "japan": [
+    "Quanto o código economiza em ienes?",
+    "Suponha que, no mesmo pedido para Osaka, o frete caia de 96 CNY para 90 CNY com o código. Com uma taxa de câmbio hipotética de 20 JPY por 1 CNY, a economia é de 6 × 20 = 120 JPY. Se usar meios de pagamento diferentes, compare as tarifas à parte. Não conte a variação cambial como desconto do código."
+  ],
+  "singapore": [
+    "Vale a pena retirar a encomenda no ponto de coleta?",
+    "Suponha que, para o mesmo código postal em Singapura, o frete até o ponto de retirada custe 12 SGD e a entrega em casa, 16 SGD. Se a ida e a volta custarem 3 SGD, você economiza só 1 SGD. Se precisar de um carro para levar uma caixa grande e o trajeto todo passar de 4 SGD, prefira a entrega em casa. Confira antes o limite de tamanho e o horário do ponto de retirada."
+  ],
+  "thailand": [
+    "Vale esperar o segundo pacote chegar ao armazém?",
+    "Suponha que enviar 2 itens para Chiang Mai custe 260 THB por item separadamente ou 440 THB juntos. A economia máxima é de 80 THB. Se a espera pelo segundo item gerar 4 diárias de armazenagem de 25 THB, o envio conjunto sai por 540 THB, 20 THB a mais que os envios separados. Confira quando termina a armazenagem gratuita antes de decidir."
+  ],
+  "taiwan": [
+    "Retirar 2 caixas na loja ou receber 1 em casa?",
+    "Suponha que o pacote consolidado ultrapasse o tamanho aceito pela loja. Dividi-lo em 2 caixas com frete de 135 TWD cada custa 270 TWD. Para o mesmo endereço, a entrega de 1 caixa em casa sai por 250 TWD com desconto. Prefira a entrega em casa e economize 20 TWD. Se houver taxa para dividir o pacote, some esse valor ao custo da retirada."
+  ],
+  "malaysia": [
+    "Qual frete até a porta sai mais barato em Sabah?",
+    "A cotação para Kuala Lumpur não vale para a mesma carga em Sabah. Suponha que, para o código postal de destino em Sabah, o frete marítimo custe 55 MYR mais 18 MYR pela entrega local. São 73 MYR, ou 3 MYR a mais que o frete aéreo de 70 MYR com entrega na porta. Antes de comparar descontos, confira se as duas opções atendem ao endereço."
+  ],
+  "russia": [
+    "Compensa fazer 2 viagens para retirar as caixas?",
+    "Suponha que, na mesma cidade russa, o frete até o ponto de retirada custe 900 RUB e a entrega em casa, 1200 RUB. Se os 2 pacotes chegarem em datas diferentes e cada ida e volta custar 180 RUB, com 2 viagens o total chega a 1260 RUB. Confira o prazo de retirada: se puder levar as 2 caixas em 1 viagem, o total cai para 1080 RUB. Caso contrário, prefira a entrega em casa."
+  ],
+  "united-kingdom": [
+    "Que peso usar na cotação do frete das almofadas?",
+    "Suponha que as almofadas para o Reino Unido pesem 4 kg com a embalagem e que a caixa meça 60 × 40 × 30 cm. Se a transportadora dividir o volume em cm³ por 6000 e cobrar pelo maior peso entre o real e o volumétrico, o frete será calculado sobre 12 kg. Com a altura reduzida para 20 cm, o peso cobrado cai para 8 kg. Compare as tarifas de 12 kg e 8 kg e só troque a caixa se a economia superar a taxa de reembalagem."
+  ]
+}

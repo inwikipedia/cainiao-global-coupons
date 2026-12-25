@@ -1,0 +1,42 @@
+{
+  "australia": [
+    "¿Cuándo deja de compensar el recargo por zona remota?",
+    "Supón que, para el mismo código postal de Australia, la entrega a domicilio cuesta 88 AUD. Otra opción cuesta 70 AUD tras el descuento, más un recargo por zona remota. Solo ahorras si el recargo es inferior a 18 AUD. Con 18 AUD, ambas cuestan lo mismo. Al pedir presupuesto, indica el código postal y aclara si necesitas entrega en la puerta."
+  ],
+  "united-states": [
+    "¿Qué envío llegará a tiempo para el regalo?",
+    "Supón que el regalo debe llegar a Boston antes del 20 de diciembre y que el almacén prevé enviarlo el 10 de diciembre. En días naturales, el envío económico tarda de 8 a 12 días y llegaría del 18 al 22; el exprés tarda de 4 a 7 días y llegaría del 14 al 17. Si la fecha es clave, elige el exprés aunque el económico cueste 12 USD menos. En ambos casos, comprueba aparte los plazos de recogida y despacho de aduanas."
+  ],
+  "canada": [
+    "¿Qué opción cuesta menos en total en Canadá?",
+    "Ejemplo hipotético sin descuentos, no un envío real, una tarifa vigente ni un tipo impositivo oficial. Para el mismo paquete y código postal, la compra y el transporte en China suman 120 CAD. A cobra 48 CAD con todos los aranceles e impuestos incluidos y sin gastos adicionales de gestión aduanera: total, 168 CAD. B cobra 36 CAD más 10 CAD de aranceles e impuestos y 5 CAD de gestión: total, 171 CAD. Aunque el envío cuesta 12 CAD menos, con B pagas 3 CAD más. Confirma la provincia y pregunta al transportista qué gastos excluye. Descuenta solo el ahorro en el envío confirmado al pagar y no lo restes dos veces. Para alimentos, consulta las normas de envío postal o por mensajería, no las de equipaje de viajeros."
+  ],
+  "japan": [
+    "¿Cuánto ahorras en yenes con el código?",
+    "Para un mismo pedido a Osaka, supón que el envío baja de 96 CNY a 90 CNY al aplicar el código. A un cambio hipotético de 20 JPY por 1 CNY, ahorras 6 × 20 = 120 JPY. Si cambias de método de pago, compara las comisiones por separado y no atribuyas al código las diferencias de cambio."
+  ],
+  "singapore": [
+    "¿Vale la pena ir al punto de recogida?",
+    "Supón que, para el mismo código postal de Singapur, el envío al punto de recogida cuesta 12 SGD y la entrega a domicilio, 16 SGD. Si el viaje de ida y vuelta cuesta 3 SGD, solo ahorras 1 SGD. Si necesitas un taxi para una caja grande y el trayecto completo supera los 4 SGD, elige la entrega a domicilio. Antes de comprar, confirma el tamaño máximo admitido y el horario del punto."
+  ],
+  "thailand": [
+    "¿Conviene esperar al segundo paquete?",
+    "Supón que enviar 2 artículos a Chiang Mai por separado cuesta 260 THB por artículo y juntos, 440 THB. El ahorro máximo es de 80 THB. Si esperar al segundo supone pagar 4 días de almacenaje a 25 THB diarios, el envío conjunto pasa a costar 540 THB, 20 THB más que los envíos separados. Comprueba cuándo termina el almacenaje gratuito antes de esperar."
+  ],
+  "taiwan": [
+    "¿Recoger 2 cajas en tienda o recibir 1 en casa?",
+    "Supón que el paquete consolidado supera el tamaño admitido en tienda. Dividirlo en 2 cajas a 135 TWD por caja cuesta 270 TWD. Para la misma dirección, enviar 1 caja a domicilio tras el descuento cuesta 250 TWD. Elige la entrega a domicilio: ahorras 20 TWD. Si cobran por dividir el paquete, suma ese cargo a la opción de recogida."
+  ],
+  "malaysia": [
+    "¿Qué transporte sale más barato hasta la puerta en Sabah?",
+    "No uses el presupuesto de Kuala Lumpur para el mismo envío a Sabah. Supón que, con el código postal de Sabah, el transporte marítimo cuesta 55 MYR más 18 MYR de entrega local. Suma 73 MYR, 3 MYR más que el envío aéreo a domicilio de 70 MYR. Antes de comparar descuentos, confirma que ambas opciones llegan a esa dirección."
+  ],
+  "russia": [
+    "¿Compensa hacer 2 viajes para recoger los paquetes?",
+    "Supón que, en la misma ciudad de Rusia, el envío al punto de recogida cuesta 900 RUB y la entrega a domicilio, 1200 RUB. Si los 2 paquetes llegan por separado y cada viaje de ida y vuelta cuesta 180 RUB, con 2 viajes pagas 1260 RUB en total. Comprueba el plazo de recogida: si puedes llevarte ambos en 1 viaje, pagas 1080 RUB. Si no, elige la entrega a domicilio."
+  ],
+  "united-kingdom": [
+    "¿Con qué peso pido presupuesto para los cojines?",
+    "Supón que los cojines para el Reino Unido pesan 4 kg con embalaje y la caja mide 60 × 40 × 30 cm. Si el transportista divide el volumen en cm³ entre 6000 y cobra el mayor entre el peso real y el volumétrico, facturará 12 kg. Al reducir la altura a 20 cm, el peso facturable baja a 8 kg. Compara las tarifas de 12 kg y 8 kg y cambia de caja solo si el ahorro supera el coste del cambio."
+  ]
+}
