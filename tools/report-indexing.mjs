@@ -52,7 +52,7 @@ export function inspectionRows(text){
     const state=inspectionResult?.indexStatusResult;
     if(!inspectionUrl || !state?.verdict) throw Error('Each result needs inspectionUrl and inspectionResult.indexStatusResult.verdict');
     const status=({PASS:'pass',FAIL:'fail',NEUTRAL:'excluded',PARTIAL:'partial'})[state.verdict]??'unknown';
-    return {url:inspectionUrl,status,reason:state.coverageState,canonical:state.googleCanonical,lastCrawl:state.lastCrawlTime};
+    return {url:inspectionUrl,status,reason:state.coverageState,canonical:state.googleCanonical,...(state.userCanonical?{declaredCanonical:state.userCanonical}:{}),lastCrawl:state.lastCrawlTime};
   });
 }
 
