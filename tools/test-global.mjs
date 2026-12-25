@@ -468,3 +468,17 @@ test('all 59 upgraded articles are linked from a task-matched tool or Canada pag
   }
   assert.equal(covered,59);
 });
+
+test('Canada mail assessment guidance names country sources in all four reviewed editions',()=>{
+  for (const prefix of ['/','/en/','/zh-tw/','/fr-ca/']) {
+    for (const suffix of ['','routes/','shipping-calculator/']) {
+      const path=`${prefix}coupons/canada/${suffix}`;
+      const section=html(path).match(/<section id="canada-import-check">([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(section,path);
+      const fr=prefix==='/fr-ca/';
+      assert.ok(section.includes(`/d5-1-1-${fr?'fra':'eng'}.html`),path);
+      assert.ok(section.includes(`https://www.canada.ca/${fr?'fr':'en'}/`),path);
+    }
+  }
+  for(const path of ['/coupons/japan/','/fr-ca/coupons/canada/troubleshooting/']) assert.ok(!html(path).includes('id="canada-import-check"'),path);
+});

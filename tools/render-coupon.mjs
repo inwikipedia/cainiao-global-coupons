@@ -1,3 +1,4 @@
+import { canadaImportCheck } from './canada-import-check.mjs';
 import { canadaReadingPaths } from './reading-paths.mjs';
 import {marketFaq} from '../content/market-faq.mjs';
 import {marketSources} from '../content/market-sources.mjs';
@@ -95,6 +96,7 @@ export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
     body+=canadaPanel(page,esc);
     if(!example) body+=next;
   } else body+=canadaPanel(page,esc);
+  body+=canadaImportCheck(page,key,esc);
   if (d.slug==='canada') body+=canadaReadingPaths(page.landing?'':page.slug,key,home,guideFor,esc);
   const references=marketSources(page,esc);
   if (references) body+=references.html;

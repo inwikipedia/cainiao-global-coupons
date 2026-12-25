@@ -32,7 +32,7 @@
 | 正常 | 澳大利亚 | 食品与检疫 | au-daff-timber | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
 | 正常 | 加拿大 | 关税与进口税 | ca-cbsa-mail-courier-duty | 2026-12-25 | 30 | 2027-01-24 | 30 | 168 |
 | 正常 | 加拿大 | 食品与检疫 | ca-cfia-personal-food | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 加拿大 | 关税与进口税 | ca-cra-import-tax | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
+| 正常 | 加拿大 | 关税与进口税 | ca-cra-import-tax | 2026-12-25 | 30 | 2027-01-24 | 30 | 51 |
 | 正常 | 英国 | 关税与进口税 | gb-hmrc-parcels | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
 | 正常 | 日本 | 禁限运与产品监管 | jp-customs-prohibited-goods | 2026-12-25 | 30 | 2027-01-24 | 30 | 144 |
 | 正常 | 马来西亚 | 关税与进口税 | my-rmcd-lvg | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
@@ -2457,7 +2457,7 @@ Canada Revenue Agency (CRA) · [进口货物与 GST/HST](<https://www.canada.ca/
 GST/HST on imports and exports
 
 <details>
-<summary>引用页面：48</summary>
+<summary>引用页面：51</summary>
 
 ```text
 /ar/coupons/canada/
@@ -2465,8 +2465,10 @@ GST/HST on imports and exports
 /bn/coupons/canada/
 /bn/coupons/canada/shipping-calculator/
 /coupons/canada/
+/coupons/canada/routes/
 /coupons/canada/shipping-calculator/
 /en/coupons/canada/
+/en/coupons/canada/routes/
 /en/coupons/canada/shipping-calculator/
 /es/coupons/canada/
 /es/coupons/canada/shipping-calculator/
@@ -2507,6 +2509,7 @@ GST/HST on imports and exports
 /vi/coupons/canada/
 /vi/coupons/canada/shipping-calculator/
 /zh-tw/coupons/canada/
+/zh-tw/coupons/canada/routes/
 /zh-tw/coupons/canada/shipping-calculator/
 ```
 
