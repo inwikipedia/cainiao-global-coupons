@@ -33,6 +33,12 @@
 - Search Console → 效果 → 搜索结果 → 搜索类型 **图片** → 网页。选单个时间段，导出 CSV 并解压。使用 `npm run report:images -- "D:/private/current/Pages.csv" "D:/private/previous/Pages.csv"` 比较两个相同长度、相同过滤条件的周期，第二个文件可省略。文件一般不包含搜索类型，请在导出前确认。
 - 指标按 10 个简中落地页精确匹配，不是每个 WebP 的统计。`null` 表示缺行或指标不可算。原始导出应保存在仓库外，报告仅输出到本地控制台。
 
+### Google 索引数据核对
+
+- 在 Search Console 的「网页索引」中打开单个原因，解压导出文件后选择含 URL 的示例表：`npm run report:indexing -- --issues "D:/private/Table.csv"`。`issueSample` 为该原因的样本数，不代表全部异常。不要使用仅含趋势或总数的表。
+- 有 URL Inspection API 响应时，保留每条请求的 `inspectionUrl` 和对应响应的 `inspectionResult`，用 JSON 数组或 JSONL 传给 `npm run report:indexing -- --inspection "D:/private/results.jsonl"`。按原始网址匹配六份 Sitemap；分别显示 PASS、FAIL、NEUTRAL、未提供结果、Google 规范网址差异和地图外 URL。每次只传一个快照，按语言和页面类型汇总。两种模式均不会推测未提供网址的索引状态。
+- 导出内容放仓库外，不要提交授权凭证或含查询参数的私人数据。只在控制台显示分析，不生成公开报告。
+
 ### 内链、搜索意图与发布检查
 
 - `npm run check:routes` 从每种语言的首页计算点击深度，排除语言菜单和页脚，检查站内路径、canonical 及 OG URL，并更新[路由覆盖报告](reports/route-coverage.md)。线上 HTTP 跳转需要单独检查。
