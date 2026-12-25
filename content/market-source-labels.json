@@ -1,0 +1,122 @@
+{
+  "zh": {
+    "heading": "进口与清关资料",
+    "intro": "按商品类别和运输方式核对进口要求。运费优惠与清关费用分开核算。",
+    "checked": "资料复核"
+  },
+  "en": {
+    "heading": "Import and customs clearance resources",
+    "intro": "Check import requirements by product category and shipping method. Calculate shipping discounts separately from customs clearance costs.",
+    "checked": "Sources reviewed"
+  },
+  "ja": {
+    "heading": "輸入・通関の参考資料",
+    "intro": "商品カテゴリーと輸送方法に応じて輸入要件を確認してください。送料の割引と通関費用は別々に計算してください。",
+    "checked": "資料確認日"
+  },
+  "th": {
+    "heading": "ข้อมูลการนำเข้าและพิธีการศุลกากร",
+    "intro": "ตรวจสอบข้อกำหนดการนำเข้าตามประเภทสินค้าและวิธีขนส่ง คำนวณส่วนลดค่าขนส่งแยกจากค่าใช้จ่ายในการผ่านพิธีการศุลกากร",
+    "checked": "วันที่ตรวจทานข้อมูล"
+  },
+  "ru": {
+    "heading": "Материалы по импорту и таможенному оформлению",
+    "intro": "Проверьте требования к ввозу с учётом категории товара и способа доставки. Скидку на доставку и расходы на таможенное оформление рассчитывайте отдельно.",
+    "checked": "Дата проверки материалов"
+  },
+  "fr-ca": {
+    "heading": "Ressources sur l’importation et le dédouanement",
+    "intro": "Vérifiez les exigences d’importation selon la catégorie de produits et le mode de transport. Calculez les rabais sur la livraison séparément des frais de dédouanement.",
+    "checked": "Date de révision des sources"
+  },
+  "zh-tw": {
+    "heading": "進口與清關資料",
+    "intro": "依商品類別和運輸方式核對進口規定。運費優惠與清關費用請分開計算。",
+    "checked": "資料複核"
+  },
+  "es": {
+    "heading": "Información sobre importación y despacho aduanero",
+    "intro": "Consulta los requisitos de importación según la categoría del producto y el medio de transporte. Calcula por separado los descuentos de envío y los gastos de despacho aduanero.",
+    "checked": "Fecha de revisión de las fuentes"
+  },
+  "ms": {
+    "heading": "Maklumat import dan pelepasan kastam",
+    "intro": "Semak syarat import mengikut kategori barang dan kaedah pengangkutan. Kira diskaun penghantaran dan kos pelepasan kastam secara berasingan.",
+    "checked": "Tarikh semakan sumber"
+  },
+  "ta": {
+    "heading": "இறக்குமதி மற்றும் சுங்க அனுமதித் தகவல்கள்",
+    "intro": "பொருளின் வகை மற்றும் போக்குவரத்து முறைக்கு ஏற்ப இறக்குமதி விதிகளைச் சரிபார்க்கவும். அனுப்பும் கட்டணத்திற்கான தள்ளுபடியையும் சுங்க அனுமதிச் செலவுகளையும் தனித்தனியாகக் கணக்கிடவும்.",
+    "checked": "தகவல் மீளாய்வு தேதி"
+  },
+  "pa": {
+    "heading": "ਦਰਾਮਦ ਅਤੇ ਕਸਟਮ ਕਲੀਅਰੈਂਸ ਬਾਰੇ ਜਾਣਕਾਰੀ",
+    "intro": "ਸਾਮਾਨ ਦੀ ਸ਼੍ਰੇਣੀ ਅਤੇ ਢੋਆ-ਢੁਆਈ ਦੇ ਤਰੀਕੇ ਅਨੁਸਾਰ ਦਰਾਮਦ ਦੀਆਂ ਸ਼ਰਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ। ਭਾੜੇ ਵਿੱਚ ਮਿਲਣ ਵਾਲੀ ਛੋਟ ਅਤੇ ਕਸਟਮ ਕਲੀਅਰੈਂਸ ਦੇ ਖ਼ਰਚੇ ਵੱਖ-ਵੱਖ ਗਿਣੋ।",
+    "checked": "ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਦੀ ਤਾਰੀਖ"
+  },
+  "vi": {
+    "heading": "Tài liệu về nhập khẩu và thông quan",
+    "intro": "Kiểm tra yêu cầu nhập khẩu theo nhóm hàng và phương thức vận chuyển. Tính riêng khoản giảm cước vận chuyển và chi phí thông quan.",
+    "checked": "Ngày rà soát tài liệu"
+  },
+  "fil": {
+    "heading": "Impormasyon sa pag-aangkat at pagproseso sa adwana",
+    "intro": "Suriin ang mga kinakailangan sa pag-aangkat ayon sa uri ng produkto at paraan ng pagpapadala. Hiwalay na kalkulahin ang diskuwento sa pagpapadala at ang gastos sa pagproseso sa adwana.",
+    "checked": "Petsa ng pagsusuri ng mga sanggunian"
+  },
+  "ar": {
+    "heading": "مراجع الاستيراد والتخليص الجمركي",
+    "intro": "تحقق من متطلبات الاستيراد حسب فئة المنتج وطريقة الشحن. احسب خصومات الشحن وتكاليف التخليص الجمركي كلًا على حدة.",
+    "checked": "تاريخ مراجعة المراجع"
+  },
+  "ko": {
+    "heading": "수입 및 통관 자료",
+    "intro": "상품 분류와 운송 방식에 따라 수입 요건을 확인하세요. 배송비 할인액과 통관 비용은 따로 계산하세요.",
+    "checked": "자료 검토일"
+  },
+  "pt": {
+    "heading": "Informações sobre importação e desembaraço aduaneiro",
+    "intro": "Confira as exigências de importação conforme a categoria do produto e o meio de transporte. Calcule separadamente os descontos no frete e os custos de desembaraço aduaneiro.",
+    "checked": "Data de revisão das fontes"
+  },
+  "ur": {
+    "heading": "درآمد اور کسٹم کلیئرنس کی معلومات",
+    "intro": "سامان کی قسم اور نقل و حمل کے طریقے کے مطابق درآمد کی شرائط دیکھیں۔ باربرداری کے کرائے میں رعایت اور کسٹم کلیئرنس کے اخراجات کا الگ الگ حساب لگائیں۔",
+    "checked": "معلومات کے جائزے کی تاریخ"
+  },
+  "pl": {
+    "heading": "Informacje o imporcie i odprawie celnej",
+    "intro": "Sprawdź wymogi importowe dla danej kategorii towaru i rodzaju transportu. Rabaty na wysyłkę i koszty odprawy celnej oblicz osobno.",
+    "checked": "Data weryfikacji źródeł"
+  },
+  "ro": {
+    "heading": "Informații despre import și vămuire",
+    "intro": "Verifică cerințele de import în funcție de categoria produsului și de modul de transport. Calculează separat reducerile la transport și costurile de vămuire.",
+    "checked": "Data verificării surselor"
+  },
+  "bn": {
+    "heading": "আমদানি ও শুল্ক ছাড়পত্রের তথ্য",
+    "intro": "পণ্যের ধরন ও পরিবহন পদ্ধতি অনুযায়ী আমদানির শর্ত যাচাই করুন। পরিবহন ভাড়ার ছাড় ও শুল্ক ছাড়পত্রের খরচ আলাদাভাবে হিসাব করুন।",
+    "checked": "তথ্য পর্যালোচনার তারিখ"
+  },
+  "hi": {
+    "heading": "आयात और कस्टम क्लीयरेंस की जानकारी",
+    "intro": "उत्पाद की श्रेणी और परिवहन के तरीके के अनुसार आयात की शर्तें जाँचें। शिपिंग शुल्क पर मिलने वाली छूट और कस्टम क्लीयरेंस के खर्च का हिसाब अलग-अलग लगाएँ।",
+    "checked": "जानकारी की समीक्षा की तारीख"
+  },
+  "id": {
+    "heading": "Informasi impor dan pengurusan bea cukai",
+    "intro": "Periksa persyaratan impor sesuai kategori barang dan moda transportasi. Hitung diskon ongkos kirim dan biaya pengurusan bea cukai secara terpisah.",
+    "checked": "Tanggal peninjauan sumber"
+  },
+  "my": {
+    "heading": "သွင်းကုန်နှင့် အကောက်ခွန်ရှင်းလင်းရေး အချက်အလက်များ",
+    "intro": "ကုန်ပစ္စည်းအမျိုးအစားနှင့် သယ်ယူပို့ဆောင်ပုံအလိုက် တင်သွင်းရန် လိုအပ်ချက်များကို စစ်ဆေးပါ။ ပို့ဆောင်ခလျှော့ဈေးနှင့် အကောက်ခွန်ရှင်းလင်းရေးစရိတ်ကို သီးခြားစီ တွက်ချက်ပါ။",
+    "checked": "အချက်အလက် ပြန်လည်စစ်ဆေးသည့်ရက်"
+  },
+  "km": {
+    "heading": "ព័ត៌មានអំពីការនាំចូល និងការបំពេញបែបបទគយ",
+    "intro": "ពិនិត្យលក្ខខណ្ឌនាំចូលតាមប្រភេទទំនិញ និងមធ្យោបាយដឹកជញ្ជូន។ គណនាប្រាក់បញ្ចុះថ្លៃដឹកជញ្ជូន និងចំណាយលើការបំពេញបែបបទគយដោយឡែកពីគ្នា។",
+    "checked": "កាលបរិច្ឆេទពិនិត្យព័ត៌មានឡើងវិញ"
+  }
+}

@@ -69,3 +69,25 @@ test('已有站点：覆盖全部登记来源，识别多语言目录及含参�
   assert.ok(entries.get(SOURCES['cainiao-consolidation'].url).paths.has('/'));
   for (const row of entries.values()) assert.ok(row.paths.size <= count);
 });
+
+test('each destination and calculator exposes only its own import references in HTML and JSON-LD',()=>{
+  const profiles=JSON.parse(readFileSync(new URL('../content/market-profiles.json',import.meta.url)));
+  const site=JSON.parse(readFileSync(new URL('../site-data.json',import.meta.url)));
+  const langs=JSON.parse(readFileSync(new URL('../content/languages.json',import.meta.url)));
+  for(const {slug} of site.destinations){
+    const {sourceRegion,sources}=profiles[slug];
+    assert.equal(sourceRegion,site.app_store.storefronts[slug]);
+    assert.ok(sources.length>0);
+    const expected=sources.map(id=>SOURCES[id].url);
+    for(const {path} of langs) for(const suffix of ['','shipping-calculator/']) {
+      const route=path+'coupons/'+slug+'/'+suffix;
+      const html=readFileSync(new URL('..'+route+'index.html',import.meta.url),'utf8');
+      const section=html.match(/<section class="official-sources"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(section?.includes(`id="${slug}-sources"`),route);
+      assert.deepEqual([...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&')),expected,route);
+      assert.deepEqual([...section.matchAll(/datetime="([^"]+)"/g)].map(m=>m[1]),sources.map(id=>SOURCES[id].checked),route);
+      const page=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      assert.deepEqual(page.citation,expected,route);
+    }
+  }
+});

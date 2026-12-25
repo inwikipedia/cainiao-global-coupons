@@ -1,3 +1,4 @@
+import {marketSources} from '../content/market-sources.mjs';
 import {marketProfiles} from '../content/market-profiles.mjs';
 import {marketExample} from '../content/market-examples.mjs';
 import {checkoutImage,checkoutFigure} from './checkout-image.mjs';
@@ -111,10 +112,13 @@ export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
     body+=canadaPanel(page,esc);
     if(!example) body+=next;
   } else body+=canadaPanel(page,esc);
+  const references=marketSources(page,esc);
+  if (references) body+=references.html;
   const image=checkoutImage(page);
   const preview=base+'/assets/social-card.png';
   const imageAlt=esc(`${brand} — ${title}`);
   const schema = {
+    ...(references ? {citation:references.urls} : {}),
     ...(image?{hasPart:{'@type':'ImageObject',contentUrl:base+image.src,url:base+image.src,width:1280,height:720,caption:image.alt}}:{}),
     '@context':'https://schema.org','@type':'WebPage','@id':canonical+'#page',name:title,
     dateModified:modifiedAt(url),

@@ -1,4 +1,3 @@
-import { SOURCES } from './sources.mjs';
 import { localeFor } from './language-menu.mjs';
 
 const copy = {
@@ -28,9 +27,7 @@ export function canadaPanel(page, esc) {
   if (page.d.slug!=='canada' || (!page.landing && page.slug!=='shipping-calculator')) return '';
   const {key,path} = localeFor(page.lang);
   const terms = copy[key];
-  const sources=['ca-cbsa-mail-courier-duty','ca-cra-import-tax','ca-cfia-personal-food'].map(id=>SOURCES[id]);
-  const links=sources.map(source=>`<li><a href="${esc(source.url)}" lang="${key==='zh'?'zh':'en'}">${esc(source.publisher)} · ${esc(source.title[key==='zh'?'zh':'en'])}</a></li>`).join('');
   const example=terms ? `<h2 id="landed-cost">${esc(terms[0])}</h2><p>${esc(terms[1])}</p><p>${esc(terms[2])}</p><p>${esc(terms[3])}</p>
   <p><a href="${path}${page.landing?'coupons/canada/shipping-calculator/':'guides/canada-customs-and-duties/'}">${esc(terms[page.landing?4:5])} →</a></p>` : '';
-  return `${example}<ul id="canada-sources">${links}</ul>`;
+  return example;
 }

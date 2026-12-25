@@ -1,6 +1,48 @@
 // Official first-party references for factual guide topics.
 // Each slug mapping applies to both language versions of that guide.
 export const SOURCES = {
+  'au-daff-post': {
+    url: 'https://www.agriculture.gov.au/biosecurity-trade/travelling/bringing-mailing-goods/mail',
+    publisher: 'DAFF Australia',
+    title: { zh: '境外网购物品的邮寄、包装与申报', en: 'Mailing online purchases to Australia' },
+    checked: '2026-12-25'
+  },
+  'au-daff-timber': {
+    url: 'https://www.agriculture.gov.au/biosecurity-trade/import/goods/timber/personal_imports_of_timber_and_wooden_related_articles',
+    publisher: 'DAFF Australia',
+    title: { zh: '个人进口木制品与竹制品的检疫条件', en: 'Personal imports of wood and bamboo products' },
+    checked: '2026-12-25'
+  },
+  'gb-hmrc-parcels': {
+    url: 'https://www.gov.uk/goods-sent-from-abroad/tax-and-duty',
+    publisher: 'GOV.UK',
+    title: { zh: '境外包裹的增值税、关税与派送收费', en: 'VAT, duty and delivery charges on goods sent from abroad' },
+    checked: '2026-12-25'
+  },
+  'ru-eec-personal': {
+    url: 'https://eec.eaeunion.org/upload/medialibrary/48d/754bnati3u804penijmb0h866e5g6cng/Prilozhenie-2_107.pdf',
+    publisher: 'Eurasian Economic Commission',
+    title: { zh: '个人自用物品：承运及国际邮递分类（第 107 号决定附件 2，俄文 PDF）', en: 'Personal goods by carrier or international post (Decision 107, Annex 2, Russian PDF)' },
+    checked: '2026-12-25'
+  },
+  'sg-iras-lvg': {
+    url: 'https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/consumers/buying-goods-from-overseas',
+    publisher: 'IRAS Singapore',
+    title: { zh: '空运、邮寄低价值商品的 GST 及重复征收处理', en: 'GST on imported low-value goods and duplicate charges' },
+    checked: '2026-12-25'
+  },
+  'my-rmcd-lvg': {
+    url: 'https://mylvg.customs.gov.my/FAQ',
+    publisher: 'Royal Malaysian Customs Department',
+    title: { zh: '网购低价值商品销售税与进口申报常见问题', en: 'Low-value goods: sales tax and import declaration FAQ' },
+    checked: '2026-12-25'
+  },
+  'th-customs-post': {
+    url: 'https://www.customs.go.th/th/postal-import-2',
+    publisher: 'Thai Customs Department',
+    title: { zh: '国际邮包进口手续与收件人凭证', en: 'International postal clearance and collection documents' },
+    checked: '2026-12-25'
+  },
   'cainiao-consolidation': {
     url: 'https://shipping.conso.cainiao.com/',
     publisher: '菜鸟',
@@ -35,7 +77,7 @@ export const SOURCES = {
     url: 'https://www.cbp.gov/trade/basic-import-export/internet-purchases',
     publisher: 'U.S. Customs and Border Protection (CBP)',
     title: { zh: '跨境网购商品的进口、申报与税费', en: 'Internet Purchases: Import Requirements, Declarations and Duties' },
-    checked: '2026-11-30'
+    checked: '2026-12-25'
   },
   'us-cbp-ecommerce': {
     url: 'https://www.cbp.gov/trade/basic-import-export/e-commerce',
@@ -107,7 +149,7 @@ export const SOURCES = {
     url: 'https://www.customs.go.jp/english/summary/prohibit.htm',
     publisher: 'Japan Customs',
     title: { zh: '日本禁止、管制与限制进口物品', en: 'Goods with Prohibitions, Controls and Restrictions' },
-    checked: '2026-11-30'
+    checked: '2026-12-25'
   },
   'jp-mhlw-imported-food': {
     url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/yunyu_kanshi/index_00017.html',
@@ -173,7 +215,7 @@ export const SOURCES = {
     url: 'https://web.customs.gov.tw/multiplehtml/3150',
     publisher: '财政部关务署 / Customs Administration, Ministry of Finance, Taiwan',
     title: { zh: '快递收货人实名认证', en: 'Real-Name Authentication for Express Consignees' },
-    checked: '2026-11-30'
+    checked: '2026-12-25'
   },
   'my-customs-portal': {
     url: 'https://www.customs.gov.my/en/home',
