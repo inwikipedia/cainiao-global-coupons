@@ -449,3 +449,22 @@ test('13 shipping cases keep both Chinese URLs, evidence, section anchors and lo
     assert.ok(!html('/en'+path).includes(item.h1),slug);
   }
 });
+
+test('all 59 upgraded articles are linked from a task-matched tool or Canada page in the same language',()=>{
+  const shipping=Object.keys(JSON.parse(read('/content/shipping-cases-zh.json')));
+  const quote=['cainiao-promo-codes-explained','use-promo-code-at-checkout','verify-destination-promo-code','pay-shipping-fee','shipping-budget-worksheet','reduce-china-shipping-cost-promo-codes','volumetric-weight-calculation','weight-and-billing-rules'];
+  const ca=['taobao-shipping-to-canada','canada-customs-and-duties','canada-route-comparison'];
+  const tools=['shipping-calculator','discount-calculator','consolidation-calculator','repacking-calculator','volumetric-weight','chargeable-weight','cbm-calculator'].map(t=>`tools/${t}/`);
+  const sources=[...tools,'coupons/canada/','coupons/canada/routes/'];
+  let covered=0;
+  for (const [prefix,slugs] of [['/',[...shipping,...quote,...ca]],['/zh-tw/',[...shipping,...quote,...ca]],['/en/',[...quote,...ca]]]){
+    const found=sources.flatMap(src=>{
+      const body=html(prefix+src).match(/<section class="reading-paths"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+      return [...body.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+    });
+    assert.deepEqual(found.sort(),slugs.map(slug=>`${prefix}guides/${slug}/`).sort(),prefix);
+    for(const href of found) assert.match(html(href),/<h1>/);
+    covered+=found.length;
+  }
+  assert.equal(covered,59);
+});

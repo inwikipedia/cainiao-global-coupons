@@ -1,3 +1,4 @@
+import { toolReadingPaths } from './reading-paths.mjs';
 import { modifiedAt } from './page-dates.mjs';
 import { topicLinks, publisher } from './topic-links.mjs';
 import { locales } from '../content/language-menu.mjs';
@@ -137,6 +138,7 @@ function buildDirectory(section, pages, site, esc, write, guideFor) {
         body = `<div class="workspace"><div>${form}${!shipping && !local ? `<noscript>${t('请启用 JavaScript 进行本地计算。','Enable JavaScript to calculate locally.')}</noscript>` : ''}</div>
           <nav aria-label="${hub.title}"><a href="${hub.path}">${hub.title}</a>${list.slice(1).map(item=>`<a href="${item.path}"${item===page?' aria-current="page"':''}>${item.title}</a>`).join('')}</nav></div>`;
       }
+      if (!help && slug) body += toolReadingPaths(slug,lang,home(lang),guideFor,esc);
       if (!help && !slug) {
         body += calculatorLinks(lang, site.destinations, local, esc);
       } else if (help && slug === 'restrictions') {
