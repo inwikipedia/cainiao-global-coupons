@@ -98,10 +98,10 @@ export const SOURCES = {
     checked: '2026-11-30'
   },
   'au-abf-importing': {
-    url: 'https://www.abf.gov.au/importing-exporting-and-manufacturing/importing',
+    url: 'https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import',
     publisher: 'Australian Border Force (ABF)',
     title: { zh: '澳大利亚进口货物官方指南', en: 'Importing Goods into Australia' },
-    checked: '2026-11-30'
+    checked: '2026-12-26'
   },
   'ca-cbsa-importing-by-mail': {
     url: 'https://www.cbsa-asfc.gc.ca/import/personal-personnel/postal-postale-eng.html',
