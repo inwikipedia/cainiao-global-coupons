@@ -14,32 +14,39 @@ import enReverse from './en-reverse.mjs';
 import enTutorial from './en-tutorial.mjs';
 import enBlackfriday from './en-blackfriday.mjs';
 import enOriginals from './en-cost.mjs';
-import { ZH_FESTIVALS, EN_FESTIVALS } from './festivals/index.mjs';
+import { ZH_FESTIVALS, EN_FESTIVALS, festivalFiles } from './festivals/index.mjs';
 import { GUIDE_SOURCES } from './sources.mjs';
 
-const withSources = (guides) => guides.map(guide => ({
-  ...guide,
-  sources: guide.sources || GUIDE_SOURCES[guide.slug] || []
-}));
-
-export const ZH_GUIDES = withSources([
-  ...zhUnboxing.map(shippingGuide),
-  ...zhCompare,
-  ...zhReverse,
-  ...zhTutorial,
-  ...zhBlackfriday,
-  ...ZH_FESTIVALS,
-  ...zhOriginals0, ...zhOriginals5, ...zhOriginals10, ...zhOriginals15
-]);
-export const EN_TRANSLATIONS = withSources([
-  ...enUnboxing,
-  ...enCompare,
-  ...enReverse,
-  ...enTutorial,
-  ...enBlackfriday,
-  ...EN_FESTIVALS
-]);
-export const EN_ORIGINALS = withSources(enOriginals);
+// Keep provenance out of the serialized article, translation hashes and rendered copy.
+export const guideFiles = new Map();
+function register(guides, name, transform = g => g) {
+  return guides.map(raw => {
+    const guide = transform(raw);
+    const file = name ? `content/${name}.mjs` : festivalFiles.get(raw);
+    const key = `${guide.lang}:${guide.slug}`;
+    if (!file || guideFiles.has(key)) throw Error(`Invalid source registration: ${key}`);
+    guideFiles.set(key, file);
+    return {...guide, sources: guide.sources || GUIDE_SOURCES[guide.slug] || []};
+  });
+}
+export const ZH_GUIDES = [
+  ...register(zhUnboxing,'zh-unboxing',shippingGuide),
+  ...register(zhCompare,'zh-compare'),
+  ...register(zhReverse,'zh-reverse'),
+  ...register(zhTutorial,'zh-tutorial'),
+  ...register(zhBlackfriday,'zh-blackfriday'),
+  ...register(ZH_FESTIVALS),
+  ...register(zhOriginals0,'zh-originals-0'), ...register(zhOriginals5,'zh-originals-5'),
+  ...register(zhOriginals10,'zh-originals-10'), ...register(zhOriginals15,'zh-originals-15')
+];
+export const EN_TRANSLATIONS = [
+  ...register(enUnboxing,'en-unboxing'),
+  ...register(enCompare,'en-compare'),
+  ...register(enReverse,'en-reverse'),
+  ...register(enTutorial,'en-tutorial'),
+  ...register(enBlackfriday,'en-blackfriday'),
+  ...register(EN_FESTIVALS)
+];
+export const EN_ORIGINALS = register(enOriginals,'en-cost');
 export const GUIDES = [...ZH_GUIDES, ...EN_TRANSLATIONS, ...EN_ORIGINALS];
-
 export default GUIDES;

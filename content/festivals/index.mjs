@@ -10,19 +10,12 @@ import russia from './russia.mjs';
 import globalCalendar from './global.mjs';
 import dateRules from './date-rules.mjs';
 
-const pairs = [
-  australia,
-  unitedStates,
-  canada,
-  japan,
-  singapore,
-  thailand,
-  taiwan,
-  malaysia,
-  russia,
-  globalCalendar,
-  dateRules
-];
-
+const modules = {
+  australia, 'united-states':unitedStates, canada, japan, singapore, thailand,
+  taiwan, malaysia, russia, global:globalCalendar, 'date-rules':dateRules
+};
+const pairs = Object.values(modules);
+export const festivalFiles = new Map(Object.entries(modules).flatMap(([name,pair]) =>
+  [pair.zh,pair.en].map(guide => [guide,`content/festivals/${name}.mjs`])));
 export const ZH_FESTIVALS = pairs.map(pair => pair.zh);
 export const EN_FESTIVALS = pairs.map(pair => pair.en);
