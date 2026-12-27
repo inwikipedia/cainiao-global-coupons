@@ -1,3 +1,5 @@
+import {scanSite,articleInsights} from './site-insights.mjs';
+import {agentBrief} from './agent-brief.mjs';
 import {writeFromPrompt} from './article-assistant.mjs';
 import {generationTemplates} from './article-generation.mjs';
 import {getProvider} from './provider.mjs';
@@ -68,13 +70,43 @@ const commands = {
 let running;
 const catalog=library(root,store,skill,()=>Boolean(running));
 // Load and assemble the multilingual source tree only on first use of the editor.
-let articles, drafts, longtails;
+let articles, drafts, longtails, auditTask;
+function insights(refresh){
+  if(refresh) auditTask=null;
+  longtails??=longtailLibrary(articles);
+  if(!auditTask){
+    const task=scanSite(longtails.rows).then(audit=>articleInsights(articles,audit));
+    task.catch(()=>{if(auditTask===task)auditTask=null;});
+    auditTask=task;
+  }
+  return auditTask;
+}
 async function articleRequest(data) {
   if(data.op==='templates')return {templates:generationTemplates()};
   if (data.op==='articleOptions') return articleOptions();
   if (!articles) {
     const {articleCatalog}=await import('../article-catalog.mjs');
     articles ??= articleCatalog();
+  }
+  if(data.op==='insightList')return (await insights(false)).list(data);
+  if(data.op==='insightPage')return (await insights(false)).detail(data.url);
+  if(data.op==='insightReport')return (await insights(false)).report;
+  if(data.op==='refreshInsights'){
+    if(running)throw Error('请等待构建完成。');
+    return (await insights(true)).summary;
+  }
+  if(data.op==='brief'){
+    const audit=await insights(false);
+    const article=data.action==='create'?null:articles.request({op:'detail',url:data.url}).item;
+    const terms=longtails.selected(data.terms??[]);
+    if(!article&&!terms.length&&!data.instruction?.trim())throw Error('请选择长尾词或输入新页面需求。');
+    const links={};
+    if(article){
+      const info=audit.detail(article.url).links;
+      for(const key of ['incoming','outgoing','reciprocal'])links[key]=info[key].map(t=>t.url);
+      links.broken=info.broken;
+    }
+    return {markdown:agentBrief({action:data.action,instruction:data.instruction,article,terms,links})};
   }
   if(data.op==='longtails')return longtails??=longtailLibrary(articles);
   const preview=draft=>{
@@ -175,7 +207,7 @@ function start(kind) {
         if (job.input !== inputHash()) throw Error('执行期间源文件发生修改，请重新生成。');
         job.output = outputHash();
         if (kind === 'build') {
-          catalog.scan();
+          catalog.scan();auditTask=null;
           const snapshot = path.join(store, job.id);
           fs.mkdirSync(snapshot);
           task.pages.forEach((page, index) => fs.writeFileSync(path.join(snapshot, index + '.html'), read(pageFile(page))));
