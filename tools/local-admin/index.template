@@ -6,11 +6,11 @@
 <link rel="stylesheet" href="/ui.css"><script defer src="/articles.js"></script><script defer src="/ui.js"></script>
 </head>
 <body><aside class="sidebar"><a class="brand" href="#overview">CN<span>运营工作台<small>LOCAL WORKSPACE</small></span></a><nav aria-label="主导航">
-<a href="#overview" data-route="overview">01 <span>工作总览</span></a><a href="#articles" data-route="articles">02 <span>文章管理</span></a><a href="#research" data-route="research">03 <span>竞品研究</span></a><a href="#pages" data-route="pages">04 <span>页面优化</span></a><a href="#network" data-route="network">05 <span>联网与 AI 监测</span></a><a href="#tasks" data-route="tasks">06 <span>任务与日历</span></a><a href="#settings" data-route="settings">07 <span>模型与工具设置</span></a><a href="#pilot" data-route="pilot">08 <span>试点验收 · 高级</span></a></nav><div class="sidebar-note">仅本地运行<br>草稿须人工确认<br>没有部署或发布入口</div></aside>
+<a href="#overview" data-route="overview">01 <span>工作总览</span></a><a href="#articles" data-route="articles">02 <span>文章巡检</span></a><a href="#research" data-route="research">03 <span>竞品研究</span></a><a href="#pages" data-route="pages">04 <span>页面优化</span></a><a href="#network" data-route="network">05 <span>联网与 AI 监测</span></a><a href="#tasks" data-route="tasks">06 <span>任务与日历</span></a><a href="#settings" data-route="settings">07 <span>模型与工具设置</span></a><a href="#pilot" data-route="pilot">08 <span>试点验收 · 高级</span></a></nav><div class="sidebar-note">仅本地运行<br>草稿须人工确认<br>没有部署或发布入口</div></aside>
 <header class="mast"><div class="shell mast-inner"><!-- workspace identity --><div><span class="kicker">菜鸟集运</span><h1 id="viewTitle">工作总览</h1></div><span class="local">LOCAL · 未部署</span></div></header>
 <main class="shell">
 <p id="message" role="status" aria-live="polite"></p>
-<section class="view" data-view="overview"><div class="intro"><span class="eyebrow">OPERATIONS OVERVIEW</span><h2>从真实证据，到可审阅的改进</h2><p>研究、优化、验证各自独立；每次执行都有记录，不把排队任务当成已完成成果。</p></div><div class="metric-grid"><article><span>市场 × 语言</span><strong id="ovTotal">240</strong><small>10 个市场 · 24 种语言</small></article><article><span>已有来源覆盖</span><strong id="ovObserved">—</strong><small>只计实际来源观察</small></article><article><span>待补研究组合</span><strong id="ovGaps">—</strong><small>排队不等于已研究</small></article><article><span>待执行监测任务</span><strong id="ovQueued">—</strong><small>开启模型运行后按限额执行</small></article></div><div class="overview-grid"><section class="panel"><h2>推荐工作流程</h2><ol class="workflow"><li><a href="#settings">配置模型与搜索工具</a><p>先测试连接，再手动开启有限额的运行。</p></li><li><a href="#research">整理竞品证据</a><p>按市场、语言筛选来源；缺口研究到监测中心排队。</p></li><li><a href="#pages">选择页面生成优化草稿</a><p>逐页查看依据、差异和版本，确认后才写入本地。</p></li><li><a href="#network">复测并比较历史</a><p>区分 API 回答、消费端真实会话与 HTTP 检查。</p></li></ol></section><section class="panel"><h2>执行状态</h2><p id="ovAgent">读取配置状态…</p><a class="button-link" href="#settings">管理模型与额度 →</a><hr><h3>运行边界</h3><p>本地进程关闭后，定时任务停止。重启后模型运行默认关闭；需重新授权本次额度。</p><p>API 原始回答不等于 ChatGPT、豆包等消费端真实推荐，平台会话仍单独留档。</p></section></div></section><section class="view" data-view="settings" hidden><div class="intro"><span class="eyebrow">AGENT CONFIGURATION</span><h2>模型负责推理，工具负责取证</h2><p>支持兼容 Chat Completions 的第三方接口；无需安装或登录 Codex。研究模式需要模型支持 function tool calls。</p></div><form id="providerForm" class="panel config-grid"><label>模型 API Base URL<input id="apiBase" type="url" placeholder="https://your-provider.example/v1" required><small>填到版本路径，不包含 /chat/completions</small></label><label>模型 ID<input id="apiModel" required placeholder="填写服务商提供的 model ID"></label><label>模型 API Key<input id="apiKey" type="password" autocomplete="new-password" placeholder="留空保留现有密钥"><small id="keyStatus">未保存密钥</small><span><input id="clearApiKey" type="checkbox"> 清除已保存模型密钥</span></label><label>搜索服务 Base URL<input id="searchBase" type="url" placeholder="http://127.0.0.1:8080"><small>SearXNG 实例，需启用 JSON 搜索；自动附加 /search</small></label><label>搜索服务 Bearer Key（可选）<input id="searchKey" type="password" autocomplete="new-password"><small id="searchKeyStatus">未保存密钥</small><span><input id="clearSearchKey" type="checkbox"> 清除已保存搜索密钥</span></label><div class="config-grid"><label>每次运行任务上限<input id="maxTasks" type="number" min="1" max="100" value="10" required></label><label>每任务 Agent 步数<input id="maxSteps" type="number" min="1" max="6" value="4" required></label></div><div class="config-wide"><p class="warning">密钥保存在当前 Windows 用户的本地状态目录（明文，不进入仓库、不回显）。页面内容、操作要求和搜索结果会发送到你配置的服务商。配置保存会关闭模型执行；连接测试也可能产生少量 API 费用。</p><button class="primary" type="submit">保存配置 · 不启动</button> <button id="testProvider" type="button">测试已保存连接</button></div></form><section class="panel execution-panel"><h2>本次运行授权</h2><p id="providerState" role="status"></p><div class="actions"><button id="enableProvider" class="primary">开启本次模型运行</button><button id="disableProvider">停止模型运行</button></div><small>页级分析、草稿和研究共享执行槽与任务额度。达到上限或出错后停止；任务上限不是 token 或金额预算。线上 HTTP 复测独立运行。</small></section><p id="providerMessage" role="status" aria-live="polite"></p></section><section id="research" class="ops view" data-view="research" hidden>
+<section class="view" data-view="overview"><div class="intro"><span class="eyebrow">OPERATIONS OVERVIEW</span><h2>从真实证据，到可审阅的改进</h2><p>研究、优化、验证各自独立；每次执行都有记录，不把排队任务当成已完成成果。</p></div><div class="metric-grid"><article><span>市场 × 语言</span><strong id="ovTotal">240</strong><small>10 个市场 · 24 种语言</small></article><article><span>已有来源覆盖</span><strong id="ovObserved">—</strong><small>只计实际来源观察</small></article><article><span>待补研究组合</span><strong id="ovGaps">—</strong><small>排队不等于已研究</small></article><article><span>待执行监测任务</span><strong id="ovQueued">—</strong><small>开启模型运行后按限额执行</small></article></div><div class="overview-grid"><section class="panel"><h2>推荐工作流程</h2><ol class="workflow"><li><a href="#articles">浏览文章与全站内链</a><p>按更新时间与长尾词筛选，检查正文入链、出链和断链。</p></li><li><a href="#research">整理竞品证据</a><p>按市场、语言筛选来源；缺口研究到监测中心排队。</p></li><li><a href="#articles">交给本地 Agent</a><p>复制新增、更新或修复内链的任务说明，导入本地草稿后预览。</p></li><li><a href="#network">复测并比较历史</a><p>区分 API 回答、消费端真实会话与 HTTP 检查。</p></li></ol></section><section class="panel"><h2>执行状态</h2><p id="ovAgent">读取配置状态…</p><a class="button-link" href="#settings">管理模型与额度 →</a><hr><h3>运行边界</h3><p>本地进程关闭后，定时任务停止。重启后模型运行默认关闭；需重新授权本次额度。</p><p>API 原始回答不等于 ChatGPT、豆包等消费端真实推荐，平台会话仍单独留档。</p></section></div></section><section class="view" data-view="settings" hidden><div class="intro"><span class="eyebrow">AGENT CONFIGURATION</span><h2>模型负责推理，工具负责取证</h2><p>支持兼容 Chat Completions 的第三方接口；无需安装或登录 Codex。研究模式需要模型支持 function tool calls。</p></div><form id="providerForm" class="panel config-grid"><label>模型 API Base URL<input id="apiBase" type="url" placeholder="https://your-provider.example/v1" required><small>填到版本路径，不包含 /chat/completions</small></label><label>模型 ID<input id="apiModel" required placeholder="填写服务商提供的 model ID"></label><label>模型 API Key<input id="apiKey" type="password" autocomplete="new-password" placeholder="留空保留现有密钥"><small id="keyStatus">未保存密钥</small><span><input id="clearApiKey" type="checkbox"> 清除已保存模型密钥</span></label><label>搜索服务 Base URL<input id="searchBase" type="url" placeholder="http://127.0.0.1:8080"><small>SearXNG 实例，需启用 JSON 搜索；自动附加 /search</small></label><label>搜索服务 Bearer Key（可选）<input id="searchKey" type="password" autocomplete="new-password"><small id="searchKeyStatus">未保存密钥</small><span><input id="clearSearchKey" type="checkbox"> 清除已保存搜索密钥</span></label><div class="config-grid"><label>每次运行任务上限<input id="maxTasks" type="number" min="1" max="100" value="10" required></label><label>每任务 Agent 步数<input id="maxSteps" type="number" min="1" max="6" value="4" required></label></div><div class="config-wide"><p class="warning">密钥保存在当前 Windows 用户的本地状态目录（明文，不进入仓库、不回显）。页面内容、操作要求和搜索结果会发送到你配置的服务商。配置保存会关闭模型执行；连接测试也可能产生少量 API 费用。</p><button class="primary" type="submit">保存配置 · 不启动</button> <button id="testProvider" type="button">测试已保存连接</button></div></form><section class="panel execution-panel"><h2>本次运行授权</h2><p id="providerState" role="status"></p><div class="actions"><button id="enableProvider" class="primary">开启本次模型运行</button><button id="disableProvider">停止模型运行</button></div><small>页级分析、草稿和研究共享执行槽与任务额度。达到上限或出错后停止；任务上限不是 token 或金额预算。线上 HTTP 复测独立运行。</small></section><p id="providerMessage" role="status" aria-live="polite"></p></section><section id="research" class="ops view" data-view="research" hidden>
 <div class="bar"><h2>竞品与来源库</h2><button id="sync">同步审计 CSV</button><button id="createRef">新增观察</button></div>
 <div class="bar"><select id="region"></select><select id="locale"></select><select id="role"><option value="">全部来源</option><option>候选竞争来源</option><option>第三方讨论或发布渠道</option><option>本站观察</option></select><input type="search" id="keyword" placeholder="域名、优惠码或观察内容"></div>
 <small id="coverage"></small><div id="sourcesList"></div>
@@ -37,34 +37,28 @@
 </section></section>
 <section id="articlePanel" class="view" data-view="articles" hidden>
 <div class="article-grid">
-<section class="panel article-shelf"><div class="bar"><h3>文章库</h3><span class="shelf-count" id="shelfCount"></span></div>
-<form class="bar" id="articleSearch">
-<input type="search" name="query" aria-label="搜索文章" placeholder="搜索标题或路径">
-<input name="lang" aria-label="文章语言代码" placeholder="语言，如 zh" size="10">
-<button>搜索</button></form>
+<section class="panel article-shelf">
+<div class="bar"><h3>内容巡检</h3><small id="offlineLabel">本地 · 无 API</small><button id="scanSite">重新分析</button></div>
+<div id="auditTotals" role="status">离线分析站点中…</div>
+<div id="shelfViews" class="bar"><button data-shelf="articles" aria-pressed="true">文章</button><button data-shelf="terms">长尾词</button><button data-shelf="links">内链</button><button data-shelf="drafts">草稿</button></div>
+<section id="shelfArticles"><div class="bar"><h3>文章库</h3><span class="shelf-count" id="shelfCount"></span></div><form class="bar" id="articleSearch">
+<input type="search" name="query" aria-label="搜索文章" placeholder="标题、路径或关联长尾词">
+<input name="lang" aria-label="文章语言代码" placeholder="语言 zh" size="10">
+<button>搜索</button>
+<select id="articleOrder" aria-label="文章排序"><option value="recent">最近更新</option><option value="oldest">最早更新</option><option value="published">最近首发</option><option value="incoming">正文入链少</option></select>
+<select id="articleFilter" aria-label="文章状态"><option value="all">全部文章</option><option value="updated">首发后修订</option><option value="terms">有关联长尾词</option><option value="noPeer">无文章引入</option><option value="noIn">无正文入链</option><option value="noOut">无正文出链</option><option value="broken">有断链</option></select></form>
 <div id="articleList"></div>
 <div class="bar"><button id="articlePrev" disabled>上一页</button><span id="articlePage" role="status"></span><button id="articleNext" disabled>下一页</button></div>
 </section>
-<section class="panel reading-desk" id="readingDesk">
-<div class="bar desk-controls"><button id="readPublished">原文</button><button id="readDraft">草稿</button><button id="compareDraft" disabled>对比</button><span class="desk-spacer"></span><button id="readDesktop" aria-pressed="true">桌面</button><button id="readMobile" aria-pressed="false">手机</button><button id="readWide">全屏</button></div>
-<div class="reading-stage"><iframe id="originalFrame" sandbox="" referrerpolicy="no-referrer" title="对比原文" hidden></iframe><iframe id="readingFrame" sandbox="" referrerpolicy="no-referrer" title="文章 HTML 预览"></iframe></div>
-<div class="bar desk-footer"><span id="readingInfo" role="status">正在读取文章…</span><button id="openArticleSource">源稿</button><a id="onlineArticle" rel="noopener noreferrer" target="_blank">线上 ↗</a></div>
-</section>
-<section class="panel draft-editor">
-<div class="bar"><h3>写作助手</h3><a href="#settings" id="writerSettings">模型设置 ↗</a></div>
-<div id="writerControls">
-<select id="writerTemplate" aria-label="本地提示词模板"></select>
-<textarea id="writerBrief" rows="4" maxlength="3000" aria-label="写作要求" placeholder="输入选题，或在下方选词。例：比较羽绒服换箱前后的运费，写清判断步骤。"></textarea>
-<div class="bar"><button id="writerRun" class="primary">生成中文草稿</button><button id="writerPrompt">查看提示词</button></div>
-<small id="writerStatus" role="status"></small>
-</div>
-<div class="bar"><h3>长尾词库</h3><span class="shelf-count" id="termCount"></span></div>
+<section id="shelfTerms" hidden><div class="bar"><h3>长尾词库</h3><span class="shelf-count" id="termCount"></span></div>
 <div id="termFilters"><select id="termMarket" aria-label="长尾词目的地"><option value="">全部目的地</option></select><select id="termIntent" aria-label="长尾词搜索意图"><option value="">全部意图</option></select>
-<input id="termFind" type="search" placeholder="搜长尾词、优惠码或关联文章" aria-label="搜索长尾词"></div>
+<select id="termState" aria-label="长尾词匹配情况"><option value="all">全部匹配情况</option><option value="weak">关联文中未出现关键片段</option><option value="partial">关联文中出现部分片段</option><option value="complete">关联文中出现全部片段</option><option value="exact">任意简中文章整句出现</option></select><input id="termFind" type="search" placeholder="搜长尾词、优惠码或关联文章" aria-label="搜索长尾词"></div>
 <div id="termList"></div><small>内置编辑选题，非搜索量。点「看关联文」先判断是否需要新建。</small>
 <div class="bar"><h3 id="termPickedCount">已选 0 / 5</h3><button id="termClear">清空</button></div><div id="termSelected"></div>
 <small id="termStatus" role="status"></small>
-<div class="bar"><h3>本地草稿</h3><button type="button" id="articleNew">＋ 新建</button></div>
+</section>
+<section id="shelfLinks" hidden><h3>当前页面的链接</h3><div id="linkContext"></div></section>
+<section id="shelfDrafts" class="draft-editor" hidden><div class="bar"><h3>本地草稿</h3><button type="button" id="articleNew">＋ 新建</button></div>
 <div class="bar"><select id="articleDrafts" aria-label="选择本地草稿"><option value="">新建中文源稿</option></select><button id="articleReload">刷新草稿</button></div>
 <small id="articleDraftInfo" role="status"></small>
 <details id="manualEditor"><summary>高级编辑 · 手动调整</summary>
@@ -97,7 +91,16 @@
 <small role="status" id="articleSaveStatus"></small>
 <div class="bar" id="draftActions"><button id="submitReview">提交审核</button><button id="approveDraft">审核通过</button><button id="reopenDraft">退回编辑</button><button id="stageDraft">生成本地源稿目录</button><button id="exportDraft">下载审阅 JSON</button></div>
 <small>源稿目录保存在本机工作台数据区，不会写入网站或触发发布。</small>
-</section></div></section>
+</section>
+<div class="bar agent-actions"><button id="agentTask" class="primary">交给本地 Agent</button><button id="siteReport">全站报告</button></div>
+</section>
+<section class="panel reading-desk" id="readingDesk">
+<div class="bar desk-controls"><button id="readPublished">原文</button><button id="readDraft">草稿</button><button id="compareDraft" disabled>对比</button><span class="desk-spacer"></span><button id="readDesktop" aria-pressed="true">桌面</button><button id="readMobile" aria-pressed="false">手机</button><button id="readWide">全屏</button></div>
+<div id="articleSignals" aria-live="polite">正在读取站内关系…</div>
+<div class="reading-stage"><iframe id="originalFrame" sandbox="" referrerpolicy="no-referrer" title="对比原文" hidden></iframe><iframe id="readingFrame" sandbox="" referrerpolicy="no-referrer" title="文章 HTML 预览"></iframe></div>
+<div class="bar desk-footer"><span id="readingInfo" role="status">正在读取文章…</span><button id="openArticleSource">源稿</button><a id="onlineArticle" rel="noopener noreferrer" target="_blank">线上 ↗</a></div>
+</section>
+</div></section>
 <section id="library" class="view" data-view="pages" hidden>
 <div class="bar"><h2>全站页面库</h2><span id="counts"></span><button id="scan">重新索引</button><a href="#research">竞品库</a><a href="#network">联网监测</a><a href="#calendar">发布日历</a><a href="#jobs-panel">任务队列 ↓</a></div>
 

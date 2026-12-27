@@ -48,7 +48,13 @@ function showJobs() {
 async function refresh() {
   const initial = !snapshot;
   snapshot = await api('/api/state');
-  if (initial) setupArticles();
+  if (initial) {
+    setupArticles();
+    if(!snapshot.localModel){
+      $('testProvider').disabled=$('enableProvider').disabled=true;
+      $('providerMessage').textContent='本地巡检模式：模型调用已关闭。请从文章巡检导出 Agent 任务单。';
+    }
+  }
   const { task, running, handoffs, progress } = snapshot;
   $('task-state').textContent = running ? '任务运行中' : progress.validated ? '本地验收通过' : progress.built ? '已生成 · 待验收' : '待生成';
   const audit = snapshot.jobs.find(job => job.kind === 'seo');
@@ -157,7 +163,7 @@ function selection(){
   $('book').disabled=!picked.size;
   $('expand').disabled=picked.size!==1;
   $('picked').textContent='已选 '+picked.size+' 页';
-  $('analyze').disabled=$('execute').disabled=!picked.size||picked.size>100;
+  $('analyze').disabled=$('execute').disabled=!snapshot?.localModel||!picked.size||picked.size>100;
 }
 function display(){
   const q=$('find').value.trim().toLowerCase();
@@ -534,7 +540,7 @@ $('aiTest').onclick=()=>{
   };
   d.append(form);
 };
-const viewNames={overview:'工作总览',articles:'文章管理',research:'竞品研究',pages:'页面优化',network:'联网与 AI 监测',tasks:'任务与日历',settings:'模型与工具设置',pilot:'试点验收'};
+const viewNames={overview:'工作总览',articles:'文章巡检',research:'竞品研究',pages:'页面优化',network:'联网与 AI 监测',tasks:'任务与日历',settings:'模型与工具设置',pilot:'试点验收'};
 const aliases={library:'pages',calendar:'tasks','jobs-panel':'tasks',review:'pilot',evidence:'pilot',release:'pilot',history:'pilot'};
 function routeView(){
   const hash=location.hash.slice(1),route=aliases[hash]||hash||'overview';
@@ -548,7 +554,7 @@ let providerLoaded=false;
 function providerStatus(c){
   const text=(c.model||'未配置模型')+' · '+(c.enabled?'运行已开启，剩余额度 '+c.remaining+' 个任务':'模型运行已关闭')+(c.active?' · 执行中':'')+(c.lastError?' · 上次错误：'+c.lastError:'');
   $('providerState').textContent=text;$('ovAgent').textContent=text;
-  $('enableProvider').disabled=c.active>0;
+  $('enableProvider').disabled=!snapshot?.localModel||c.active>0;
   $('engine').textContent='模型 API · '+(c.model||'未配置')+' / seo-suite';
 }
 async function loadProviderForm(){

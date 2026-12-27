@@ -18,6 +18,9 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The standard workbench must not enable or probe a metered model. The legacy adapter is
+// available only for an explicitly started, loopback-only model process.
+const localModel=process.argv.includes('--local-model');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -293,13 +296,18 @@ const app = http.createServer(async (req, res) => {
       if (req.url === '/api/task') return json(res, 200, packet());
       if (req.url === '/api/diff') return json(res, 200, { diff: gitDiff().slice(0, 90000) });
       if (req.url === '/api/state') return json(res, 200, {
-        siteOrigin:site.site_url, origin:'http://127.0.0.1:'+preview.address().port, token, task, running: running?.id, jobs: state.jobs, handoffs: state.handoffs, progress: progress(), plan:state.plan,
+        localModel, siteOrigin:site.site_url, origin:'http://127.0.0.1:'+preview.address().port, token, task, running: running?.id, jobs: state.jobs, handoffs: state.handoffs, progress: progress(), plan:state.plan,
         preview: state.preview && { ...state.preview, origin: 'http://127.0.0.1:' + preview.address().port },
       });
     }
     if (req.method === 'POST') {
       if (req.headers['x-workbench-token'] !== token) return json(res, 403, { error: '请求未通过本机校验。' });
       const data = await body(req);
+      if(['providerEnable','providerTest','generateArticle'].includes(data.op)){
+        const {baseUrl,searchUrl}=getProvider(store).publicConfig();
+        if(!localModel||!baseUrl||[baseUrl,searchUrl].filter(Boolean).some(u=>!['127.0.0.1','[::1]'].includes(new URL(u).hostname)))
+          throw Error('本地巡检模式不调用模型或外部搜索接口。请使用本地 Agent 任务单。');
+      }
       if(req.url==='/api/articles') return json(res,200,await articleRequest(data));
       if(req.url==='/api/library') return json(res,200,await catalog.request(data));
       if (req.url === '/api/plan') {

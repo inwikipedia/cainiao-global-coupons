@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 test('isolated local server serves navigation and awaits protected configuration requests', {timeout:60000}, async()=>{
  const store=fs.mkdtempSync(path.join(tmpdir(),'workbench-http-'));
  const root=fileURLToPath(new URL('../../',import.meta.url));
- const child=spawn(process.execPath,['tools/local-admin/server.mjs'],{cwd:root,env:{...process.env,CAINIAO_ADMIN_STATE:store,CAINIAO_ADMIN_PORT:'0'},windowsHide:true,stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['tools/local-admin/server.mjs','--local-model'],{cwd:root,env:{...process.env,CAINIAO_ADMIN_STATE:store,CAINIAO_ADMIN_PORT:'0'},windowsHide:true,stdio:['ignore','pipe','pipe']});
  const exit=once(child,'exit');let error='';child.stderr.on('data',b=>error+=b);
  try{
   const base=await new Promise((resolve,reject)=>{let output='';const timeout=setTimeout(()=>reject(Error('Startup timeout '+error)),45000);
@@ -97,6 +97,13 @@ test('isolated local server serves navigation and awaits protected configuration
   assert.equal(saved.hasApiKey,true);assert.equal(saved.model,'http-fixture');assert.ok(!JSON.stringify(saved).includes('private-http-key'));
   const read=await(await post({op:'provider'})).json();assert.equal(read.enabled,false);assert.equal(read.remaining,0);
   assert.equal((await post({op:'providerSave',baseUrl:'http://remote.example'})).status,400);
+  const listing=await(await articles({op:'insightList',lang:'zh',sort:'recent'})).json();
+  assert.ok(listing.total>0&&listing.summary.pages>listing.total);
+  const detail=await(await articles({op:'insightPage',url:item.url})).json();
+  assert.ok(detail.links.incoming.length>0&&detail.terms.length>0);
+  const brief=await(await articles({op:'brief',action:'links',url:item.url})).json();
+  assert.ok(brief.markdown.includes(item.url));
+  assert.equal((await articles({op:'brief',action:'create',terms:[]})).status,400);
   const terms=await(await articles({op:'longtails'})).json();
   const chosen=terms.rows.find(row=>row.market==='canada'&&row.intent==='清关');
   const create={op:'generateArticle',template:'create',instruction:'核对加拿大清关费用',terms:[chosen.term]};

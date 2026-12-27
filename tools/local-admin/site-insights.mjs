@@ -61,7 +61,7 @@ export function articleInsights(catalog,audit){
     const {items,total}=catalog.request({op:'list',offset,limit:100});
     rows.push(...items);if(rows.length>=total)break;
   }
-  const dates=(a,b)=>b.updated.localeCompare(a.updated)||b.published.localeCompare(a.published)||a.url.localeCompare(b.url);
+  const dates=(a,b)=>b.updated.localeCompare(a.updated)||Number(b.lang==='zh')-Number(a.lang==='zh')||b.published.localeCompare(a.published)||a.url.localeCompare(b.url);
   const articleUrls=new Set(rows.map(r=>r.url));
   const index=rows.map(row=>{
     const links=audit.graph.get(row.url);

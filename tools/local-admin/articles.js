@@ -9,12 +9,13 @@ function setupArticles(){
   function displayMode(draft,compare=false){
     $('originalFrame').hidden=!compare;desk.classList.toggle('comparing',compare);
     $('compareDraft').setAttribute('aria-pressed',String(compare));
+    $('articleSignals').hidden=draft&&!compare;
     $('readPublished').setAttribute('aria-pressed',String(!draft));
     $('readDraft').setAttribute('aria-pressed',String(draft&&!compare));
     $('onlineArticle').hidden=$('openArticleSource').hidden=draft;
   }
   function selectArticle(item){
-    selectedArticle=item;
+    selectedArticle=item;inspect(item.url);
     frame.removeAttribute('srcdoc');frame.src=snapshot.origin+item.url;
     $('readingInfo').textContent=`${item.lang} · 本地静态页 · ${item.updated}`;
     $('onlineArticle').href=snapshot.siteOrigin+item.url;
@@ -60,17 +61,18 @@ function setupArticles(){
     list.replaceChildren();
     page.textContent='读取中…';
     try{
-      const {items,total}=await articles('list',{...filters,offset,limit});
+      const {items,total}=await articles('insightList',{...filters,offset,limit});
       if(id!==request)return;
       start=offset;
       for(const item of items){
         const row=node('button');row.className='shelf-entry';row.dataset.url=item.url;
-        row.append(node('span',item.title),node('small',`${item.lang}  ·  ${item.updated}`));
+        row.append(node('span',item.title),node('small',`${item.lang}  ·  ${item.updated}  ·  文章入链 ${item.peerIn}  ·  关联词 ${item.linkedTerms}`));
         row.setAttribute('aria-current',String(item.url===selectedArticle?.url));
         row.onclick=()=>selectArticle(item);list.append(row);
       }
       $('shelfCount').textContent=total.toLocaleString();
       if(items.length)selectArticle(items[0]);
+      else{page.textContent='没有匹配的文章';list.append(node('small','右侧保留上一次预览。'));}
       page.textContent=total?`${offset/limit+1} / ${Math.ceil(total/limit)}`:'没有匹配的文章';
       prev.disabled=!offset;
       next.disabled=offset+limit>=total;
@@ -78,64 +80,117 @@ function setupArticles(){
   }
   search.onsubmit=event=>{
     event.preventDefault();
-    filters={query:search.elements.query.value.trim(),lang:search.elements.lang.value.trim()};
+    filters={query:search.elements.query.value.trim(),lang:search.elements.lang.value.trim().toLowerCase(),sort:$('articleOrder').value,filter:$('articleFilter').value};
     loadArticles(0);
   };
+  $('articleOrder').onchange=$('articleFilter').onchange=()=>search.requestSubmit();
   prev.onclick=()=>loadArticles(start-limit);
   next.onclick=()=>loadArticles(start+limit);
 
   const pickedTerms=new Set(),termMarket=$('termMarket'),termIntent=$('termIntent'),termFind=$('termFind');
-  let vocabulary,templates=[];
-  const writer=$('writerTemplate'),brief=$('writerBrief'),writerStatus=$('writerStatus');
-  async function loadTemplates(){
-    try{
-      ({templates}=await articles('templates'));
-      for(const item of templates)writer.add(new Option(item.label,item.id));
-      buttons();
-    }catch(e){writerStatus.textContent=e.message;}
+  let vocabulary,report,activeInsight=0;
+  const panels={articles:$('shelfArticles'),terms:$('shelfTerms'),links:$('shelfLinks'),drafts:$('shelfDrafts')};
+  function shelf(key){
+    for(const [k,panel] of Object.entries(panels))panel.hidden=k!==key;
+    for(const el of $('shelfViews').children)el.setAttribute('aria-pressed',String(el.dataset.shelf===key));
   }
-  $('writerPrompt').onclick=()=>{
-    const template=templates.find(t=>t.id===writer.value);
-    if(!template)return;
-    const box=reader(template.label);
-    box.append(node('small',`本地模板 · tools/local-admin/prompts/${template.id}.md`),node('pre',template.text),
-      node('h3','已选长尾词'),node('p',[...pickedTerms].join('、')||'尚未选择'),node('h3','本次要求'),node('p',brief.value||'按选词生成'));
-  };
-  writer.onchange=()=>{
-    $('writerRun').textContent=writer.value==='revise'?'修改当前草稿':writer.value==='create'?'生成中文草稿':'生成优化副本';
-    writerStatus.textContent=writer.value==='create'?'新建独立草稿，不读取左侧原文。':writer.value==='revise'?'使用当前已保存草稿，修改会产生新版本。':'以左侧选中的简体中文文章为依据，不会覆盖原文。';
-  };
-  $('writerRun').onclick=async()=>{
-    if(busy)return;
-    if(dirty){writerStatus.textContent='请先在高级编辑中保存当前修改。';return;}
-    if(!brief.value.trim()&&!pickedTerms.size){writerStatus.textContent='请输入写作要求或从下方选择长尾词。';return;}
-    const input={template:writer.value,instruction:brief.value.trim(),terms:[...pickedTerms]};
-    if(writer.value==='revise'){
-      if(!current||current.status!=='draft'){writerStatus.textContent='请先选择一个可编辑的已保存草稿。';return;}
-      Object.assign(input,ref());
-    }else if(writer.value!=='create'){
-      if(selectedArticle?.lang!=='zh'){writerStatus.textContent='请选择一篇简体中文文章。';return;}
-      input.url=selectedArticle.url;
-    }
-    const provider=await lib('provider').catch(()=>null);
-    if(!provider?.enabled||!provider.remaining){writerStatus.textContent='请先在模型设置中配置并开启本次运行。';return;}
-    const scope=input.url?selectedArticle.title:input.slug?current.title:'新建中文文章';
-    if(!confirm(`将写作要求、选词、相关指南标题及所选原稿发送到 ${provider.model}，使用一次任务额度，可能产生费用。\n${scope}\n只保存本地草稿，继续？`))return;
-    await run(async()=>{
-      writerStatus.textContent='正在生成，请稍候…';
+  for(const el of $('shelfViews').children)el.onclick=()=>shelf(el.dataset.shelf);
+  function addButton(parent,text,fn){
+    const btn=node('button',text);btn.type='button';btn.onclick=fn;parent.append(btn);return btn;
+  }
+  function selectedTerms(){return [...pickedTerms];}
+  function openTerm(term){
+    shelf('terms');termMarket.value=termIntent.value='';$('termState').value='all';termFind.value=term;displayTerms();
+  }
+  async function inspect(url){
+    const request=++activeInsight,signals=$('articleSignals'),target=$('linkContext');
+    signals.textContent='正在读取站内关系…';target.replaceChildren();
+    try{
+      const {item,links,terms}=await articles('insightPage',{url});
+      if(request!==activeInsight)return;
+      signals.replaceChildren();
+      if(item){
+        signals.append(node('span',`首发 ${item.published} · 更新 ${item.updated}`));
+        addButton(signals,`长尾词 ${item.linkedTerms}`,()=>{shelf('terms');termFind.value=item.slug;termMarket.value=termIntent.value='';$('termState').value='all';displayTerms();});
+      }
+      for(const [k,label] of [['incoming','正文入链'],['outgoing','正文出链'],['reciprocal','互链'],['broken','断链']]){
+        const group=node('details');group.append(node('summary',`${label} · ${links[k].length}`));
+        const btn=addButton(signals,`${label} ${links[k].length}`,()=>{shelf('links');group.open=true;group.scrollIntoView({block:'nearest'});});
+        if(k==='broken'&&links[k].length)btn.className='bad-signal';
+        for(const entry of links[k]){
+          if(typeof entry==='string'){group.append(node('p',entry));continue;}
+          if(entry.article){const link=addButton(group,entry.title,async()=>{
+            const {item}=await articles('insightPage',{url:entry.url});selectArticle(item);
+          });link.title=entry.url;}
+          else {const link=node('a',entry.url+' ↗');link.href=snapshot.siteOrigin+entry.url;link.rel='noopener noreferrer';link.target='_blank';group.append(link);}
+        }
+        target.append(group);
+      }
+      target.prepend(node('p',item?.title??url),node('small',`全部入口 ${links.allIncoming} · 全部出链 ${links.allOutgoing} · 来自其他文章 ${item?.peerIn??'—'}`));
+      target.append(node('small','按来源页去重。正文口径排除导航、页脚、相关文章卡片等；目录与工具入口另计。没有互链不一定需要补链。'));
+      if(terms.length){target.append(node('h4','关联或原句出现的选题'));for(const t of terms)addButton(target,t.term,()=>openTerm(t.term));}
+    }catch(error){if(request===activeInsight)signals.textContent=error.message;}
+  }
+  function download(name,text){
+    const link=node('a');link.download=name;link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+  $('agentTask').onclick=()=>{
+    const box=reader('本地 Agent 任务单'), action=node('select'),instruction=node('textarea'),msg=node('p'),result=node('div');
+    action.setAttribute('aria-label','任务类型');instruction.setAttribute('aria-label','任务说明');
+    for(const [id,label] of [['create','新增页面'],['update','更新当前文章'],['links','分析并修复内链']])action.add(new Option(label,id));
+    action.value=pickedTerms.size?'create':!panels.links.hidden?'links':'update';
+    instruction.placeholder='补充目标读者、使用场景或需要解决的问题…';instruction.maxLength=4000;
+    box.append(node('p',`当前文章：${selectedArticle?.title??'未选择'} · 新增任务只使用选词与需求`),node('p',`已选词：${selectedTerms().join('；')||'无'}`),action,instruction);
+    const create=addButton(box,'生成任务说明',async()=>{
+      result.replaceChildren();create.disabled=true;
       try{
-        const result=await articles('generateArticle',input);
-        drafts=[result.draft,...drafts.filter(d=>d.slug!==result.draft.slug)];editDraft(result.draft);
-        writer.value='revise';$('writerRun').textContent='修改当前草稿';brief.value='';
-        writerStatus.textContent=`${result.model} · 已存版本 ${result.draft.revision}`+(result.unused.length?' · 未原样采用：'+result.unused.join('、'):'');
-        renderPreview(await articles('previewDraft',{draft:result.draft}));
-      }catch(e){writerStatus.textContent=e.message;}
+        const {markdown}=await articles('brief',{action:action.value,url:selectedArticle?.url,instruction:instruction.value,terms:selectedTerms()});
+        msg.textContent='复制或下载后交给本地 Agent。这里不发起模型调用、不自动写入网站。';
+        addButton(result,'复制任务单',async()=>{try{await navigator.clipboard.writeText(markdown);msg.textContent='已复制，可粘贴至本地 Agent。';}catch{msg.textContent='剪贴板不可用，请下载或手动复制。';}});
+        addButton(result,'下载 Markdown',()=>download('article-task.md',markdown));result.append(node('pre',markdown));
+      }catch(e){msg.textContent=e.message;}finally{create.disabled=false;}
     });
+    action.onchange=instruction.oninput=()=>{result.replaceChildren();msg.textContent='';};
+    box.append(msg,result);
   };
+  $('siteReport').onclick=()=>{
+    if(!report)return;
+    const box=reader('全站链接与选题 · 本地快照'),s=report.summary;
+    box.append(node('p',`${s.pages} 个页面 · ${s.edges} 条去重正文出链 · ${s.reciprocalPairs} 对正文互链`),
+      node('p',`缺失目标 ${s.broken} 条 · 全站无入口 ${s.orphans} 页 · 无其他文章正文引入 ${s.noPeerIn} 篇`),
+      node('p',`${s.terms} 条简中选题 · ${s.matched} 条在简中正文整句出现。分词命中只供选题复核，不表示内容缺失、排名或搜索量。`),
+      node('small','扫描 Sitemap 内的本地 HTML，不检查外链、片段或线上响应。网站首页、聚合目录也纳入全站口径。'));
+    addButton(box,'查看缺少文章引入的页面',()=>{$('reader').close();shelf('articles');search.reset();$('articleFilter').value='noPeer';search.requestSubmit();});
+    addButton(box,'导出本地检查结果',()=>download('site-insights.json',JSON.stringify(report,null,2)));
+    for(const row of report.broken)box.append(node('p',`${row.url} → ${row.targets.join('、')}`));
+    for(const url of report.orphans)box.append(node('p',`无入口：${url}`));
+  };
+  async function totals(refresh=false){
+    $('scanSite').disabled=$('siteReport').disabled=true;
+    try{
+      if(refresh){$('auditTotals').textContent='正在重新扫描…';await articles('refreshInsights');}
+      report=await articles('insightReport');const s=report.summary;
+      $('auditTotals').textContent=`${s.pages.toLocaleString()} 页 · ${s.broken} 条断链 · ${s.orphans} 个无入口页面`;
+      if(vocabulary)displayTerms();if(refresh)await loadArticles(0);
+    }catch(e){$('auditTotals').textContent=e.message;}finally{$('scanSite').disabled=false;$('siteReport').disabled=!report;}
+  }
+  $('scanSite').onclick=()=>totals(true);
   function displayTerms(){
     if(!vocabulary)return;
     const query=termFind.value.trim().toLowerCase(), dest=termMarket.value;
-    const hits=vocabulary.rows.filter(r=>(!dest||(r.market||'general')===dest)&&(!termIntent.value||termIntent.value===r.intent)&&
+    const evidence=new Map((report?.phrases??[]).map(t=>[t.term,t]));
+    const state=$('termState').value;
+    function matchState(row){
+      const t=evidence.get(row.term);
+      if(state==='all')return true;
+      if(!t)return false;
+      if(state==='exact')return t.matches.length>0;
+      if(state==='weak')return !t.found.length;
+      if(state==='complete')return t.words.length>0&&t.found.length===t.words.length;
+      return t.found.length>0&&t.found.length<t.words.length;
+    }
+    const hits=vocabulary.rows.filter(matchState).filter(r=>(!dest||(r.market||'general')===dest)&&(!termIntent.value||termIntent.value===r.intent)&&
       `${r.term} ${r.title} ${r.guide}`.toLowerCase().includes(query));
     $('termCount').textContent=`${hits.length} / ${vocabulary.rows.length}`;
     const rows=$('termList');rows.replaceChildren();
@@ -150,8 +205,10 @@ function setupArticles(){
         if(check.checked)pickedTerms.add(item.term);else pickedTerms.delete(item.term);
         selectionSummary();
       };
-      link.title=item.title;link.onclick=()=>selectArticle({...item,lang:'zh',slug:item.guide,updated:'关联指南'});
-      label.append(check,node('span',item.term));row.append(label,node('small',`${item.intent} · ${item.market?vocabulary.markets.find(d=>d.id===item.market).label:'通用'}`),link);rows.append(row);
+      link.title=item.title;link.onclick=async()=>{const {item:article}=await articles('insightPage',{url:item.url});selectArticle(article);};
+      label.append(check,node('span',item.term));row.append(label,node('small',`${item.intent} · ${item.market?vocabulary.markets.find(d=>d.id===item.market).label:'通用'}`),link);const hit=evidence.get(item.term);
+      if(hit){const note=node('small',`关联文片段 ${hit.found.length}/${hit.words.length} · 整句出现 ${hit.matches.length} 篇`);note.className='term-proof';note.title=`已见：${hit.found.join('、')||'无'}；未见：${hit.words.filter(w=>!hit.found.includes(w)).join('、')||'无'}`;row.append(note);}
+      rows.append(row);
     }
     if(!hits.length)rows.textContent='没有匹配词，请更换筛选条件。';
     rows.scrollTop=0;
@@ -171,7 +228,7 @@ function setupArticles(){
       for(const d of vocabulary.markets)termMarket.add(new Option(d.label,d.id));
       termMarket.add(new Option('通用','general'));
       for(const intent of vocabulary.intents)termIntent.add(new Option(intent,intent));
-      termMarket.onchange=termIntent.onchange=termFind.oninput=displayTerms;
+      termMarket.onchange=termIntent.onchange=$('termState').onchange=termFind.oninput=displayTerms;
       $('termClear').onclick=()=>{pickedTerms.clear();selectionSummary();displayTerms();$('termStatus').textContent='';};
       displayTerms();buttons();
     }catch(error){$('termStatus').textContent=error.message;}
@@ -219,8 +276,7 @@ function setupArticles(){
   const ref=()=>({slug:current.slug,revision:current.revision});
   let drafts=[], current=null, dirty=false, busy=false, initialized=false;
   function buttons(){
-    $('writerRun').disabled=busy||!templates.length||!vocabulary||!options;
-    writer.disabled=brief.disabled=busy;
+
     const state=current?.status??'draft', locked=state!=='draft';
     for(const field of form.querySelectorAll('input,textarea'))field.readOnly=busy||locked||(field.name==='slug'&&!!current);
     $('draftMeta').disabled=busy||locked||!options;
@@ -384,7 +440,7 @@ function setupArticles(){
   });
   function init(){
     if(initialized||$('articlePanel').hidden)return;
-    initialized=true;buttons();loadArticles(0);loadDrafts();loadTerms();loadTemplates();
+    initialized=true;buttons();loadArticles(0);loadDrafts();loadTerms();totals();
   }
   window.addEventListener('hashchange',init);init();
 }

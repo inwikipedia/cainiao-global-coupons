@@ -2,7 +2,7 @@
 // pass so a navigation link never masks a later editorial link to the same URL.
 const voidTag = /^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/;
 const chromeTag = /^(?:nav|header|footer|aside)$/;
-const chromeName = /(?:^|[\s_-])(?:nav|navigation|header|footer|breadcrumbs?|crumbs?|trail|related|languages?|lang|locales?)(?=$|[\s_-])/i;
+const chromeName = /(?:^|[\s_-])(?:nav|navigation|header|footer|breadcrumbs?|crumbs?|trail|related|translation|languages?|lang|locales?)(?=$|[\s_-])/i;
 const token = /<!--[\s\S]*?-->|<(script|style|textarea|title|iframe)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<(\/?)([a-z][\w:-]*)((?:[^"'<>]|"[^"]*"|'[^']*')*)>/gi;
 const attribute = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
 
@@ -32,6 +32,7 @@ function scan(html, visit) {
       let match;
       while ((match = attribute.exec(attrs))) {
         const key = match[1].toLowerCase(), value = match[2] ?? match[3] ?? match[4] ?? '';
+        if (key === 'hreflang' && tag === 'a') chrome = true;
         if (key === 'href') href ??= value;
         if (key === 'id' && value === 'related') parent.related = true;
         if (key === 'class' || key === 'id' || key === 'aria-label' || key === 'role') {

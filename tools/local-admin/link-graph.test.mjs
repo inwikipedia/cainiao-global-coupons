@@ -85,3 +85,8 @@ test('offline sitemap inventory: one read per page, consistent edge totals', t =
   assert.equal(totals.allIncoming, totals.allOutgoing);
   assert.equal(totals.broken, 0);
 });
+
+test('translation switches are navigation, not contextual recommendations',()=>{
+  const graph=fixture({'/a/':'<a class="translation-link" href="/en/a/">English</a><a hreflang="ja" href="/ja/a/">日本語</a>','/en/a/':'','/ja/a/':''});
+  assert.deepEqual(graph.get('/a/').outgoing,[]);assert.equal(graph.get('/a/').allOutgoing,2);
+});
