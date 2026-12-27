@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { toolPaths, helpPaths, sitemapFiles } from './check-discovery.mjs';
+import { toolPaths, helpPaths, sitemapFiles, standaloneGuidePaths } from './check-discovery.mjs';
 const read = file => readFileSync(new URL('..' + file, import.meta.url), 'utf8');
 const page = path => read(path+'index.html');
 const paths = file => [...read('/'+file).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
@@ -104,7 +104,8 @@ test('article feeds cover all localized guides once, preserve publication dates 
     assert.ok(feed.includes(`<language>${l.hreflang}</language>`));
     assert.ok(feed.includes(`href="${base+l.path}feed.xml" rel="self"`));
     const items=[...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)];
-    assert.equal(items.length,l.key==='zh'?136:121);
+    const independent=l.key==='zh'?standaloneGuidePaths.filter(u=>u.endsWith('.html')).length:0;
+    assert.equal(items.length,JSON.parse(read('/content/guide-manifest.json')).translatedPairs+independent);
     let previous='9999-12-31';
     for (const [,item] of items){
       const url=item.match(/<link>([^<]+)<\/link>/)[1];

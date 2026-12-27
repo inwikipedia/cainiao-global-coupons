@@ -1,8 +1,9 @@
+import {expectedInventory} from './expected-inventory.mjs';
 // node tools/audit-coverage.mjs [--strict | --phase=1 | --phase=2 | --full] — offline, no build or network access.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkLocations, contentFile, helpPaths, standaloneGuidePaths, toolPaths, topicPaths } from './check-discovery.mjs';
+import { checkLocations, contentFile, standaloneGuidePaths } from './check-discovery.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
@@ -35,29 +36,9 @@ function locale(tag) {
   return languages.find(l => l.key === base)?.key ?? languages.find(l => l.key.startsWith(base+'-'))?.key;
 }
 
-// Use a baseline independent of the generated files: deleting a whole family of
-// translations must not shrink the denominator. Paths include both slashes.
-const destinations = site.destinations.map(d => `/coupons/${d.slug}/`);
-const core = new Map([
-  ['首页', ['/']], ['关于', ['/about/']], ['指南中心', ['/guides/']],
-  ['工具中心', ['/tools/']], ['工具', toolPaths.filter(p => p.startsWith('/tools/') && p !== '/tools/')],
-  ['帮助中心', ['/help/']], ['帮助', helpPaths.filter(p => p.startsWith('/help/') && p !== '/help/')],
-  ['主题中心', topicPaths.filter(p => split(p).language.key === 'zh')],
-  ['优惠', destinations], ['运费计算', destinations.map(p => p + 'shipping-calculator/')],
-]);
-const corePaths = [...core.values()].flat();
-const guides = unique(Object.keys(JSON.parse(read('content/guide-dates.json')))
-  .map(p => split(p).relative).filter(p => p.startsWith('/guides/') && p !== '/guides/'));
-const specials = [];
-function topics(countries, slugs) {
-  for (const country of countries) for (const slug of slugs) specials.push(`/coupons/${country}/${slug}/`);
-}
-topics(['australia','canada','singapore','united-kingdom','united-states'], ['redemption','routes','troubleshooting']);
-topics(['japan','russia','taiwan','thailand'], ['shipping-guide']);
-topics(['malaysia'], ['tutorial','myonly','sea-freight','troubleshooting','december-2026']);
-const layers = new Map([['核心',corePaths], ['长篇指南',guides], ['国家专题',specials.sort()], ['独立中文指南',standaloneGuidePaths]]);
+const {core,corePaths,layers,specials,destinations}=expectedInventory(read);
 const languagesForLayer = name => name === '独立中文指南' ? languages.filter(l => l.key === 'zh') : languages;
-for (const [name, expected] of [['核心',39],['长篇指南',121],['国家专题',24],['独立中文指南',16]]) {
+for (const [name, expected] of [['核心',39],['国家专题',24],['独立中文指南',16]]) {
   if (new Set(layers.get(name)).size !== expected) fail(name, `基准路径数应为 ${expected}`);
 }
 

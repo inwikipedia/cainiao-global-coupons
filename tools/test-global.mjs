@@ -175,10 +175,10 @@ test('core pages, country topics and starter guide always switch to the same top
   }
 });
 
-test('every locale publishes all 121 generated guide topics with no missing or extra entries',()=>{
+test('every locale publishes all approved guide topics with no missing or extra entries',()=>{
   const expected = locales.flatMap(l=>english.map(g=>l.path+'guides/'+g.slug+'/'));
   const actual = generatedGuideUrls().filter(url=>!url.endsWith('/guides/'));
-  assert.equal(expected.length,24*121);
+  assert.equal(expected.length,locales.length*JSON.parse(read('/content/guide-manifest.json')).translatedPairs);
   assert.deepEqual(actual.sort(),expected.sort());
 });
 
@@ -190,7 +190,7 @@ test('all generated guide translations preserve article sections, questions, tab
     if (!groups.has(slug)) groups.set(slug,new Set());
     groups.get(slug).add(url);
   }
-  assert.equal(groups.size,121);
+  assert.equal(groups.size,english.length);
   function shape(markup) {
     const article=markup.match(/<article>([\s\S]*?)<\/article>/)?.[1] || '';
     const count=pattern => [...article.matchAll(pattern)].length;

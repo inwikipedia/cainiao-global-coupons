@@ -1,3 +1,4 @@
+import {expectedInventory} from './expected-inventory.mjs';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -43,7 +44,9 @@ export function auditPublishers(read = readFile) {
       } catch (e) { errors.push(`${path}: ${e.message}`); }
     }
   }
-  if (paths.size !== 4432) errors.push(`sitemaps: expected 4432 pages, found ${paths.size}`);
+  const expected=expectedInventory(read).paths;
+  for(const url of expected) if(!paths.has(url)) errors.push(`sitemaps: missing ${url}`);
+  for(const url of paths) if(!expected.has(url)) errors.push(`sitemaps: unregistered ${url}`);
   return { errors, count: paths.size };
 }
 
