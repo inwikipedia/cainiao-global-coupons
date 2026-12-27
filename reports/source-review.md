@@ -1,6 +1,6 @@
 # 来源复核队列
 
-基准日：2026-12-25（Asia/Shanghai）｜扫描 4432 页｜登记 38 项｜已过期 0，今日到期 0，临期 12，正常 26｜未引用 0 项
+基准日：2026-12-27（Asia/Shanghai）｜扫描 4446 页｜登记 38 项｜已过期 0，今日到期 0，临期 11，正常 27｜未引用 0 项
 
 到期日 = checked + 表列周期（自然日）。提前 7 天提醒，到期次日算过期。过期只警告。
 
@@ -8,156 +8,46 @@
 
 | 状态 | 国家/地区 | 主题 | 来源 ID | 上次复核 | 周期（天） | 到期日 | 剩余天数 | 引用页数 |
 | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 临期 | 澳大利亚 | 进口与清关 | au-abf-importing | 2026-11-30 | 30 | 2026-12-30 | 5 | 96 |
-| 临期 | 加拿大 | 进口与清关 | ca-cbsa-importing-by-mail | 2026-11-30 | 30 | 2026-12-30 | 5 | 72 |
-| 临期 | 加拿大 | 禁限运与产品监管 | ca-cbsa-restricted-goods | 2026-11-30 | 30 | 2026-12-30 | 5 | 72 |
-| 临期 | 日本 | 关税与进口税 | jp-customs-low-value-imports | 2026-11-30 | 30 | 2026-12-30 | 5 | 192 |
-| 临期 | 日本 | 食品与检疫 | jp-maff-animal-products | 2026-11-30 | 30 | 2026-12-30 | 5 | 72 |
-| 临期 | 马来西亚 | 进口与清关 | my-customs-portal | 2026-11-30 | 30 | 2026-12-30 | 5 | 24 |
-| 临期 | 新加坡 | 禁限运与产品监管 | sg-hsa-cosmetic-products | 2026-11-30 | 30 | 2026-12-30 | 5 | 72 |
-| 临期 | 新加坡 | 食品与检疫 | sg-sfa-private-food | 2026-11-30 | 30 | 2026-12-30 | 5 | 96 |
-| 临期 | 泰国 | 进口与清关 | th-customs-postal-import | 2026-11-30 | 30 | 2026-12-30 | 5 | 72 |
-| 临期 | 美国 | 进口与清关 | us-cbp-ecommerce | 2026-11-30 | 30 | 2026-12-30 | 5 | 72 |
-| 临期 | 美国 | 食品与检疫 | us-fda-food-imports | 2026-11-30 | 30 | 2026-12-30 | 5 | 24 |
-| 临期 | 美国 | 禁限运与产品监管 | us-fda-personal-importation | 2026-11-30 | 30 | 2026-12-30 | 5 | 120 |
-| 正常 | 加拿大 | 食品与检疫 | ca-cfia-food-imports | 2026-12-16 | 30 | 2027-01-15 | 21 | 24 |
-| 正常 | 全球 | 航空危险品 | iata-batteries | 2026-12-16 | 30 | 2027-01-15 | 21 | 242 |
-| 正常 | 日本 | 食品与检疫 | jp-mhlw-imported-food | 2026-12-16 | 30 | 2027-01-15 | 21 | 96 |
-| 正常 | 新加坡 | 禁限运与产品监管 | sg-customs-controlled-prohibited | 2026-12-16 | 30 | 2027-01-15 | 21 | 144 |
-| 正常 | 新加坡 | 关税与进口税 | sg-customs-dutiable-goods | 2026-12-16 | 30 | 2027-01-15 | 21 | 48 |
-| 正常 | 新加坡 | 进口与清关 | sg-customs-import-overview | 2026-12-16 | 30 | 2027-01-15 | 21 | 72 |
-| 正常 | 新加坡 | 食品与检疫 | sg-sfa-food-import-requirements | 2026-12-16 | 30 | 2027-01-15 | 21 | 48 |
-| 正常 | 泰国 | 禁限运与产品监管 | th-customs-restricted-prohibited | 2026-12-16 | 30 | 2027-01-15 | 21 | 99 |
-| 正常 | 澳大利亚 | 食品与检疫 | au-daff-post | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 澳大利亚 | 食品与检疫 | au-daff-timber | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 加拿大 | 关税与进口税 | ca-cbsa-mail-courier-duty | 2026-12-25 | 30 | 2027-01-24 | 30 | 168 |
-| 正常 | 加拿大 | 食品与检疫 | ca-cfia-personal-food | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 加拿大 | 关税与进口税 | ca-cra-import-tax | 2026-12-25 | 30 | 2027-01-24 | 30 | 51 |
-| 正常 | 英国 | 关税与进口税 | gb-hmrc-parcels | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 日本 | 禁限运与产品监管 | jp-customs-prohibited-goods | 2026-12-25 | 30 | 2027-01-24 | 30 | 144 |
-| 正常 | 马来西亚 | 关税与进口税 | my-rmcd-lvg | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 俄罗斯 | 进口与清关 | ru-eec-personal | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 新加坡 | 关税与进口税 | sg-iras-lvg | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 泰国 | 进口与清关 | th-customs-post | 2026-12-25 | 30 | 2027-01-24 | 30 | 48 |
-| 正常 | 泰国 | 关税与进口税 | th-revenue-vat | 2026-12-25 | 30 | 2027-01-24 | 30 | 24 |
-| 正常 | 中国台湾 | 进口与清关 | tw-customs-consignee-authentication | 2026-12-25 | 30 | 2027-01-24 | 30 | 96 |
-| 正常 | 美国 | 进口与清关 | us-cbp-internet-purchases | 2026-12-25 | 30 | 2027-01-24 | 30 | 216 |
-| 正常 | 全球 | 集运服务 | cainiao-consolidation | 2026-11-30 | 60 | 2027-01-29 | 35 | 1709 |
-| 正常 | 全球 | 物流查询 | cainiao-tracking | 2026-12-16 | 60 | 2027-02-14 | 51 | 94 |
-| 正常 | 全球 | 邮政地址 | upu-addressing-solutions | 2026-11-30 | 90 | 2027-02-28 | 65 | 216 |
-| 正常 | 全球 | 计费重量 | dhl-volumetric-weight | 2026-12-16 | 90 | 2027-03-16 | 81 | 72 |
+| 临期 | 加拿大 | 进口与清关 | ca-cbsa-importing-by-mail | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
+| 临期 | 加拿大 | 禁限运与产品监管 | ca-cbsa-restricted-goods | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
+| 临期 | 日本 | 关税与进口税 | jp-customs-low-value-imports | 2026-11-30 | 30 | 2026-12-30 | 3 | 193 |
+| 临期 | 日本 | 食品与检疫 | jp-maff-animal-products | 2026-11-30 | 30 | 2026-12-30 | 3 | 73 |
+| 临期 | 马来西亚 | 进口与清关 | my-customs-portal | 2026-11-30 | 30 | 2026-12-30 | 3 | 24 |
+| 临期 | 新加坡 | 禁限运与产品监管 | sg-hsa-cosmetic-products | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
+| 临期 | 新加坡 | 食品与检疫 | sg-sfa-private-food | 2026-11-30 | 30 | 2026-12-30 | 3 | 96 |
+| 临期 | 泰国 | 进口与清关 | th-customs-postal-import | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
+| 临期 | 美国 | 进口与清关 | us-cbp-ecommerce | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
+| 临期 | 美国 | 食品与检疫 | us-fda-food-imports | 2026-11-30 | 30 | 2026-12-30 | 3 | 24 |
+| 临期 | 美国 | 禁限运与产品监管 | us-fda-personal-importation | 2026-11-30 | 30 | 2026-12-30 | 3 | 120 |
+| 正常 | 加拿大 | 食品与检疫 | ca-cfia-food-imports | 2026-12-16 | 30 | 2027-01-15 | 19 | 24 |
+| 正常 | 全球 | 航空危险品 | iata-batteries | 2026-12-16 | 30 | 2027-01-15 | 19 | 242 |
+| 正常 | 日本 | 食品与检疫 | jp-mhlw-imported-food | 2026-12-16 | 30 | 2027-01-15 | 19 | 97 |
+| 正常 | 新加坡 | 禁限运与产品监管 | sg-customs-controlled-prohibited | 2026-12-16 | 30 | 2027-01-15 | 19 | 144 |
+| 正常 | 新加坡 | 关税与进口税 | sg-customs-dutiable-goods | 2026-12-16 | 30 | 2027-01-15 | 19 | 48 |
+| 正常 | 新加坡 | 进口与清关 | sg-customs-import-overview | 2026-12-16 | 30 | 2027-01-15 | 19 | 72 |
+| 正常 | 新加坡 | 食品与检疫 | sg-sfa-food-import-requirements | 2026-12-16 | 30 | 2027-01-15 | 19 | 48 |
+| 正常 | 泰国 | 禁限运与产品监管 | th-customs-restricted-prohibited | 2026-12-16 | 30 | 2027-01-15 | 19 | 100 |
+| 正常 | 澳大利亚 | 食品与检疫 | au-daff-post | 2026-12-25 | 30 | 2027-01-24 | 28 | 50 |
+| 正常 | 澳大利亚 | 食品与检疫 | au-daff-timber | 2026-12-25 | 30 | 2027-01-24 | 28 | 49 |
+| 正常 | 加拿大 | 关税与进口税 | ca-cbsa-mail-courier-duty | 2026-12-25 | 30 | 2027-01-24 | 28 | 168 |
+| 正常 | 加拿大 | 食品与检疫 | ca-cfia-personal-food | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
+| 正常 | 加拿大 | 关税与进口税 | ca-cra-import-tax | 2026-12-25 | 30 | 2027-01-24 | 28 | 51 |
+| 正常 | 英国 | 关税与进口税 | gb-hmrc-parcels | 2026-12-25 | 30 | 2027-01-24 | 28 | 49 |
+| 正常 | 日本 | 禁限运与产品监管 | jp-customs-prohibited-goods | 2026-12-25 | 30 | 2027-01-24 | 28 | 145 |
+| 正常 | 马来西亚 | 关税与进口税 | my-rmcd-lvg | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
+| 正常 | 俄罗斯 | 进口与清关 | ru-eec-personal | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
+| 正常 | 新加坡 | 关税与进口税 | sg-iras-lvg | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
+| 正常 | 泰国 | 进口与清关 | th-customs-post | 2026-12-25 | 30 | 2027-01-24 | 28 | 49 |
+| 正常 | 泰国 | 关税与进口税 | th-revenue-vat | 2026-12-25 | 30 | 2027-01-24 | 28 | 25 |
+| 正常 | 中国台湾 | 进口与清关 | tw-customs-consignee-authentication | 2026-12-25 | 30 | 2027-01-24 | 28 | 96 |
+| 正常 | 美国 | 进口与清关 | us-cbp-internet-purchases | 2026-12-25 | 30 | 2027-01-24 | 28 | 216 |
+| 正常 | 澳大利亚 | 进口与清关 | au-abf-importing | 2026-12-26 | 30 | 2027-01-25 | 29 | 97 |
+| 正常 | 全球 | 集运服务 | cainiao-consolidation | 2026-11-30 | 60 | 2027-01-29 | 33 | 1711 |
+| 正常 | 全球 | 物流查询 | cainiao-tracking | 2026-12-16 | 60 | 2027-02-14 | 49 | 94 |
+| 正常 | 全球 | 邮政地址 | upu-addressing-solutions | 2026-11-30 | 90 | 2027-02-28 | 63 | 216 |
+| 正常 | 全球 | 计费重量 | dhl-volumetric-weight | 2026-12-16 | 90 | 2027-03-16 | 79 | 72 |
 
 ## 受影响路径
-
-### au-abf-importing
-
-Australian Border Force (ABF) · [澳大利亚进口货物官方指南](<https://www.abf.gov.au/importing-exporting-and-manufacturing/importing>)
-
-Importing Goods into Australia
-
-<details>
-<summary>引用页面：96</summary>
-
-```text
-/ar/guides/australia-customs-and-duties/
-/ar/guides/australia-route-comparison/
-/ar/guides/customs-duties-basics/
-/ar/guides/taobao-shipping-to-australia/
-/bn/guides/australia-customs-and-duties/
-/bn/guides/australia-route-comparison/
-/bn/guides/customs-duties-basics/
-/bn/guides/taobao-shipping-to-australia/
-/en/guides/australia-customs-and-duties/
-/en/guides/australia-route-comparison/
-/en/guides/customs-duties-basics/
-/en/guides/taobao-shipping-to-australia/
-/es/guides/australia-customs-and-duties/
-/es/guides/australia-route-comparison/
-/es/guides/customs-duties-basics/
-/es/guides/taobao-shipping-to-australia/
-/fil/guides/australia-customs-and-duties/
-/fil/guides/australia-route-comparison/
-/fil/guides/customs-duties-basics/
-/fil/guides/taobao-shipping-to-australia/
-/fr-ca/guides/australia-customs-and-duties/
-/fr-ca/guides/australia-route-comparison/
-/fr-ca/guides/customs-duties-basics/
-/fr-ca/guides/taobao-shipping-to-australia/
-/guides/australia-customs-and-duties/
-/guides/australia-route-comparison/
-/guides/customs-duties-basics/
-/guides/taobao-shipping-to-australia/
-/hi/guides/australia-customs-and-duties/
-/hi/guides/australia-route-comparison/
-/hi/guides/customs-duties-basics/
-/hi/guides/taobao-shipping-to-australia/
-/id/guides/australia-customs-and-duties/
-/id/guides/australia-route-comparison/
-/id/guides/customs-duties-basics/
-/id/guides/taobao-shipping-to-australia/
-/ja/guides/australia-customs-and-duties/
-/ja/guides/australia-route-comparison/
-/ja/guides/customs-duties-basics/
-/ja/guides/taobao-shipping-to-australia/
-/km/guides/australia-customs-and-duties/
-/km/guides/australia-route-comparison/
-/km/guides/customs-duties-basics/
-/km/guides/taobao-shipping-to-australia/
-/ko/guides/australia-customs-and-duties/
-/ko/guides/australia-route-comparison/
-/ko/guides/customs-duties-basics/
-/ko/guides/taobao-shipping-to-australia/
-/ms/guides/australia-customs-and-duties/
-/ms/guides/australia-route-comparison/
-/ms/guides/customs-duties-basics/
-/ms/guides/taobao-shipping-to-australia/
-/my/guides/australia-customs-and-duties/
-/my/guides/australia-route-comparison/
-/my/guides/customs-duties-basics/
-/my/guides/taobao-shipping-to-australia/
-/pa/guides/australia-customs-and-duties/
-/pa/guides/australia-route-comparison/
-/pa/guides/customs-duties-basics/
-/pa/guides/taobao-shipping-to-australia/
-/pl/guides/australia-customs-and-duties/
-/pl/guides/australia-route-comparison/
-/pl/guides/customs-duties-basics/
-/pl/guides/taobao-shipping-to-australia/
-/pt/guides/australia-customs-and-duties/
-/pt/guides/australia-route-comparison/
-/pt/guides/customs-duties-basics/
-/pt/guides/taobao-shipping-to-australia/
-/ro/guides/australia-customs-and-duties/
-/ro/guides/australia-route-comparison/
-/ro/guides/customs-duties-basics/
-/ro/guides/taobao-shipping-to-australia/
-/ru/guides/australia-customs-and-duties/
-/ru/guides/australia-route-comparison/
-/ru/guides/customs-duties-basics/
-/ru/guides/taobao-shipping-to-australia/
-/ta/guides/australia-customs-and-duties/
-/ta/guides/australia-route-comparison/
-/ta/guides/customs-duties-basics/
-/ta/guides/taobao-shipping-to-australia/
-/th/guides/australia-customs-and-duties/
-/th/guides/australia-route-comparison/
-/th/guides/customs-duties-basics/
-/th/guides/taobao-shipping-to-australia/
-/ur/guides/australia-customs-and-duties/
-/ur/guides/australia-route-comparison/
-/ur/guides/customs-duties-basics/
-/ur/guides/taobao-shipping-to-australia/
-/vi/guides/australia-customs-and-duties/
-/vi/guides/australia-route-comparison/
-/vi/guides/customs-duties-basics/
-/vi/guides/taobao-shipping-to-australia/
-/zh-tw/guides/australia-customs-and-duties/
-/zh-tw/guides/australia-route-comparison/
-/zh-tw/guides/customs-duties-basics/
-/zh-tw/guides/taobao-shipping-to-australia/
-```
-
-</details>
 
 ### ca-cbsa-importing-by-mail
 
@@ -338,7 +228,7 @@ Japan Customs · [低价值进口货物的关税与消费税免税说明](<https
 Duty and Consumption Tax Exemption for Low-Value Imports
 
 <details>
-<summary>引用页面：192</summary>
+<summary>引用页面：193</summary>
 
 ```text
 /ar/coupons/japan/
@@ -525,6 +415,7 @@ Duty and Consumption Tax Exemption for Low-Value Imports
 /vi/guides/japan-route-comparison/
 /vi/guides/split-shipment-strategy/
 /vi/guides/taobao-shipping-to-japan/
+/zh-guides/japan-jponly-new-year-spring-festival-guide.html
 /zh-tw/coupons/japan/
 /zh-tw/coupons/japan/shipping-calculator/
 /zh-tw/guides/customs-documents/
@@ -544,7 +435,7 @@ Animal Quarantine Service, Ministry of Agriculture, Forestry and Fisheries, Japa
 Bringing Animal Products into Japan by Baggage or International Parcels
 
 <details>
-<summary>引用页面：72</summary>
+<summary>引用页面：73</summary>
 
 ```text
 /ar/guides/food-shipping-options/
@@ -616,6 +507,7 @@ Bringing Animal Products into Japan by Baggage or International Parcels
 /vi/guides/food-shipping-options/
 /vi/guides/japan-customs-and-duties/
 /vi/guides/taobao-shipping-to-japan/
+/zh-guides/japan-jponly-new-year-spring-festival-guide.html
 /zh-tw/guides/food-shipping-options/
 /zh-tw/guides/japan-customs-and-duties/
 /zh-tw/guides/taobao-shipping-to-japan/
@@ -1502,7 +1394,7 @@ Ministry of Health, Labour and Welfare, Japan (MHLW) · [日本进口食品安�
 Imported Food Safety in Japan
 
 <details>
-<summary>引用页面：96</summary>
+<summary>引用页面：97</summary>
 
 ```text
 /ar/guides/food-shipping-options/
@@ -1597,6 +1489,7 @@ Imported Food Safety in Japan
 /vi/guides/japan-customs-and-duties/
 /vi/guides/japan-route-comparison/
 /vi/guides/taobao-shipping-to-japan/
+/zh-guides/japan-jponly-new-year-spring-festival-guide.html
 /zh-tw/guides/food-shipping-options/
 /zh-tw/guides/japan-customs-and-duties/
 /zh-tw/guides/japan-route-comparison/
@@ -1980,7 +1873,7 @@ Thai Customs Department · [泰国限制与禁止进出口物品](<https://www.c
 Restricted and Prohibited Items
 
 <details>
-<summary>引用页面：99</summary>
+<summary>引用页面：100</summary>
 
 ```text
 /ar/guides/prohibited-items-china-shipping/
@@ -2077,6 +1970,7 @@ Restricted and Prohibited Items
 /vi/guides/prohibited-items-list/
 /vi/guides/taobao-shipping-to-thailand/
 /vi/guides/thailand-route-comparison/
+/zh-guides/thailand-thonly-2027-import-duty-guide.html
 /zh-tw/coupons/thailand/
 /zh-tw/guides/prohibited-items-china-shipping/
 /zh-tw/guides/prohibited-items-list/
@@ -2093,7 +1987,7 @@ DAFF Australia · [境外网购物品的邮寄、包装与申报](<https://www.a
 Mailing online purchases to Australia
 
 <details>
-<summary>引用页面：48</summary>
+<summary>引用页面：50</summary>
 
 ```text
 /ar/coupons/australia/
@@ -2142,6 +2036,8 @@ Mailing online purchases to Australia
 /ur/coupons/australia/shipping-calculator/
 /vi/coupons/australia/
 /vi/coupons/australia/shipping-calculator/
+/zh-guides/australia-auonly-february-student-luggage-guide.html
+/zh-guides/australia-auonly-sea-green-line-guide.html
 /zh-tw/coupons/australia/
 /zh-tw/coupons/australia/shipping-calculator/
 ```
@@ -2155,7 +2051,7 @@ DAFF Australia · [个人进口木制品与竹制品的检疫条件](<https://ww
 Personal imports of wood and bamboo products
 
 <details>
-<summary>引用页面：48</summary>
+<summary>引用页面：49</summary>
 
 ```text
 /ar/coupons/australia/
@@ -2204,6 +2100,7 @@ Personal imports of wood and bamboo products
 /ur/coupons/australia/shipping-calculator/
 /vi/coupons/australia/
 /vi/coupons/australia/shipping-calculator/
+/zh-guides/australia-auonly-sea-green-line-guide.html
 /zh-tw/coupons/australia/
 /zh-tw/coupons/australia/shipping-calculator/
 ```
@@ -2526,7 +2423,7 @@ GOV.UK · [境外包裹的增值税、关税与派送收费](<https://www.gov.uk
 VAT, duty and delivery charges on goods sent from abroad
 
 <details>
-<summary>引用页面：48</summary>
+<summary>引用页面：49</summary>
 
 ```text
 /ar/coupons/united-kingdom/
@@ -2575,6 +2472,7 @@ VAT, duty and delivery charges on goods sent from abroad
 /ur/coupons/united-kingdom/shipping-calculator/
 /vi/coupons/united-kingdom/
 /vi/coupons/united-kingdom/shipping-calculator/
+/zh-guides/united-kingdom-gbwx4g-spring-student-luggage-guide.html
 /zh-tw/coupons/united-kingdom/
 /zh-tw/coupons/united-kingdom/shipping-calculator/
 ```
@@ -2588,7 +2486,7 @@ Japan Customs · [日本禁止、管制与限制进口物品](<https://www.custo
 Goods with Prohibitions, Controls and Restrictions
 
 <details>
-<summary>引用页面：144</summary>
+<summary>引用页面：145</summary>
 
 ```text
 /ar/coupons/japan/
@@ -2729,6 +2627,7 @@ Goods with Prohibitions, Controls and Restrictions
 /vi/guides/prohibited-items-china-shipping/
 /vi/guides/prohibited-items-list/
 /vi/guides/sensitive-goods-channels/
+/zh-guides/japan-jponly-new-year-spring-festival-guide.html
 /zh-tw/coupons/japan/
 /zh-tw/coupons/japan/shipping-calculator/
 /zh-tw/guides/japan-customs-and-duties/
@@ -2932,7 +2831,7 @@ Thai Customs Department · [国际邮包进口手续与收件人凭证](<https:/
 International postal clearance and collection documents
 
 <details>
-<summary>引用页面：48</summary>
+<summary>引用页面：49</summary>
 
 ```text
 /ar/coupons/thailand/
@@ -2981,6 +2880,7 @@ International postal clearance and collection documents
 /ur/coupons/thailand/shipping-calculator/
 /vi/coupons/thailand/
 /vi/coupons/thailand/shipping-calculator/
+/zh-guides/thailand-thonly-2027-import-duty-guide.html
 /zh-tw/coupons/thailand/
 /zh-tw/coupons/thailand/shipping-calculator/
 ```
@@ -2994,7 +2894,7 @@ Revenue Department, Thailand · [泰国增值税：进口商品的申报与缴�
 Value Added Tax: filing and payment on imports
 
 <details>
-<summary>引用页面：24</summary>
+<summary>引用页面：25</summary>
 
 ```text
 /ar/guides/thailand-route-comparison/
@@ -3020,6 +2920,7 @@ Value Added Tax: filing and payment on imports
 /th/guides/thailand-route-comparison/
 /ur/guides/thailand-route-comparison/
 /vi/guides/thailand-route-comparison/
+/zh-guides/thailand-thonly-2027-import-duty-guide.html
 /zh-tw/guides/thailand-route-comparison/
 ```
 
@@ -3365,6 +3266,117 @@ Internet Purchases: Import Requirements, Declarations and Duties
 
 </details>
 
+### au-abf-importing
+
+Australian Border Force (ABF) · [澳大利亚进口货物官方指南](<https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import>)
+
+Importing Goods into Australia
+
+<details>
+<summary>引用页面：97</summary>
+
+```text
+/ar/guides/australia-customs-and-duties/
+/ar/guides/australia-route-comparison/
+/ar/guides/customs-duties-basics/
+/ar/guides/taobao-shipping-to-australia/
+/bn/guides/australia-customs-and-duties/
+/bn/guides/australia-route-comparison/
+/bn/guides/customs-duties-basics/
+/bn/guides/taobao-shipping-to-australia/
+/en/guides/australia-customs-and-duties/
+/en/guides/australia-route-comparison/
+/en/guides/customs-duties-basics/
+/en/guides/taobao-shipping-to-australia/
+/es/guides/australia-customs-and-duties/
+/es/guides/australia-route-comparison/
+/es/guides/customs-duties-basics/
+/es/guides/taobao-shipping-to-australia/
+/fil/guides/australia-customs-and-duties/
+/fil/guides/australia-route-comparison/
+/fil/guides/customs-duties-basics/
+/fil/guides/taobao-shipping-to-australia/
+/fr-ca/guides/australia-customs-and-duties/
+/fr-ca/guides/australia-route-comparison/
+/fr-ca/guides/customs-duties-basics/
+/fr-ca/guides/taobao-shipping-to-australia/
+/guides/australia-customs-and-duties/
+/guides/australia-route-comparison/
+/guides/customs-duties-basics/
+/guides/taobao-shipping-to-australia/
+/hi/guides/australia-customs-and-duties/
+/hi/guides/australia-route-comparison/
+/hi/guides/customs-duties-basics/
+/hi/guides/taobao-shipping-to-australia/
+/id/guides/australia-customs-and-duties/
+/id/guides/australia-route-comparison/
+/id/guides/customs-duties-basics/
+/id/guides/taobao-shipping-to-australia/
+/ja/guides/australia-customs-and-duties/
+/ja/guides/australia-route-comparison/
+/ja/guides/customs-duties-basics/
+/ja/guides/taobao-shipping-to-australia/
+/km/guides/australia-customs-and-duties/
+/km/guides/australia-route-comparison/
+/km/guides/customs-duties-basics/
+/km/guides/taobao-shipping-to-australia/
+/ko/guides/australia-customs-and-duties/
+/ko/guides/australia-route-comparison/
+/ko/guides/customs-duties-basics/
+/ko/guides/taobao-shipping-to-australia/
+/ms/guides/australia-customs-and-duties/
+/ms/guides/australia-route-comparison/
+/ms/guides/customs-duties-basics/
+/ms/guides/taobao-shipping-to-australia/
+/my/guides/australia-customs-and-duties/
+/my/guides/australia-route-comparison/
+/my/guides/customs-duties-basics/
+/my/guides/taobao-shipping-to-australia/
+/pa/guides/australia-customs-and-duties/
+/pa/guides/australia-route-comparison/
+/pa/guides/customs-duties-basics/
+/pa/guides/taobao-shipping-to-australia/
+/pl/guides/australia-customs-and-duties/
+/pl/guides/australia-route-comparison/
+/pl/guides/customs-duties-basics/
+/pl/guides/taobao-shipping-to-australia/
+/pt/guides/australia-customs-and-duties/
+/pt/guides/australia-route-comparison/
+/pt/guides/customs-duties-basics/
+/pt/guides/taobao-shipping-to-australia/
+/ro/guides/australia-customs-and-duties/
+/ro/guides/australia-route-comparison/
+/ro/guides/customs-duties-basics/
+/ro/guides/taobao-shipping-to-australia/
+/ru/guides/australia-customs-and-duties/
+/ru/guides/australia-route-comparison/
+/ru/guides/customs-duties-basics/
+/ru/guides/taobao-shipping-to-australia/
+/ta/guides/australia-customs-and-duties/
+/ta/guides/australia-route-comparison/
+/ta/guides/customs-duties-basics/
+/ta/guides/taobao-shipping-to-australia/
+/th/guides/australia-customs-and-duties/
+/th/guides/australia-route-comparison/
+/th/guides/customs-duties-basics/
+/th/guides/taobao-shipping-to-australia/
+/ur/guides/australia-customs-and-duties/
+/ur/guides/australia-route-comparison/
+/ur/guides/customs-duties-basics/
+/ur/guides/taobao-shipping-to-australia/
+/vi/guides/australia-customs-and-duties/
+/vi/guides/australia-route-comparison/
+/vi/guides/customs-duties-basics/
+/vi/guides/taobao-shipping-to-australia/
+/zh-guides/australia-auonly-sea-green-line-guide.html
+/zh-tw/guides/australia-customs-and-duties/
+/zh-tw/guides/australia-route-comparison/
+/zh-tw/guides/customs-duties-basics/
+/zh-tw/guides/taobao-shipping-to-australia/
+```
+
+</details>
+
 ### cainiao-consolidation
 
 菜鸟 · [菜鸟集运官方服务入口](<https://shipping.conso.cainiao.com/>)
@@ -3372,7 +3384,7 @@ Internet Purchases: Import Requirements, Declarations and Duties
 Cainiao Consolidation — Official Service Portal
 
 <details>
-<summary>引用页面：1709</summary>
+<summary>引用页面：1711</summary>
 
 ```text
 /
@@ -4914,6 +4926,8 @@ Cainiao Consolidation — Official Service Portal
 /vi/help/problems/
 /vi/help/restrictions/
 /vi/help/tracking/
+/zh-guides/japan-jponly-new-year-spring-festival-guide.html
+/zh-guides/spring-festival-2027-consolidation-deadlines.html
 /zh-tw/
 /zh-tw/about/
 /zh-tw/coupons/australia/

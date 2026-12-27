@@ -32,11 +32,11 @@ function direct(from, to) {
   page(to); // A matching href alone does not prove the target exists.
 }
 
-test('entry inventory: 24 distinct homes and 14 distinct subarticles', () => {
+test('entry inventory: 24 distinct homes and 28 distinct subarticles', () => {
   assert.equal(homes.length, 24);
   assert.equal(new Set(homes).size, 24);
-  assert.equal(children.length, 14);
-  assert.equal(new Set(children).size, 14);
+  assert.equal(children.length, 28);
+  assert.equal(new Set(children).size, 28);
 });
 
 for (const home of homes) {

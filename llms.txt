@@ -8,6 +8,7 @@
 - 2904 guide pages (121 Simplified Chinese, 121 English, 121 Traditional Chinese and 2541 other localized articles)
 - 121 Chinese–English pairs, including 20 originally written in English; 121 Traditional Chinese editions
 - 24 homepage languages (zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms, ta, pa, vi, fil, ar, ko, pt, ur, pl, ro, bn, hi, id, my, km); full guide library in Chinese and English
+- 29 standalone Simplified Chinese guides and 1 standalone Chinese guide index
 - No sign-up, no payment and no order processing on this site
 
 ## Topic hubs
@@ -87,13 +88,321 @@
 
 ## Shipping help
 
-- [集运帮助](https://cainiao-coupons.biggemedtech.com/help/)
-- [Shipping help](https://cainiao-coupons.biggemedtech.com/en/help/)
+- [集运帮助中心](https://cainiao-coupons.biggemedtech.com/help/): 寄件前核对物品，发货后读懂物流状态，遇到异常时找到下一步。
+- [物流查询与状态解析](https://cainiao-coupons.biggemedtech.com/help/tracking/): 前往官方渠道查件，或输入中英文物流状态查看含义和下一步。
+- [包裹异常处理](https://cainiao-coupons.biggemedtech.com/help/problems/): 按仓库、清关和派送阶段查找问题，准备联系相关方所需的资料。
+- [禁运与限寄物品](https://cainiao-coupons.biggemedtech.com/help/restrictions/): 按商品类别查找寄送前需要确认的条件。最终以目的地和所选线路的要求为准。
+- [Shipping help](https://cainiao-coupons.biggemedtech.com/en/help/): Check items before shipping, interpret tracking updates and find out who to contact.
+- [Parcel tracking](https://cainiao-coupons.biggemedtech.com/en/help/tracking/): Track a parcel on the official site or look up a status in English or Chinese.
+- [Shipping problems](https://cainiao-coupons.biggemedtech.com/en/help/problems/): Find next steps and supporting documents for warehouse, customs and delivery issues.
+- [Shipping restrictions](https://cainiao-coupons.biggemedtech.com/en/help/restrictions/): Look up an item category and check the requirements for your route and destination.
+- [国際配送ヘルプセンター](https://cainiao-coupons.biggemedtech.com/ja/help/): 荷物の追跡、まとめ配送のトラブル、発送前の品目確認に役立つ情報です。
+- [追跡ステータスの見方](https://cainiao-coupons.biggemedtech.com/ja/help/tracking/): 倉庫までの配送、国際輸送、現地配送のどの追跡番号かを確認し、最新の記録を見てください。
+- [まとめ配送のトラブル対処法](https://cainiao-coupons.biggemedtech.com/ja/help/problems/): 追跡番号と画面のスクリーンショットを用意し、状況に応じた窓口に連絡しましょう。
+- [発送禁止品と制限品](https://cainiao-coupons.biggemedtech.com/ja/help/restrictions/): 購入前に、配送先の輸入規制と利用する配送ルートの引受条件を両方確認してください。
+- [ศูนย์ช่วยเหลือด้านการจัดส่ง](https://cainiao-coupons.biggemedtech.com/th/help/): ติดตามพัสดุ แก้ปัญหาการรวมพัสดุ และตรวจสอบข้อจำกัดก่อนสั่งซื้อ
+- [ความหมายของสถานะพัสดุ](https://cainiao-coupons.biggemedtech.com/th/help/tracking/): ดูว่าเลขติดตามใช้สำหรับการส่งไปคลัง การขนส่งระหว่างประเทศ หรือการนำจ่ายในพื้นที่ แล้วอ่านสถานะล่าสุด
+- [ปัญหาการรวมพัสดุ](https://cainiao-coupons.biggemedtech.com/th/help/problems/): เตรียมเลขติดตามและภาพหน้าจอก่อนติดต่อผู้รับผิดชอบตามปัญหาที่พบ
+- [สินค้าต้องห้ามและสินค้าที่มีข้อจำกัด](https://cainiao-coupons.biggemedtech.com/th/help/restrictions/): ตรวจสอบทั้งกฎการนำเข้าของปลายทางและเงื่อนไขการรับสินค้าของเส้นทางที่เลือก
+- [Помощь по доставке](https://cainiao-coupons.biggemedtech.com/ru/help/): Узнайте, где посылка, как решить проблему при объединении отправлений и что проверить до покупки.
+- [Статусы отслеживания](https://cainiao-coupons.biggemedtech.com/ru/help/tracking/): Уточните, к какому этапу относится трек-номер: до склада, международная перевозка или доставка по месту назначения. Проверьте последнюю запись.
+- [Проблемы при объединении посылок](https://cainiao-coupons.biggemedtech.com/ru/help/problems/): Подготовьте трек-номер и снимок экрана, затем выберите, к кому обратиться.
+- [Запрещённые товары и ограничения](https://cainiao-coupons.biggemedtech.com/ru/help/restrictions/): До покупки проверьте правила ввоза в страну назначения и условия приёма на выбранном маршруте.
+- [Centre d’aide à l’expédition](https://cainiao-coupons.biggemedtech.com/fr-ca/help/): Suivez un colis, réglez un problème de regroupement ou vérifiez les restrictions avant l’achat.
+- [Comprendre le suivi d’un colis](https://cainiao-coupons.biggemedtech.com/fr-ca/help/tracking/): Repérez le dernier statut et vérifiez si le numéro correspond au trajet vers l’entrepôt, au transport international ou à la livraison locale.
+- [Problèmes de regroupement de colis](https://cainiao-coupons.biggemedtech.com/fr-ca/help/problems/): Préparez votre numéro de suivi et une capture d’écran avant de joindre le service concerné.
+- [Articles interdits ou réglementés](https://cainiao-coupons.biggemedtech.com/fr-ca/help/restrictions/): Vérifiez les règles d’importation à destination et les conditions du transporteur pour le trajet choisi.
+- [集運幫助中心](https://cainiao-coupons.biggemedtech.com/zh-tw/help/): 看懂物流進度、處理包裹異常，並在下單前查核寄送限制。
+- [物流狀態怎麼看？](https://cainiao-coupons.biggemedtech.com/zh-tw/help/tracking/): 先分清境內、國際與當地配送單號，再對照最後一筆紀錄。
+- [集運遇到問題怎麼辦？](https://cainiao-coupons.biggemedtech.com/zh-tw/help/problems/): 備妥單號和截圖，依問題找倉庫或配送業者處理。
+- [禁運品與限制寄送物品](https://cainiao-coupons.biggemedtech.com/zh-tw/help/restrictions/): 寄送前要同時確認目的地進口規定與所選路線的收件條件。
+- [Centro de ayuda para envíos](https://cainiao-coupons.biggemedtech.com/es/help/): Consulta el estado de tu paquete, resuelve problemas al agrupar envíos y revisa las restricciones antes de comprar.
+- [Estados del seguimiento](https://cainiao-coupons.biggemedtech.com/es/help/tracking/): Identifica si el número corresponde al tramo hasta el almacén, al transporte internacional o al reparto local. Luego revisa el último registro.
+- [Problemas al consolidar envíos](https://cainiao-coupons.biggemedtech.com/es/help/problems/): Ten a mano el número de seguimiento y una captura de pantalla para contactar con el equipo indicado.
+- [Artículos prohibidos y restringidos](https://cainiao-coupons.biggemedtech.com/es/help/restrictions/): Comprueba las normas de importación del destino y las condiciones de aceptación de la ruta elegida.
+- [Pusat bantuan penghantaran](https://cainiao-coupons.biggemedtech.com/ms/help/): Jejaki bungkusan, selesaikan masalah penggabungan dan semak sekatan sebelum membeli.
+- [Maksud status penghantaran](https://cainiao-coupons.biggemedtech.com/ms/help/tracking/): Kenal pasti sama ada nombor penjejakan itu untuk perjalanan ke gudang, penghantaran antarabangsa atau penghantaran tempatan. Semak rekod terkini.
+- [Masalah penggabungan bungkusan](https://cainiao-coupons.biggemedtech.com/ms/help/problems/): Sediakan nombor penjejakan dan tangkap layar sebelum menghubungi pihak yang berkenaan.
+- [Barang larangan dan barang terhad](https://cainiao-coupons.biggemedtech.com/ms/help/restrictions/): Semak peraturan import di destinasi serta syarat penerimaan barang bagi laluan yang dipilih.
+- [பார்சல் அனுப்புவதற்கான உதவி மையம்](https://cainiao-coupons.biggemedtech.com/ta/help/): பார்சலைக் கண்காணிக்கவும், பார்சல்களைச் சேர்த்து அனுப்பும் சிக்கல்களைத் தீர்க்கவும், வாங்கும் முன் கட்டுப்பாடுகளைச் சரிபார்க்கவும்.
+- [பார்சல் நிலைகளின் பொருள்](https://cainiao-coupons.biggemedtech.com/ta/help/tracking/): கண்காணிப்பு எண் கிடங்கு வரையிலான பயணம், சர்வதேசப் போக்குவரத்து அல்லது உள்ளூர் விநியோகம் ஆகியவற்றில் எதற்கானது எனப் பார்த்து, கடைசிப் பதிவைப் படிக்கவும்.
+- [பார்சல்களைச் சேர்த்து அனுப்புவதில் சிக்கல்கள்](https://cainiao-coupons.biggemedtech.com/ta/help/problems/): சம்பந்தப்பட்ட குழுவைத் தொடர்புகொள்ளும் முன் கண்காணிப்பு எண்ணையும் திரைப்பிடிப்பையும் தயாராக வைத்திருக்கவும்.
+- [தடை செய்யப்பட்ட மற்றும் கட்டுப்பாடுள்ள பொருட்கள்](https://cainiao-coupons.biggemedtech.com/ta/help/restrictions/): சேருமிடத்தின் இறக்குமதி விதிகளையும் தேர்ந்தெடுத்த வழித்தடத்தில் பொருட்களை ஏற்கும் நிபந்தனைகளையும் சரிபார்க்கவும்.
+- [ਸ਼ਿਪਿੰਗ ਸਹਾਇਤਾ ਕੇਂਦਰ](https://cainiao-coupons.biggemedtech.com/pa/help/): ਪਾਰਸਲ ਦੀ ਸਥਿਤੀ ਦੇਖੋ, ਪਾਰਸਲ ਇਕੱਠੇ ਭੇਜਣ ਦੀਆਂ ਮੁਸ਼ਕਲਾਂ ਹੱਲ ਕਰੋ ਅਤੇ ਖ਼ਰੀਦਣ ਤੋਂ ਪਹਿਲਾਂ ਪਾਬੰਦੀਆਂ ਜਾਂਚੋ।
+- [ਟ੍ਰੈਕਿੰਗ ਦੀਆਂ ਵੱਖ-ਵੱਖ ਸਥਿਤੀਆਂ ਦਾ ਮਤਲਬ](https://cainiao-coupons.biggemedtech.com/pa/help/tracking/): ਪਹਿਲਾਂ ਦੇਖੋ ਕਿ ਟ੍ਰੈਕਿੰਗ ਨੰਬਰ ਗੋਦਾਮ ਤੱਕ ਦੀ ਡਿਲੀਵਰੀ, ਅੰਤਰਰਾਸ਼ਟਰੀ ਢੋਆ-ਢੁਆਈ ਜਾਂ ਸਥਾਨਕ ਡਿਲੀਵਰੀ ਦਾ ਹੈ। ਫਿਰ ਤਾਜ਼ਾ ਜਾਣਕਾਰੀ ਪੜ੍ਹੋ।
+- [ਪਾਰਸਲ ਇਕੱਠੇ ਭੇਜਣ ਵਿੱਚ ਮੁਸ਼ਕਲਾਂ](https://cainiao-coupons.biggemedtech.com/pa/help/problems/): ਸਬੰਧਤ ਟੀਮ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਟ੍ਰੈਕਿੰਗ ਨੰਬਰ ਅਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਤਿਆਰ ਰੱਖੋ।
+- [ਮਨਾਹੀ ਵਾਲੀਆਂ ਅਤੇ ਸ਼ਰਤਾਂ ਅਧੀਨ ਵਸਤਾਂ](https://cainiao-coupons.biggemedtech.com/pa/help/restrictions/): ਜਿੱਥੇ ਸਾਮਾਨ ਭੇਜਣਾ ਹੈ ਉੱਥੋਂ ਦੇ ਆਯਾਤ ਨਿਯਮ ਅਤੇ ਚੁਣੇ ਰੂਟ ਉੱਤੇ ਸਾਮਾਨ ਸਵੀਕਾਰ ਕਰਨ ਦੀਆਂ ਸ਼ਰਤਾਂ ਜਾਂਚੋ।
+- [Trung tâm trợ giúp vận chuyển](https://cainiao-coupons.biggemedtech.com/vi/help/): Theo dõi kiện hàng, xử lý sự cố khi gộp kiện và kiểm tra hạn chế trước khi mua.
+- [Ý nghĩa trạng thái vận chuyển](https://cainiao-coupons.biggemedtech.com/vi/help/tracking/): Xác định mã vận đơn thuộc chặng đến kho, chặng quốc tế hay chặng giao tại nơi nhận rồi xem cập nhật mới nhất.
+- [Sự cố khi gộp kiện](https://cainiao-coupons.biggemedtech.com/vi/help/problems/): Chuẩn bị mã vận đơn và ảnh chụp màn hình để liên hệ đúng bộ phận phụ trách.
+- [Hàng cấm và hàng hạn chế vận chuyển](https://cainiao-coupons.biggemedtech.com/vi/help/restrictions/): Kiểm tra cả quy định nhập khẩu tại nơi nhận và điều kiện nhận hàng của tuyến đã chọn.
+- [Gabay sa pagpapadala](https://cainiao-coupons.biggemedtech.com/fil/help/): Subaybayan ang pakete, lutasin ang problema sa pagsasama ng mga pakete at alamin ang mga limitasyon bago bumili.
+- [Kahulugan ng status ng pakete](https://cainiao-coupons.biggemedtech.com/fil/help/tracking/): Tingnan kung ang tracking number ay para sa biyahe papuntang bodega, sa ibang bansa o sa lokal na paghahatid. Basahin ang huling update.
+- [Mga problema sa pagsasama ng mga pakete](https://cainiao-coupons.biggemedtech.com/fil/help/problems/): Ihanda ang tracking number at screenshot bago makipag-ugnayan sa kinauukulan.
+- [Mga bawal at may limitasyong ipadala](https://cainiao-coupons.biggemedtech.com/fil/help/restrictions/): Suriin ang mga patakaran sa pag-angkat sa destinasyon at ang mga kondisyon ng pagtanggap sa napiling ruta.
+- [مركز مساعدة الشحن](https://cainiao-coupons.biggemedtech.com/ar/help/): تتبّع طردك وحلّ مشكلات تجميع الشحنات وتحقّق من القيود قبل الشراء.
+- [معاني حالات التتبّع](https://cainiao-coupons.biggemedtech.com/ar/help/tracking/): حدّد ما إذا كان رقم التتبّع يخص النقل إلى المستودع أو الشحن الدولي أو التوصيل المحلي، ثم راجع آخر تحديث.
+- [مشكلات تجميع الشحنات](https://cainiao-coupons.biggemedtech.com/ar/help/problems/): جهّز رقم التتبّع ولقطة شاشة قبل التواصل مع الجهة المعنية بالمشكلة.
+- [السلع المحظورة والمقيّدة](https://cainiao-coupons.biggemedtech.com/ar/help/restrictions/): راجع قواعد الاستيراد في الوجهة وشروط قبول السلع على مسار الشحن المختار.
+- [해외 배송 도움말](https://cainiao-coupons.biggemedtech.com/ko/help/): 배송 상태를 확인하고 합배송 문제를 해결하거나 구매 전 발송 제한 품목을 살펴보세요.
+- [배송 상태별 안내](https://cainiao-coupons.biggemedtech.com/ko/help/tracking/): 창고 입고 전, 국제 운송, 현지 배송 중 어느 구간의 운송장 번호인지 확인한 뒤 마지막 기록을 살펴보세요.
+- [합배송 문제 해결](https://cainiao-coupons.biggemedtech.com/ko/help/problems/): 운송장 번호와 화면 캡처를 준비한 뒤 문제에 맞는 담당 업체에 문의하세요.
+- [발송 금지 및 제한 품목](https://cainiao-coupons.biggemedtech.com/ko/help/restrictions/): 구매 전에 도착지 수입 규정과 이용할 운송 경로의 접수 조건을 모두 확인하세요.
+- [Centro de ajuda para envios](https://cainiao-coupons.biggemedtech.com/pt/help/): Acompanhe a encomenda, resolva problemas de consolidação e verifique as restrições antes da compra.
+- [Estados do envio](https://cainiao-coupons.biggemedtech.com/pt/help/tracking/): Veja se o código de rastreio corresponde ao trajeto até ao armazém, ao transporte internacional ou à entrega local. Consulte a última atualização.
+- [Problemas com envios consolidados](https://cainiao-coupons.biggemedtech.com/pt/help/problems/): Tenha à mão o código de rastreio e uma captura de ecrã ao contactar a equipa responsável.
+- [Artigos proibidos e sujeitos a restrições](https://cainiao-coupons.biggemedtech.com/pt/help/restrictions/): Verifique as regras de importação no destino e as condições de aceitação da rota escolhida.
+- [پارسل بھیجنے میں مدد](https://cainiao-coupons.biggemedtech.com/ur/help/): پارسل کی موجودہ صورت حال دیکھیں، پارسل یکجا کرنے کے مسائل حل کریں اور خریداری سے پہلے پابندیاں جانچیں۔
+- [ٹریکنگ کی مختلف حالتوں کا مطلب](https://cainiao-coupons.biggemedtech.com/ur/help/tracking/): دیکھیں کہ ٹریکنگ نمبر گودام تک ترسیل، بین الاقوامی سفر یا مقامی ترسیل کا ہے، پھر تازہ ترین اندراج پڑھیں۔
+- [پارسل یکجا کرنے میں مشکلات](https://cainiao-coupons.biggemedtech.com/ur/help/problems/): متعلقہ شعبے سے رابطے سے پہلے ٹریکنگ نمبر اور اسکرین شاٹ تیار رکھیں۔
+- [ممنوعہ اور مشروط اشیا](https://cainiao-coupons.biggemedtech.com/ur/help/restrictions/): منزل پر درآمد کے قواعد اور منتخب راستے پر سامان قبول کرنے کی شرائط دونوں دیکھیں۔
+- [Centrum pomocy w sprawie wysyłki](https://cainiao-coupons.biggemedtech.com/pl/help/): Sprawdź status paczki, rozwiąż problemy z łączeniem przesyłek i poznaj ograniczenia przed zakupem.
+- [Co oznacza status przesyłki?](https://cainiao-coupons.biggemedtech.com/pl/help/tracking/): Sprawdź, czy numer dotyczy dostawy do magazynu, transportu międzynarodowego czy doręczenia lokalnego. Odczytaj ostatni wpis.
+- [Problemy z łączeniem przesyłek](https://cainiao-coupons.biggemedtech.com/pl/help/problems/): Przygotuj numer przesyłki i zrzut ekranu. Wybierz problem, aby ustalić, do kogo się zwrócić.
+- [Towary zakazane i objęte ograniczeniami](https://cainiao-coupons.biggemedtech.com/pl/help/restrictions/): Sprawdź zasady importu w kraju docelowym oraz warunki przyjęcia towaru na wybranej trasie.
+- [Centru de ajutor pentru livrări](https://cainiao-coupons.biggemedtech.com/ro/help/): Urmărește coletul, rezolvă problemele de consolidare și verifică restricțiile înainte de cumpărare.
+- [Ce înseamnă starea coletului?](https://cainiao-coupons.biggemedtech.com/ro/help/tracking/): Verifică dacă numărul de urmărire este pentru transportul până la depozit, cel internațional sau livrarea locală. Citește ultima actualizare.
+- [Probleme la consolidarea coletelor](https://cainiao-coupons.biggemedtech.com/ro/help/problems/): Pregătește numărul de urmărire și o captură de ecran înainte de a contacta echipa potrivită.
+- [Produse interzise sau cu restricții](https://cainiao-coupons.biggemedtech.com/ro/help/restrictions/): Verifică regulile de import la destinație și condițiile de acceptare pe ruta aleasă.
+- [পার্সেল পাঠানোর সহায়তা কেন্দ্র](https://cainiao-coupons.biggemedtech.com/bn/help/): পার্সেলের অবস্থান দেখুন, একসঙ্গে পাঠানোর সমস্যা সমাধান করুন এবং কেনার আগে বিধিনিষেধ যাচাই করুন।
+- [ট্র্যাকিংয়ের বিভিন্ন অবস্থার অর্থ](https://cainiao-coupons.biggemedtech.com/bn/help/tracking/): ট্র্যাকিং নম্বরটি গুদাম পর্যন্ত পরিবহন, আন্তর্জাতিক পরিবহন নাকি স্থানীয় ডেলিভারির জন্য, তা দেখে সর্বশেষ তথ্য পড়ুন।
+- [একাধিক পার্সেল একসঙ্গে পাঠানোর সমস্যা](https://cainiao-coupons.biggemedtech.com/bn/help/problems/): সংশ্লিষ্ট দলের সঙ্গে যোগাযোগের আগে ট্র্যাকিং নম্বর ও স্ক্রিনশট প্রস্তুত রাখুন।
+- [নিষিদ্ধ ও শর্তসাপেক্ষে পাঠানো যায় এমন পণ্য](https://cainiao-coupons.biggemedtech.com/bn/help/restrictions/): গন্তব্যের আমদানি বিধি ও নির্বাচিত পথে পণ্য গ্রহণের শর্ত দুটোই যাচাই করুন।
+- [शिपिंग सहायता केंद्र](https://cainiao-coupons.biggemedtech.com/hi/help/): पार्सल की स्थिति देखें, पार्सल एक साथ भेजने की समस्याएँ सुलझाएँ और खरीदने से पहले पाबंदियाँ जाँचें।
+- [ट्रैकिंग की अलग-अलग स्थितियों का मतलब](https://cainiao-coupons.biggemedtech.com/hi/help/tracking/): देखें कि ट्रैकिंग नंबर गोदाम तक की डिलीवरी, अंतरराष्ट्रीय शिपिंग या स्थानीय डिलीवरी का है। फिर आखिरी अपडेट पढ़ें।
+- [पार्सल एक साथ भेजने में दिक्कतें](https://cainiao-coupons.biggemedtech.com/hi/help/problems/): सही टीम से संपर्क करने के लिए ट्रैकिंग नंबर और स्क्रीनशॉट तैयार रखें।
+- [प्रतिबंधित सामान और शर्तें](https://cainiao-coupons.biggemedtech.com/hi/help/restrictions/): जहाँ सामान भेजना है वहाँ के आयात नियम और चुने हुए मार्ग पर सामान स्वीकार करने की शर्तें जाँचें।
+- [Pusat bantuan pengiriman](https://cainiao-coupons.biggemedtech.com/id/help/): Lacak paket, atasi masalah penggabungan paket, dan periksa pembatasan sebelum membeli.
+- [Arti status pengiriman](https://cainiao-coupons.biggemedtech.com/id/help/tracking/): Pastikan nomor resi sesuai dengan tahap pengiriman: menuju gudang, pengiriman internasional, atau pengantaran lokal. Lihat catatan terakhir.
+- [Kendala penggabungan paket](https://cainiao-coupons.biggemedtech.com/id/help/problems/): Siapkan nomor resi dan tangkapan layar sebelum menghubungi pihak yang menangani kendala Anda.
+- [Barang terlarang dan dibatasi](https://cainiao-coupons.biggemedtech.com/id/help/restrictions/): Periksa aturan impor di tujuan serta syarat penerimaan barang untuk rute yang dipilih.
+- [ပို့ဆောင်ရေး အကူအညီစင်တာ](https://cainiao-coupons.biggemedtech.com/my/help/): ပါဆယ်ကို ခြေရာခံပါ။ ပါဆယ်ပေါင်းပို့ရာတွင် ကြုံရသည့်ပြဿနာများကို ဖြေရှင်းပြီး မဝယ်မီ ကန့်သတ်ချက်များကို စစ်ဆေးပါ။
+- [ပါဆယ်အခြေအနေများ၏ အဓိပ္ပာယ်](https://cainiao-coupons.biggemedtech.com/my/help/tracking/): ခြေရာခံနံပါတ်သည် ဂိုဒေါင်သို့ပို့သည့်အဆင့်၊ နိုင်ငံတကာပို့ဆောင်မှု သို့မဟုတ် ဒေသတွင်းပို့ဆောင်မှုအတွက် ဖြစ်ကြောင်း ခွဲခြားပြီး နောက်ဆုံးမှတ်တမ်းကို ကြည့်ပါ။
+- [ပါဆယ်ပေါင်းပို့ရာတွင် ကြုံရသည့်ပြဿနာများ](https://cainiao-coupons.biggemedtech.com/my/help/problems/): သက်ဆိုင်ရာအဖွဲ့ကို မဆက်သွယ်မီ ခြေရာခံနံပါတ်နှင့် မျက်နှာပြင်ဓာတ်ပုံကို ပြင်ဆင်ထားပါ။
+- [ပို့ဆောင်ခွင့်မရှိသောနှင့် ကန့်သတ်ထားသောပစ္စည်းများ](https://cainiao-coupons.biggemedtech.com/my/help/restrictions/): လက်ခံမည့်နိုင်ငံ၏ သွင်းကုန်စည်းမျဉ်းများနှင့် ရွေးထားသည့်လမ်းကြောင်း၏ လက်ခံမှုစည်းကမ်းများကို စစ်ဆေးပါ။
+- [មជ្ឈមណ្ឌលជំនួយសម្រាប់ការដឹកជញ្ជូន](https://cainiao-coupons.biggemedtech.com/km/help/): តាមដានបញ្ញើ ដោះស្រាយបញ្ហាពេលផ្ញើកញ្ចប់រួមគ្នា និងពិនិត្យការរឹតបន្តឹងមុនទិញ។
+- [អត្ថន័យនៃស្ថានភាពបញ្ញើ](https://cainiao-coupons.biggemedtech.com/km/help/tracking/): ពិនិត្យថាលេខតាមដានសម្រាប់ការដឹកទៅឃ្លាំង ការដឹកអន្តរជាតិ ឬការដឹកក្នុងតំបន់ រួចមើលកំណត់ត្រាចុងក្រោយ។
+- [បញ្ហាពេលផ្ញើកញ្ចប់រួមគ្នា](https://cainiao-coupons.biggemedtech.com/km/help/problems/): ត្រៀមលេខតាមដាន និងរូបថតអេក្រង់មុនពេលទាក់ទងផ្នែកដែលទទួលខុសត្រូវ។
+- [ទំនិញហាមឃាត់ និងទំនិញមានកម្រិត](https://cainiao-coupons.biggemedtech.com/km/help/restrictions/): ពិនិត្យបទបញ្ជានាំចូលនៅគោលដៅ និងលក្ខខណ្ឌទទួលទំនិញតាមផ្លូវដឹកជញ្ជូនដែលបានជ្រើសរើស។
 
 ## Shipping tools
 
-- [集运工具中心](https://cainiao-coupons.biggemedtech.com/tools/)
-- [Shipping tools](https://cainiao-coupons.biggemedtech.com/en/tools/)
+- [集运工具中心](https://cainiao-coupons.biggemedtech.com/tools/): 从测量包裹到比较报价，按需要选择工具。所有计算都在本机完成。
+- [国际运费比价](https://cainiao-coupons.biggemedtech.com/tools/shipping-calculator/): 输入两条线路的首重、续重和附加费，比较优惠后的总运费。
+- [优惠码省钱计算器](https://cainiao-coupons.biggemedtech.com/tools/discount-calculator/): 按收货地查找优惠码，用符合条件的运费估算 8 折后的金额。
+- [合包与分包比价](https://cainiao-coupons.biggemedtech.com/tools/consolidation-calculator/): 比较分开发货与合并寄送的总费用，判断合包是否划算。
+- [重新包装计算器](https://cainiao-coupons.biggemedtech.com/tools/repacking-calculator/): 比较更换外箱前后的计费重量，判断缩小包装能否减重。
+- [体积重计算器](https://cainiao-coupons.biggemedtech.com/tools/volumetric-weight/): 输入外箱尺寸和线路除数，将包裹占用的空间换算成公斤。
+- [计费重量计算器](https://cainiao-coupons.biggemedtech.com/tools/chargeable-weight/): 比较实重与体积重，再按线路的重量档位向上进位。
+- [海运体积计算器](https://cainiao-coupons.biggemedtech.com/tools/cbm-calculator/): 根据外箱长、宽、高及件数计算海运总体积（立方米）。
+- [国际单位换算](https://cainiao-coupons.biggemedtech.com/tools/unit-converter/): 在厘米与英寸、公斤与磅之间换算包裹尺寸和重量。
+- [Shipping tools](https://cainiao-coupons.biggemedtech.com/en/tools/): Measure a parcel, compare quotes or check savings. Calculations stay in your browser.
+- [Shipping calculator](https://cainiao-coupons.biggemedtech.com/en/tools/shipping-calculator/): Compare two quotes including first weight, additional weight, fees and discounts.
+- [Promo code calculator](https://cainiao-coupons.biggemedtech.com/en/tools/discount-calculator/): Find your destination code and estimate 20% off eligible shipping fees.
+- [Consolidation savings](https://cainiao-coupons.biggemedtech.com/en/tools/consolidation-calculator/): Compare separate shipments with the cost of sending one combined parcel.
+- [Repacking calculator](https://cainiao-coupons.biggemedtech.com/en/tools/repacking-calculator/): Check whether a smaller box would reduce the weight used for billing.
+- [Volumetric weight](https://cainiao-coupons.biggemedtech.com/en/tools/volumetric-weight/): Convert the outside dimensions of a box to kilograms using the route divisor.
+- [Chargeable weight](https://cainiao-coupons.biggemedtech.com/en/tools/chargeable-weight/): Take the higher of actual and volumetric weight and round up to the billing increment.
+- [CBM calculator](https://cainiao-coupons.biggemedtech.com/en/tools/cbm-calculator/): Calculate total cubic metres for one or more identical cartons.
+- [Unit converter](https://cainiao-coupons.biggemedtech.com/en/tools/unit-converter/): Convert parcel measurements between centimetres and inches, or kilograms and pounds.
+- [国際配送ツール](https://cainiao-coupons.biggemedtech.com/ja/tools/): 荷物のサイズや送料、割引額をブラウザー内で計算できます。
+- [国際送料の比較](https://cainiao-coupons.biggemedtech.com/ja/tools/shipping-calculator/): 基本料金、超過料金、手数料、割引を含めて2つの配送ルートを比較します。
+- [クーポン割引計算](https://cainiao-coupons.biggemedtech.com/ja/tools/discount-calculator/): お届け先のコードを確認し、対象送料の20%引き後の金額を試算します。
+- [まとめ発送と個別発送の比較](https://cainiao-coupons.biggemedtech.com/ja/tools/consolidation-calculator/): 2箱を別々に送る場合と1箱にまとめる場合の送料と請求重量を比べます。
+- [再梱包の効果](https://cainiao-coupons.biggemedtech.com/ja/tools/repacking-calculator/): 箱を替える前後の請求重量を比較します。
+- [容積重量](https://cainiao-coupons.biggemedtech.com/ja/tools/volumetric-weight/): 外箱の寸法と配送業者指定の除数から容積重量を求めます。
+- [請求重量](https://cainiao-coupons.biggemedtech.com/ja/tools/chargeable-weight/): 実重量と容積重量の大きい方を料金単位で切り上げます。
+- [容積計算（CBM）](https://cainiao-coupons.biggemedtech.com/ja/tools/cbm-calculator/): 同じサイズの箱の合計容積を立方メートルで計算します。
+- [単位換算](https://cainiao-coupons.biggemedtech.com/ja/tools/unit-converter/): 重さ、長さ、体積をメートル法とヤード・ポンド法の間で換算します。
+- [เครื่องมือคำนวณค่าจัดส่ง](https://cainiao-coupons.biggemedtech.com/th/tools/): คำนวณขนาดพัสดุ เปรียบเทียบค่าจัดส่งและส่วนลดในเบราว์เซอร์
+- [เปรียบเทียบค่าส่งระหว่างประเทศ](https://cainiao-coupons.biggemedtech.com/th/tools/shipping-calculator/): เปรียบเทียบสองเส้นทางโดยรวมค่าน้ำหนักเริ่มต้น น้ำหนักส่วนเพิ่ม ค่าธรรมเนียมและส่วนลด
+- [คำนวณส่วนลดจากโค้ด](https://cainiao-coupons.biggemedtech.com/th/tools/discount-calculator/): หาโค้ดตามปลายทางและคำนวณส่วนลด 20% สำหรับค่าส่งที่ร่วมรายการ
+- [ส่งรวมหรือแยกส่ง](https://cainiao-coupons.biggemedtech.com/th/tools/consolidation-calculator/): เปรียบเทียบน้ำหนักที่ใช้คิดค่าส่งและค่าใช้จ่ายเมื่อแยกส่งสองกล่องหรือรวมเป็นกล่องเดียว
+- [คำนวณผลจากการเปลี่ยนกล่อง](https://cainiao-coupons.biggemedtech.com/th/tools/repacking-calculator/): เปรียบเทียบน้ำหนักที่ใช้คิดค่าส่งก่อนและหลังเปลี่ยนกล่อง
+- [น้ำหนักตามปริมาตร](https://cainiao-coupons.biggemedtech.com/th/tools/volumetric-weight/): คำนวณน้ำหนักจากขนาดภายนอกกล่องและตัวหารของผู้ขนส่ง
+- [น้ำหนักที่ใช้คิดค่าส่ง](https://cainiao-coupons.biggemedtech.com/th/tools/chargeable-weight/): เลือกค่าที่มากกว่าระหว่างน้ำหนักจริงกับน้ำหนักตามปริมาตร แล้วปัดขึ้นตามขั้นราคา
+- [คำนวณปริมาตร (CBM)](https://cainiao-coupons.biggemedtech.com/th/tools/cbm-calculator/): คำนวณปริมาตรรวมของกล่องขนาดเดียวกันเป็นลูกบาศก์เมตร
+- [แปลงหน่วย](https://cainiao-coupons.biggemedtech.com/th/tools/unit-converter/): แปลงน้ำหนัก ความยาว และปริมาตรระหว่างระบบเมตริกกับระบบอังกฤษ
+- [Инструменты для отправки](https://cainiao-coupons.biggemedtech.com/ru/tools/): Рассчитайте параметры посылки, сравните тарифы и оцените скидку прямо в браузере.
+- [Сравнение международных тарифов](https://cainiao-coupons.biggemedtech.com/ru/tools/shipping-calculator/): Сравните два маршрута с учётом базовой ставки, доплаты за вес, сборов и скидок.
+- [Расчёт скидки по промокоду](https://cainiao-coupons.biggemedtech.com/ru/tools/discount-calculator/): Найдите код для страны назначения и рассчитайте скидку 20 % на подходящую часть стоимости доставки.
+- [Вместе или отдельно](https://cainiao-coupons.biggemedtech.com/ru/tools/consolidation-calculator/): Сравните расчётный вес и стоимость отправки двух посылок отдельно и в одной коробке.
+- [Переупаковка](https://cainiao-coupons.biggemedtech.com/ru/tools/repacking-calculator/): Сравните расчётный вес до и после замены коробки.
+- [Объёмный вес](https://cainiao-coupons.biggemedtech.com/ru/tools/volumetric-weight/): Введите внешние размеры коробки и делитель перевозчика для расчёта объёмного веса.
+- [Расчётный вес](https://cainiao-coupons.biggemedtech.com/ru/tools/chargeable-weight/): Округлите больший из фактического и объёмного весов вверх с учётом шага тарифа.
+- [Объём груза (CBM)](https://cainiao-coupons.biggemedtech.com/ru/tools/cbm-calculator/): Рассчитайте общий объём одинаковых коробок в кубических метрах.
+- [Конвертер единиц](https://cainiao-coupons.biggemedtech.com/ru/tools/unit-converter/): Переводите единицы веса, длины и объёма из метрической системы в английскую и обратно.
+- [Outils d’expédition](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/): Mesurez vos colis et comparez les tarifs et les économies dans votre navigateur.
+- [Comparateur de frais d’expédition](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/shipping-calculator/): Comparez deux tarifs en tenant compte du poids de base, des tranches supplémentaires, des frais et des rabais.
+- [Calculateur de rabais](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/discount-calculator/): Trouvez le code de votre destination et estimez le rabais de 20 % sur les frais admissibles.
+- [Envois séparés ou groupés](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/consolidation-calculator/): Comparez le poids facturable et le coût total de deux colis expédiés séparément ou en un seul envoi.
+- [Réemballage](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/repacking-calculator/): Comparez le poids facturable avant et après le changement de boîte.
+- [Poids volumétrique](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/volumetric-weight/): Calculez le poids à partir des dimensions extérieures et du diviseur du transporteur.
+- [Poids facturable](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/chargeable-weight/): Arrondissez au palier supérieur le plus élevé des poids réel et volumétrique.
+- [Volume en mètres cubes (CBM)](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/cbm-calculator/): Calculez le volume total d’une ou de plusieurs boîtes identiques.
+- [Convertisseur d’unités](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/unit-converter/): Convertissez le poids, la longueur et le volume entre les systèmes métrique et impérial.
+- [集運工具中心](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/): 測量包裹、比較運費或估算折扣，所有計算都在瀏覽器內完成。
+- [國際運費比價](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/shipping-calculator/): 比較兩條路線的首重、續重、附加費與折扣後總額。
+- [優惠碼試算](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/discount-calculator/): 查詢收件地的優惠碼，試算符合資格的運費打八折後可省多少。
+- [合箱與分寄比價](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/consolidation-calculator/): 比較兩箱分寄和合併成一箱的計費重量與總費用。
+- [重新包裝試算](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/repacking-calculator/): 比較更換外箱前後的計費重量。
+- [材積重量](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/volumetric-weight/): 依外箱尺寸與物流業者的材積除數換算重量。
+- [計費重量](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/chargeable-weight/): 實重與材積重量取較大值，再依計費級距向上進位。
+- [海運體積試算](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/cbm-calculator/): 計算一箱或多箱相同規格貨物的總立方公尺數。
+- [單位換算](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/unit-converter/): 換算公制與英制的重量、長度和體積。
+- [Herramientas de envío](https://cainiao-coupons.biggemedtech.com/es/tools/): Mide paquetes, compara tarifas y calcula ahorros desde tu navegador.
+- [Comparador de envíos internacionales](https://cainiao-coupons.biggemedtech.com/es/tools/shipping-calculator/): Compara dos tarifas con el peso inicial, los incrementos de peso, los cargos y los descuentos.
+- [Calculadora de descuentos](https://cainiao-coupons.biggemedtech.com/es/tools/discount-calculator/): Busca el código de tu destino y calcula el 20% de descuento en los gastos de envío elegibles.
+- [Envíos juntos o separados](https://cainiao-coupons.biggemedtech.com/es/tools/consolidation-calculator/): Compara el peso facturable y el costo de enviar dos paquetes por separado o en una sola caja.
+- [Cambio de empaque](https://cainiao-coupons.biggemedtech.com/es/tools/repacking-calculator/): Compara el peso facturable antes y después de cambiar de caja.
+- [Peso volumétrico](https://cainiao-coupons.biggemedtech.com/es/tools/volumetric-weight/): Usa las dimensiones exteriores y el divisor de la empresa de envíos para calcular el peso volumétrico.
+- [Peso facturable](https://cainiao-coupons.biggemedtech.com/es/tools/chargeable-weight/): Toma el mayor entre el peso real y el volumétrico y redondéalo hacia arriba según la tarifa.
+- [Volumen en metros cúbicos (CBM)](https://cainiao-coupons.biggemedtech.com/es/tools/cbm-calculator/): Calcula el volumen total de una o más cajas idénticas.
+- [Conversor de unidades](https://cainiao-coupons.biggemedtech.com/es/tools/unit-converter/): Convierte peso, longitud y volumen entre el sistema métrico y las unidades de EE. UU.
+- [Alat penghantaran](https://cainiao-coupons.biggemedtech.com/ms/tools/): Kira ukuran bungkusan, bandingkan kadar dan semak penjimatan dalam pelayar anda.
+- [Perbandingan kos penghantaran antarabangsa](https://cainiao-coupons.biggemedtech.com/ms/tools/shipping-calculator/): Bandingkan dua laluan berdasarkan caj berat asas, berat tambahan, fi dan diskaun.
+- [Kalkulator kod promo](https://cainiao-coupons.biggemedtech.com/ms/tools/discount-calculator/): Cari kod destinasi anda dan anggarkan diskaun 20% bagi caj penghantaran yang layak.
+- [Penghantaran berasingan atau gabungan](https://cainiao-coupons.biggemedtech.com/ms/tools/consolidation-calculator/): Bandingkan berat bercaj dan jumlah kos menghantar dua kotak secara berasingan atau dalam satu kotak.
+- [Pembungkusan semula](https://cainiao-coupons.biggemedtech.com/ms/tools/repacking-calculator/): Bandingkan berat bercaj sebelum dan selepas menukar kotak.
+- [Berat volumetrik](https://cainiao-coupons.biggemedtech.com/ms/tools/volumetric-weight/): Kira berat berdasarkan ukuran luar kotak dan pembahagi syarikat penghantaran.
+- [Berat bercaj](https://cainiao-coupons.biggemedtech.com/ms/tools/chargeable-weight/): Ambil nilai lebih tinggi antara berat sebenar dengan berat volumetrik dan bundarkan ke atas mengikut kadar.
+- [Kalkulator isi padu (CBM)](https://cainiao-coupons.biggemedtech.com/ms/tools/cbm-calculator/): Kira jumlah isi padu kotak yang sama saiz dalam meter padu.
+- [Penukar unit](https://cainiao-coupons.biggemedtech.com/ms/tools/unit-converter/): Tukar unit berat, panjang dan isi padu antara sistem metrik dengan sistem imperial.
+- [பார்சல் அனுப்பும் கருவிகள்](https://cainiao-coupons.biggemedtech.com/ta/tools/): உலாவியிலேயே பார்சலின் அளவைக் கணக்கிட்டு, கட்டணங்களையும் சேமிப்பையும் ஒப்பிடுங்கள்.
+- [சர்வதேச அனுப்புகைக் கட்டண ஒப்பீடு](https://cainiao-coupons.biggemedtech.com/ta/tools/shipping-calculator/): தொடக்க எடை, கூடுதல் எடை, சேவைக் கட்டணம், தள்ளுபடி ஆகியவற்றுடன் இரு வழித்தடங்களையும் ஒப்பிடுங்கள்.
+- [தள்ளுபடிக் குறியீட்டுக் கணிப்பான்](https://cainiao-coupons.biggemedtech.com/ta/tools/discount-calculator/): சேருமிடத்திற்கான குறியீட்டைக் கண்டறிந்து தகுதியான கட்டணத்தில் 20% தள்ளுபடியைக் கணக்கிடுங்கள்.
+- [சேர்த்து அல்லது தனித்தனியாக அனுப்புதல்](https://cainiao-coupons.biggemedtech.com/ta/tools/consolidation-calculator/): இரண்டு பார்சல்களைத் தனித்தனியாக அல்லது ஒரே பெட்டியில் அனுப்புவதற்கான கட்டண எடையையும் மொத்தச் செலவையும் ஒப்பிடுங்கள்.
+- [மறுபொதியாக்கம்](https://cainiao-coupons.biggemedtech.com/ta/tools/repacking-calculator/): பெட்டியை மாற்றுவதற்கு முன்னும் பின்னும் கட்டண எடையை ஒப்பிடுங்கள்.
+- [கன அளவு சார்ந்த எடை](https://cainiao-coupons.biggemedtech.com/ta/tools/volumetric-weight/): பெட்டியின் வெளிப்புற அளவுகளையும் நிறுவனத்தின் வகுத்தெண்ணையும் கொண்டு எடையைக் கணக்கிடுங்கள்.
+- [கட்டண எடை](https://cainiao-coupons.biggemedtech.com/ta/tools/chargeable-weight/): உண்மை எடையிலும் கன அளவு சார்ந்த எடையிலும் பெரியதைத் தேர்ந்து அடுத்த கட்டணப் படிக்கு உயர்த்துங்கள்.
+- [கன அளவுக் கணிப்பான் (CBM)](https://cainiao-coupons.biggemedtech.com/ta/tools/cbm-calculator/): ஒரே அளவுள்ள பெட்டிகளின் மொத்தக் கன அளவைக் கன மீட்டரில் கணக்கிடுங்கள்.
+- [அலகு மாற்றி](https://cainiao-coupons.biggemedtech.com/ta/tools/unit-converter/): எடை, நீளம், கன அளவு ஆகியவற்றை மெட்ரிக் மற்றும் பிரிட்டிஷ் அலகுகளுக்கு மாற்றுங்கள்.
+- [ਸ਼ਿਪਿੰਗ ਦੇ ਸਾਧਨ](https://cainiao-coupons.biggemedtech.com/pa/tools/): ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਪਾਰਸਲ ਦੇ ਮਾਪ ਦਾ ਹਿਸਾਬ ਲਾਓ, ਕਿਰਾਏ ਦੀ ਤੁਲਨਾ ਕਰੋ ਅਤੇ ਬੱਚਤ ਦੇਖੋ।
+- [ਅੰਤਰਰਾਸ਼ਟਰੀ ਸ਼ਿਪਿੰਗ ਦੇ ਕਿਰਾਏ ਦੀ ਤੁਲਨਾ](https://cainiao-coupons.biggemedtech.com/pa/tools/shipping-calculator/): ਮੁੱਢਲੇ ਤੇ ਵਾਧੂ ਭਾਰ ਦੇ ਕਿਰਾਏ, ਫ਼ੀਸਾਂ ਅਤੇ ਛੋਟਾਂ ਸਮੇਤ ਦੋ ਰੂਟਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ।
+- [ਪ੍ਰੋਮੋ ਕੋਡ ਨਾਲ ਬੱਚਤ](https://cainiao-coupons.biggemedtech.com/pa/tools/discount-calculator/): ਮੰਜ਼ਿਲ ਦਾ ਕੋਡ ਲੱਭੋ ਅਤੇ ਯੋਗ ਕਿਰਾਏ ਉੱਤੇ 20% ਛੋਟ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ।
+- [ਇਕੱਠੇ ਜਾਂ ਵੱਖ-ਵੱਖ ਭੇਜੋ](https://cainiao-coupons.biggemedtech.com/pa/tools/consolidation-calculator/): ਦੋ ਪਾਰਸਲ ਵੱਖ-ਵੱਖ ਜਾਂ ਇੱਕ ਡੱਬੇ ਵਿੱਚ ਭੇਜਣ ਲਈ ਕਿਰਾਏ ਵਾਲੇ ਭਾਰ ਅਤੇ ਕੁੱਲ ਖ਼ਰਚੇ ਦੀ ਤੁਲਨਾ ਕਰੋ।
+- [ਦੁਬਾਰਾ ਪੈਕਿੰਗ](https://cainiao-coupons.biggemedtech.com/pa/tools/repacking-calculator/): ਡੱਬਾ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਤੇ ਬਾਅਦ ਕਿਰਾਏ ਵਾਲੇ ਭਾਰ ਦੀ ਤੁਲਨਾ ਕਰੋ।
+- [ਆਇਤਨ ਅਨੁਸਾਰ ਭਾਰ](https://cainiao-coupons.biggemedtech.com/pa/tools/volumetric-weight/): ਡੱਬੇ ਦੇ ਬਾਹਰੀ ਮਾਪ ਅਤੇ ਕੋਰੀਅਰ ਦੇ ਭਾਜਕ ਨਾਲ ਭਾਰ ਕੱਢੋ।
+- [ਕਿਰਾਏ ਵਾਲਾ ਭਾਰ](https://cainiao-coupons.biggemedtech.com/pa/tools/chargeable-weight/): ਅਸਲ ਅਤੇ ਆਇਤਨ ਅਨੁਸਾਰ ਭਾਰ ਵਿੱਚੋਂ ਵੱਡਾ ਚੁਣੋ ਅਤੇ ਕਿਰਾਏ ਦੇ ਅਗਲੇ ਪੜਾਅ ਤੱਕ ਵਧਾਓ।
+- [ਆਇਤਨ ਦਾ ਹਿਸਾਬ (CBM)](https://cainiao-coupons.biggemedtech.com/pa/tools/cbm-calculator/): ਇੱਕੋ ਆਕਾਰ ਦੇ ਡੱਬਿਆਂ ਦਾ ਕੁੱਲ ਆਇਤਨ ਘਣ ਮੀਟਰਾਂ ਵਿੱਚ ਕੱਢੋ।
+- [ਇਕਾਈਆਂ ਬਦਲੋ](https://cainiao-coupons.biggemedtech.com/pa/tools/unit-converter/): ਭਾਰ, ਲੰਬਾਈ ਅਤੇ ਆਇਤਨ ਨੂੰ ਮੀਟ੍ਰਿਕ ਅਤੇ ਬ੍ਰਿਟਿਸ਼ ਇਕਾਈਆਂ ਵਿੱਚ ਬਦਲੋ।
+- [Công cụ vận chuyển](https://cainiao-coupons.biggemedtech.com/vi/tools/): Tính kích thước kiện hàng, so sánh cước phí và ước tính mức tiết kiệm ngay trong trình duyệt.
+- [So sánh cước quốc tế](https://cainiao-coupons.biggemedtech.com/vi/tools/shipping-calculator/): So sánh hai tuyến dựa trên cước ban đầu, cước cho trọng lượng tăng thêm, phụ phí và ưu đãi.
+- [Tính tiền giảm theo mã](https://cainiao-coupons.biggemedtech.com/vi/tools/discount-calculator/): Tìm mã theo điểm đến và ước tính mức giảm 20% cho phần cước đủ điều kiện.
+- [Gửi riêng hay gộp kiện](https://cainiao-coupons.biggemedtech.com/vi/tools/consolidation-calculator/): So sánh trọng lượng tính cước và tổng phí khi gửi riêng hai kiện hoặc gộp chung một thùng.
+- [Đóng gói lại](https://cainiao-coupons.biggemedtech.com/vi/tools/repacking-calculator/): So sánh trọng lượng tính cước trước và sau khi đổi thùng.
+- [Trọng lượng quy đổi](https://cainiao-coupons.biggemedtech.com/vi/tools/volumetric-weight/): Tính trọng lượng từ kích thước ngoài của thùng và số chia của hãng vận chuyển.
+- [Trọng lượng tính cước](https://cainiao-coupons.biggemedtech.com/vi/tools/chargeable-weight/): Chọn số lớn hơn giữa trọng lượng thực và trọng lượng quy đổi rồi làm tròn lên theo nấc cước.
+- [Tính thể tích (CBM)](https://cainiao-coupons.biggemedtech.com/vi/tools/cbm-calculator/): Tính tổng thể tích của các thùng cùng kích thước theo mét khối.
+- [Đổi đơn vị](https://cainiao-coupons.biggemedtech.com/vi/tools/unit-converter/): Đổi đơn vị khối lượng, chiều dài và thể tích giữa hệ mét và hệ Anh.
+- [Mga tool sa pagpapadala](https://cainiao-coupons.biggemedtech.com/fil/tools/): Kuwentahin ang sukat ng pakete, ihambing ang mga singil at tingnan ang matitipid sa browser mo.
+- [Paghahambing ng singil sa padala sa ibang bansa](https://cainiao-coupons.biggemedtech.com/fil/tools/shipping-calculator/): Ihambing ang dalawang ruta batay sa singil sa unang timbang, dagdag na timbang, iba pang bayarin at diskuwento.
+- [Kalkulador ng promo code](https://cainiao-coupons.biggemedtech.com/fil/tools/discount-calculator/): Hanapin ang code para sa destinasyon at tantiyahin ang 20% diskuwento sa sakop na singil sa pagpapadala.
+- [Sabay o hiwalay na pagpapadala](https://cainiao-coupons.biggemedtech.com/fil/tools/consolidation-calculator/): Ihambing ang timbang na sisingilin at kabuuang gastos kapag magkahiwalay ang dalawang pakete o nasa iisang kahon.
+- [Pagpapalit ng balot](https://cainiao-coupons.biggemedtech.com/fil/tools/repacking-calculator/): Ihambing ang timbang na sisingilin bago at pagkatapos magpalit ng kahon.
+- [Timbang batay sa laki](https://cainiao-coupons.biggemedtech.com/fil/tools/volumetric-weight/): Kuwentahin ang timbang mula sa panlabas na sukat ng kahon at divisor ng courier.
+- [Timbang na sisingilin](https://cainiao-coupons.biggemedtech.com/fil/tools/chargeable-weight/): Piliin ang mas mataas sa aktuwal na timbang at timbang batay sa laki, saka i-round up ayon sa taripa.
+- [Kalkulador ng volume (CBM)](https://cainiao-coupons.biggemedtech.com/fil/tools/cbm-calculator/): Kuwentahin ang kabuuang volume ng magkakasinglaking kahon sa metro kubiko.
+- [Pagpapalit ng yunit](https://cainiao-coupons.biggemedtech.com/fil/tools/unit-converter/): Magpalit ng yunit ng timbang, haba at volume sa sistemang metriko at imperyal.
+- [أدوات الشحن](https://cainiao-coupons.biggemedtech.com/ar/tools/): احسب أبعاد الطرود وقارن الأسعار وقدّر التوفير في متصفحك.
+- [مقارنة تكاليف الشحن الدولي](https://cainiao-coupons.biggemedtech.com/ar/tools/shipping-calculator/): قارن بين مسارين حسب سعر الوزن الأساسي والوزن الإضافي والرسوم والخصومات.
+- [حاسبة الخصم](https://cainiao-coupons.biggemedtech.com/ar/tools/discount-calculator/): ابحث عن رمز وجهتك واحسب خصم 20٪ على رسوم الشحن المشمولة بالعرض.
+- [الشحن المجمّع أم المنفصل](https://cainiao-coupons.biggemedtech.com/ar/tools/consolidation-calculator/): قارن الوزن المحتسب والتكلفة الإجمالية لشحن طردين منفصلين أو في صندوق واحد.
+- [إعادة التغليف](https://cainiao-coupons.biggemedtech.com/ar/tools/repacking-calculator/): قارن الوزن المحتسب قبل تغيير الصندوق وبعده.
+- [الوزن الحجمي](https://cainiao-coupons.biggemedtech.com/ar/tools/volumetric-weight/): احسب الوزن من أبعاد الصندوق الخارجية ومعامل القسمة لدى شركة الشحن.
+- [الوزن المحتسب للشحن](https://cainiao-coupons.biggemedtech.com/ar/tools/chargeable-weight/): اختر الأكبر بين الوزن الفعلي والحجمي وقرّبه إلى الأعلى حسب شرائح التسعير.
+- [حاسبة الحجم بالمتر المكعب](https://cainiao-coupons.biggemedtech.com/ar/tools/cbm-calculator/): احسب الحجم الإجمالي لصناديق متطابقة بالمتر المكعب.
+- [محوّل الوحدات](https://cainiao-coupons.biggemedtech.com/ar/tools/unit-converter/): حوّل الوزن والطول والحجم بين النظام المتري والنظام الإمبراطوري.
+- [배송 도구](https://cainiao-coupons.biggemedtech.com/ko/tools/): 브라우저에서 택배 크기와 무게를 계산하고 배송비와 할인액을 비교하세요.
+- [국제 배송비 비교](https://cainiao-coupons.biggemedtech.com/ko/tools/shipping-calculator/): 기본 무게와 추가 무게에 따른 요금, 수수료, 할인을 반영해 두 배송 경로를 비교합니다.
+- [할인 코드 계산기](https://cainiao-coupons.biggemedtech.com/ko/tools/discount-calculator/): 배송지에 맞는 코드를 찾고 할인 대상 배송비에 20% 할인을 적용해 보세요.
+- [합배송과 개별 배송 비교](https://cainiao-coupons.biggemedtech.com/ko/tools/consolidation-calculator/): 두 상자를 따로 보낼 때와 한 상자에 합칠 때의 청구 중량과 총비용을 비교합니다.
+- [재포장 계산기](https://cainiao-coupons.biggemedtech.com/ko/tools/repacking-calculator/): 상자를 바꾸기 전후의 청구 중량을 비교합니다.
+- [부피 중량](https://cainiao-coupons.biggemedtech.com/ko/tools/volumetric-weight/): 상자 외부 치수와 배송사의 부피 환산 계수로 무게를 계산합니다.
+- [청구 중량](https://cainiao-coupons.biggemedtech.com/ko/tools/chargeable-weight/): 실제 중량과 부피 중량 중 큰 값을 요금 단위에 맞춰 올림합니다.
+- [화물 부피 계산기(CBM)](https://cainiao-coupons.biggemedtech.com/ko/tools/cbm-calculator/): 크기가 같은 상자의 총부피를 세제곱미터로 계산합니다.
+- [단위 변환기](https://cainiao-coupons.biggemedtech.com/ko/tools/unit-converter/): 무게, 길이, 부피를 미터법과 야드파운드법 간에 변환합니다.
+- [Ferramentas de envio](https://cainiao-coupons.biggemedtech.com/pt/tools/): Calcule medidas, compare preços e estime a economia no próprio navegador.
+- [Comparador de envios internacionais](https://cainiao-coupons.biggemedtech.com/pt/tools/shipping-calculator/): Compare duas rotas com a tarifa inicial, o peso adicional, as taxas e os descontos.
+- [Calculadora de descontos](https://cainiao-coupons.biggemedtech.com/pt/tools/discount-calculator/): Encontre o código do destino e estime o desconto de 20% sobre os custos de envio elegíveis.
+- [Envio conjunto ou separado](https://cainiao-coupons.biggemedtech.com/pt/tools/consolidation-calculator/): Compare o peso cobrado e o custo total de enviar dois volumes separadamente ou em uma só caixa.
+- [Troca de embalagem](https://cainiao-coupons.biggemedtech.com/pt/tools/repacking-calculator/): Compare o peso cobrado antes e depois de trocar a caixa.
+- [Peso volumétrico](https://cainiao-coupons.biggemedtech.com/pt/tools/volumetric-weight/): Calcule o peso a partir das dimensões externas e do divisor da transportadora.
+- [Peso cobrado](https://cainiao-coupons.biggemedtech.com/pt/tools/chargeable-weight/): Arredonde para cima o maior entre o peso real e o volumétrico, conforme a faixa de cobrança.
+- [Calculadora de volume (CBM)](https://cainiao-coupons.biggemedtech.com/pt/tools/cbm-calculator/): Calcule o volume total de caixas idênticas em metros cúbicos.
+- [Conversor de unidades](https://cainiao-coupons.biggemedtech.com/pt/tools/unit-converter/): Converta peso, comprimento e volume entre os sistemas métrico e imperial.
+- [ترسیل کے اوزار](https://cainiao-coupons.biggemedtech.com/ur/tools/): اپنے براؤزر میں پارسل کی پیمائش، کرایوں کا موازنہ اور بچت کا حساب کریں۔
+- [بین الاقوامی ترسیل کے کرایوں کا موازنہ](https://cainiao-coupons.biggemedtech.com/ur/tools/shipping-calculator/): بنیادی وزن، اضافی وزن، فیس اور رعایت کو شامل کر کے دو راستوں کے کرایوں کا موازنہ کریں۔
+- [رعایتی کوڈ کا حساب](https://cainiao-coupons.biggemedtech.com/ur/tools/discount-calculator/): منزل کا کوڈ تلاش کریں اور قابل اطلاق کرایے پر 20٪ رعایت کا تخمینہ لگائیں۔
+- [اکٹھے یا الگ الگ بھیجنا](https://cainiao-coupons.biggemedtech.com/ur/tools/consolidation-calculator/): دو پارسل الگ الگ یا ایک ڈبے میں بھیجنے کے قابلِ چارج وزن اور کل خرچ کا موازنہ کریں۔
+- [دوبارہ پیکنگ](https://cainiao-coupons.biggemedtech.com/ur/tools/repacking-calculator/): ڈبہ بدلنے سے پہلے اور بعد کے قابلِ چارج وزن کا موازنہ کریں۔
+- [حجمی وزن](https://cainiao-coupons.biggemedtech.com/ur/tools/volumetric-weight/): ڈبے کی بیرونی پیمائش اور ترسیلی کمپنی کے مقررہ مقسوم علیہ سے وزن نکالیں۔
+- [قابلِ چارج وزن](https://cainiao-coupons.biggemedtech.com/ur/tools/chargeable-weight/): اصل اور حجمی وزن میں سے زیادہ وزن کو کرایے کے اگلے درجے تک بڑھائیں۔
+- [حجم کا حساب (CBM)](https://cainiao-coupons.biggemedtech.com/ur/tools/cbm-calculator/): ایک ہی سائز کے ڈبوں کا کل حجم مکعب میٹر میں نکالیں۔
+- [اکائیوں کی تبدیلی](https://cainiao-coupons.biggemedtech.com/ur/tools/unit-converter/): وزن، لمبائی اور حجم کو میٹرک اور برطانوی اکائیوں میں تبدیل کریں۔
+- [Narzędzia do wysyłki](https://cainiao-coupons.biggemedtech.com/pl/tools/): Oblicz parametry paczki, porównaj ceny i sprawdź oszczędności w przeglądarce.
+- [Porównanie kosztów wysyłki międzynarodowej](https://cainiao-coupons.biggemedtech.com/pl/tools/shipping-calculator/): Porównaj dwie trasy z uwzględnieniem opłaty podstawowej, dopłat za wagę, innych opłat i rabatów.
+- [Kalkulator rabatu](https://cainiao-coupons.biggemedtech.com/pl/tools/discount-calculator/): Znajdź kod dla kraju docelowego i oblicz rabat 20% od kosztów wysyłki objętych promocją.
+- [Wysyłka razem czy osobno](https://cainiao-coupons.biggemedtech.com/pl/tools/consolidation-calculator/): Porównaj wagę rozliczeniową i koszt wysyłki dwóch paczek osobno lub w jednym kartonie.
+- [Przepakowanie](https://cainiao-coupons.biggemedtech.com/pl/tools/repacking-calculator/): Porównaj wagę rozliczeniową przed zmianą kartonu i po niej.
+- [Waga gabarytowa](https://cainiao-coupons.biggemedtech.com/pl/tools/volumetric-weight/): Oblicz wagę na podstawie wymiarów zewnętrznych i dzielnika przewoźnika.
+- [Waga rozliczeniowa](https://cainiao-coupons.biggemedtech.com/pl/tools/chargeable-weight/): Wybierz większą z wag rzeczywistej i gabarytowej i zaokrąglij ją w górę zgodnie z taryfą.
+- [Kalkulator objętości (CBM)](https://cainiao-coupons.biggemedtech.com/pl/tools/cbm-calculator/): Oblicz łączną objętość jednakowych kartonów w metrach sześciennych.
+- [Przelicznik jednostek](https://cainiao-coupons.biggemedtech.com/pl/tools/unit-converter/): Przeliczaj masę, długość i objętość między systemem metrycznym a imperialnym.
+- [Instrumente pentru expediere](https://cainiao-coupons.biggemedtech.com/ro/tools/): Calculează dimensiunile coletului, compară tarifele și estimează economiile în browser.
+- [Compararea tarifelor internaționale](https://cainiao-coupons.biggemedtech.com/ro/tools/shipping-calculator/): Compară două rute pe baza tarifului inițial, a greutății suplimentare, a taxelor și a reducerilor.
+- [Calculator de reduceri](https://cainiao-coupons.biggemedtech.com/ro/tools/discount-calculator/): Găsește codul destinației și estimează reducerea de 20% pentru costurile de transport eligibile.
+- [Expediere separată sau grupată](https://cainiao-coupons.biggemedtech.com/ro/tools/consolidation-calculator/): Compară greutatea facturabilă și costul total pentru două colete trimise separat sau într-o singură cutie.
+- [Reambalare](https://cainiao-coupons.biggemedtech.com/ro/tools/repacking-calculator/): Compară greutatea facturabilă înainte și după schimbarea cutiei.
+- [Greutate volumetrică](https://cainiao-coupons.biggemedtech.com/ro/tools/volumetric-weight/): Calculează greutatea folosind dimensiunile exterioare și divizorul transportatorului.
+- [Greutate facturabilă](https://cainiao-coupons.biggemedtech.com/ro/tools/chargeable-weight/): Rotunjește în sus greutatea mai mare dintre cea reală și cea volumetrică, conform tarifului.
+- [Calculator de volum (CBM)](https://cainiao-coupons.biggemedtech.com/ro/tools/cbm-calculator/): Calculează volumul total al cutiilor identice în metri cubi.
+- [Convertor de unități](https://cainiao-coupons.biggemedtech.com/ro/tools/unit-converter/): Convertește greutatea, lungimea și volumul între sistemul metric și cel imperial.
+- [শিপিংয়ের সরঞ্জাম](https://cainiao-coupons.biggemedtech.com/bn/tools/): ব্রাউজারেই পার্সেলের মাপ হিসাব করুন, ভাড়া তুলনা করুন ও সাশ্রয় দেখুন।
+- [আন্তর্জাতিক শিপিং ভাড়া তুলনা](https://cainiao-coupons.biggemedtech.com/bn/tools/shipping-calculator/): প্রাথমিক ও বাড়তি ওজনের ভাড়া, ফি এবং ছাড়সহ দুটি রুটের খরচ তুলনা করুন।
+- [প্রোমো কোডে সাশ্রয়](https://cainiao-coupons.biggemedtech.com/bn/tools/discount-calculator/): গন্তব্যের কোড খুঁজুন ও প্রযোজ্য ভাড়ায় ২০% ছাড়ের হিসাব দেখুন।
+- [একসঙ্গে নাকি আলাদা পাঠাবেন](https://cainiao-coupons.biggemedtech.com/bn/tools/consolidation-calculator/): দুটি পার্সেল আলাদাভাবে বা এক বাক্সে পাঠানোর ক্ষেত্রে ভাড়া নির্ধারণের ওজন ও মোট খরচ তুলনা করুন।
+- [আবার প্যাকিং](https://cainiao-coupons.biggemedtech.com/bn/tools/repacking-calculator/): বাক্স পাল্টানোর আগে ও পরে ভাড়া নির্ধারণের ওজন তুলনা করুন।
+- [আয়তনভিত্তিক ওজন](https://cainiao-coupons.biggemedtech.com/bn/tools/volumetric-weight/): বাক্সের বাইরের মাপ ও পরিবহন সংস্থার ভাজক দিয়ে ওজন হিসাব করুন।
+- [ভাড়া নির্ধারণের ওজন](https://cainiao-coupons.biggemedtech.com/bn/tools/chargeable-weight/): প্রকৃত ও আয়তনভিত্তিক ওজনের মধ্যে বড়টি নিন এবং ভাড়ার পরবর্তী ধাপ অনুযায়ী বাড়ান।
+- [আয়তনের হিসাব (CBM)](https://cainiao-coupons.biggemedtech.com/bn/tools/cbm-calculator/): একই মাপের বাক্সগুলোর মোট আয়তন ঘনমিটারে হিসাব করুন।
+- [একক রূপান্তর](https://cainiao-coupons.biggemedtech.com/bn/tools/unit-converter/): মেট্রিক ও ব্রিটিশ পদ্ধতিতে ওজন, দৈর্ঘ্য ও আয়তনের একক বদলান।
+- [शिपिंग के टूल](https://cainiao-coupons.biggemedtech.com/hi/tools/): ब्राउज़र में ही पार्सल का माप निकालें, किरायों की तुलना करें और बचत का अनुमान लगाएँ।
+- [अंतरराष्ट्रीय शिपिंग दरों की तुलना](https://cainiao-coupons.biggemedtech.com/hi/tools/shipping-calculator/): शुरुआती वज़न, अतिरिक्त वज़न, शुल्क और छूट के आधार पर दो रास्तों का कुल किराया देखें।
+- [प्रोमो कोड से बचत](https://cainiao-coupons.biggemedtech.com/hi/tools/discount-calculator/): मंज़िल का कोड खोजें और पात्र शिपिंग शुल्क पर 20% छूट का अनुमान लगाएँ।
+- [एक साथ या अलग-अलग शिपिंग](https://cainiao-coupons.biggemedtech.com/hi/tools/consolidation-calculator/): दो पार्सल अलग-अलग या एक डिब्बे में भेजने पर बिल में लगने वाले वज़न और कुल खर्च की तुलना करें।
+- [दोबारा पैकिंग](https://cainiao-coupons.biggemedtech.com/hi/tools/repacking-calculator/): डिब्बा बदलने से पहले और बाद के बिल योग्य वज़न की तुलना करें।
+- [आयतन के आधार पर वज़न](https://cainiao-coupons.biggemedtech.com/hi/tools/volumetric-weight/): डिब्बे के बाहरी माप और कूरियर के भाजक से वज़न निकालें।
+- [बिल योग्य वज़न](https://cainiao-coupons.biggemedtech.com/hi/tools/chargeable-weight/): वास्तविक और आयतन आधारित वज़न में जो ज़्यादा है, उसे दर की अगली इकाई तक बढ़ाएँ।
+- [आयतन कैलकुलेटर (CBM)](https://cainiao-coupons.biggemedtech.com/hi/tools/cbm-calculator/): एक ही आकार के डिब्बों का कुल आयतन घन मीटर में निकालें।
+- [इकाई बदलें](https://cainiao-coupons.biggemedtech.com/hi/tools/unit-converter/): वज़न, लंबाई और आयतन को मीट्रिक और ब्रिटिश इकाइयों में बदलें।
+- [Alat bantu pengiriman](https://cainiao-coupons.biggemedtech.com/id/tools/): Hitung ukuran paket, bandingkan ongkir dan cek penghematan langsung di peramban.
+- [Perbandingan ongkir internasional](https://cainiao-coupons.biggemedtech.com/id/tools/shipping-calculator/): Bandingkan dua rute dengan memperhitungkan tarif berat awal, berat tambahan, biaya lain, dan diskon.
+- [Kalkulator kode promo](https://cainiao-coupons.biggemedtech.com/id/tools/discount-calculator/): Cari kode tujuan dan perkirakan diskon 20% untuk ongkir yang memenuhi syarat.
+- [Kirim terpisah atau digabung](https://cainiao-coupons.biggemedtech.com/id/tools/consolidation-calculator/): Bandingkan berat yang ditagihkan dan total biaya pengiriman dua paket secara terpisah atau dalam satu kotak.
+- [Pengemasan ulang](https://cainiao-coupons.biggemedtech.com/id/tools/repacking-calculator/): Bandingkan berat yang ditagihkan sebelum dan sesudah mengganti kotak.
+- [Berat volumetrik](https://cainiao-coupons.biggemedtech.com/id/tools/volumetric-weight/): Hitung berat berdasarkan dimensi luar kotak dan faktor pembagi ekspedisi.
+- [Berat yang ditagihkan](https://cainiao-coupons.biggemedtech.com/id/tools/chargeable-weight/): Pilih yang lebih besar antara berat aktual dan volumetrik, lalu bulatkan ke atas sesuai tarif.
+- [Kalkulator volume (CBM)](https://cainiao-coupons.biggemedtech.com/id/tools/cbm-calculator/): Hitung total volume kotak berukuran sama dalam meter kubik.
+- [Konversi satuan](https://cainiao-coupons.biggemedtech.com/id/tools/unit-converter/): Konversi berat, panjang, dan volume antara sistem metrik dan imperial.
+- [ပို့ဆောင်ရေး ကိရိယာများ](https://cainiao-coupons.biggemedtech.com/my/tools/): ပါဆယ်အရွယ်အစား၊ ပို့ခနှင့် သက်သာမည့်ငွေကို ဘရောက်ဇာတွင် တွက်ချက်နှိုင်းယှဉ်ပါ။
+- [နိုင်ငံတကာပို့ခ နှိုင်းယှဉ်ရန်](https://cainiao-coupons.biggemedtech.com/my/tools/shipping-calculator/): အခြေခံအလေးချိန်၊ ထပ်တိုးအလေးချိန်၊ ဝန်ဆောင်ခနှင့် လျှော့ဈေးတို့အပါအဝင် လမ်းကြောင်းနှစ်ခုကို နှိုင်းယှဉ်ပါ။
+- [လျှော့ဈေးကုဒ် တွက်စက်](https://cainiao-coupons.biggemedtech.com/my/tools/discount-calculator/): ပို့မည့်နေရာအတွက် ကုဒ်ရှာပြီး အကျုံးဝင်သည့်ပို့ခ၏ ၂၀% လျှော့ဈေးကို တွက်ပါ။
+- [ပေါင်းပို့ခြင်းနှင့် ခွဲပို့ခြင်း](https://cainiao-coupons.biggemedtech.com/my/tools/consolidation-calculator/): ပါဆယ်နှစ်ခုကို ခွဲပို့သည့်အခါနှင့် တစ်ပုံးတည်းပေါင်းပို့သည့်အခါ ပို့ခတွက်သည့်အလေးချိန်နှင့် စုစုပေါင်းကုန်ကျငွေကို နှိုင်းယှဉ်ပါ။
+- [ပြန်လည်ထုပ်ပိုးခြင်း](https://cainiao-coupons.biggemedtech.com/my/tools/repacking-calculator/): ပုံးမပြောင်းမီနှင့် ပြောင်းပြီးနောက် ပို့ခတွက်သည့်အလေးချိန်ကို နှိုင်းယှဉ်ပါ။
+- [ထုထည်အလိုက် အလေးချိန်](https://cainiao-coupons.biggemedtech.com/my/tools/volumetric-weight/): ပုံးအပြင်ဘက်အတိုင်းအတာနှင့် ပို့ဆောင်ရေးကုမ္ပဏီ၏ စားကိန်းဖြင့် အလေးချိန်တွက်ပါ။
+- [ပို့ခတွက်သည့် အလေးချိန်](https://cainiao-coupons.biggemedtech.com/my/tools/chargeable-weight/): တကယ့်အလေးချိန်နှင့် ထုထည်အလိုက်အလေးချိန်အနက် ပိုများသည့်တန်ဖိုးကို ပို့ခနှုန်းအဆင့်အလိုက် အထက်သို့ယူပါ။
+- [ထုထည်တွက်စက် (CBM)](https://cainiao-coupons.biggemedtech.com/my/tools/cbm-calculator/): အရွယ်တူပုံးများ၏ စုစုပေါင်းထုထည်ကို ကုဗမီတာဖြင့် တွက်ပါ။
+- [ယူနစ်ပြောင်းစက်](https://cainiao-coupons.biggemedtech.com/my/tools/unit-converter/): အလေးချိန်၊ အလျားနှင့် ထုထည်ကို မက်ထရစ်နှင့် ဗြိတိသျှယူနစ်များအကြား ပြောင်းပါ။
+- [ឧបករណ៍ដឹកជញ្ជូន](https://cainiao-coupons.biggemedtech.com/km/tools/): គណនាទំហំកញ្ចប់ ប្រៀបធៀបតម្លៃ និងប៉ាន់ស្មានប្រាក់សន្សំក្នុងកម្មវិធីរុករករបស់អ្នក។
+- [ប្រៀបធៀបថ្លៃដឹកជញ្ជូនអន្តរជាតិ](https://cainiao-coupons.biggemedtech.com/km/tools/shipping-calculator/): ប្រៀបធៀបផ្លូវពីរដោយគិតថ្លៃទម្ងន់ដំបូង ទម្ងន់បន្ថែម កម្រៃសេវា និងការបញ្ចុះតម្លៃ។
+- [គណនាការបញ្ចុះតម្លៃតាមកូដ](https://cainiao-coupons.biggemedtech.com/km/tools/discount-calculator/): ស្វែងរកកូដតាមគោលដៅ និងគណនាការបញ្ចុះ 20% លើថ្លៃដឹកដែលមានសិទ្ធិ។
+- [ផ្ញើរួមឬផ្ញើដាច់ដោយឡែក](https://cainiao-coupons.biggemedtech.com/km/tools/consolidation-calculator/): ប្រៀបធៀបទម្ងន់គិតថ្លៃ និងចំណាយសរុបសម្រាប់កញ្ចប់ពីរដែលផ្ញើដាច់ដោយឡែក ឬដាក់រួមក្នុងប្រអប់តែមួយ។
+- [ការវេចខ្ចប់ឡើងវិញ](https://cainiao-coupons.biggemedtech.com/km/tools/repacking-calculator/): ប្រៀបធៀបទម្ងន់គិតថ្លៃមុននិងក្រោយប្តូរប្រអប់។
+- [ទម្ងន់តាមមាឌ](https://cainiao-coupons.biggemedtech.com/km/tools/volumetric-weight/): គណនាទម្ងន់ពីទំហំខាងក្រៅប្រអប់ និងតួចែករបស់ក្រុមហ៊ុនដឹកជញ្ជូន។
+- [ទម្ងន់គិតថ្លៃ](https://cainiao-coupons.biggemedtech.com/km/tools/chargeable-weight/): យកតម្លៃធំជាងរវាងទម្ងន់ពិតនិងទម្ងន់តាមមាឌ រួចបង្គត់ឡើងតាមកម្រិតតម្លៃ។
+- [គណនាមាឌ (CBM)](https://cainiao-coupons.biggemedtech.com/km/tools/cbm-calculator/): គណនាមាឌសរុបនៃប្រអប់ដែលមានទំហំដូចគ្នាជាម៉ែត្រគូប។
+- [បម្លែងឯកតា](https://cainiao-coupons.biggemedtech.com/km/tools/unit-converter/): បម្លែងទម្ងន់ ប្រវែង និងមាឌរវាងប្រព័ន្ធម៉ែត្រនិងប្រព័ន្ធអង់គ្លេស។
 
 ## Destination promo codes
 
@@ -1192,33 +1501,65 @@
 - [របៀបប្រើសេវាផ្ញើកញ្ចប់រួមរបស់ Cainiao ទៅម៉ាឡេស៊ី ពីបញ្ជាទិញរហូតដល់ទទួល](https://cainiao-coupons.biggemedtech.com/km/coupons/malaysia/tutorial/): ដឹងពេលណាត្រូវប្រើអាសយដ្ឋានឃ្លាំងនៅចិន ឬអាសយដ្ឋានទទួលនៅម៉ាឡេស៊ី ហើយផ្ទៀងការចូលឃ្លាំង ខ្ចប់រួម បង់ប្រាក់ និងដឹកក្នុងស្រុកមួយជំហានម្តង។
 - [ផ្ញើកញ្ចប់រួមទៅម៉ាឡេស៊ី៖ បញ្ហាកូដបញ្ចុះតម្លៃ ការចូលឃ្លាំង និងការដឹកដល់អ្នកទទួល](https://cainiao-coupons.biggemedtech.com/km/coupons/malaysia/troubleshooting/): រកជំហានដែលជាប់គាំង៖ ប្រើ MYONLY មិនបានបញ្ចុះថ្លៃ មានអ្នកចុះហត្ថលេខាទទួលតែមិនទាន់ចូលបញ្ជីឃ្លាំង គ្មានជម្រើសសមុទ្រ ឬដឹកក្នុងស្រុកមានបញ្ហា។
 - [ប្រូម៉ូសិនដឹកទៅម៉ាឡេស៊ីរបស់ Cainiao៖ របៀបពិនិត្យតម្លៃខែធ្នូ 2026](https://cainiao-coupons.biggemedtech.com/km/coupons/malaysia/december-2026/): បើកញ្ចប់ចូលឃ្លាំងក្រោយកម្មវិធី 12.12 នៅអាចប្រើ MYONLY ទេ? ពិនិត្យលក្ខខណ្ឌតាមពេលចូលឃ្លាំង ខ្ចប់រួម និងបង់ប្រាក់។
-
 ## Language editions
 
-- 简体中文: https://cainiao-coupons.biggemedtech.com/ · [Guides](https://cainiao-coupons.biggemedtech.com/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/help/)
-- English: https://cainiao-coupons.biggemedtech.com/en/ · [Guides](https://cainiao-coupons.biggemedtech.com/en/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/en/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/en/help/)
-- 日本語: https://cainiao-coupons.biggemedtech.com/ja/ · [Guides](https://cainiao-coupons.biggemedtech.com/ja/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ja/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ja/help/)
-- ไทย: https://cainiao-coupons.biggemedtech.com/th/ · [Guides](https://cainiao-coupons.biggemedtech.com/th/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/th/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/th/help/)
-- Русский: https://cainiao-coupons.biggemedtech.com/ru/ · [Guides](https://cainiao-coupons.biggemedtech.com/ru/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ru/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ru/help/)
-- Français (Canada): https://cainiao-coupons.biggemedtech.com/fr-ca/ · [Guides](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/fr-ca/help/)
-- 繁體中文: https://cainiao-coupons.biggemedtech.com/zh-tw/ · [Guides](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/zh-tw/help/)
-- Español: https://cainiao-coupons.biggemedtech.com/es/ · [Guides](https://cainiao-coupons.biggemedtech.com/es/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/es/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/es/help/)
-- Bahasa Melayu: https://cainiao-coupons.biggemedtech.com/ms/ · [Guides](https://cainiao-coupons.biggemedtech.com/ms/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ms/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ms/help/)
-- தமிழ்: https://cainiao-coupons.biggemedtech.com/ta/ · [Guides](https://cainiao-coupons.biggemedtech.com/ta/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ta/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ta/help/)
-- ਪੰਜਾਬੀ: https://cainiao-coupons.biggemedtech.com/pa/ · [Guides](https://cainiao-coupons.biggemedtech.com/pa/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/pa/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/pa/help/)
-- Tiếng Việt: https://cainiao-coupons.biggemedtech.com/vi/ · [Guides](https://cainiao-coupons.biggemedtech.com/vi/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/vi/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/vi/help/)
-- Filipino: https://cainiao-coupons.biggemedtech.com/fil/ · [Guides](https://cainiao-coupons.biggemedtech.com/fil/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/fil/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/fil/help/)
-- العربية: https://cainiao-coupons.biggemedtech.com/ar/ · [Guides](https://cainiao-coupons.biggemedtech.com/ar/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ar/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ar/help/)
-- 한국어: https://cainiao-coupons.biggemedtech.com/ko/ · [Guides](https://cainiao-coupons.biggemedtech.com/ko/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ko/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ko/help/)
-- Português: https://cainiao-coupons.biggemedtech.com/pt/ · [Guides](https://cainiao-coupons.biggemedtech.com/pt/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/pt/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/pt/help/)
-- اردو: https://cainiao-coupons.biggemedtech.com/ur/ · [Guides](https://cainiao-coupons.biggemedtech.com/ur/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ur/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ur/help/)
-- Polski: https://cainiao-coupons.biggemedtech.com/pl/ · [Guides](https://cainiao-coupons.biggemedtech.com/pl/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/pl/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/pl/help/)
-- Română: https://cainiao-coupons.biggemedtech.com/ro/ · [Guides](https://cainiao-coupons.biggemedtech.com/ro/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ro/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ro/help/)
-- বাংলা: https://cainiao-coupons.biggemedtech.com/bn/ · [Guides](https://cainiao-coupons.biggemedtech.com/bn/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/bn/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/bn/help/)
-- हिन्दी: https://cainiao-coupons.biggemedtech.com/hi/ · [Guides](https://cainiao-coupons.biggemedtech.com/hi/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/hi/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/hi/help/)
-- Bahasa Indonesia: https://cainiao-coupons.biggemedtech.com/id/ · [Guides](https://cainiao-coupons.biggemedtech.com/id/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/id/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/id/help/)
-- မြန်မာဘာသာ: https://cainiao-coupons.biggemedtech.com/my/ · [Guides](https://cainiao-coupons.biggemedtech.com/my/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/my/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/my/help/)
-- ភាសាខ្មែរ: https://cainiao-coupons.biggemedtech.com/km/ · [Guides](https://cainiao-coupons.biggemedtech.com/km/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/km/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/km/help/)
+- [简体中文](https://cainiao-coupons.biggemedtech.com/) · [Guides](https://cainiao-coupons.biggemedtech.com/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/help/)
+- [English](https://cainiao-coupons.biggemedtech.com/en/) · [Guides](https://cainiao-coupons.biggemedtech.com/en/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/en/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/en/help/)
+- [日本語](https://cainiao-coupons.biggemedtech.com/ja/) · [Guides](https://cainiao-coupons.biggemedtech.com/ja/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ja/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ja/help/)
+- [ไทย](https://cainiao-coupons.biggemedtech.com/th/) · [Guides](https://cainiao-coupons.biggemedtech.com/th/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/th/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/th/help/)
+- [Русский](https://cainiao-coupons.biggemedtech.com/ru/) · [Guides](https://cainiao-coupons.biggemedtech.com/ru/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ru/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ru/help/)
+- [Français (Canada)](https://cainiao-coupons.biggemedtech.com/fr-ca/) · [Guides](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/fr-ca/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/fr-ca/help/)
+- [繁體中文](https://cainiao-coupons.biggemedtech.com/zh-tw/) · [Guides](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/zh-tw/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/zh-tw/help/)
+- [Español](https://cainiao-coupons.biggemedtech.com/es/) · [Guides](https://cainiao-coupons.biggemedtech.com/es/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/es/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/es/help/)
+- [Bahasa Melayu](https://cainiao-coupons.biggemedtech.com/ms/) · [Guides](https://cainiao-coupons.biggemedtech.com/ms/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ms/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ms/help/)
+- [தமிழ்](https://cainiao-coupons.biggemedtech.com/ta/) · [Guides](https://cainiao-coupons.biggemedtech.com/ta/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ta/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ta/help/)
+- [ਪੰਜਾਬੀ](https://cainiao-coupons.biggemedtech.com/pa/) · [Guides](https://cainiao-coupons.biggemedtech.com/pa/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/pa/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/pa/help/)
+- [Tiếng Việt](https://cainiao-coupons.biggemedtech.com/vi/) · [Guides](https://cainiao-coupons.biggemedtech.com/vi/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/vi/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/vi/help/)
+- [Filipino](https://cainiao-coupons.biggemedtech.com/fil/) · [Guides](https://cainiao-coupons.biggemedtech.com/fil/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/fil/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/fil/help/)
+- [العربية](https://cainiao-coupons.biggemedtech.com/ar/) · [Guides](https://cainiao-coupons.biggemedtech.com/ar/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ar/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ar/help/)
+- [한국어](https://cainiao-coupons.biggemedtech.com/ko/) · [Guides](https://cainiao-coupons.biggemedtech.com/ko/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ko/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ko/help/)
+- [Português](https://cainiao-coupons.biggemedtech.com/pt/) · [Guides](https://cainiao-coupons.biggemedtech.com/pt/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/pt/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/pt/help/)
+- [اردو](https://cainiao-coupons.biggemedtech.com/ur/) · [Guides](https://cainiao-coupons.biggemedtech.com/ur/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ur/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ur/help/)
+- [Polski](https://cainiao-coupons.biggemedtech.com/pl/) · [Guides](https://cainiao-coupons.biggemedtech.com/pl/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/pl/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/pl/help/)
+- [Română](https://cainiao-coupons.biggemedtech.com/ro/) · [Guides](https://cainiao-coupons.biggemedtech.com/ro/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/ro/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/ro/help/)
+- [বাংলা](https://cainiao-coupons.biggemedtech.com/bn/) · [Guides](https://cainiao-coupons.biggemedtech.com/bn/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/bn/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/bn/help/)
+- [हिन्दी](https://cainiao-coupons.biggemedtech.com/hi/) · [Guides](https://cainiao-coupons.biggemedtech.com/hi/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/hi/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/hi/help/)
+- [Bahasa Indonesia](https://cainiao-coupons.biggemedtech.com/id/) · [Guides](https://cainiao-coupons.biggemedtech.com/id/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/id/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/id/help/)
+- [မြန်မာဘာသာ](https://cainiao-coupons.biggemedtech.com/my/) · [Guides](https://cainiao-coupons.biggemedtech.com/my/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/my/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/my/help/)
+- [ភាសាខ្មែរ](https://cainiao-coupons.biggemedtech.com/km/) · [Guides](https://cainiao-coupons.biggemedtech.com/km/guides/) · [Tools](https://cainiao-coupons.biggemedtech.com/km/tools/) · [Help](https://cainiao-coupons.biggemedtech.com/km/help/)
+
+## 中文专题指南（zh-guides）
+
+- [菜鸟集运中文指南索引](https://cainiao-coupons.biggemedtech.com/zh-guides/): 菜鸟集运中文指南索引：29篇专题覆盖10国代码对照、体积重、地址、清关、合包、线路与收货准备，官方优惠码长期享运费8折。
+- [菜鸟集运优惠码怎么选：10个目的地代码对照与防错决策指南](https://cainiao-coupons.biggemedtech.com/zh-guides/cainiao-coupon-codes-all-destinations.html): 菜鸟集运优惠码按目的地选码：澳洲AUONLY、美国USONLY、台湾TW8LLQ、新加坡SG5BSE等10国代码对照表、选码决策顺序与结算防错清单，折扣以菜鸟结算页为准。
+- [澳洲菜鸟集运优惠码 AUONLY：体积重与合包避坑完全指南](https://cainiao-coupons.biggemedtech.com/zh-guides/australia-auonly-volumetric-weight-guide.html): 寄澳洲用菜鸟集运优惠码AUONLY：先算体积重再合包，澳洲地址填写、偏远地区附加费自查与结算核对清单，折扣以菜鸟结算页为准。
+- [美国菜鸟集运优惠码 USONLY：地址格式、分箱与清关自查清单](https://cainiao-coupons.biggemedtech.com/zh-guides/usa-usonly-address-customs-checklist.html): 寄美国用菜鸟集运优惠码USONLY：美式地址填写顺序、ZIP邮编、分箱策略与清关申报自查，结算抵扣核对清单，折扣以菜鸟结算页为准。
+- [台湾菜鸟集运优惠码 TW8LLQ：实名认证、合包与申报指南](https://cainiao-coupons.biggemedtech.com/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html): 寄台湾用菜鸟集运优惠码TW8LLQ：收货实名与清关申报要点、合包节奏、地址填写与结算核对清单，折扣以菜鸟结算页为准。
+- [新加坡菜鸟集运优惠码 SG5BSE：小包裹合包节奏与地址邮编指南](https://cainiao-coupons.biggemedtech.com/zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html): 寄新加坡用菜鸟集运优惠码SG5BSE：高频小包裹合包节奏、六位邮编地址填写、税费自查与结算核对清单，折扣以菜鸟结算页为准。
+- [澳洲菜鸟集运优惠码 AUONLY：家具集运与合包防护指南](https://cainiao-coupons.biggemedtech.com/zh-guides/australia-auonly-furniture-consolidation-guide.html): 寄澳洲家具使用菜鸟集运8折优惠码AUONLY：评估拆装、包装尺寸与体积重，做好零件和边角防护，并核对材质要求、收货条件与结算费用。
+- [加拿大菜鸟集运优惠码 CAONLY：清关资料与合包决策指南](https://cainiao-coupons.biggemedtech.com/zh-guides/canada-caonly-customs-consolidation-guide.html): 寄加拿大使用菜鸟集运8折优惠码CAONLY：按物品属性整理清关资料，用收件人与运输要求决定合包或分箱，并核对地址、计费重量与结算抵扣。
+- [日本菜鸟集运优惠码 JPONLY：地址填写与配送异常处理指南](https://cainiao-coupons.biggemedtech.com/zh-guides/japan-jponly-address-delivery-guide.html): 寄日本使用菜鸟集运8折优惠码JPONLY：拆解日本邮编、都道府县、市区町村与楼栋房号填写，说明合包、派送准备和地址问题处理。
+- [马来西亚菜鸟集运优惠码 MYONLY：西马东马与海运空运选择](https://cainiao-coupons.biggemedtech.com/zh-guides/malaysia-myonly-sea-air-route-guide.html): 寄马来西亚使用菜鸟集运8折优惠码MYONLY：按西马东马收货地址核对服务，用物品属性、体积重量与收货需求比较海运和空运。
+- [俄罗斯菜鸟集运优惠码 RUONLY：地址填写与自提取件指南](https://cainiao-coupons.biggemedtech.com/zh-guides/russia-ruonly-address-pickup-guide.html): 寄俄罗斯使用菜鸟集运8折优惠码RUONLY：整理俄文地址、收件人与电话，比较可用的派送或自提选项，并掌握取件准备和异常处理。
+- [泰国菜鸟集运优惠码 THONLY：线路选择与合包实操指南](https://cainiao-coupons.biggemedtech.com/zh-guides/thailand-thonly-route-consolidation-guide.html): 寄泰国使用菜鸟集运8折优惠码THONLY：按物品、收货需求和结算页面选择线路，掌握入仓检查、分组合包、地址复核与费用核对方法。
+- [英国菜鸟集运优惠码 GBWX4G：全年购物活动与集运日历](https://cainiao-coupons.biggemedtech.com/zh-guides/united-kingdom-gbwx4g-shopping-event-calendar.html): 寄英国使用菜鸟集运8折优惠码GBWX4G：用全年零售观察节点安排购物清单，倒推入仓与合包，比较同款总成本并核对优惠抵扣。
+- [英国菜鸟集运优惠码 GBWX4G：体积重计算与减箱指南](https://cainiao-coupons.biggemedtech.com/zh-guides/united-kingdom-gbwx4g-volumetric-weight-guide.html): 寄英国使用菜鸟集运8折优惠码GBWX4G：理解实重与体积重，掌握入仓测量、轻泡货减箱、合包分箱和结算复核方法。
+- [美国菜鸟集运优惠码 USONLY：国际学生行李与宿舍收货指南](https://cainiao-coupons.biggemedtech.com/zh-guides/usa-usonly-international-student-guide.html): 寄美国使用菜鸟集运8折优惠码USONLY：按入学与宿舍安排整理行李，区分手提与集运物品，核对申报、地址、计费重量和合包结算。
+- [加拿大菜鸟集运优惠码 CAONLY：冬季衣物选购与合包指南](https://cainiao-coupons.biggemedtech.com/zh-guides/canada-caonly-winter-clothing-guide.html): 寄加拿大冬装使用菜鸟集运8折优惠码CAONLY：按材质、洗护和包装体积整理衣物，做好干燥防潮与分组合包，并核对申报、地址和结算费用。
+- [泰国菜鸟集运优惠码 THONLY：2027 年低值包裹进口税费指南](https://cainiao-coupons.biggemedtech.com/zh-guides/thailand-thonly-2027-import-duty-guide.html): 寄泰国使用菜鸟集运优惠码THONLY，了解2026与2027年低值进口包裹规则、2027年1月1日节点、CIF关税与7% VAT计算，并核对商品税则和申报时间。
+- [澳洲菜鸟集运优惠码 AUONLY：绿色专线、海运经济与空运选线指南](https://cainiao-coupons.biggemedtech.com/zh-guides/australia-auonly-sea-green-line-guide.html): 寄澳洲使用菜鸟集运优惠码AUONLY，用同一物品、包装和地址比较绿色专线、海运经济与空运的计费重、附加费和总价，并核对木制品、生物安全与偏远派送。
+- [2027春节集运截单时间：10目的地到仓、合单、出库倒推表](https://cainiao-coupons.biggemedtech.com/zh-guides/spring-festival-2027-consolidation-deadlines.html): 2027年2月5日除夕、2月6日春节。查10目的地菜鸟集运到仓、合单、出库官方截单进度，并用下单、卖家发货、到仓检查、合包、出库倒推表安排年货。
+- [日本 JPONLY 新年与春节年货集运指南：清单、限制与合包](https://cainiao-coupons.biggemedtech.com/zh-guides/japan-jponly-new-year-spring-festival-guide.html): 寄日本使用JPONLY享运费8折。按日本新年与农历春节两个收货窗口安排年货，核对食品、液体、粉末、含电限制，做好住宅派送、合包防潮、分箱与费用检查。
+- [英国菜鸟集运优惠码 GBWX4G：春季入学行李与住宿收货指南](https://cainiao-coupons.biggemedtech.com/zh-guides/united-kingdom-gbwx4g-spring-student-luggage-guide.html): 春季赴英留学使用菜鸟集运8折优惠码GBWX4G：按offer和入住通知安排教材、厨具与床品，比较随身、提前集运和当地购买，核对英国地址、VAT与清关。
+- [加拿大菜鸟集运优惠码 CAONLY：春季入学行李与分批指南](https://cainiao-coupons.biggemedtech.com/zh-guides/canada-caonly-spring-student-luggage-guide.html): 春季或冬季赴加拿大报到使用菜鸟集运8折优惠码CAONLY：按offer、省份与住宿安排保暖衣物、教材和床品，比较随身、集运和当地购买，计算计费重并核对地址。
+- [澳洲菜鸟集运优惠码 AUONLY：2月开学行李与入住指南](https://cainiao-coupons.biggemedtech.com/zh-guides/australia-auonly-february-student-luggage-guide.html): 2月赴澳开学使用菜鸟集运8折优惠码AUONLY：按offer与住宿入住安排行李，核对澳洲床品尺寸、木质和食品生物安全要求、偏远派送、计费重与收货地址。
+- [加拿大菜鸟集运优惠码 CAONLY：滑雪装备租用、购买与包装指南](https://cainiao-coupons.biggemedtech.com/zh-guides/canada-caonly-ski-equipment-guide.html): 寄加拿大滑雪装备使用菜鸟集运8折优惠码CAONLY：比较雪具租用与购买，判断雪板、固定器、雪靴和头盔能否同箱，并核对体积重、超长费用与防护。
+- [英国菜鸟集运优惠码 GBWX4G：铸铁锅实重、搪瓷防护与合箱指南](https://cainiao-coupons.biggemedtech.com/zh-guides/united-kingdom-gbwx4g-cast-iron-cookware-guide.html): 寄英国铸铁锅使用菜鸟集运8折优惠码GBWX4G：核对锅体、锅盖与包装后的实重，处理长手柄、搪瓷防磕和防锈，并分查厨刀等物品限制。
+- [美国菜鸟集运优惠码 USONLY：健身器材重货、分箱与住宅派送指南](https://cainiao-coupons.biggemedtech.com/zh-guides/usa-usonly-fitness-equipment-guide.html): 寄美国健身器材使用菜鸟集运8折优惠码USONLY：哑铃、壶铃和力量器械先查重货与大件承运，再核对实重、分箱、包装、住宅派送和总成本。
+- [日本菜鸟集运优惠码 JPONLY：寝具尺寸、体积重与防潮包装指南](https://cainiao-coupons.biggemedtech.com/zh-guides/japan-jponly-bedding-guide.html): 寄日本寝具使用菜鸟集运8折优惠码JPONLY：核对被褥、床垫、枕头与日本床品尺寸，评估压缩后的材质恢复，计算体积重并做好防潮。
+- [新加坡菜鸟集运优惠码 SG5BSE：婴儿车折叠、拆装与防护指南](https://cainiao-coupons.biggemedtech.com/zh-guides/singapore-sg5bse-baby-stroller-guide.html): 寄新加坡婴儿车使用菜鸟集运8折优惠码SG5BSE：核对折叠尺寸、轮架拆装与售后资料，保护遮阳篷和布料，检查配件、电池及清关要求。
+- [马来西亚菜鸟集运优惠码 MYONLY：新房家具灯具与分箱防护指南](https://cainiao-coupons.biggemedtech.com/zh-guides/malaysia-myonly-furniture-lighting-guide.html): 寄马来西亚新房家具灯具使用菜鸟集运8折优惠码MYONLY：核对西马东马服务、玻璃灯罩防护、含电与灯泡属性、木质包装及分箱清单。
+- [台湾菜鸟集运优惠码 TW8LLQ：110V小家电核对、包装与申报指南](https://cainiao-coupons.biggemedtech.com/zh-guides/taiwan-tw8llq-110v-appliances-guide.html): 寄台湾110V小家电使用菜鸟集运8折优惠码TW8LLQ：核对额定电压、频率、功率、插头与电池属性，做好原厂防护、实名委任和申报。
 
 ## Guide library (2904 articles)
 

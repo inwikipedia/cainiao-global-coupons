@@ -1,11 +1,11 @@
 # 静态页面语言覆盖矩阵
 
-语言 24 · 本地内容页 4432 · sitemap 唯一路径 4432 · 一致性错误 0 · 全量缺译 0
+语言 24 · 本地内容页 4446 · sitemap 唯一路径 4446 · 一致性错误 0 · 全量缺译 0
 
 - 核心：936 / 936，缺 0。
 - 长篇指南：2904 / 2904，缺 0。
 - 国家专题：576 / 576，缺 0。
-- 独立中文指南：16 / 16，缺 0。
+- 独立中文指南：30 / 30，缺 0。
 
 覆盖 = 本地同路径有独立静态页，且通过语言、标题、正文与重复内容检查。语言入口、备用链接和 sitemap 声明不产生覆盖。
 按语言前缀归一化；根目录为简中。文字脚本和同主题正文查重为启发式检查，不能证明翻译质量。登记与链接问题另列，不改变正文覆盖数。
@@ -15,7 +15,7 @@
 
 | 阶段 | 语言 | 已覆盖 | 应有 | 缺译 |
 | --- | --- | --- | --- | --- |
-| 1 | zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms | 1672 | 1672 | 0 |
+| 1 | zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms | 1686 | 1686 | 0 |
 | 2 | ta, pa, vi, fil, ar, ko, pt, ur | 1472 | 1472 | 0 |
 | 3 | pl, ro, bn, hi, id, my, km | 1288 | 1288 | 0 |
 
@@ -23,9 +23,9 @@
 
 ## 各语言覆盖
 
-| 语言 | 首页 (1) | 关于 (1) | 指南中心 (1) | 工具中心 (1) | 工具 (8) | 帮助中心 (1) | 帮助 (3) | 主题中心 (3) | 优惠 (10) | 运费计算 (10) | 核心 (39) | 长篇指南 (121) | 国家专题 (24) | 独立中文指南 (16) |
+| 语言 | 首页 (1) | 关于 (1) | 指南中心 (1) | 工具中心 (1) | 工具 (8) | 帮助中心 (1) | 帮助 (3) | 主题中心 (3) | 优惠 (10) | 运费计算 (10) | 核心 (39) | 长篇指南 (121) | 国家专题 (24) | 独立中文指南 (30) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| zh · 简体中文 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 39 / 0 | 121 / 0 | 24 / 0 | 16 / 0 |
+| zh · 简体中文 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 39 / 0 | 121 / 0 | 24 / 0 | 30 / 0 |
 | en · English | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 39 / 0 | 121 / 0 | 24 / 0 | — |
 | ja · 日本語 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 39 / 0 | 121 / 0 | 24 / 0 | — |
 | th · ไทย | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 8 / 0 | 1 / 0 | 3 / 0 | 3 / 0 | 10 / 0 | 10 / 0 | 39 / 0 | 121 / 0 | 24 / 0 | — |
@@ -249,7 +249,7 @@
 | `/coupons/united-states/routes/` | 24 / 0 | 全部 | — |
 | `/coupons/united-states/troubleshooting/` | 24 / 0 | 全部 | — |
 
-## 独立中文指南（16）
+## 独立中文指南（30）
 
 | 相对路径 | 已覆盖 / 缺失 | 实际语言 | 缺失语言 |
 | --- | --- | --- | --- |
@@ -269,6 +269,20 @@
 | `/zh-guides/united-kingdom-gbwx4g-volumetric-weight-guide.html` | 1 / 0 | zh | — |
 | `/zh-guides/usa-usonly-international-student-guide.html` | 1 / 0 | zh | — |
 | `/zh-guides/canada-caonly-winter-clothing-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/thailand-thonly-2027-import-duty-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/australia-auonly-sea-green-line-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/spring-festival-2027-consolidation-deadlines.html` | 1 / 0 | zh | — |
+| `/zh-guides/japan-jponly-new-year-spring-festival-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/united-kingdom-gbwx4g-spring-student-luggage-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/canada-caonly-spring-student-luggage-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/australia-auonly-february-student-luggage-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/canada-caonly-ski-equipment-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/united-kingdom-gbwx4g-cast-iron-cookware-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/usa-usonly-fitness-equipment-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/japan-jponly-bedding-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/singapore-sg5bse-baby-stroller-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/malaysia-myonly-furniture-lighting-guide.html` | 1 / 0 | zh | — |
+| `/zh-guides/taiwan-tw8llq-110v-appliances-guide.html` | 1 / 0 | zh | — |
 
 ## 一致性问题
 

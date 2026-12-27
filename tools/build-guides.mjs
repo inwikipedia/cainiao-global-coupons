@@ -46,7 +46,7 @@ import { articleArt } from './article-art.mjs';
 import { diagram } from './guide-diagram.mjs';
 import { hubs, topicLinks, topicSlugs, publisher } from './topic-links.mjs';
 import { buildTopicHubs } from './build-topic-hubs.mjs';
-import { buildTools } from './build-tools.mjs';
+import { buildTools, catalog as toolCatalog, helpCatalog } from './build-tools.mjs';
 import { validateSource } from './validate-guides.mjs';
 import { standaloneGuides } from './check-discovery.mjs';
 import { loadArticleSchedule, scheduledDate, syncStandaloneGuides } from './article-schedule.mjs';
@@ -828,14 +828,29 @@ function writeLlms() {
   out += `- ${ARTICLE_COUNT} guide pages (${zh.length} Simplified Chinese, ${en.length} English, ${zh.length} Traditional Chinese and ${editions.length} other localized articles)\n`;
   out += `- ${MANIFEST.translatedPairs} Chinese–English pairs, including ${EN_ORIGINALS.length} originally written in English; ${zh.length} Traditional Chinese editions\n`;
   out += `- ${LOCALES.length} homepage languages (${LOCALES.map(l=>l.hreflang).join(', ')}); full guide library in Chinese and English\n`;
+  out += `- ${independentArticles.length} standalone Simplified Chinese guides and 1 standalone Chinese guide index\n`;
   out += `- No sign-up, no payment and no order processing on this site\n\n`;
   out += '## Topic hubs\n\n';
   for (const {key,path} of LOCALES) for (const slug of topicSlugs) {
     out += `- [${hubs[key][slug].title}](${BASE}${path}${slug}/)\n`;
   }
-  out += `\n## Shipping help\n\n- [集运帮助](${BASE}/help/)\n- [Shipping help](${BASE}/en/help/)\n\n`;
-  out += `## Shipping tools\n\n- [集运工具中心](${BASE}/tools/)\n- [Shipping tools](${BASE}/en/tools/)\n\n`;
-  out += '## Destination promo codes\n\n';
+  const writeDirectoryEntries = (section, catalog, textFor) => {
+    for (const locale of LOCALES) {
+      const localized = ['zh', 'en'].includes(locale.key) ? null : textFor(locale.key);
+      for (const [slug, zhTitle, enTitle, zhDesc, enDesc] of catalog) {
+        const text = localized?.[slug];
+        const title = text?.title ?? (locale.key === 'zh' ? zhTitle : enTitle);
+        const description = text?.desc ?? (locale.key === 'zh' ? zhDesc : enDesc);
+        const url = `${locale.path}${section}/${slug ? slug + '/' : ''}`;
+        out += `- [${title}](${BASE}${url}): ${description}\n`;
+      }
+    }
+  };
+  out += '\n## Shipping help\n\n';
+  writeDirectoryEntries('help', helpCatalog, helpText);
+  out += '\n## Shipping tools\n\n';
+  writeDirectoryEntries('tools', toolCatalog, toolText);
+  out += '\n## Destination promo codes\n\n';
   out += `- [Multilingual RSS directory](${BASE}/coupons.xml): one entry for each localized destination page.\n`;
   out += `- [Machine-readable code directory](${BASE}/coupon-directory.json): source, discount percentage, review date, localized pages and calculators.\n`;
   for (const d of SITE_DATA.destinations) {
@@ -843,8 +858,16 @@ function writeLlms() {
   }
   out += '\n## Coupon pages (20% off shipping)\n\n';
   for (const p of [...about,...coupons]) out += `- [${p.title}](${BASE}${p.url}): ${p.description}\n`;
-  out += '\n## Language editions\n\n';
-  out += LOCALES.map(l=>`- ${l.label}: ${BASE}${l.path} · [Guides](${BASE}${l.path}guides/) · [Tools](${BASE}${l.path}tools/) · [Help](${BASE}${l.path}help/)\n`).join('');
+  out += '## Language editions\n\n';
+  out += LOCALES.map(l=>`- [${l.label}](${BASE}${l.path}) · [Guides](${BASE}${l.path}guides/) · [Tools](${BASE}${l.path}tools/) · [Help](${BASE}${l.path}help/)\n`).join('');
+  out += '\n## 中文专题指南（zh-guides）\n\n';
+  for (const guide of standaloneGuides()) {
+    const html = fs.readFileSync(path.join(ROOT, guide.url, guide.url.endsWith('/') ? 'index.html' : ''), 'utf8');
+    const title = html.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    if (!title || !description) throw Error(`Missing standalone guide title or description: ${guide.url}`);
+    out += `- [${title}](${guide.loc}): ${description}\n`;
+  }
   out += `\n## Guide library (${ARTICLE_COUNT} articles)\n\n`;
   out += `- Chinese index: ${BASE}/guides/\n- English index: ${BASE}/en/guides/\n\n`;
   const order = ['tutorial','cost','compare','reverse','unboxing'];

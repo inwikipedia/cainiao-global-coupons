@@ -19,8 +19,8 @@ const secondary = {
     ...['canada','australia','japan','singapore','thailand','malaysia','taiwan','russia'].map(country=>country+'-shopping-festival-calendar')]
 };
 const labels = {
-  zh:{home:'首页',codes:'优惠码',guides:'集运指南',tools:'集运工具',help:'帮助中心',about:'关于本站',shipping:'运费计算器',choose:'选择收货目的地',restrictions:'禁运与限寄物品',discount:'优惠试算'},
-  en:{home:'Home',codes:'Promo codes',guides:'Shipping guides',tools:'Tools',help:'Help',about:'About',shipping:'Shipping calculator',choose:'Choose a destination',restrictions:'Shipping restrictions',discount:'Discount calculator'}
+  zh:{home:'首页',codes:'优惠码',guides:'集运指南',tools:'集运工具',help:'帮助中心',about:'关于本站',shipping:'运费计算器',choose:'选择收货目的地',restrictions:'禁运与限寄物品',tracking:'物流查询与状态解析',discount:'优惠试算'},
+  en:{home:'Home',codes:'Promo codes',guides:'Shipping guides',tools:'Tools',help:'Help',about:'About',shipping:'Shipping calculator',choose:'Choose a destination',restrictions:'Shipping restrictions',tracking:'Parcel tracking',discount:'Discount calculator'}
 };
 
 export function buildTopicHubs({site, coupons, base, head, esc, jsonLd, guideFor, write}) {
@@ -52,7 +52,7 @@ export function buildTopicHubs({site, coupons, base, head, esc, jsonLd, guideFor
         }).join('');
         body=`<h2>${esc(ui.choose)}</h2><div class="topic-grid">${markets}</div>`;
       } else {
-        const action=slug==='customs' ? link('help/restrictions/',labels[key]?.restrictions??helpText(key).restrictions.title) : link('tools/discount-calculator/',labels[key]?.discount??toolText(key)['discount-calculator'].title);
+        const action=slug==='customs' ? link('help/restrictions/',labels[key]?.restrictions??helpText(key).restrictions.title)+link('help/tracking/',labels[key]?.tracking??helpText(key).tracking.title) : link('tools/discount-calculator/',labels[key]?.discount??toolText(key)['discount-calculator'].title);
         body=`<div class="hub-nav">${action}${link('#codes',ui.codes)}</div>
 <h2>${esc(ui.guides)}</h2><div class="topic-list">${primary[slug].map(id=>guide(id,true)).join('')}</div>
 <h2>${esc(hubs[key].destinations.title)}</h2><div class="topic-list">${secondary[slug].map(id=>guide(id,false)).join('')}</div>`;

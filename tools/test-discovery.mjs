@@ -168,23 +168,23 @@ function standaloneJsonLd(html) {
   return JSON.parse(scripts[0][1]);
 }
 
-test('standalone registry and Chinese index expose the same 15 articles', () => {
+test('standalone registry and Chinese index expose the same 29 articles', () => {
   const articlePaths = standaloneGuidePaths.filter(path => path.endsWith('.html'));
-  assert.equal(standaloneGuidePaths.length, 16);
-  assert.equal(articlePaths.length, 15);
+  assert.equal(standaloneGuidePaths.length, 30);
+  assert.equal(articlePaths.length, 29);
   assert.equal(new Set(standaloneGuidePaths).size, standaloneGuidePaths.length);
   for (const [file] of newStandaloneGuides) assert.ok(articlePaths.includes(`/zh-guides/${file}`), file);
-  assert.equal(standaloneGuides().length, 16);
+  assert.equal(standaloneGuides().length, 30);
 
   const html = readStandalone('/zh-guides/');
   assert.doesNotMatch(html, /权威/);
-  assert.match(html, /收录15篇中文专题/);
+  assert.match(html, /收录29篇中文专题/);
   const graph = standaloneJsonLd(html)['@graph'];
   const collection = graph.find(item => item['@type'] === 'CollectionPage');
   assert.equal(collection.url, `${site_url}/zh-guides/`);
   assert.equal(collection.inLanguage, 'zh-CN');
   assert.equal(collection.datePublished, '2026-12-24');
-  assert.equal(collection.dateModified, '2026-12-24');
+  assert.equal(collection.dateModified, '2026-12-27');
 
   const expectedUrls = articlePaths.map(path => site_url + path);
   const visibleList = html.match(/<ul>([\s\S]*?)<\/ul>/)?.[1] || '';

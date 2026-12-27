@@ -1,8 +1,8 @@
 # 搜索意图与站内链接审计
 
-公开静态页 **4432**（参考基线 4432），站点地图 4432，未登记 0。文章 2919 篇，其中 378 篇使用编辑主词。
+公开静态页 **4446**（参考基线 4432），站点地图 4446，未登记 0。文章 2933 篇，其中 392 篇使用编辑主词。
 
-**阻断错误 0** · 以下仅提示：同语言竞争 0 对、跨国引用 6 条、跨主题缺口 0 项（0 页）。
+**阻断错误 0** · 以下仅提示：同语言竞争 0 对、跨国引用 69 条、跨主题缺口 0 项（0 页）。
 
 ## 语言 × 主搜索意图（页）
 
@@ -33,8 +33,8 @@
 | id | 5 | 23 | 28 | 23 | 12 | 31 | 15 | 25 | 21 | 1 | 184 |
 | my | 5 | 23 | 28 | 23 | 12 | 31 | 15 | 25 | 21 | 1 | 184 |
 | km | 5 | 23 | 28 | 23 | 12 | 31 | 15 | 25 | 21 | 1 | 184 |
-| zh | 6 | 24 | 30 | 24 | 15 | 33 | 16 | 25 | 26 | 1 | 200 |
-| 全站 | 121 | 553 | 674 | 553 | 291 | 746 | 361 | 600 | 509 | 24 | 4432 |
+| zh | 6 | 24 | 30 | 26 | 15 | 33 | 16 | 25 | 38 | 1 | 214 |
+| 全站 | 121 | 553 | 674 | 555 | 291 | 746 | 361 | 600 | 521 | 24 | 4446 |
 
 ## 国家 × 主搜索意图（页）
 
@@ -42,16 +42,16 @@
 
 | 目的地 | 导航 | 领券 | 核价 | 节日 | 清关 | 选线 | 售后物流 | 选品 | 操作教程 | 站点信息 | 合计 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| australia | 0 | 48 | 25 | 24 | 24 | 72 | 24 | 0 | 1 | 0 | 218 |
-| united-states | 0 | 48 | 24 | 24 | 25 | 72 | 24 | 0 | 1 | 0 | 218 |
-| canada | 0 | 48 | 24 | 24 | 25 | 72 | 24 | 0 | 1 | 0 | 218 |
-| japan | 0 | 24 | 24 | 24 | 24 | 48 | 1 | 0 | 24 | 0 | 169 |
-| singapore | 0 | 48 | 24 | 24 | 0 | 72 | 24 | 0 | 1 | 0 | 193 |
-| thailand | 0 | 24 | 24 | 24 | 0 | 49 | 0 | 0 | 24 | 0 | 145 |
-| taiwan | 0 | 24 | 24 | 24 | 1 | 0 | 0 | 0 | 24 | 0 | 97 |
-| malaysia | 0 | 48 | 48 | 24 | 0 | 25 | 24 | 0 | 24 | 0 | 193 |
+| australia | 0 | 48 | 25 | 24 | 24 | 72 | 24 | 0 | 3 | 0 | 220 |
+| united-states | 0 | 48 | 24 | 24 | 25 | 72 | 24 | 0 | 2 | 0 | 219 |
+| canada | 0 | 48 | 24 | 24 | 25 | 72 | 24 | 0 | 3 | 0 | 220 |
+| japan | 0 | 24 | 24 | 25 | 24 | 48 | 1 | 0 | 25 | 0 | 171 |
+| singapore | 0 | 48 | 24 | 24 | 0 | 72 | 24 | 0 | 2 | 0 | 194 |
+| thailand | 0 | 24 | 24 | 24 | 0 | 49 | 0 | 0 | 25 | 0 | 146 |
+| taiwan | 0 | 24 | 24 | 24 | 1 | 0 | 0 | 0 | 25 | 0 | 98 |
+| malaysia | 0 | 48 | 48 | 24 | 0 | 25 | 24 | 0 | 25 | 0 | 194 |
 | russia | 0 | 24 | 24 | 24 | 0 | 48 | 0 | 0 | 25 | 0 | 145 |
-| united-kingdom | 0 | 48 | 25 | 1 | 0 | 24 | 24 | 0 | 0 | 0 | 122 |
+| united-kingdom | 0 | 48 | 25 | 1 | 0 | 24 | 24 | 0 | 2 | 0 | 124 |
 
 ## 阻断错误
 
@@ -69,12 +69,26 @@
 
 | 来源 | 目标 | 语言数 |
 | --- | --- | --- |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/australia/](../coupons/australia/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/united-states/](../coupons/united-states/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/taiwan/](../coupons/taiwan/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/singapore/](../coupons/singapore/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/japan/](../coupons/japan/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/malaysia/](../coupons/malaysia/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/russia/](../coupons/russia/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/thailand/](../coupons/thailand/index.html) | 1 |
+| [/zh-guides/canada-caonly-ski-equipment-guide.html](../zh-guides/canada-caonly-ski-equipment-guide.html) | [/coupons/united-kingdom/](../coupons/united-kingdom/index.html) | 1 |
 | [/zh-guides/japan-jponly-address-delivery-guide.html](../zh-guides/japan-jponly-address-delivery-guide.html) | [/zh-guides/usa-usonly-international-student-guide.html](../zh-guides/usa-usonly-international-student-guide.html) | 1 |
-| [/zh-guides/malaysia-myonly-sea-air-route-guide.html](../zh-guides/malaysia-myonly-sea-air-route-guide.html) | [/zh-guides/thailand-thonly-route-consolidation-guide.html](../zh-guides/thailand-thonly-route-consolidation-guide.html) | 1 |
-| [/zh-guides/russia-ruonly-address-pickup-guide.html](../zh-guides/russia-ruonly-address-pickup-guide.html) | [/zh-guides/japan-jponly-address-delivery-guide.html](../zh-guides/japan-jponly-address-delivery-guide.html) | 1 |
-| [/zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html](../zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html) | [/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html](../zh-guides/taiwan-tw8llq-realname-consolidation-guide.html) | 1 |
-| [/zh-guides/taiwan-tw8llq-realname-consolidation-guide.html](../zh-guides/taiwan-tw8llq-realname-consolidation-guide.html) | [/zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html](../zh-guides/singapore-sg5bse-consolidation-rhythm-guide.html) | 1 |
-| [/zh-guides/thailand-thonly-route-consolidation-guide.html](../zh-guides/thailand-thonly-route-consolidation-guide.html) | [/zh-guides/malaysia-myonly-sea-air-route-guide.html](../zh-guides/malaysia-myonly-sea-air-route-guide.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/australia/](../coupons/australia/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/united-states/](../coupons/united-states/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/taiwan/](../coupons/taiwan/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/singapore/](../coupons/singapore/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/canada/](../coupons/canada/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/malaysia/](../coupons/malaysia/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/russia/](../coupons/russia/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/thailand/](../coupons/thailand/index.html) | 1 |
+| [/zh-guides/japan-jponly-bedding-guide.html](../zh-guides/japan-jponly-bedding-guide.html) | [/coupons/united-kingdom/](../coupons/united-kingdom/index.html) | 1 |
+| [/zh-guides/malaysia-myonly-furniture-lighting-guide.html](../zh-guides/malaysia-myonly-furniture-lighting-guide.html) | [/coupons/australia/](../coupons/australia/index.html) | 1 |
 
 ## 跨主题路径：人工复核
 
@@ -84,10 +98,10 @@
 | --- | --- | --- | --- |
 | 优惠页或选线 → 本国运费试算 | 722 / 722 | 0 | — |
 | 优惠页 → 本国文章或专题 | 240 / 240 | 0 | — |
-| 国家内容 → 本国优惠页 | 1478 / 1478 | 0 | — |
+| 国家内容 → 本国优惠页 | 1491 / 1491 | 0 | — |
 | 清关中心 → 限寄帮助 | 24 / 24 | 0 | — |
 | 目的地中心 → 国家优惠页 | 24 / 24 | 0 | — |
-| 文章 → 不同意图内容 | 2919 / 2919 | 0 | — |
+| 文章 → 不同意图内容 | 2933 / 2933 | 0 | — |
 | 清关文章 → 限寄帮助或清关中心 | 243 / 243 | 0 | — |
 | 核价文章 → 计算工具 | 242 / 242 | 0 | — |
 | 活动中心 → 优惠试算 | 24 / 24 | 0 | — |

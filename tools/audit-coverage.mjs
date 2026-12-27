@@ -38,7 +38,7 @@ function locale(tag) {
 
 const {core,corePaths,layers,specials,destinations}=expectedInventory(read);
 const languagesForLayer = name => name === '独立中文指南' ? languages.filter(l => l.key === 'zh') : languages;
-for (const [name, expected] of [['核心',39],['国家专题',24],['独立中文指南',16]]) {
+for (const [name, expected] of [['核心',39],['国家专题',24],['独立中文指南',30]]) {
   if (new Set(layers.get(name)).size !== expected) fail(name, `基准路径数应为 ${expected}`);
 }
 

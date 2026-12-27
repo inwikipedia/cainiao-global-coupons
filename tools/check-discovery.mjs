@@ -47,6 +47,20 @@ export const standaloneGuidePaths = [
   '/zh-guides/united-kingdom-gbwx4g-volumetric-weight-guide.html',
   '/zh-guides/usa-usonly-international-student-guide.html',
   '/zh-guides/canada-caonly-winter-clothing-guide.html',
+  '/zh-guides/thailand-thonly-2027-import-duty-guide.html',
+  '/zh-guides/australia-auonly-sea-green-line-guide.html',
+  '/zh-guides/spring-festival-2027-consolidation-deadlines.html',
+  '/zh-guides/japan-jponly-new-year-spring-festival-guide.html',
+  '/zh-guides/united-kingdom-gbwx4g-spring-student-luggage-guide.html',
+  '/zh-guides/canada-caonly-spring-student-luggage-guide.html',
+  '/zh-guides/australia-auonly-february-student-luggage-guide.html',
+  '/zh-guides/canada-caonly-ski-equipment-guide.html',
+  '/zh-guides/united-kingdom-gbwx4g-cast-iron-cookware-guide.html',
+  '/zh-guides/usa-usonly-fitness-equipment-guide.html',
+  '/zh-guides/japan-jponly-bedding-guide.html',
+  '/zh-guides/singapore-sg5bse-baby-stroller-guide.html',
+  '/zh-guides/malaysia-myonly-furniture-lighting-guide.html',
+  '/zh-guides/taiwan-tw8llq-110v-appliances-guide.html',
 ];
 export const contentFile = path => path.slice(1) + (path.endsWith('/') ? 'index.html' : '');
 

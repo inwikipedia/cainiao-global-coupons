@@ -537,6 +537,10 @@ export function validateRendered() {
   }
 
   const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+  const llmsUrls = new Set([...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(match => match[1]));
+  for (const url of sitemapUrls) {
+    if (!llmsUrls.has(url)) errors.push(`llms.txt missing sitemap URL ${url}`);
+  }
   if (!llms.includes(`${ARTICLE_COUNT} guide pages (${MANIFEST.languages.zh} Simplified Chinese, ${MANIFEST.languages.en} English, ${MANIFEST.languages.zh} Traditional Chinese and ${editions.length} other localized articles)`)) errors.push('llms.txt guide statistics are stale');
   if (!llms.includes(`${MANIFEST.translatedPairs} Chinese–English pairs, including ${MANIFEST.englishOriginals} originally written in English`)) errors.push('llms.txt translation statistics are stale');
   for (const g of GUIDES) {
