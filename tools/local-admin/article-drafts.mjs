@@ -11,9 +11,37 @@ function validateSlug(slug) {
       /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(slug)) throw Error('文章 slug 无效。');
 }
 
+function encodeMeta(meta) {
+  if (meta === undefined) return null;
+  if (!meta || typeof meta !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(meta))) {
+    throw Error('meta 必须是对象。');
+  }
+  const result = {};
+  for (const [key, value] of Object.entries(meta)) {
+    const multiple = key === 'keywords' || key === 'sources';
+    if (!multiple && !['pillar', 'topic', 'market', 'cover', 'inlineImage'].includes(key)) {
+      throw Error('meta 字段无效。');
+    }
+    if (multiple && (!Array.isArray(value) || value.length > 100)) throw Error(`meta.${key} 列表无效。`);
+    const ids = multiple ? Array.from(value) : [value];
+    for (const id of ids) {
+      if (typeof id !== 'string' || id.length > 160 || unsafe.test(id) || markup.test(id)) {
+        throw Error(`meta.${key} 必须使用安全的短文本。`);
+      }
+    }
+    result[key] = multiple ? ids : value;
+  }
+  return JSON.stringify(result);
+}
+
+function decodeDraft({meta, ...draft}) {
+  if (meta !== null) draft.meta = JSON.parse(meta);
+  return draft;
+}
+
 function validate(draft) {
   if (!draft || typeof draft !== 'object' || Array.isArray(draft) ||
-      Object.keys(draft).some(key => key !== 'slug' && !Object.hasOwn(limits, key))) {
+      Object.keys(draft).some(key => key !== 'slug' && key !== 'meta' && !Object.hasOwn(limits, key))) {
     throw Error('文章草稿字段无效。');
   }
   validateSlug(draft.slug);
@@ -54,15 +82,21 @@ export function articleDrafts(store, slugExists) {
         slug TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL,
         keyword TEXT NOT NULL, body TEXT NOT NULL, revision INTEGER NOT NULL,
         updatedAt INTEGER NOT NULL, status TEXT NOT NULL, PRIMARY KEY(slug,revision)
-      ) STRICT;
-      CREATE TRIGGER IF NOT EXISTS archive_draft AFTER UPDATE ON drafts BEGIN
-        INSERT INTO draft_versions (slug,title,description,keyword,body,revision,updatedAt,status)
-        VALUES (OLD.slug,OLD.title,OLD.description,OLD.keyword,OLD.body,OLD.revision,OLD.updatedAt,OLD.status);
+      ) STRICT`);
+    for (const table of ['drafts', 'draft_versions']) {
+      if (!db.prepare(`PRAGMA table_info(${table})`).all().some(column => column.name === 'meta')) {
+        db.exec(`DROP TRIGGER IF EXISTS archive_draft;
+          ALTER TABLE ${table} ADD COLUMN meta TEXT`);
+      }
+    }
+    db.exec(`CREATE TRIGGER IF NOT EXISTS archive_draft AFTER UPDATE ON drafts BEGIN
+        INSERT INTO draft_versions (slug,title,description,keyword,body,revision,updatedAt,status,meta)
+        VALUES (OLD.slug,OLD.title,OLD.description,OLD.keyword,OLD.body,OLD.revision,OLD.updatedAt,OLD.status,OLD.meta);
       END;
       COMMIT`);
-    const create = db.prepare(`INSERT INTO drafts (title,description,keyword,body,updatedAt,slug,revision)
-      VALUES (?,?,?,?,?,?,1) ON CONFLICT(slug) DO NOTHING RETURNING *`);
-    const update = db.prepare(`UPDATE drafts SET title=?,description=?,keyword=?,body=?,updatedAt=?,revision=revision+1
+    const create = db.prepare(`INSERT INTO drafts (title,description,keyword,body,meta,updatedAt,slug,revision)
+      VALUES (?,?,?,?,?,?,?,1) ON CONFLICT(slug) DO NOTHING RETURNING *`);
+    const update = db.prepare(`UPDATE drafts SET title=?,description=?,keyword=?,body=?,meta=?,updatedAt=?,revision=revision+1
       WHERE slug=? AND revision=? AND status='draft' RETURNING *`);
     const transition = db.prepare(`UPDATE drafts SET status=$status,updatedAt=$now,revision=revision+1
       WHERE slug=$slug AND revision=$revision AND (
@@ -73,14 +107,14 @@ export function articleDrafts(store, slugExists) {
     const list = db.prepare('SELECT * FROM drafts ORDER BY updatedAt DESC, slug');
     const history = db.prepare(`SELECT * FROM drafts WHERE slug=? UNION ALL
       SELECT * FROM draft_versions WHERE slug=? ORDER BY revision DESC`);
-    const source = db.prepare(`SELECT slug,title,description,keyword,body FROM draft_versions
+    const source = db.prepare(`SELECT slug,title,description,keyword,body,meta FROM draft_versions
       WHERE slug=? AND revision=?`);
 
     function request({op, draft, slug, revision, status, fromRevision}) {
-      if (op === 'drafts') return {drafts: list.all().map(row => ({...row}))};
+      if (op === 'drafts') return {drafts: list.all().map(decodeDraft)};
       if (op === 'draftHistory') {
         validateSlug(slug);
-        return {versions: history.all(slug, slug).map(row => ({...row}))};
+        return {versions: history.all(slug, slug).map(decodeDraft)};
       }
       if (!['saveDraft', 'transitionDraft', 'restoreDraft'].includes(op)) throw Error('不支持的草稿操作。');
       if (!Number.isSafeInteger(revision) || revision < (op === 'saveDraft' ? 0 : 1)) throw Error('草稿版本无效。');
@@ -102,14 +136,15 @@ export function articleDrafts(store, slugExists) {
           }
           draft = source.get(slug, fromRevision);
           if (!draft) throw Error('历史版本不存在。');
+          draft = decodeDraft(draft);
           validate(draft);
         }
         const {title, description, keyword, body} = draft;
-        const args = [title, description, keyword, body, Date.now(), slug];
+        const args = [title, description, keyword, body, encodeMeta(draft.meta), Date.now(), slug];
         row = revision === 0 ? create.get(...args) : update.get(...args, revision);
       }
       if (!row) throw Error('草稿版本冲突或状态不允许此操作，请刷新后重试。');
-      return {draft: {...row}};
+      return {draft: decodeDraft(row)};
     }
     return {request, close: () => db.close()};
   } catch (error) {

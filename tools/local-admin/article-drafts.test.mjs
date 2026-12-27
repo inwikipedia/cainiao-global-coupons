@@ -159,3 +159,73 @@ test('migrates legacy rows at their actual revision and preserves history on reo
   assert.deepEqual(restored, {...original, revision: 9, updatedAt: restored.updatedAt});
   assert.deepEqual(reopened(history), {versions: [restored, edited, original]});
 });
+
+test('metadata follows each revision through edits, review, reopen and restore', t => {
+  const {open, closeAll} = fixture(t);
+  const request = open();
+  const meta = {
+    pillar: 'new-pillar', topic: '重量', market: 'us', keywords: ['运费', '8 折'],
+    sources: ['guide-1', 'guide-2'], cover: 'cover-a', inlineImage: 'image-b'
+  };
+  const first = request(save({meta})).draft;
+  assert.deepEqual(first.meta, meta);
+  const edited = request(save({meta: {topic: 'new-topic'}}, 1)).draft;
+  assert.deepEqual(edited.meta, {topic: 'new-topic'});
+  const review = request(transition(2, 'review')).draft;
+  const returned = request(transition(3, 'draft')).draft;
+  assert.deepEqual(review.meta, edited.meta);
+  assert.deepEqual(returned.meta, edited.meta);
+  const empty = request(save({meta: {}}, 4)).draft;
+  assert.deepEqual(empty.meta, {});
+  const absent = request(save({}, 5)).draft;
+  assert.ok(!Object.hasOwn(absent, 'meta'));
+  const restored = request(restore(6, 1)).draft;
+  assert.deepEqual(restored.meta, meta);
+  closeAll();
+  const reopened = open();
+  assert.deepEqual(reopened(list), {drafts: [restored]});
+  assert.deepEqual(reopened(history), {versions: [restored, absent, empty, returned, review, edited, first]});
+  assert.deepEqual(reopened(restore(7, 5)).draft.meta, {});
+  assert.ok(!Object.hasOwn(reopened(restore(8, 6)).draft, 'meta'));
+});
+
+test('rejects invalid metadata without creating a revision', t => {
+  const request = fixture(t).open();
+  const first = request(save()).draft;
+  for (const meta of [
+    null, [], 'text', 1, {unknown: 'x'}, {constructor: 'x'}, {['__proto__']: {}},
+    {pillar: []}, {market: 1}, {topic: 'x'.repeat(161)}, {cover: '<img>'}, {inlineImage: 'javascript:x'},
+    {keywords: 'x'}, {keywords: ['x', null]}, {keywords: ['a\nb']}, {sources: [1]},
+    {sources: ['&lt;script&gt;']}, {sources: Array(101).fill('x')}
+  ]) assert.throws(() => request(save({meta}, 1)), /meta/);
+  assert.deepEqual(request(history), {versions: [first]});
+});
+
+test('upgrades an existing archive trigger and retains pre-migration versions', t => {
+  const {store, open} = fixture(t);
+  const db = new DatabaseSync(join(store, 'article-drafts.sqlite'));
+  try {
+    db.exec(`CREATE TABLE drafts (
+      slug TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL,
+      keyword TEXT NOT NULL, body TEXT NOT NULL, revision INTEGER NOT NULL,
+      updatedAt INTEGER NOT NULL, status TEXT NOT NULL
+    ) STRICT;
+    CREATE TABLE draft_versions AS SELECT * FROM drafts;
+    CREATE TRIGGER archive_draft AFTER UPDATE ON drafts BEGIN
+      INSERT INTO draft_versions (slug,title,description,keyword,body,revision,updatedAt,status)
+      VALUES (OLD.slug,OLD.title,OLD.description,OLD.keyword,OLD.body,OLD.revision,OLD.updatedAt,OLD.status);
+    END`);
+    db.prepare("INSERT INTO drafts VALUES (?,?,?,?,?,1,123,'draft')").run(
+      draft.slug, draft.title, draft.description, draft.keyword, draft.body);
+    db.exec('UPDATE drafts SET revision=2');
+  } finally {
+    db.close();
+  }
+  const request = open();
+  const first = {...draft, revision: 1, updatedAt: 123, status: 'draft'};
+  const edited = request(save({meta: {market: 'us'}}, 2)).draft;
+  assert.deepEqual(edited.meta, {market: 'us'});
+  const restored = request(restore(3, 1)).draft;
+  assert.ok(!Object.hasOwn(restored, 'meta'));
+  assert.deepEqual(request(history), {versions: [restored, edited, {...first, revision: 2}, first]});
+});
