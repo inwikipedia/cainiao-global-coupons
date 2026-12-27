@@ -1,3 +1,4 @@
+import {articlePairs} from './article-folders.mjs';
 import {shippingGuide} from './shipping-guide.mjs';
 import zhOriginals0 from './zh-originals-0.mjs';
 import zhOriginals5 from './zh-originals-5.mjs';
@@ -22,7 +23,7 @@ export const guideFiles = new Map();
 function register(guides, name, transform = g => g) {
   return guides.map(raw => {
     const guide = transform(raw);
-    const file = name ? `content/${name}.mjs` : festivalFiles.get(raw);
+    const file = name === 'articles' ? `content/articles/${guide.slug}/${guide.lang}.json` : name ? `content/${name}.mjs` : festivalFiles.get(raw);
     const key = `${guide.lang}:${guide.slug}`;
     if (!file || guideFiles.has(key)) throw Error(`Invalid source registration: ${key}`);
     guideFiles.set(key, file);
@@ -33,6 +34,7 @@ export const ZH_GUIDES = [
   ...register(zhUnboxing,'zh-unboxing',shippingGuide),
   ...register(zhCompare,'zh-compare'),
   ...register(zhReverse,'zh-reverse'),
+  ...register(articlePairs.map(p=>p.zh),'articles'),
   ...register(zhTutorial,'zh-tutorial'),
   ...register(zhBlackfriday,'zh-blackfriday'),
   ...register(ZH_FESTIVALS),
@@ -43,6 +45,7 @@ export const EN_TRANSLATIONS = [
   ...register(enUnboxing,'en-unboxing'),
   ...register(enCompare,'en-compare'),
   ...register(enReverse,'en-reverse'),
+  ...register(articlePairs.map(p=>p.en),'articles'),
   ...register(enTutorial,'en-tutorial'),
   ...register(enBlackfriday,'en-blackfriday'),
   ...register(EN_FESTIVALS)

@@ -39,3 +39,21 @@ test('details distinguish cases, source pairs, independent and segmented transla
   assert.throws(()=>detail('/../../.git/config'));
   assert.throws(()=>request({op:'list',limit:10000}));
 });
+
+test('folder pilot resolves both primary editions and never loads unapproved content',async()=>{
+  const {loadArticlePairs}=await import('../content/article-folders.mjs');
+  for(const prefix of ['/','/en/']){
+    const row=detail(`${prefix}guides/what-is-consolidated-shipping/`);
+    assert.equal(row.source,`content/articles/${row.slug}/${row.lang}.json`);
+    assert.ok(row.dependencies.includes(`content/articles/${row.slug}/article.json`));
+  }
+  const fixture={'topic/article.json':{slug:'topic',status:'published',pillar:'tutorial'},'topic/zh.json':{title:'测试'},'topic/en.json':{title:'Test'}};
+  const load=slugs=>loadArticlePairs(slugs,file=>fixture[file]);
+  assert.equal(load(['topic'])[0].zh.lang,'zh');
+  assert.deepEqual(load([]),[]);
+  assert.throws(()=>load(['topic','topic']),/duplicate/);
+  assert.throws(()=>load(['../topic']),/slug/);
+  fixture['topic/en.json'].slug='other';assert.throws(()=>load(['topic']),/edition/);
+  delete fixture['topic/en.json'];assert.throws(()=>load(['topic']),/edition/);
+  fixture['topic/article.json'].status='draft';assert.throws(()=>load(['topic']),/unapproved/);
+});

@@ -26,11 +26,17 @@ function describe({lang,slug}) {
     const {text}=translated.get(id);
     const starter=slug===starterSlug;
     const source=starter?`content/start/${lang}.json`:`content/editions/${lang}/${slug}.json`;
-    if(!starter) dependencies.push(guideFiles.get('en:'+slug),'content/segments.mjs');
+    if(!starter){
+      const original=guideFiles.get('en:'+slug);
+      dependencies.push(original,'content/segments.mjs');
+      if(original.startsWith('content/articles/')) dependencies.push(`content/articles/${slug}/article.json`);
+    }
     return {kind:starter?'独立译稿':'分段译稿',source,dependencies,title:populate({title:text.title},site,lang).title,
       content:()=>populate(text,site,lang)};
   }
   let source=guideFiles.get(id);
+  const directory=source.startsWith('content/articles/');
+  if(directory) dependencies.push(`content/articles/${slug}/article.json`);
   if(base.shippingTool){
     dependencies.push(source,'content/shipping-guide.mjs');
     source='content/shipping-cases-zh.json';
@@ -42,7 +48,7 @@ function describe({lang,slug}) {
   if(primary==='zh'&&!base.keyword) dependencies.push('content/guide-keywords-zh.json');
   const tw=lang==='zh-tw';
   if(tw) dependencies.push('tools/traditional.mjs');
-  return {kind:tw?'简转繁':base.shippingTool?'商品案例':'结构化原稿',source,dependencies,
+  return {kind:tw?'简转繁':base.shippingTool?'商品案例':directory?'独立目录':'结构化原稿',source,dependencies,
     title:tw?traditional(base.title):base.title,content:()=>{
       const data={...base,lang,keyword:base.keyword??keywords[slug],...(study?{study}:{})};
       return tw?toTraditional(data):data;
