@@ -1,3 +1,4 @@
+import http from 'node:http';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -96,6 +97,38 @@ test('isolated local server serves navigation and awaits protected configuration
   assert.equal(saved.hasApiKey,true);assert.equal(saved.model,'http-fixture');assert.ok(!JSON.stringify(saved).includes('private-http-key'));
   const read=await(await post({op:'provider'})).json();assert.equal(read.enabled,false);assert.equal(read.remaining,0);
   assert.equal((await post({op:'providerSave',baseUrl:'http://remote.example'})).status,400);
+  const terms=await(await articles({op:'longtails'})).json();
+  const chosen=terms.rows.find(row=>row.market==='canada'&&row.intent==='清关');
+  const create={op:'generateArticle',template:'create',instruction:'核对加拿大清关费用',terms:[chosen.term]};
+  assert.equal((await articles(create)).status,400); // no session authorization yet
+  const prompts=[];
+  const provider=http.createServer(async(req,res)=>{
+    let body=''; for await(const part of req)body+=part;
+    const prompt=JSON.parse(body).messages.at(-1).content;
+    const payload=JSON.parse(prompt.split('输入数据：\n').at(-1));prompts.push(payload);
+    const {slug,...answer}=revised;
+    answer.body=answer.body.replace('weight-and-billing-rules',payload.guides[0].slug).replace('canada-route-comparison',payload.guides[1].slug);
+    res.setHeader('Content-Type','application/json');res.end(JSON.stringify({choices:[{message:{content:JSON.stringify(answer)}}]}));
+  });
+  await new Promise(resolve=>provider.listen(0,'127.0.0.1',resolve));
+  try{
+    await post({op:'providerSave',baseUrl:`http://127.0.0.1:${provider.address().port}/v1`,model:'http-fixture',clearApiKey:true,maxTasks:3});
+    await post({op:'providerEnable'});
+    assert.equal((await articles({...create,terms:['未登记的词']})).status,400);
+    const generated=await(await articles(create)).json();
+    assert.equal(generated.draft.status,'draft');assert.deepEqual(generated.issues,[]);
+    assert.equal(prompts[0].context,null);assert.ok(prompts[0].guides.some(g=>g.slug===chosen.guide));
+    assert.deepEqual(prompts[0].terms,[chosen.term]);
+    const revise={...create,template:'revise',slug:generated.draft.slug,revision:1};
+    const next=await(await articles(revise)).json();assert.equal(next.draft.revision,2);
+    assert.equal((await articles(revise)).status,400);
+    assert.equal(prompts[1].context.body,generated.draft.body);
+    const optimized=await(await articles({...create,template:'optimize',url:item.url})).json();
+    assert.notEqual(optimized.draft.slug,item.slug);assert.equal(prompts[2].context.slug,item.slug);
+    assert.ok(!prompts[2].guides.some(g=>g.slug===item.slug));
+    assert.equal((await articles(create)).status,400);assert.equal(prompts.length,3);
+    assert.equal((await(await articles({op:'list',query:generated.draft.slug})).json()).total,0);
+  }finally{await post({op:'providerDisable'});provider.close();}
   const list=await(await post({op:'list'})).json();assert.equal(list.model,'http-fixture');assert.ok(list.pages.length>0);
  }finally{
   child.kill();await exit;

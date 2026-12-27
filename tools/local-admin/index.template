@@ -46,11 +46,18 @@
 <div class="bar"><button id="articlePrev" disabled>上一页</button><span id="articlePage" role="status"></span><button id="articleNext" disabled>下一页</button></div>
 </section>
 <section class="panel reading-desk" id="readingDesk">
-<div class="bar desk-controls"><button id="readPublished">原文</button><button id="readDraft">草稿</button><span class="desk-spacer"></span><button id="readDesktop" aria-pressed="true">桌面</button><button id="readMobile" aria-pressed="false">手机</button><button id="readWide">全屏</button></div>
-<div class="reading-stage"><iframe id="readingFrame" sandbox="" referrerpolicy="no-referrer" title="文章 HTML 预览"></iframe></div>
+<div class="bar desk-controls"><button id="readPublished">原文</button><button id="readDraft">草稿</button><button id="compareDraft" disabled>对比</button><span class="desk-spacer"></span><button id="readDesktop" aria-pressed="true">桌面</button><button id="readMobile" aria-pressed="false">手机</button><button id="readWide">全屏</button></div>
+<div class="reading-stage"><iframe id="originalFrame" sandbox="" referrerpolicy="no-referrer" title="对比原文" hidden></iframe><iframe id="readingFrame" sandbox="" referrerpolicy="no-referrer" title="文章 HTML 预览"></iframe></div>
 <div class="bar desk-footer"><span id="readingInfo" role="status">正在读取文章…</span><button id="openArticleSource">源稿</button><a id="onlineArticle" rel="noopener noreferrer" target="_blank">线上 ↗</a></div>
 </section>
 <section class="panel draft-editor">
+<div class="bar"><h3>写作助手</h3><a href="#settings" id="writerSettings">模型设置 ↗</a></div>
+<div id="writerControls">
+<select id="writerTemplate" aria-label="本地提示词模板"></select>
+<textarea id="writerBrief" rows="4" maxlength="3000" aria-label="写作要求" placeholder="输入选题，或在下方选词。例：比较羽绒服换箱前后的运费，写清判断步骤。"></textarea>
+<div class="bar"><button id="writerRun" class="primary">生成中文草稿</button><button id="writerPrompt">查看提示词</button></div>
+<small id="writerStatus" role="status"></small>
+</div>
 <div class="bar"><h3>长尾词库</h3><span class="shelf-count" id="termCount"></span></div>
 <div id="termFilters"><select id="termMarket" aria-label="长尾词目的地"><option value="">全部目的地</option></select><select id="termIntent" aria-label="长尾词搜索意图"><option value="">全部意图</option></select>
 <input id="termFind" type="search" placeholder="搜长尾词、优惠码或关联文章" aria-label="搜索长尾词"></div>

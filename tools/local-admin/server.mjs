@@ -1,3 +1,6 @@
+import {writeFromPrompt} from './article-assistant.mjs';
+import {generationTemplates} from './article-generation.mjs';
+import {getProvider} from './provider.mjs';
 import {longtailLibrary} from './longtail.mjs';
 import {stageReview,renderReview} from './article-package.mjs';
 import {articleOptions,inspectMeta} from './article-options.mjs';
@@ -67,6 +70,7 @@ const catalog=library(root,store,skill,()=>Boolean(running));
 // Load and assemble the multilingual source tree only on first use of the editor.
 let articles, drafts, longtails;
 async function articleRequest(data) {
+  if(data.op==='templates')return {templates:generationTemplates()};
   if (data.op==='articleOptions') return articleOptions();
   if (!articles) {
     const {articleCatalog}=await import('../article-catalog.mjs');
@@ -93,9 +97,14 @@ async function articleRequest(data) {
     if(!result.issues.length)result.html=renderReview(result);
     return result;
   }
-  if (['drafts','saveDraft','draftHistory','transitionDraft','restoreDraft','exportDraft','stageDraft'].includes(data.op)) {
+  if (['drafts','saveDraft','draftHistory','transitionDraft','restoreDraft','exportDraft','stageDraft','generateArticle'].includes(data.op)) {
     drafts ??= articleDrafts(store, slug=>articles.hasSlug(slug)||
       fs.existsSync(path.join(root,'guides',slug))||fs.existsSync(path.join(root,'content','articles',slug)));
+    if(data.op==='generateArticle'){
+      if(running)throw Error('请等待构建完成。');
+      longtails??=longtailLibrary(articles);
+      return writeFromPrompt({data,articles,drafts,longtails,agent:getProvider(store),store,preview});
+    }
     if(data.op==='saveDraft'){
       const {issues}=inspectMeta(data.draft?.meta);
       if(issues.length) throw Error(issues.join('；'));

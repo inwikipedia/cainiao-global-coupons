@@ -6,9 +6,11 @@ function setupArticles(){
 
   let selectedArticle=null;
   const frame=$('readingFrame'),desk=$('readingDesk');
-  function displayMode(draft){
+  function displayMode(draft,compare=false){
+    $('originalFrame').hidden=!compare;desk.classList.toggle('comparing',compare);
+    $('compareDraft').setAttribute('aria-pressed',String(compare));
     $('readPublished').setAttribute('aria-pressed',String(!draft));
-    $('readDraft').setAttribute('aria-pressed',String(draft));
+    $('readDraft').setAttribute('aria-pressed',String(draft&&!compare));
     $('onlineArticle').hidden=$('openArticleSource').hidden=draft;
   }
   function selectArticle(item){
@@ -17,11 +19,18 @@ function setupArticles(){
     $('readingInfo').textContent=`${item.lang} · 本地静态页 · ${item.updated}`;
     $('onlineArticle').href=snapshot.siteOrigin+item.url;
     for(const el of list.children)el.setAttribute('aria-current',String(el.dataset.url===item.url));
-    displayMode(false);
+    displayMode(false);buttons();
   }
   $('openArticleSource').onclick=()=>selectedArticle&&showArticle(selectedArticle.url);
   $('readPublished').onclick=()=>selectedArticle&&selectArticle(selectedArticle);
   $('readDraft').onclick=()=>$('articlePreview').click();
+  $('compareDraft').onclick=()=>run(async()=>{
+    const result=await articles('previewDraft',{draft:value()});
+    if(!result.html){renderPreview(result);return;}
+    $('originalFrame').src=snapshot.origin+selectedArticle.url;
+    frame.srcdoc=result.html;displayMode(true,true);
+    $('readingInfo').textContent=`原文：${selectedArticle.title}  /  草稿：${result.article.title}`;
+  });
   for(const id of ['readDesktop','readMobile']) $(id).onclick=()=>{
     desk.classList.toggle('phone',id==='readMobile');
     for(const other of ['readDesktop','readMobile'])$(other).setAttribute('aria-pressed',String(id===other));
@@ -76,7 +85,53 @@ function setupArticles(){
   next.onclick=()=>loadArticles(start+limit);
 
   const pickedTerms=new Set(),termMarket=$('termMarket'),termIntent=$('termIntent'),termFind=$('termFind');
-  let vocabulary;
+  let vocabulary,templates=[];
+  const writer=$('writerTemplate'),brief=$('writerBrief'),writerStatus=$('writerStatus');
+  async function loadTemplates(){
+    try{
+      ({templates}=await articles('templates'));
+      for(const item of templates)writer.add(new Option(item.label,item.id));
+      buttons();
+    }catch(e){writerStatus.textContent=e.message;}
+  }
+  $('writerPrompt').onclick=()=>{
+    const template=templates.find(t=>t.id===writer.value);
+    if(!template)return;
+    const box=reader(template.label);
+    box.append(node('small',`本地模板 · tools/local-admin/prompts/${template.id}.md`),node('pre',template.text),
+      node('h3','已选长尾词'),node('p',[...pickedTerms].join('、')||'尚未选择'),node('h3','本次要求'),node('p',brief.value||'按选词生成'));
+  };
+  writer.onchange=()=>{
+    $('writerRun').textContent=writer.value==='revise'?'修改当前草稿':writer.value==='create'?'生成中文草稿':'生成优化副本';
+    writerStatus.textContent=writer.value==='create'?'新建独立草稿，不读取左侧原文。':writer.value==='revise'?'使用当前已保存草稿，修改会产生新版本。':'以左侧选中的简体中文文章为依据，不会覆盖原文。';
+  };
+  $('writerRun').onclick=async()=>{
+    if(busy)return;
+    if(dirty){writerStatus.textContent='请先在高级编辑中保存当前修改。';return;}
+    if(!brief.value.trim()&&!pickedTerms.size){writerStatus.textContent='请输入写作要求或从下方选择长尾词。';return;}
+    const input={template:writer.value,instruction:brief.value.trim(),terms:[...pickedTerms]};
+    if(writer.value==='revise'){
+      if(!current||current.status!=='draft'){writerStatus.textContent='请先选择一个可编辑的已保存草稿。';return;}
+      Object.assign(input,ref());
+    }else if(writer.value!=='create'){
+      if(selectedArticle?.lang!=='zh'){writerStatus.textContent='请选择一篇简体中文文章。';return;}
+      input.url=selectedArticle.url;
+    }
+    const provider=await lib('provider').catch(()=>null);
+    if(!provider?.enabled||!provider.remaining){writerStatus.textContent='请先在模型设置中配置并开启本次运行。';return;}
+    const scope=input.url?selectedArticle.title:input.slug?current.title:'新建中文文章';
+    if(!confirm(`将写作要求、选词、相关指南标题及所选原稿发送到 ${provider.model}，使用一次任务额度，可能产生费用。\n${scope}\n只保存本地草稿，继续？`))return;
+    await run(async()=>{
+      writerStatus.textContent='正在生成，请稍候…';
+      try{
+        const result=await articles('generateArticle',input);
+        drafts=[result.draft,...drafts.filter(d=>d.slug!==result.draft.slug)];editDraft(result.draft);
+        writer.value='revise';$('writerRun').textContent='修改当前草稿';brief.value='';
+        writerStatus.textContent=`${result.model} · 已存版本 ${result.draft.revision}`+(result.unused.length?' · 未原样采用：'+result.unused.join('、'):'');
+        renderPreview(await articles('previewDraft',{draft:result.draft}));
+      }catch(e){writerStatus.textContent=e.message;}
+    });
+  };
   function displayTerms(){
     if(!vocabulary)return;
     const query=termFind.value.trim().toLowerCase(), dest=termMarket.value;
@@ -118,7 +173,7 @@ function setupArticles(){
       for(const intent of vocabulary.intents)termIntent.add(new Option(intent,intent));
       termMarket.onchange=termIntent.onchange=termFind.oninput=displayTerms;
       $('termClear').onclick=()=>{pickedTerms.clear();selectionSummary();displayTerms();$('termStatus').textContent='';};
-      displayTerms();
+      displayTerms();buttons();
     }catch(error){$('termStatus').textContent=error.message;}
   }
   const form=$('articleDraftForm'), picker=$('articleDrafts'), reload=$('articleReload');
@@ -164,6 +219,8 @@ function setupArticles(){
   const ref=()=>({slug:current.slug,revision:current.revision});
   let drafts=[], current=null, dirty=false, busy=false, initialized=false;
   function buttons(){
+    $('writerRun').disabled=busy||!templates.length||!vocabulary||!options;
+    writer.disabled=brief.disabled=busy;
     const state=current?.status??'draft', locked=state!=='draft';
     for(const field of form.querySelectorAll('input,textarea'))field.readOnly=busy||locked||(field.name==='slug'&&!!current);
     $('draftMeta').disabled=busy||locked||!options;
@@ -171,6 +228,7 @@ function setupArticles(){
     picker.disabled=reload.disabled=$('articleNew').disabled=$('articlePreview').disabled=busy;
     $('articleHistory').disabled=busy||!current;
     $('readDraft').disabled=busy||(!current&&!dirty);
+    $('compareDraft').disabled=$('readDraft').disabled||!selectedArticle;
     $('articleSave').disabled=busy||locked||!dirty;
     $('submitReview').hidden=locked;
     $('submitReview').disabled=busy||dirty||!current;
@@ -192,6 +250,7 @@ function setupArticles(){
     for(const name of ['slug','title','description','keyword','body'])form.elements[name].value=draft?.[name]??'';
     configure(draft?.meta);
     dirty=false;status.textContent='';renderDrafts();
+    if(!draft&&selectedArticle)selectArticle(selectedArticle);
   }
   async function run(fn){
     if(busy)return;
@@ -325,7 +384,7 @@ function setupArticles(){
   });
   function init(){
     if(initialized||$('articlePanel').hidden)return;
-    initialized=true;buttons();loadArticles(0);loadDrafts();loadTerms();
+    initialized=true;buttons();loadArticles(0);loadDrafts();loadTerms();loadTemplates();
   }
   window.addEventListener('hashchange',init);init();
 }
