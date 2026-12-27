@@ -37,6 +37,32 @@
 </section></section>
 <section id="library" class="view" data-view="pages" hidden>
 <div class="bar"><h2>全站页面库</h2><span id="counts"></span><button id="scan">重新索引</button><a href="#research">竞品库</a><a href="#network">联网监测</a><a href="#calendar">发布日历</a><a href="#jobs-panel">任务队列 ↓</a></div>
+<details id="articlePanel">
+<summary>文章源稿</summary>
+<small>已有文章只读。新建中文（zh）源稿仅保存到本地，不调用模型，也不发布。</small>
+<div class="article-grid">
+<section><h3>已有文章</h3>
+<form class="bar" id="articleSearch">
+<input type="search" name="query" aria-label="搜索文章" placeholder="搜索标题或路径">
+<input name="lang" aria-label="文章语言代码" placeholder="语言，如 zh" size="10">
+<button>搜索</button></form>
+<div id="articleList"></div>
+<div class="bar"><button id="articlePrev" disabled>上一页</button><span id="articlePage" role="status"></span><button id="articleNext" disabled>下一页</button></div>
+</section>
+<section><h3>中文源稿 · 本地草稿</h3>
+<div class="bar"><select id="articleDrafts" aria-label="选择本地草稿"><option value="">新建中文源稿</option></select><button id="articleReload">刷新草稿</button></div>
+<small id="articleDraftInfo" role="status"></small>
+<form id="articleDraftForm">
+<label>路径标识（slug）<input name="slug" maxlength="96" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="如 shipping-guide" required></label>
+<label>标题<input name="title" maxlength="160" required></label>
+<label>描述<textarea name="description" rows="2" maxlength="500"></textarea></label>
+<label>关键词<input name="keyword" maxlength="100"></label>
+<label>正文（纯文本）<textarea name="body" maxlength="30000" rows="12" required></textarea></label>
+<div class="bar"><button class="primary" id="articleSave">保存本地草稿</button><button type="button" id="articleNew">新建源稿</button></div>
+<small role="status" id="articleSaveStatus"></small>
+</form></section>
+</div>
+</details>
 <div class="bar"><input id="find" type="search" placeholder="搜索标题或路径"><select id="country"></select><select id="lang"></select><select id="family"></select><button id="batch">选本页</button><button id="clear">清空</button></div>
 <div id="catalog"></div>
 <div class="bar"><button id="prev">上一页</button><span id="pageNo"></span><button id="next">下一页</button><strong id="picked"></strong></div>

@@ -1,3 +1,4 @@
+import {articleDrafts} from './article-drafts.mjs';
 import {library} from './library.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
@@ -59,6 +60,20 @@ const commands = {
 };
 let running;
 const catalog=library(root,store,skill,()=>Boolean(running));
+// Load and assemble the multilingual source tree only on first use of the editor.
+let articles, drafts;
+async function articleRequest(data) {
+  if (!articles) {
+    const {articleCatalog}=await import('../article-catalog.mjs');
+    articles ??= articleCatalog();
+  }
+  if (data.op==='drafts' || data.op==='saveDraft') {
+    drafts ??= articleDrafts(store, slug=>articles.hasSlug(slug)||
+      fs.existsSync(path.join(root,'guides',slug))||fs.existsSync(path.join(root,'content','articles',slug)));
+    return drafts.request(data);
+  }
+  return articles.request(data);
+}
 let child;
 function latest(kind) {
   return state.jobs.find(job => job.kind === kind);
@@ -207,6 +222,7 @@ const app = http.createServer(async (req, res) => {
     if (req.method === 'POST') {
       if (req.headers['x-workbench-token'] !== token) return json(res, 403, { error: '请求未通过本机校验。' });
       const data = await body(req);
+      if(req.url==='/api/articles') return json(res,200,await articleRequest(data));
       if(req.url==='/api/library') return json(res,200,await catalog.request(data));
       if (req.url === '/api/plan') {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date) || new Date(data.date).toISOString().slice(0,10) !== data.date ||
@@ -233,6 +249,7 @@ const app = http.createServer(async (req, res) => {
   }
 });
 
+app.on('close',()=>drafts?.close());
 await new Promise(resolve => preview.listen(0, '127.0.0.1', resolve));
 const port = Number(process.env.CAINIAO_ADMIN_PORT || 4175);
 app.listen(port, '127.0.0.1', () => {
