@@ -1,7 +1,8 @@
 const tasks = {
   create: `## 新建文章草稿
 如有 article，只作参考，不覆盖原文。先列出目标市场、语言、读者问题和候选 slug；缺少选题时先询问。写出标题、40–100 字描述、主词、导语、分节正文和至少三组常见问题。自然融入相关长尾词，说明未采用的词。
-按 content/articles/README.md 和 what-is-consolidated-shipping 示例交付 article.json、zh.json、en.json 的拟稿或缺项清单。仓库根目录是公开站点，私稿只在回复中交付，不落入站点、不改 registry.json。列出入库前还需审核的多语言版本、分类、插图、来源、相关文章和首发登记。`,
+按 content/articles/README.md 和 what-is-consolidated-shipping 示例交付 article.json、zh.json、en.json 的拟稿或缺项清单。仓库根目录是公开站点，未发布的中文稿只在仓库外存为 JSON，不落入站点、不改 registry.json。
+文件顶层为 {"revision":0,"draft":{"slug":"new-topic","title":"标题","description":"40–100 字描述","keyword":"主关键词","body":"导语和正文"}}，请替换示例值。正文按 tools/local-admin/article-preview.mjs 的规则，使用 ## 章节、**加粗**、至少两个不同的已登记简中指南链接、## 常见问题 和至少三个 ### 问题与答案。可附加 draft.meta（参照 article-options.mjs）记录关键词、分类、来源和目的地。通过 npm run agent:import -- <仓库外的 JSON 文件> 校验并生成本地草稿与 HTML 预览，报告实际文件位置；若已存在同名草稿，不自行覆盖。列出入库前还需审核的多语言版本、分类、插图、来源、相关文章和首发登记。`,
   update: `## 更新现有文章
 按 article.url 在目录核对 lang、source、file 和 dependencies，阅读原稿后列出问题，给出最小源文件补丁和修改前后对比。保留有效证据、适用条件、占位符和既有链接。分段译稿核对 content/editions/ 与英文原稿；繁中由简中转换，共享源可能影响其他语言，先说明影响，不擅自扩改。`,
   links: `## 内链审查与修复

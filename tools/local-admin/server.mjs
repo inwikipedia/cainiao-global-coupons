@@ -1,3 +1,4 @@
+import {workbenchStore} from './workbench-store.mjs';
 import {scanSite,articleInsights} from './site-insights.mjs';
 import {agentBrief} from './agent-brief.mjs';
 import {writeFromPrompt} from './article-assistant.mjs';
@@ -6,7 +7,7 @@ import {getProvider} from './provider.mjs';
 import {longtailLibrary} from './longtail.mjs';
 import {stageReview,renderReview} from './article-package.mjs';
 import {articleOptions,inspectMeta} from './article-options.mjs';
-import {previewDraft} from './article-preview.mjs';
+import {checkArticleDraft} from './check-draft.mjs';
 import {articleDrafts} from './article-drafts.mjs';
 import {library} from './library.mjs';
 import { createHash, randomUUID } from 'node:crypto';
@@ -22,9 +23,7 @@ const root = path.resolve(here, '../..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const task = JSON.parse(fs.readFileSync(path.join(here, 'malaysia.json'), 'utf8'));
 const site = JSON.parse(read('site-data.json'));
-const key = createHash('sha256').update(root).digest('hex').slice(0, 12);
-const home = process.env.LOCALAPPDATA || path.join(homedir(), '.local', 'state');
-const store = path.join(process.env.CAINIAO_ADMIN_STATE || path.join(home, 'CainiaoWorkbench'), key);
+const store=workbenchStore(root);
 const stateFile = path.join(store, 'state.json');
 const token = randomUUID();
 fs.mkdirSync(store, { recursive: true });
@@ -109,21 +108,7 @@ async function articleRequest(data) {
     return {markdown:agentBrief({action:data.action,instruction:data.instruction,article,terms,links})};
   }
   if(data.op==='longtails')return longtails??=longtailLibrary(articles);
-  const preview=draft=>{
-    const {meta,code,issues}=inspectMeta(draft?.meta);
-    const result=previewDraft(draft,slug=>{
-      const url=`/guides/${slug}/`;
-      const row=articles.lookup(url);
-      return row?{title:row.title,url}:null;
-    });
-    const paragraphs=result.article.sections.flatMap(section=>section.p).join('\n')
-      .replace(/\{\{guide:[a-z0-9-]+\}\}/g,'').replaceAll('**','').toLowerCase();
-    for(const word of meta.keywords){
-      if(word.toLowerCase()===result.article.keyword.toLowerCase())issues.push('长尾关键词不能与主关键词重复。');
-      if(!paragraphs.includes(word.toLowerCase()))issues.push(`正文未提及长尾关键词「${word}」。`);
-    }
-    return {...result,meta,code,issues:[...result.issues,...issues]};
-  };
+  const preview=draft=>checkArticleDraft(draft,articles);
   if(data.op==='previewDraft'){
     const result=preview(data.draft);
     if(!result.issues.length)result.html=renderReview(result);
