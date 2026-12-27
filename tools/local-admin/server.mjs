@@ -1,3 +1,4 @@
+import {previewDraft} from './article-preview.mjs';
 import {articleDrafts} from './article-drafts.mjs';
 import {library} from './library.mjs';
 import { createHash, randomUUID } from 'node:crypto';
@@ -67,9 +68,26 @@ async function articleRequest(data) {
     const {articleCatalog}=await import('../article-catalog.mjs');
     articles ??= articleCatalog();
   }
-  if (data.op==='drafts' || data.op==='saveDraft') {
+  const preview=draft=>previewDraft(draft,slug=>{
+    const url=`/guides/${slug}/`;
+    const row=articles.lookup(url);
+    return row?{title:row.title,url}:null;
+  });
+  if(data.op==='previewDraft') return preview(data.draft);
+  if (['drafts','saveDraft','draftHistory','transitionDraft','restoreDraft','exportDraft'].includes(data.op)) {
     drafts ??= articleDrafts(store, slug=>articles.hasSlug(slug)||
       fs.existsSync(path.join(root,'guides',slug))||fs.existsSync(path.join(root,'content','articles',slug)));
+    // Only inspect the immutable server-side revision for review and export, never client-supplied copy.
+    if(data.op==='exportDraft'||(data.op==='transitionDraft'&&data.status!=='draft')){
+      const [current]=drafts.request({op:'draftHistory',slug:data.slug}).versions;
+      if(!current||data.revision!==current.revision) throw Error('草稿版本冲突，请刷新后重试。');
+      const {article,issues,links}=preview(current);
+      if(issues.length) throw Error('请先完成预览检查：'+issues.join('；'));
+      if(data.op==='exportDraft'){
+        if(current.status!=='approved') throw Error('请先审核通过该版本。');
+        return {article,links,revision:current.revision,stage:'approved-zh-draft'};
+      }
+    }
     return drafts.request(data);
   }
   return articles.request(data);
@@ -207,7 +225,7 @@ const app = http.createServer(async (req, res) => {
   if (!localRequest(req, app)) return json(res, 403, { error: '请从本机访问。' });
   try {
     if (req.method === 'GET') {
-      const assets = { '/': ['index.template', mime['.html']], '/ui.js': ['ui.js', mime['.js']], '/ui.css': ['ui.css', mime['.css']] };
+      const assets = { '/': ['index.template', mime['.html']], '/articles.js': ['articles.js', mime['.js']], '/ui.js': ['ui.js', mime['.js']], '/ui.css': ['ui.css', mime['.css']] };
       if (Object.hasOwn(assets, req.url)) {
         const [file, type] = assets[req.url];
         return send(res, 200, type, fs.readFileSync(path.join(here, file)));

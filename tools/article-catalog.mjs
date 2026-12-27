@@ -89,7 +89,7 @@ export function articleCatalog(){
     }
     return {total,items};
   }
-  return {request,hasSlug:slug=>peers.has(slug)};
+  return {request,lookup:url=>records.get(url)?.row,hasSlug:slug=>peers.has(slug)};
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){

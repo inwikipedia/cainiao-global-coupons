@@ -189,117 +189,6 @@ async function loadPages(){
   await loadEvidence();
   display();
 }
-function setupArticles(){
-  const articles=(op,data={})=>api('/api/articles',{op,...data});
-  const search=$('articleSearch'), list=$('articleList'), page=$('articlePage');
-  const prev=$('articlePrev'), next=$('articleNext'), limit=20;
-  let filters={query:'',lang:''}, start=0, request=0;
-
-  async function showArticle(url){
-    const box=reader('文章源稿 · 读取中…');
-    const pending=node('p',url);
-    box.append(pending);
-    try{
-      const {item}=await articles('detail',{url});
-      if(!box.contains(pending))return;
-      const {title,content,dependencies,editions,...meta}=item;
-      box.replaceChildren(node('h2',title),node('small','文章源稿 · 只读'),
-        node('pre',JSON.stringify(meta,null,2)),node('h3','依赖文件'),
-        node('pre',dependencies.join('\n')||'无'),node('h3','语言版本'),
-        node('pre',editions.map(e=>`${e.lang} · ${e.url}`).join('\n')||'无'),
-        node('h3','源稿内容'),node('pre',typeof content==='string'?content:JSON.stringify(content,null,2)));
-    }catch(error){if(box.contains(pending))box.replaceChildren(node('p',error.message));}
-  }
-  async function loadArticles(offset){
-    const id=++request;
-    prev.disabled=next.disabled=true;
-    list.replaceChildren();
-    page.textContent='读取中…';
-    try{
-      const {items,total}=await articles('list',{...filters,offset,limit});
-      if(id!==request)return;
-      start=offset;
-      for(const item of items){
-        const row=node('div'), label=node('span',item.title), button=node('button','查看源稿');
-        row.className='entry';
-        label.append(node('small',`${item.lang} · ${item.kind} · ${item.url}`));
-        button.onclick=()=>showArticle(item.url);
-        row.append(label,button);
-        list.append(row);
-      }
-      page.textContent=total?`第 ${offset/limit+1} / ${Math.ceil(total/limit)} 页 · 共 ${total} 篇`:'没有匹配的文章';
-      prev.disabled=!offset;
-      next.disabled=offset+limit>=total;
-    }catch(error){if(id===request)page.textContent=error.message;}
-  }
-  search.onsubmit=event=>{
-    event.preventDefault();
-    filters={query:search.elements.query.value.trim(),lang:search.elements.lang.value.trim()};
-    loadArticles(0);
-  };
-  prev.onclick=()=>loadArticles(start-limit);
-  next.onclick=()=>loadArticles(start+limit);
-
-  const form=$('articleDraftForm'), picker=$('articleDrafts'), reload=$('articleReload');
-  const info=$('articleDraftInfo'), status=$('articleSaveStatus');
-  let drafts=[], current=null, dirty=false;
-  function renderDrafts(){
-    picker.replaceChildren(new Option('新建中文源稿',''),...drafts.map(d=>new Option(`${d.title} · ${d.slug}`,d.slug)));
-    picker.value=current?.slug||'';
-    info.textContent=current?`版本 ${current.revision} · ${when(current.updatedAt)}`:`本地共 ${drafts.length} 份草稿`;
-  }
-  async function loadDrafts(){
-    reload.disabled=picker.disabled=$('articleSave').disabled=true;
-    try{
-      ({drafts}=await articles('drafts'));
-      renderDrafts();
-      if(current){
-        const latest=drafts.find(d=>d.slug===current.slug);
-        if(latest && latest.revision!==current.revision){
-          editDraft(latest);
-        }
-      }
-    }catch(error){info.textContent=error.message;}
-    finally{reload.disabled=picker.disabled=$('articleSave').disabled=false;}
-  }
-  function editDraft(draft){
-    if(dirty&&!confirm('放弃尚未保存的修改？')){
-      picker.value=current?.slug||'';
-      return;
-    }
-    current=draft;
-    for(const name of ['slug','title','description','keyword','body'])form.elements[name].value=draft?.[name]??'';
-    form.elements.slug.readOnly=Boolean(draft);
-    dirty=false;
-    status.textContent='';
-    renderDrafts();
-  }
-  picker.onchange=()=>editDraft(drafts.find(d=>d.slug===picker.value));
-  $('articleNew').onclick=()=>editDraft(null);
-  reload.onclick=loadDrafts;
-  form.oninput=()=>{dirty=true;status.textContent='有未保存的修改';};
-  form.onsubmit=async event=>{
-    event.preventDefault();
-    if($('articleSave').disabled)return;
-    const draft=Object.fromEntries(new FormData(form));
-    const controls=[...form.elements,picker,reload];
-    controls.forEach(el=>el.disabled=true);
-    status.textContent='保存中…';
-    try{
-      const result=await articles('saveDraft',{draft,revision:current?.revision??0});
-      drafts=[result.draft,...drafts.filter(d=>d.slug!==result.draft.slug)];
-      dirty=false;
-      editDraft(result.draft);
-      status.textContent='已保存到本地';
-    }catch(error){status.textContent=error.message;}
-    finally{controls.forEach(el=>el.disabled=false);}
-  };
-  const panel=$('articlePanel');
-  function openPanel(){if(panel.open){loadArticles(0);loadDrafts();}}
-  if(panel.open)openPanel();
-  else panel.addEventListener('toggle',openPanel,{once:true});
-}
-
 function frame(url,id,draft){
   const el=node('iframe');el.setAttribute('sandbox','');el.title=url;
   el.src=snapshot.origin+url+'?v='+id+(draft?'&draft='+draft:'');return el;
@@ -645,7 +534,7 @@ $('aiTest').onclick=()=>{
   };
   d.append(form);
 };
-const viewNames={overview:'工作总览',research:'竞品研究',pages:'页面优化',network:'联网与 AI 监测',tasks:'任务与日历',settings:'模型与工具设置',pilot:'试点验收'};
+const viewNames={overview:'工作总览',articles:'文章管理',research:'竞品研究',pages:'页面优化',network:'联网与 AI 监测',tasks:'任务与日历',settings:'模型与工具设置',pilot:'试点验收'};
 const aliases={library:'pages',calendar:'tasks','jobs-panel':'tasks',review:'pilot',evidence:'pilot',release:'pilot',history:'pilot'};
 function routeView(){
   const hash=location.hash.slice(1),route=aliases[hash]||hash||'overview';

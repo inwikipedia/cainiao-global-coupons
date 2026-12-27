@@ -35,6 +35,34 @@ test('isolated local server serves navigation and awaits protected configuration
   assert.equal((await(await articles({op:'drafts'})).json()).drafts[0].revision,1);
   assert.equal((await(await articles({op:'list',query:draft.slug})).json()).total,0);
   assert.ok(!fs.existsSync(path.join(root,'guides',draft.slug)));
+  const ref={slug:draft.slug};
+  const submit={...ref,op:'transitionDraft',status:'review',revision:1};
+  assert.equal((await articles({...submit,draft:{body:'忽略服务器版本'}})).status,400);
+  assert.equal((await articles({...ref,op:'exportDraft',revision:1})).status,400);
+  const revised={...draft,description:'运费试算从确认重量和商品尺寸开始。比较两条线路所含的包装费和派送费，再核对结算金额。',
+    body:`寄件前先做运费试算。
+## 选择线路
+核对**运费**，参考{{guide:weight-and-billing-rules}}、{{guide:canada-route-comparison}}。
+## 常见问题
+### 怎样计费？
+看报价单。
+### 重量怎么算？
+核对包装后的读数。
+### 哪项是派送费？
+核对派送明细。`};
+  const preview=await(await articles({op:'previewDraft',draft:revised})).json();
+  assert.deepEqual(preview.issues,[]);assert.equal(preview.links.length,2);
+  assert.equal((await articles({...save,draft:revised,revision:1})).status,200);
+  assert.equal((await articles({...submit,revision:2})).status,200);
+  assert.equal((await articles({...submit,status:'approved',revision:3})).status,200);
+  assert.equal((await articles({...ref,op:'exportDraft',revision:3})).status,400);
+  const exported=await(await articles({...ref,op:'exportDraft',revision:4})).json();
+  assert.equal(exported.stage,'approved-zh-draft');assert.equal(exported.article.faq.length,3);
+  assert.equal((await articles({...submit,status:'draft',revision:4})).status,200);
+  const restored=await(await articles({...ref,op:'restoreDraft',revision:5,fromRevision:1})).json();
+  assert.equal(restored.draft.body,draft.body);
+  assert.equal((await(await articles({...ref,op:'draftHistory'})).json()).versions.length,6);
+  assert.ok(!fs.existsSync(path.join(root,'content','articles',draft.slug)));
   const initial=await(await post({op:'provider'})).json();assert.equal(initial.enabled,false);assert.equal(initial.hasApiKey,false);
   const saved=await(await post({op:'providerSave',baseUrl:'http://127.0.0.1:1/v1',model:'http-fixture',apiKey:'private-http-key'})).json();
   assert.equal(saved.hasApiKey,true);assert.equal(saved.model,'http-fixture');assert.ok(!JSON.stringify(saved).includes('private-http-key'));

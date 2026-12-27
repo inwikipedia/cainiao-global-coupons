@@ -64,11 +64,11 @@ test('connection test validates model and search without enabling queued tasks',
  assert.match((await p.request({op:'providerTest'})).message,/不启动队列/);assert.equal(p.publicConfig().remaining,0);assert.equal(p.ready().ready,false);
 }));
 
-test('template preserves unique UI targets and separates seven workspaces; no embedded script or external assets',()=>{
+test('template preserves unique UI targets and separates eight workspaces; no embedded script or external assets',()=>{
  const html=fs.readFileSync(new URL('./index.template',import.meta.url),'utf8'),js=fs.readFileSync(new URL('./ui.js',import.meta.url),'utf8');
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
- for(const m of js.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),'missing '+m[1]);
- const views=[...html.matchAll(/data-view="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(views.sort(),['overview','research','pages','network','tasks','settings','pilot'].sort());
+ for(const m of (js+'\n'+fs.readFileSync(new URL('./articles.js',import.meta.url),'utf8')).matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),'missing '+m[1]);
+ const views=[...html.matchAll(/data-view="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(views.sort(),['overview','articles','research','pages','network','tasks','settings','pilot'].sort());
  assert.equal((html.match(/<section\b/g)||[]).length,(html.match(/<\/section>/g)||[]).length);
  assert.equal((html.match(/<div\b/g)||[]).length,(html.match(/<\/div>/g)||[]).length);
  assert.ok(!/src="https?:\/\//.test(html));assert.ok(!html.includes('id="engine">Codex'));

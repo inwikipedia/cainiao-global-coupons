@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>菜鸟集运 · 本地运营工作台</title>
-<link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script>
+<link rel="stylesheet" href="/ui.css"><script defer src="/articles.js"></script><script defer src="/ui.js"></script>
 </head>
 <body><aside class="sidebar"><a class="brand" href="#overview">CN<span>运营工作台<small>LOCAL WORKSPACE</small></span></a><nav aria-label="主导航">
-<a href="#overview" data-route="overview">01 <span>工作总览</span></a><a href="#research" data-route="research">02 <span>竞品研究</span></a><a href="#pages" data-route="pages">03 <span>页面优化</span></a><a href="#network" data-route="network">04 <span>联网与 AI 监测</span></a><a href="#tasks" data-route="tasks">05 <span>任务与日历</span></a><a href="#settings" data-route="settings">06 <span>模型与工具设置</span></a><a href="#pilot" data-route="pilot">07 <span>试点验收 · 高级</span></a></nav><div class="sidebar-note">仅本地运行<br>草稿须人工确认<br>没有部署或发布入口</div></aside>
+<a href="#overview" data-route="overview">01 <span>工作总览</span></a><a href="#articles" data-route="articles">02 <span>文章管理</span></a><a href="#research" data-route="research">03 <span>竞品研究</span></a><a href="#pages" data-route="pages">04 <span>页面优化</span></a><a href="#network" data-route="network">05 <span>联网与 AI 监测</span></a><a href="#tasks" data-route="tasks">06 <span>任务与日历</span></a><a href="#settings" data-route="settings">07 <span>模型与工具设置</span></a><a href="#pilot" data-route="pilot">08 <span>试点验收 · 高级</span></a></nav><div class="sidebar-note">仅本地运行<br>草稿须人工确认<br>没有部署或发布入口</div></aside>
 <header class="mast"><div class="shell mast-inner"><!-- workspace identity --><div><span class="kicker">菜鸟集运</span><h1 id="viewTitle">工作总览</h1></div><span class="local">LOCAL · 未部署</span></div></header>
 <main class="shell">
 <p id="message" role="status" aria-live="polite"></p>
@@ -35,13 +35,9 @@
 <small>使用上方勾选的页面。按本机时间执行，离线期间错过的复测在启动后补跑一次。只检查本地文件，不会发布。</small>
 <p id="calendarMsg" role="status"></p><div id="agenda"></div>
 </section></section>
-<section id="library" class="view" data-view="pages" hidden>
-<div class="bar"><h2>全站页面库</h2><span id="counts"></span><button id="scan">重新索引</button><a href="#research">竞品库</a><a href="#network">联网监测</a><a href="#calendar">发布日历</a><a href="#jobs-panel">任务队列 ↓</a></div>
-<details id="articlePanel">
-<summary>文章源稿</summary>
-<small>已有文章只读。新建中文（zh）源稿仅保存到本地，不调用模型，也不发布。</small>
+<section id="articlePanel" class="view" data-view="articles" hidden>
 <div class="article-grid">
-<section><h3>已有文章</h3>
+<section class="panel"><h3>已发布文章 · 源稿只读</h3>
 <form class="bar" id="articleSearch">
 <input type="search" name="query" aria-label="搜索文章" placeholder="搜索标题或路径">
 <input name="lang" aria-label="文章语言代码" placeholder="语言，如 zh" size="10">
@@ -49,7 +45,7 @@
 <div id="articleList"></div>
 <div class="bar"><button id="articlePrev" disabled>上一页</button><span id="articlePage" role="status"></span><button id="articleNext" disabled>下一页</button></div>
 </section>
-<section><h3>中文源稿 · 本地草稿</h3>
+<section class="panel draft-editor"><div class="bar"><h3>中文草稿</h3><button type="button" id="articleNew">＋ 新建</button></div>
 <div class="bar"><select id="articleDrafts" aria-label="选择本地草稿"><option value="">新建中文源稿</option></select><button id="articleReload">刷新草稿</button></div>
 <small id="articleDraftInfo" role="status"></small>
 <form id="articleDraftForm">
@@ -57,12 +53,21 @@
 <label>标题<input name="title" maxlength="160" required></label>
 <label>描述<textarea name="description" rows="2" maxlength="500"></textarea></label>
 <label>关键词<input name="keyword" maxlength="100"></label>
-<label>正文（纯文本）<textarea name="body" maxlength="30000" rows="12" required></textarea></label>
-<div class="bar"><button class="primary" id="articleSave">保存本地草稿</button><button type="button" id="articleNew">新建源稿</button></div>
+<div class="bar editor-tools" aria-label="正文编辑工具">
+<button type="button" data-insert="h2">H2 章节</button><button type="button" data-insert="h3">H3 小节</button>
+<button type="button" data-insert="bold"><strong>加粗</strong></button><button type="button" data-insert="faq">FAQ</button>
+<button type="button" id="insertGuide">引用文章</button></div>
+<label>正文<textarea name="body" maxlength="30000" rows="15" placeholder="先写一段导语，再添加章节和常见问题。" required></textarea></label>
+<small id="draftStats"></small>
+<div class="bar"><button class="primary" id="articleSave">保存本地草稿</button><button type="button" id="articlePreview">预览与检查</button><button type="button" id="articleHistory">版本记录</button></div>
 <small role="status" id="articleSaveStatus"></small>
-</form></section>
-</div>
-</details>
+</form>
+<div class="bar" id="draftActions"><button id="submitReview">提交审核</button><button id="approveDraft">审核通过</button><button id="reopenDraft">退回编辑</button><button id="exportDraft">导出中文审阅稿</button></div>
+<small>审核通过后可下载 JSON 审阅稿，不会写入网站、调用模型或发布。</small>
+</section></div></section>
+<section id="library" class="view" data-view="pages" hidden>
+<div class="bar"><h2>全站页面库</h2><span id="counts"></span><button id="scan">重新索引</button><a href="#research">竞品库</a><a href="#network">联网监测</a><a href="#calendar">发布日历</a><a href="#jobs-panel">任务队列 ↓</a></div>
+
 <div class="bar"><input id="find" type="search" placeholder="搜索标题或路径"><select id="country"></select><select id="lang"></select><select id="family"></select><button id="batch">选本页</button><button id="clear">清空</button></div>
 <div id="catalog"></div>
 <div class="bar"><button id="prev">上一页</button><span id="pageNo"></span><button id="next">下一页</button><strong id="picked"></strong></div>

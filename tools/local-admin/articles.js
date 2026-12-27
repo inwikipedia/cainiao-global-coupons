@@ -1,0 +1,201 @@
+function setupArticles(){
+  const articles=(op,data={})=>api('/api/articles',{op,...data});
+  const search=$('articleSearch'), list=$('articleList'), page=$('articlePage');
+  const prev=$('articlePrev'), next=$('articleNext'), limit=20;
+  let filters={query:'',lang:''}, start=0, request=0;
+
+  async function showArticle(url){
+    const box=reader('文章源稿 · 读取中…');
+    const pending=node('p',url);
+    box.append(pending);
+    try{
+      const {item}=await articles('detail',{url});
+      if(!box.contains(pending))return;
+      const {title,content,dependencies,editions,...meta}=item;
+      box.replaceChildren(node('h2',title),node('small','文章源稿 · 只读'),
+        node('pre',JSON.stringify(meta,null,2)),node('h3','依赖文件'),
+        node('pre',dependencies.join('\n')||'无'),node('h3','语言版本'),
+        node('pre',editions.map(e=>`${e.lang} · ${e.url}`).join('\n')||'无'),
+        node('h3','源稿内容'),node('pre',typeof content==='string'?content:JSON.stringify(content,null,2)));
+    }catch(error){if(box.contains(pending))box.replaceChildren(node('p',error.message));}
+  }
+  async function loadArticles(offset){
+    const id=++request;
+    prev.disabled=next.disabled=true;
+    list.replaceChildren();
+    page.textContent='读取中…';
+    try{
+      const {items,total}=await articles('list',{...filters,offset,limit});
+      if(id!==request)return;
+      start=offset;
+      for(const item of items){
+        const row=node('div'), label=node('span',item.title), button=node('button','查看源稿');
+        row.className='entry';
+        label.append(node('small',`${item.lang} · ${item.kind} · ${item.url}`));
+        button.onclick=()=>showArticle(item.url);
+        row.append(label,button);
+        list.append(row);
+      }
+      page.textContent=total?`第 ${offset/limit+1} / ${Math.ceil(total/limit)} 页 · 共 ${total} 篇`:'没有匹配的文章';
+      prev.disabled=!offset;
+      next.disabled=offset+limit>=total;
+    }catch(error){if(id===request)page.textContent=error.message;}
+  }
+  search.onsubmit=event=>{
+    event.preventDefault();
+    filters={query:search.elements.query.value.trim(),lang:search.elements.lang.value.trim()};
+    loadArticles(0);
+  };
+  prev.onclick=()=>loadArticles(start-limit);
+  next.onclick=()=>loadArticles(start+limit);
+
+  const form=$('articleDraftForm'), picker=$('articleDrafts'), reload=$('articleReload');
+  const info=$('articleDraftInfo'), status=$('articleSaveStatus'), body=form.elements.body;
+  const names={draft:'草稿',review:'待审核',approved:'已通过'};
+  const value=()=>Object.fromEntries(new FormData(form));
+  const ref=()=>({slug:current.slug,revision:current.revision});
+  let drafts=[], current=null, dirty=false, busy=false, initialized=false;
+  function buttons(){
+    const state=current?.status??'draft', locked=state!=='draft';
+    for(const field of form.querySelectorAll('input,textarea'))field.readOnly=busy||locked||(field.name==='slug'&&!!current);
+    for(const tool of form.querySelectorAll('.editor-tools button'))tool.disabled=busy||locked;
+    picker.disabled=reload.disabled=$('articleNew').disabled=$('articlePreview').disabled=busy;
+    $('articleHistory').disabled=busy||!current;
+    $('articleSave').disabled=busy||locked||!dirty;
+    $('submitReview').hidden=locked;
+    $('submitReview').disabled=busy||dirty||!current;
+    $('approveDraft').hidden=state!=='review';
+    $('reopenDraft').hidden=!locked;
+    $('exportDraft').hidden=state!=='approved';
+    for(const button of $('draftActions').querySelectorAll('button:not(#submitReview)'))button.disabled=busy;
+    $('draftStats').textContent=`正文 ${body.value.length.toLocaleString()} 字符 · 描述 ${form.elements.description.value.trim().length} / 40–100 字`;
+  }
+  function renderDrafts(){
+    picker.replaceChildren(new Option('新建中文源稿',''),...drafts.map(d=>new Option(`[${names[d.status]}] ${d.title} · ${d.slug}`,d.slug)));
+    picker.value=current?.slug||'';
+    info.textContent=current?`${names[current.status]} · 版本 ${current.revision} · ${when(current.updatedAt)}`:`本地共 ${drafts.length} 份草稿`;
+    buttons();
+  }
+  function editDraft(draft){
+    if(dirty&&!confirm('放弃尚未保存的修改？')){picker.value=current?.slug||'';return;}
+    current=draft;
+    for(const name of ['slug','title','description','keyword','body'])form.elements[name].value=draft?.[name]??'';
+    dirty=false;status.textContent='';renderDrafts();
+  }
+  async function run(fn){
+    if(busy)return;
+    busy=true;buttons();
+    try{await fn();}catch(error){status.textContent=error.message;}
+    finally{busy=false;buttons();}
+  }
+  function loadDrafts(){return run(async()=>{
+    ({drafts}=await articles('drafts'));
+    const latest=current&&drafts.find(d=>d.slug===current.slug);
+    if(latest&&latest.revision!==current.revision)editDraft(latest);
+    renderDrafts();
+  });}
+  function change(op,data,message){return run(async()=>{
+    const {draft}=await articles(op,data);
+    drafts=[draft,...drafts.filter(d=>d.slug!==draft.slug)];
+    dirty=false;editDraft(draft);status.textContent=message;
+  });}
+  picker.onchange=()=>editDraft(drafts.find(d=>d.slug===picker.value));
+  $('articleNew').onclick=()=>{editDraft(null);form.elements.slug.focus();};
+  reload.onclick=loadDrafts;
+  form.oninput=()=>{dirty=true;status.textContent='有未保存的修改';buttons();};
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+  form.onsubmit=e=>{
+    e.preventDefault();if($('articleSave').disabled)return;
+    change('saveDraft',{draft:value(),revision:current?.revision??0},'已保存到本地');
+  };
+  function insert(text,start=body.selectionStart,end=body.selectionEnd){
+    if(body.readOnly)return;
+    if(body.value.length-(end-start)+text.length>body.maxLength){status.textContent='插入后将超过 30,000 字符上限';return;}
+    body.setRangeText(text,start,end,'end');body.focus();body.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  for(const tool of form.querySelectorAll('[data-insert]'))tool.onclick=()=>{
+    const selected=body.value.slice(body.selectionStart,body.selectionEnd);
+    const newline=body.selectionStart&&body.value[body.selectionStart-1]!=='\n'?'\n':'';
+    const formats={h2:`${newline}## ${selected||'章节标题'}\n`,h3:`${newline}### ${selected||'小节标题'}\n`,
+      bold:`**${selected||'重点文字'}**`,faq:`${newline}${/^## 常见问题\s*$/m.test(body.value)?'':'## 常见问题\n'}### ${selected||'问题'}\n`};
+    insert(formats[tool.dataset.insert]);
+  };
+  $('insertGuide').onclick=()=>{
+    const start=body.selectionStart,end=body.selectionEnd;
+    const box=reader('插入简体中文指南'), input=node('input'), results=node('div');
+    input.placeholder='搜索标题或路径';input.type='search';input.setAttribute('aria-label','查找引用文章');
+    box.append(input,results);input.focus();let seq=0;
+    async function find(){
+      const id=++seq;
+      try{
+        const {items}=await articles('list',{lang:'zh',query:input.value.trim(),limit:20});
+        if(id!==seq)return;
+        results.replaceChildren();
+        for(const g of items.filter(g=>g.url.startsWith('/guides/'))){
+          const button=node('button',g.title);button.className='guide-choice';
+          button.onclick=()=>{$('reader').close();insert(`{{guide:${g.slug}}}`,start,end);};results.append(button);
+        }
+        if(!results.childElementCount)results.textContent='未找到可引用的指南';
+      }catch(error){results.textContent=error.message;}
+    }
+    input.oninput=find;find();
+  };
+  function renderPreview({article,issues,links}){
+    const box=reader('文章预览 · 未发布'), view=node('article');view.className='draft-preview';
+    const checks=node('ul');checks.className='draft-checks';
+    for(const issue of issues)checks.append(node('li',issue));
+    box.append(node('strong',issues.length?`送审前还需处理 ${issues.length} 项`:'基础检查通过，仍需核对事实与来源'),checks,view);
+    const targets=new Map(links.map(g=>[g.slug,g]));
+    function inline(tag,text){
+      const block=node(tag);
+      for(const [i,part] of text.split('**').entries()){
+        const el=i%2?node('strong'):block;
+        for(const [j,segment] of part.split(/\{\{guide:([a-z0-9-]+)\}\}/g).entries()){
+          const target=j%2&&targets.get(segment);
+          if(target){const label=node('span',target.title);label.className='draft-link';label.title=target.url;el.append(label);}
+          else el.append(j%2?`{{guide:${segment}}}`:segment);
+        }
+        if(el!==block)block.append(el);
+      }
+      view.append(block);
+    }
+    view.append(node('h2',article.h1||'未命名文章'),node('small',article.desc));inline('p',article.lead);
+    for(const section of article.sections){inline('h3',section.h);for(const p of section.p)inline('p',p);}
+    if(article.faq.length)view.append(node('h3','常见问题'));
+    for(const {q,a} of article.faq){inline('h4',q);inline('p',a);}
+  }
+  $('articlePreview').onclick=()=>run(async()=>renderPreview(await articles('previewDraft',{draft:value()})));
+  $('articleHistory').onclick=()=>run(async()=>{
+    const {versions}=await articles('draftHistory',ref());const box=reader('版本记录 · '+current.title);
+    for(const version of versions){
+      const row=node('details');row.append(node('summary',`版本 ${version.revision} · ${names[version.status]} · ${when(version.updatedAt)}`),
+        node('h3',version.title),node('p',`${version.keyword} · ${version.description}`),node('pre',version.body));
+      if(!dirty&&current.status==='draft'&&version.revision<current.revision){
+        const restore=node('button','恢复为新版本');restore.onclick=()=>{
+          if(!confirm(`将版本 ${version.revision} 的内容恢复为新草稿？当前版本仍会保留。`))return;
+          $('reader').close();change('restoreDraft',{...ref(),fromRevision:version.revision},'已恢复为新版本');
+        };row.append(restore);
+      }
+      box.append(row);
+    }
+  });
+  function transition(state,message){
+    if(!current||dirty)return;
+    if(state==='approved'&&!confirm('确认已核对文章内容、来源和费用示例？仅通过本地审核，不会发布。'))return;
+    change('transitionDraft',{...ref(),status:state},message);
+  }
+  $('submitReview').onclick=()=>transition('review','已提交审核，正文已锁定');
+  $('approveDraft').onclick=()=>transition('approved','已通过本地审核，尚未发布');
+  $('reopenDraft').onclick=()=>transition('draft','已退回编辑');
+  $('exportDraft').onclick=()=>run(async()=>{
+    const result=await articles('exportDraft',ref());
+    const link=node('a');link.download=`${current.slug}-zh-review-v${current.revision}.json`;
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  });
+  function init(){
+    if(initialized||$('articlePanel').hidden)return;
+    initialized=true;buttons();loadArticles(0);loadDrafts();
+  }
+  window.addEventListener('hashchange',init);init();
+}
