@@ -52,7 +52,20 @@
 <label>路径标识（slug）<input name="slug" maxlength="96" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="如 shipping-guide" required></label>
 <label>标题<input name="title" maxlength="160" required></label>
 <label>描述<textarea name="description" rows="2" maxlength="500"></textarea></label>
-<label>关键词<input name="keyword" maxlength="100"></label>
+<label>主关键词<input name="keyword" maxlength="100"></label>
+<label>长尾关键词<input id="draftKeywords" maxlength="2000" placeholder="多个词用逗号分隔，正文中应自然出现"></label>
+<fieldset id="draftMeta"><legend>分类与引用</legend>
+<div class="draft-fields">
+<label>一级分类<select id="draftPillar"></select></label>
+<label>二级专题<select id="draftTopic"></select></label>
+<label>目的地<select id="draftMarket"></select></label>
+<label>关联优惠码<output id="draftCode"></output></label>
+<label>封面图<select id="draftCover"></select></label>
+<label>正文图<select id="draftInline"></select></label>
+</div>
+<small>按目的地匹配现有中文图。相同图片只选一个位置。</small>
+<details><summary id="draftSourceCount">选择参考来源</summary><div id="draftSources"></div></details>
+</fieldset>
 <div class="bar editor-tools" aria-label="正文编辑工具">
 <button type="button" data-insert="h2">H2 章节</button><button type="button" data-insert="h3">H3 小节</button>
 <button type="button" data-insert="bold"><strong>加粗</strong></button><button type="button" data-insert="faq">FAQ</button>

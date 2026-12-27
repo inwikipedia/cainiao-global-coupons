@@ -52,12 +52,49 @@ function setupArticles(){
   const form=$('articleDraftForm'), picker=$('articleDrafts'), reload=$('articleReload');
   const info=$('articleDraftInfo'), status=$('articleSaveStatus'), body=form.elements.body;
   const names={draft:'草稿',review:'待审核',approved:'已通过'};
-  const value=()=>Object.fromEntries(new FormData(form));
+  const pillar=$('draftPillar'),topic=$('draftTopic'),market=$('draftMarket');
+  const cover=$('draftCover'),inside=$('draftInline'),sources=$('draftSources');
+  let options;
+  const value=()=>({...Object.fromEntries(new FormData(form)),meta:{
+    pillar:pillar.value,topic:topic.value,market:market.value,cover:cover.value,inlineImage:inside.value,
+    keywords:$('draftKeywords').value.split(/[,，、]/).map(k=>k.trim()).filter(Boolean),
+    sources:[...sources.querySelectorAll('input:checked')].map(el=>el.value)
+  }});
+  function choices(el,items,selected,empty){
+    el.replaceChildren(...(empty?[new Option(empty,'')]:[]),...items.map(item=>new Option(item.label,item.id)));
+    if(selected&&items.some(t=>t.id===selected))el.value=selected;
+  }
+  function topics(selected){choices(topic,options.topics.filter(t=>t.pillar===pillar.value),selected||pillar.value);}
+  function media(meta={}){
+    const dest=options.markets.find(d=>d.id===market.value);
+    $('draftCode').textContent=dest?.code||'不关联';
+    const images=options.images.filter(i=>i.market===market.value).map(i=>({...i,label:i.label+' · 结算图'}));
+    choices(cover,images,meta.cover,'不使用');choices(inside,images,meta.inlineImage,'不使用');
+  }
+  function configure(meta={}){
+    if(!options)return;
+    choices(pillar,options.pillars,meta.pillar||'tutorial');topics(meta.topic);
+    choices(market,options.markets,meta.market,'通用指南');media(meta);
+    $('draftKeywords').value=(meta.keywords||[]).join('，');
+    sources.replaceChildren();
+    for(const source of options.sources){
+      const label=node('label'),input=node('input'),link=node('a','原文 ↗');
+      input.type='checkbox';input.value=source.id;input.checked=meta.sources?.includes(source.id)??false;
+      link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';
+      label.append(input,node('span',source.label+' · '+source.checked),link);sources.append(label);
+    }
+    sourceCount();
+  }
+  function sourceCount(){$('draftSourceCount').textContent=`参考来源 · 已选 ${sources.querySelectorAll('input:checked').length} 条`;}
+  pillar.onchange=()=>topics();market.onchange=()=>media();sources.onchange=sourceCount;
+  cover.onchange=()=>{if(cover.value===inside.value)inside.value='';};
+  inside.onchange=()=>{if(inside.value===cover.value)cover.value='';};
   const ref=()=>({slug:current.slug,revision:current.revision});
   let drafts=[], current=null, dirty=false, busy=false, initialized=false;
   function buttons(){
     const state=current?.status??'draft', locked=state!=='draft';
     for(const field of form.querySelectorAll('input,textarea'))field.readOnly=busy||locked||(field.name==='slug'&&!!current);
+    $('draftMeta').disabled=busy||locked||!options;
     for(const tool of form.querySelectorAll('.editor-tools button'))tool.disabled=busy||locked;
     picker.disabled=reload.disabled=$('articleNew').disabled=$('articlePreview').disabled=busy;
     $('articleHistory').disabled=busy||!current;
@@ -80,6 +117,7 @@ function setupArticles(){
     if(dirty&&!confirm('放弃尚未保存的修改？')){picker.value=current?.slug||'';return;}
     current=draft;
     for(const name of ['slug','title','description','keyword','body'])form.elements[name].value=draft?.[name]??'';
+    configure(draft?.meta);
     dirty=false;status.textContent='';renderDrafts();
   }
   async function run(fn){
@@ -89,6 +127,7 @@ function setupArticles(){
     finally{busy=false;buttons();}
   }
   function loadDrafts(){return run(async()=>{
+    if(!options){options=await articles('articleOptions');configure();}
     ({drafts}=await articles('drafts'));
     const latest=current&&drafts.find(d=>d.slug===current.slug);
     if(latest&&latest.revision!==current.revision)editDraft(latest);
@@ -140,11 +179,12 @@ function setupArticles(){
     }
     input.oninput=find;find();
   };
-  function renderPreview({article,issues,links}){
+  function renderPreview({article,issues,links,meta,code}){
     const box=reader('文章预览 · 未发布'), view=node('article');view.className='draft-preview';
     const checks=node('ul');checks.className='draft-checks';
     for(const issue of issues)checks.append(node('li',issue));
     box.append(node('strong',issues.length?`送审前还需处理 ${issues.length} 项`:'基础检查通过，仍需核对事实与来源'),checks,view);
+    view.append(node('small',[pillar.selectedOptions[0]?.text,topic.selectedOptions[0]?.text,code,meta.keywords.join(' · ')].filter(Boolean).join(' / ')));
     const targets=new Map(links.map(g=>[g.slug,g]));
     function inline(tag,text){
       const block=node(tag);
@@ -163,13 +203,17 @@ function setupArticles(){
     for(const section of article.sections){inline('h3',section.h);for(const p of section.p)inline('p',p);}
     if(article.faq.length)view.append(node('h3','常见问题'));
     for(const {q,a} of article.faq){inline('h4',q);inline('p',a);}
+    for(const id of meta.sources){
+      const source=options.sources.find(s=>s.id===id);
+      view.append(node('p',`来源：${source.label} · ${source.checked}`));
+    }
   }
   $('articlePreview').onclick=()=>run(async()=>renderPreview(await articles('previewDraft',{draft:value()})));
   $('articleHistory').onclick=()=>run(async()=>{
     const {versions}=await articles('draftHistory',ref());const box=reader('版本记录 · '+current.title);
     for(const version of versions){
       const row=node('details');row.append(node('summary',`版本 ${version.revision} · ${names[version.status]} · ${when(version.updatedAt)}`),
-        node('h3',version.title),node('p',`${version.keyword} · ${version.description}`),node('pre',version.body));
+        node('h3',version.title),node('p',`${version.keyword} · ${version.description}`),node('small',JSON.stringify(version.meta??{})),node('pre',version.body));
       if(!dirty&&current.status==='draft'&&version.revision<current.revision){
         const restore=node('button','恢复为新版本');restore.onclick=()=>{
           if(!confirm(`将版本 ${version.revision} 的内容恢复为新草稿？当前版本仍会保留。`))return;

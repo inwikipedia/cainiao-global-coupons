@@ -39,7 +39,11 @@ test('isolated local server serves navigation and awaits protected configuration
   const submit={...ref,op:'transitionDraft',status:'review',revision:1};
   assert.equal((await articles({...submit,draft:{body:'忽略服务器版本'}})).status,400);
   assert.equal((await articles({...ref,op:'exportDraft',revision:1})).status,400);
-  const revised={...draft,description:'运费试算从确认重量和商品尺寸开始。比较两条线路所含的包装费和派送费，再核对结算金额。',
+  const options=await(await articles({op:'articleOptions'})).json();
+  const meta={pillar:'tutorial',topic:'customs',market:'canada',cover:'canada',inlineImage:'',keywords:['运费试算'],sources:['ca-cbsa-importing-by-mail']};
+  assert.equal(options.markets.find(m=>m.id===meta.market).code,'CAONLY');
+  assert.equal((await articles({...save,revision:1,draft:{...draft,meta:{...meta,cover:'japan'}}})).status,400);
+  const revised={...draft,meta,description:'运费试算从确认重量和商品尺寸开始。比较两条线路所含的包装费和派送费，再核对结算金额。',
     body:`寄件前先做运费试算。
 ## 选择线路
 核对**运费**，参考{{guide:weight-and-billing-rules}}、{{guide:canada-route-comparison}}。
@@ -51,12 +55,14 @@ test('isolated local server serves navigation and awaits protected configuration
 ### 哪项是派送费？
 核对派送明细。`};
   const preview=await(await articles({op:'previewDraft',draft:revised})).json();
+  assert.equal(preview.code,'CAONLY');assert.deepEqual(preview.meta,meta);
   assert.deepEqual(preview.issues,[]);assert.equal(preview.links.length,2);
   assert.equal((await articles({...save,draft:revised,revision:1})).status,200);
   assert.equal((await articles({...submit,revision:2})).status,200);
   assert.equal((await articles({...submit,status:'approved',revision:3})).status,200);
   assert.equal((await articles({...ref,op:'exportDraft',revision:3})).status,400);
   const exported=await(await articles({...ref,op:'exportDraft',revision:4})).json();
+  assert.deepEqual(exported.meta,meta);assert.equal(exported.code,'CAONLY');
   assert.equal(exported.stage,'approved-zh-draft');assert.equal(exported.article.faq.length,3);
   assert.equal((await articles({...submit,status:'draft',revision:4})).status,200);
   const restored=await(await articles({...ref,op:'restoreDraft',revision:5,fromRevision:1})).json();
