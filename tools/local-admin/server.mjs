@@ -224,6 +224,15 @@ const preview = http.createServer((req, res) => {
     try{return send(res,200,mime['.html'],catalog.revision(url,params.get('v'),params.get('draft')));}
     catch{return send(res,404,'text/plain','Version unavailable');}
   }
+  // Serve only catalogued, already public article paths. Never read a caller-supplied filename.
+  const article=articles?.lookup(url);
+  if(article){
+    const file=path.join(root,url.slice(1),url.endsWith('/')?'index.html':'');
+    if(!fs.existsSync(file))return send(res,404,'text/plain','Article not built');
+    res.setHeader('Content-Security-Policy',"sandbox; default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'");
+    res.setHeader('Referrer-Policy','no-referrer');
+    return send(res,200,mime['.html'],fs.readFileSync(file));
+  }
   const index = task.pages.indexOf(url);
   let file;
   if (index >= 0 && state.preview) {
@@ -256,7 +265,7 @@ const app = http.createServer(async (req, res) => {
       if (req.url === '/api/task') return json(res, 200, packet());
       if (req.url === '/api/diff') return json(res, 200, { diff: gitDiff().slice(0, 90000) });
       if (req.url === '/api/state') return json(res, 200, {
-        origin:'http://127.0.0.1:'+preview.address().port, token, task, running: running?.id, jobs: state.jobs, handoffs: state.handoffs, progress: progress(), plan:state.plan,
+        siteOrigin:site.site_url, origin:'http://127.0.0.1:'+preview.address().port, token, task, running: running?.id, jobs: state.jobs, handoffs: state.handoffs, progress: progress(), plan:state.plan,
         preview: state.preview && { ...state.preview, origin: 'http://127.0.0.1:' + preview.address().port },
       });
     }

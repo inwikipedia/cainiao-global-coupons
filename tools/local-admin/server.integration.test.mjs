@@ -27,6 +27,11 @@ test('isolated local server serves navigation and awaits protected configuration
   assert.equal(search.total,1);
   const {item}=await(await articles({op:'detail',url:search.items[0].url})).json();
   assert.equal(item.source,'content/zh-reverse.mjs');assert.equal(item.editions.length,24);
+  const published=await fetch(state.origin+item.url);
+  assert.equal(published.status,200);assert.match(published.headers.get('content-security-policy'),/sandbox/);
+  assert.equal(await published.text(),fs.readFileSync(path.join(root,item.file),'utf8'));
+  assert.equal((await fetch(state.origin+'/content/sources.mjs')).status,404);
+  assert.equal((await fetch(state.origin+'/guides/unpublished-fake-article/')).status,404);
   const draft={slug:'test-local-only-ops',title:'运费试算',description:'费用核对',keyword:'运费',body:'按包裹核对费用。'};
   const save={op:'saveDraft',draft,revision:0};
   assert.equal((await articles({...save,draft:{...draft,slug:item.slug}})).status,400);

@@ -4,6 +4,32 @@ function setupArticles(){
   const prev=$('articlePrev'), next=$('articleNext'), limit=20;
   let filters={query:'',lang:''}, start=0, request=0;
 
+  let selectedArticle=null;
+  const frame=$('readingFrame'),desk=$('readingDesk');
+  function displayMode(draft){
+    $('readPublished').setAttribute('aria-pressed',String(!draft));
+    $('readDraft').setAttribute('aria-pressed',String(draft));
+    $('onlineArticle').hidden=$('openArticleSource').hidden=draft;
+  }
+  function selectArticle(item){
+    selectedArticle=item;
+    frame.removeAttribute('srcdoc');frame.src=snapshot.origin+item.url;
+    $('readingInfo').textContent=`${item.lang} · 本地静态页 · ${item.updated}`;
+    $('onlineArticle').href=snapshot.siteOrigin+item.url;
+    for(const el of list.children)el.setAttribute('aria-current',String(el.dataset.url===item.url));
+    displayMode(false);
+  }
+  $('openArticleSource').onclick=()=>selectedArticle&&showArticle(selectedArticle.url);
+  $('readPublished').onclick=()=>selectedArticle&&selectArticle(selectedArticle);
+  $('readDraft').onclick=()=>$('articlePreview').click();
+  for(const id of ['readDesktop','readMobile']) $(id).onclick=()=>{
+    desk.classList.toggle('phone',id==='readMobile');
+    for(const other of ['readDesktop','readMobile'])$(other).setAttribute('aria-pressed',String(id===other));
+  };
+  $('readWide').onclick=()=>{
+    const focus=desk.classList.toggle('focus');$('readWide').textContent=focus?'退出全屏':'全屏';
+  };
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&desk.classList.contains('focus')&&!$('reader').open)$('readWide').click();});
   async function showArticle(url){
     const box=reader('文章源稿 · 读取中…');
     const pending=node('p',url);
@@ -29,14 +55,14 @@ function setupArticles(){
       if(id!==request)return;
       start=offset;
       for(const item of items){
-        const row=node('div'), label=node('span',item.title), button=node('button','查看源稿');
-        row.className='entry';
-        label.append(node('small',`${item.lang} · ${item.kind} · ${item.url}`));
-        button.onclick=()=>showArticle(item.url);
-        row.append(label,button);
-        list.append(row);
+        const row=node('button');row.className='shelf-entry';row.dataset.url=item.url;
+        row.append(node('span',item.title),node('small',`${item.lang}  ·  ${item.updated}`));
+        row.setAttribute('aria-current',String(item.url===selectedArticle?.url));
+        row.onclick=()=>selectArticle(item);list.append(row);
       }
-      page.textContent=total?`第 ${offset/limit+1} / ${Math.ceil(total/limit)} 页 · 共 ${total} 篇`:'没有匹配的文章';
+      $('shelfCount').textContent=total.toLocaleString();
+      if(items.length)selectArticle(items[0]);
+      page.textContent=total?`${offset/limit+1} / ${Math.ceil(total/limit)}`:'没有匹配的文章';
       prev.disabled=!offset;
       next.disabled=offset+limit>=total;
     }catch(error){if(id===request)page.textContent=error.message;}
@@ -98,6 +124,7 @@ function setupArticles(){
     for(const tool of form.querySelectorAll('.editor-tools button'))tool.disabled=busy||locked;
     picker.disabled=reload.disabled=$('articleNew').disabled=$('articlePreview').disabled=busy;
     $('articleHistory').disabled=busy||!current;
+    $('readDraft').disabled=busy||(!current&&!dirty);
     $('articleSave').disabled=busy||locked||!dirty;
     $('submitReview').hidden=locked;
     $('submitReview').disabled=busy||dirty||!current;
@@ -138,8 +165,8 @@ function setupArticles(){
     drafts=[draft,...drafts.filter(d=>d.slug!==draft.slug)];
     dirty=false;editDraft(draft);status.textContent=message;
   });}
-  picker.onchange=()=>editDraft(drafts.find(d=>d.slug===picker.value));
-  $('articleNew').onclick=()=>{editDraft(null);form.elements.slug.focus();};
+  picker.onchange=()=>{editDraft(drafts.find(d=>d.slug===picker.value));if(current&&!dirty)$('articlePreview').click();};
+  $('articleNew').onclick=()=>{editDraft(null);$('manualEditor').open=true;form.elements.slug.focus();};
   reload.onclick=loadDrafts;
   form.oninput=()=>{dirty=true;status.textContent='有未保存的修改';buttons();};
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
@@ -180,15 +207,16 @@ function setupArticles(){
     input.oninput=find;find();
   };
   function renderPreview({article,issues,links,meta,code,html}){
+    if(html){
+      frame.srcdoc=html;displayMode(true);
+      $('readingInfo').textContent=`中文草稿 · ${article.title} · 未发布`;
+      status.textContent='基础检查通过，仍需核对事实与来源。';return;
+    }
     const box=reader('文章预览 · 未发布'), view=node('article');view.className='draft-preview';
     const checks=node('ul');checks.className='draft-checks';
     for(const issue of issues)checks.append(node('li',issue));
     box.append(node('strong',issues.length?`送审前还需处理 ${issues.length} 项`:'基础检查通过，仍需核对事实与来源'),checks,view);
     view.append(node('small',[pillar.selectedOptions[0]?.text,topic.selectedOptions[0]?.text,code,meta.keywords.join(' · ')].filter(Boolean).join(' / ')));
-    if(html){
-      const frame=node('iframe');frame.title='本地文章预览';frame.setAttribute('sandbox','');
-      frame.referrerPolicy='no-referrer';frame.srcdoc=html;box.append(frame);return;
-    }
     const targets=new Map(links.map(g=>[g.slug,g]));
     function inline(tag,text){
       const block=node(tag);

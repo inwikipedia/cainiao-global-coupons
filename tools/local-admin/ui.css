@@ -93,3 +93,43 @@ body{padding-left:238px}.shell{max-width:1500px;padding-inline:32px}.sidebar{pos
 #draftSources span{flex:1;overflow-wrap:anywhere}
 #draftSources a{flex:none}
 @media(max-width:480px){.draft-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Reading-first workspace: the local article, not the source form, owns the center. */
+body:has(#articlePanel:not([hidden])){padding-left:0}
+body:has(#articlePanel:not([hidden])) :is(.mast,.sidebar-note){display:none}
+body:has(#articlePanel:not([hidden])) .sidebar{position:static;width:100%;height:auto;display:flex;flex-direction:row;align-items:center;gap:22px;padding:12px 18px}
+body:has(#articlePanel:not([hidden])) .sidebar nav{display:flex;gap:4px;overflow:auto}
+body:has(#articlePanel:not([hidden])) .sidebar nav a{white-space:nowrap;gap:0;font-size:0;padding:9px 12px}
+body:has(#articlePanel:not([hidden])) .brand{margin:0;flex:none}
+body:has(#articlePanel:not([hidden])) main.shell{padding:12px;max-width:2100px}
+body:has(#articlePanel:not([hidden])) #message:empty{display:none}
+#articlePanel{margin:0}
+#articlePanel .article-grid{grid-template-columns:clamp(215px,18vw,320px) minmax(0,1fr) clamp(296px,23vw,400px);gap:12px;align-items:stretch}
+#articlePanel .panel{padding:14px;border-radius:12px;height:calc(100dvh - 98px);min-height:480px;overflow:auto}
+#articlePanel .article-shelf,#articlePanel .reading-desk{display:flex;flex-direction:column;overflow:hidden}
+#articlePanel h3{font-size:16px;line-height:1.4}
+#articlePanel .shelf-count{background:#eaf5f2;color:var(--accent);border-radius:5px;font-size:12px;padding:2px 8px}
+#articlePanel #articleSearch{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#articleSearch input[type=search]{grid-column:1/-1}
+#articlePanel #articleSearch input{width:100%;min-width:0}
+#articleList{flex:1;max-height:none;overflow-y:auto;scrollbar-width:thin}
+#articlePanel .shelf-entry{display:block;width:100%;background:transparent;color:var(--ink);text-align:left;white-space:normal;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 10px;line-height:1.55;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+#articlePanel .shelf-entry[aria-current=true]{color:var(--deep);background:#e5f3ef;box-shadow:inset 3px 0 var(--accent)}
+#articlePanel .shelf-entry:hover{background:#f0f6f6}
+#articlePanel .shelf-entry small{margin-top:6px;letter-spacing:.3px;font-weight:400}
+#articlePanel .reading-desk{padding:0}
+#articlePanel .desk-controls,#articlePanel .desk-footer{padding:10px 12px;gap:5px}
+#articlePanel .desk-controls button,#articlePanel .desk-footer button,#articlePanel #articlePrev,#articlePanel #articleNext{background:var(--canvas);color:var(--muted);padding:6px 10px;font-weight:500}
+#articlePanel .desk-controls button[aria-pressed=true]{color:#fff;background:var(--accent)}
+#articlePage,.desk-spacer,#readingInfo{flex:1}
+#articlePage{text-align:center}
+#articlePanel .desk-footer a{color:var(--accent);text-decoration:none;font-size:13px;padding:5px}
+#articlePanel .reading-stage{background:#edf1f6;flex:1;display:grid;min-height:0;place-items:center;border-block:1px solid var(--line)}
+#readingFrame{display:block;width:100%;height:100%;border:0;min-width:0;background:white}
+#articlePanel .phone #readingFrame{width:min(390px,100%);box-shadow:0 0 12px #192f3c15}
+#articlePanel .reading-desk.focus{position:fixed;inset:0;width:100vw;height:100dvh;z-index:30;border-radius:0;min-height:0}
+#manualEditor{margin-top:12px;border-top:1px solid var(--line);padding:12px 0}
+#manualEditor summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600}
+#articlePanel .draft-editor{grid-row:auto;scrollbar-width:thin}
+@media(max-width:1050px){#articlePanel .article-grid{grid-template-columns:215px minmax(0,1fr)}#articlePanel .draft-editor{grid-column:1/-1;height:auto;min-height:0}#articlePanel .panel:not(.draft-editor,.focus){height:70dvh}}
+@media(max-width:720px){body:has(#articlePanel:not([hidden])) .sidebar{display:block;padding:10px}body:has(#articlePanel:not([hidden])) .brand{margin-bottom:8px}#articlePanel .article-grid{grid-template-columns:minmax(0,1fr)}#articlePanel .article-shelf{grid-row:3}#articlePanel .reading-desk{grid-row:1}#articlePanel .desk-controls button{padding:6px 8px}#articlePanel .desk-controls{padding:8px;gap:3px}}
