@@ -547,6 +547,11 @@ function routeView(){
   const current=Object.hasOwn(viewNames,route)?route:'overview';
   document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==current);
   document.querySelectorAll('[data-route]').forEach(el=>{if(el.dataset.route===current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
+  const active=document.querySelector('.workbench-top [aria-current="page"]');
+  if(active){
+    const nav=active.parentElement,link=active.getBoundingClientRect(),bar=nav.getBoundingClientRect();
+    if(link.left<bar.left||link.right>bar.right)nav.scrollLeft+=link.left-bar.left-(bar.width-link.width)/2;
+  }
   $('viewTitle').textContent=viewNames[current];document.title=viewNames[current]+' · 菜鸟本地工作台';
   if(current==='settings'&&snapshot)loadProviderForm().catch(e=>$('providerMessage').textContent=e.message);
 }
