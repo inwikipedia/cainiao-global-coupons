@@ -1,3 +1,4 @@
+import {geoCalendar} from './geo-calendar.mjs';
 import {getProvider} from './provider.mjs';
 import {monitor} from './monitor.mjs';
 import {DatabaseSync} from 'node:sqlite';
@@ -23,6 +24,7 @@ export function library(root,store,skill,busy) {
   const add=sql('INSERT INTO versions(url,stamp,digest,html) VALUES(?,?,?,?)');
   const pages=new Map();
   const ops=operations(db,root,pages); const net=monitor(db,root,store,pages,process.env.CAINIAO_MODEL);
+  let plans;
   let routes=new Map();
   function siblings(url){
     const related=new Set(routes.get(url)?.links.map(([,href])=>new URL(href).pathname));
@@ -107,6 +109,21 @@ export function library(root,store,skill,busy) {
     return edit(html,JSON.parse(j.patch));
   }
   function request(data){
+    if(['geoReport','geoSchedule'].includes(data.op)){
+      plans??=geoCalendar(db);
+      return plans.request(data);
+    }
+    if(data.op==='geoCapture'){
+      const {kind,market,lang,prompt,answer,model,online,links,stamp}=data;
+      if(!net.request({op:'network'}).platforms.includes(kind)||typeof answer!=='string'||!answer.trim()||typeof model!=='string'||typeof links!=='string')throw Error('请使用真实的 AI 检索样本。');
+      return net.request({op:'watch',kind,market,lang,prompt,answer,model,online,links,stamp,period:0});
+    }
+    if(data.op==='geoSample'){
+      const row=sql(`SELECT s.payload FROM samples s JOIN watches w ON s.watch=w.id WHERE s.id=? AND s.status IN ('done','manual') AND w.kind NOT IN ('search','online')`).get(data.id);
+      if(!row)throw Error('未找到检索样本。');
+      const {answer,online,links,model}=JSON.parse(row.payload);
+      return {answer,online,links,model};
+    }
     if(data.op?.startsWith('provider'))return agent.request(data);
     const {op,urls,mode,instruction='',due,id,url,offset=0}=data;
     if(op==='siblings'&&pages.has(url))return {urls:siblings(url)};

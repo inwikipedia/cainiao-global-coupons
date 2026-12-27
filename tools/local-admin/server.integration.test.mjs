@@ -18,7 +18,7 @@ test('isolated local server serves navigation and awaits protected configuration
    child.once('error',e=>{clearTimeout(timeout);reject(e);});child.once('exit',()=>{clearTimeout(timeout);reject(Error(error));});
    child.stdout.on('data',b=>{output+=b;const match=output.match(/Cainiao workbench: (http:\/\/127\.0\.0\.1:\d+)/);if(match){clearTimeout(timeout);resolve(match[1]);}});
   });
-  const html=await(await fetch(base)).text();assert.match(html,/data-view="settings"/);assert.match(html,/id="providerForm"/);
+  const html=await(await fetch(base)).text();assert.match(html,/data-view="calendar"/);assert.match(html,/data-view="geo"/);assert.doesNotMatch(html,/id="providerForm"/);
   const state=await(await fetch(base+'/api/state')).json();assert.ok(state.token);
   const post=(data,token=state.token)=>fetch(base+'/api/library',{method:'POST',headers:{'Content-Type':'application/json','X-Workbench-Token':token},body:JSON.stringify(data)});
   assert.equal((await post({op:'provider'},'incorrect')).status,403);
@@ -92,6 +92,16 @@ test('isolated local server serves navigation and awaits protected configuration
   assert.equal(restored.draft.body,draft.body);
   assert.equal((await(await articles({...ref,op:'draftHistory'})).json()).versions.length,6);
   assert.ok(!fs.existsSync(path.join(root,'content','articles',draft.slug)));
+  const baseline=await(await post({op:'geoReport'})).json();
+  assert.equal(baseline.stats.samples,0);assert.ok(baseline.tasks.every(t=>t.kind==='research'));
+  const observed={op:'geoCapture',market:'CA',lang:'zh',kind:'ChatGPT',stamp:Date.now(),prompt:'如何核对寄加拿大的清关费用？',answer:'隔离测试记录',online:'未知',links:'',model:'test'};
+  assert.equal((await post({...observed,kind:'search'})).status,400);
+  assert.equal((await post(observed)).status,200);
+  const added=await(await post({op:'geoReport'})).json();
+  const review=added.tasks.find(t=>t.kind==='ai');assert.equal(review.market,'CA');
+  assert.equal((await(await post({op:'geoSample',id:added.samples[0].id})).json()).answer,observed.answer);
+  const pinned=await(await post({op:'geoSchedule',id:review.id,date:review.date,status:'planned'})).json();
+  assert.equal(pinned.tasks.find(t=>t.id===review.id).status,'planned');
   const initial=await(await post({op:'provider'})).json();assert.equal(initial.enabled,false);assert.equal(initial.hasApiKey,false);
   const saved=await(await post({op:'providerSave',baseUrl:'http://127.0.0.1:1/v1',model:'http-fixture',apiKey:'private-http-key'})).json();
   assert.equal(saved.hasApiKey,true);assert.equal(saved.model,'http-fixture');assert.ok(!JSON.stringify(saved).includes('private-http-key'));
