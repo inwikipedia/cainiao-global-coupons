@@ -75,8 +75,8 @@
 <div class="bar"><button class="primary" id="articleSave">保存本地草稿</button><button type="button" id="articlePreview">预览与检查</button><button type="button" id="articleHistory">版本记录</button></div>
 <small role="status" id="articleSaveStatus"></small>
 </form>
-<div class="bar" id="draftActions"><button id="submitReview">提交审核</button><button id="approveDraft">审核通过</button><button id="reopenDraft">退回编辑</button><button id="exportDraft">导出中文审阅稿</button></div>
-<small>审核通过后可下载 JSON 审阅稿，不会写入网站、调用模型或发布。</small>
+<div class="bar" id="draftActions"><button id="submitReview">提交审核</button><button id="approveDraft">审核通过</button><button id="reopenDraft">退回编辑</button><button id="stageDraft">生成本地源稿目录</button><button id="exportDraft">下载审阅 JSON</button></div>
+<small>源稿目录保存在本机工作台数据区，不会写入网站或触发发布。</small>
 </section></div></section>
 <section id="library" class="view" data-view="pages" hidden>
 <div class="bar"><h2>全站页面库</h2><span id="counts"></span><button id="scan">重新索引</button><a href="#research">竞品库</a><a href="#network">联网监测</a><a href="#calendar">发布日历</a><a href="#jobs-panel">任务队列 ↓</a></div>

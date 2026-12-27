@@ -40,7 +40,7 @@ test('isolated local server serves navigation and awaits protected configuration
   assert.equal((await articles({...submit,draft:{body:'忽略服务器版本'}})).status,400);
   assert.equal((await articles({...ref,op:'exportDraft',revision:1})).status,400);
   const options=await(await articles({op:'articleOptions'})).json();
-  const meta={pillar:'tutorial',topic:'customs',market:'canada',cover:'canada',inlineImage:'',keywords:['运费试算'],sources:['ca-cbsa-importing-by-mail']};
+  const meta={pillar:'tutorial',topic:'customs',market:'canada',cover:'canada',inlineImage:'',keywords:['参考'],sources:['ca-cbsa-importing-by-mail']};
   assert.equal(options.markets.find(m=>m.id===meta.market).code,'CAONLY');
   assert.equal((await articles({...save,revision:1,draft:{...draft,meta:{...meta,cover:'japan'}}})).status,400);
   const revised={...draft,meta,description:'运费试算从确认重量和商品尺寸开始。比较两条线路所含的包装费和派送费，再核对结算金额。',
@@ -55,11 +55,28 @@ test('isolated local server serves navigation and awaits protected configuration
 ### 哪项是派送费？
 核对派送明细。`};
   const preview=await(await articles({op:'previewDraft',draft:revised})).json();
+  const onlyLead=await(await articles({op:'previewDraft',draft:{...revised,meta:{...meta,keywords:['寄件前']}}})).json();
+  assert.ok(onlyLead.issues.some(s=>s.includes('长尾关键词')));assert.equal(onlyLead.html,undefined);
+  assert.match(preview.html,/data:image\/webp;base64,/);
+  assert.match(preview.html,/ca?bsa-asfc\.gc\.ca/);
+  assert.match(preview.html,/<strong>运费<\/strong>/);
   assert.equal(preview.code,'CAONLY');assert.deepEqual(preview.meta,meta);
   assert.deepEqual(preview.issues,[]);assert.equal(preview.links.length,2);
   assert.equal((await articles({...save,draft:revised,revision:1})).status,200);
   assert.equal((await articles({...submit,revision:2})).status,200);
+  const stage={op:'stageDraft',...ref,revision:4};
+  assert.equal((await articles({...stage,revision:3})).status,400);
   assert.equal((await articles({...submit,status:'approved',revision:3})).status,200);
+  assert.equal((await articles({...stage,revision:3})).status,400);
+  const staged=await(await articles({...stage,draft:{body:'不能覆盖已批准的版本'}})).json();
+  assert.ok(staged.directory.startsWith(store+path.sep));
+  assert.equal(staged.missingLanguages.length,22);
+  assert.deepEqual(fs.readdirSync(staged.directory).sort(),['article.json','preview.html','review.json','zh.json']);
+  const file=name=>fs.readFileSync(path.join(staged.directory,name),'utf8');
+  assert.equal(JSON.parse(file('article.json')).status,'reviewed-zh');
+  assert.equal(JSON.parse(file('zh.json')).code,'CAONLY');
+  assert.equal(file('preview.html'),preview.html);
+  assert.notEqual((await(await articles(stage)).json()).directory,staged.directory);
   assert.equal((await articles({...ref,op:'exportDraft',revision:3})).status,400);
   const exported=await(await articles({...ref,op:'exportDraft',revision:4})).json();
   assert.deepEqual(exported.meta,meta);assert.equal(exported.code,'CAONLY');

@@ -1,3 +1,4 @@
+import {stageReview,renderReview} from './article-package.mjs';
 import {articleOptions,inspectMeta} from './article-options.mjs';
 import {previewDraft} from './article-preview.mjs';
 import {articleDrafts} from './article-drafts.mjs';
@@ -77,14 +78,20 @@ async function articleRequest(data) {
       const row=articles.lookup(url);
       return row?{title:row.title,url}:null;
     });
+    const paragraphs=result.article.sections.flatMap(section=>section.p).join('\n')
+      .replace(/\{\{guide:[a-z0-9-]+\}\}/g,'').replaceAll('**','').toLowerCase();
     for(const word of meta.keywords){
       if(word.toLowerCase()===result.article.keyword.toLowerCase())issues.push('长尾关键词不能与主关键词重复。');
-      if(!draft.body?.toLowerCase().includes(word.toLowerCase()))issues.push(`正文未提及长尾关键词「${word}」。`);
+      if(!paragraphs.includes(word.toLowerCase()))issues.push(`正文未提及长尾关键词「${word}」。`);
     }
     return {...result,meta,code,issues:[...result.issues,...issues]};
   };
-  if(data.op==='previewDraft') return preview(data.draft);
-  if (['drafts','saveDraft','draftHistory','transitionDraft','restoreDraft','exportDraft'].includes(data.op)) {
+  if(data.op==='previewDraft'){
+    const result=preview(data.draft);
+    if(!result.issues.length)result.html=renderReview(result);
+    return result;
+  }
+  if (['drafts','saveDraft','draftHistory','transitionDraft','restoreDraft','exportDraft','stageDraft'].includes(data.op)) {
     drafts ??= articleDrafts(store, slug=>articles.hasSlug(slug)||
       fs.existsSync(path.join(root,'guides',slug))||fs.existsSync(path.join(root,'content','articles',slug)));
     if(data.op==='saveDraft'){
@@ -92,13 +99,15 @@ async function articleRequest(data) {
       if(issues.length) throw Error(issues.join('；'));
     }
     // Only inspect the immutable server-side revision for review and export, never client-supplied copy.
-    if(data.op==='exportDraft'||(data.op==='transitionDraft'&&data.status!=='draft')){
+    const output=data.op==='exportDraft'||data.op==='stageDraft';
+    if(output||(data.op==='transitionDraft'&&data.status!=='draft')){
       const [current]=drafts.request({op:'draftHistory',slug:data.slug}).versions;
       if(!current||data.revision!==current.revision) throw Error('草稿版本冲突，请刷新后重试。');
       const {article,issues,links,meta,code}=preview(current);
       if(issues.length) throw Error('请先完成预览检查：'+issues.join('；'));
-      if(data.op==='exportDraft'){
+      if(output){
         if(current.status!=='approved') throw Error('请先审核通过该版本。');
+        if(data.op==='stageDraft')return stageReview(store,current.revision,{article,links,meta,issues});
         return {article,links,meta,code,revision:current.revision,stage:'approved-zh-draft'};
       }
     }

@@ -103,7 +103,7 @@ function setupArticles(){
     $('submitReview').disabled=busy||dirty||!current;
     $('approveDraft').hidden=state!=='review';
     $('reopenDraft').hidden=!locked;
-    $('exportDraft').hidden=state!=='approved';
+    $('stageDraft').hidden=$('exportDraft').hidden=state!=='approved';
     for(const button of $('draftActions').querySelectorAll('button:not(#submitReview)'))button.disabled=busy;
     $('draftStats').textContent=`正文 ${body.value.length.toLocaleString()} 字符 · 描述 ${form.elements.description.value.trim().length} / 40–100 字`;
   }
@@ -179,12 +179,16 @@ function setupArticles(){
     }
     input.oninput=find;find();
   };
-  function renderPreview({article,issues,links,meta,code}){
+  function renderPreview({article,issues,links,meta,code,html}){
     const box=reader('文章预览 · 未发布'), view=node('article');view.className='draft-preview';
     const checks=node('ul');checks.className='draft-checks';
     for(const issue of issues)checks.append(node('li',issue));
     box.append(node('strong',issues.length?`送审前还需处理 ${issues.length} 项`:'基础检查通过，仍需核对事实与来源'),checks,view);
     view.append(node('small',[pillar.selectedOptions[0]?.text,topic.selectedOptions[0]?.text,code,meta.keywords.join(' · ')].filter(Boolean).join(' / ')));
+    if(html){
+      const frame=node('iframe');frame.title='本地文章预览';frame.setAttribute('sandbox','');
+      frame.referrerPolicy='no-referrer';frame.srcdoc=html;box.append(frame);return;
+    }
     const targets=new Map(links.map(g=>[g.slug,g]));
     function inline(tag,text){
       const block=node(tag);
@@ -231,6 +235,14 @@ function setupArticles(){
   $('submitReview').onclick=()=>transition('review','已提交审核，正文已锁定');
   $('approveDraft').onclick=()=>transition('approved','已通过本地审核，尚未发布');
   $('reopenDraft').onclick=()=>transition('draft','已退回编辑');
+  $('stageDraft').onclick=()=>run(async()=>{
+    const result=await articles('stageDraft',ref());
+    const box=reader('已生成本地源稿目录 · 未发布');
+    box.append(node('p','复制下方路径到资源管理器，打开 preview.html 查看文章。'),node('pre',result.directory),
+      node('p','目录包含 article.json、zh.json、preview.html 和 review.json。'),node('h3','正式登记前还需要'));
+    const todo=node('ul');for(const text of result.pending)todo.append(node('li',text));
+    box.append(todo,node('p',`待准备语种：${result.missingLanguages.join('、')}`));
+  });
   $('exportDraft').onclick=()=>run(async()=>{
     const result=await articles('exportDraft',ref());
     const link=node('a');link.download=`${current.slug}-zh-review-v${current.revision}.json`;
