@@ -1,3 +1,4 @@
+import {longtailLibrary} from './longtail.mjs';
 import {stageReview,renderReview} from './article-package.mjs';
 import {articleOptions,inspectMeta} from './article-options.mjs';
 import {previewDraft} from './article-preview.mjs';
@@ -64,13 +65,14 @@ const commands = {
 let running;
 const catalog=library(root,store,skill,()=>Boolean(running));
 // Load and assemble the multilingual source tree only on first use of the editor.
-let articles, drafts;
+let articles, drafts, longtails;
 async function articleRequest(data) {
   if (data.op==='articleOptions') return articleOptions();
   if (!articles) {
     const {articleCatalog}=await import('../article-catalog.mjs');
     articles ??= articleCatalog();
   }
+  if(data.op==='longtails')return longtails??=longtailLibrary(articles);
   const preview=draft=>{
     const {meta,code,issues}=inspectMeta(draft?.meta);
     const result=previewDraft(draft,slug=>{

@@ -50,7 +50,14 @@
 <div class="reading-stage"><iframe id="readingFrame" sandbox="" referrerpolicy="no-referrer" title="文章 HTML 预览"></iframe></div>
 <div class="bar desk-footer"><span id="readingInfo" role="status">正在读取文章…</span><button id="openArticleSource">源稿</button><a id="onlineArticle" rel="noopener noreferrer" target="_blank">线上 ↗</a></div>
 </section>
-<section class="panel draft-editor"><div class="bar"><h3>本地草稿</h3><button type="button" id="articleNew">＋ 新建</button></div>
+<section class="panel draft-editor">
+<div class="bar"><h3>长尾词库</h3><span class="shelf-count" id="termCount"></span></div>
+<div id="termFilters"><select id="termMarket" aria-label="长尾词目的地"><option value="">全部目的地</option></select><select id="termIntent" aria-label="长尾词搜索意图"><option value="">全部意图</option></select>
+<input id="termFind" type="search" placeholder="搜长尾词、优惠码或关联文章" aria-label="搜索长尾词"></div>
+<div id="termList"></div><small>内置编辑选题，非搜索量。点「看关联文」先判断是否需要新建。</small>
+<div class="bar"><h3 id="termPickedCount">已选 0 / 5</h3><button id="termClear">清空</button></div><div id="termSelected"></div>
+<small id="termStatus" role="status"></small>
+<div class="bar"><h3>本地草稿</h3><button type="button" id="articleNew">＋ 新建</button></div>
 <div class="bar"><select id="articleDrafts" aria-label="选择本地草稿"><option value="">新建中文源稿</option></select><button id="articleReload">刷新草稿</button></div>
 <small id="articleDraftInfo" role="status"></small>
 <details id="manualEditor"><summary>高级编辑 · 手动调整</summary>

@@ -75,6 +75,52 @@ function setupArticles(){
   prev.onclick=()=>loadArticles(start-limit);
   next.onclick=()=>loadArticles(start+limit);
 
+  const pickedTerms=new Set(),termMarket=$('termMarket'),termIntent=$('termIntent'),termFind=$('termFind');
+  let vocabulary;
+  function displayTerms(){
+    if(!vocabulary)return;
+    const query=termFind.value.trim().toLowerCase(), dest=termMarket.value;
+    const hits=vocabulary.rows.filter(r=>(!dest||(r.market||'general')===dest)&&(!termIntent.value||termIntent.value===r.intent)&&
+      `${r.term} ${r.title} ${r.guide}`.toLowerCase().includes(query));
+    $('termCount').textContent=`${hits.length} / ${vocabulary.rows.length}`;
+    const rows=$('termList');rows.replaceChildren();
+    for(const item of hits){
+      const row=node('div'),label=node('label'),check=node('input'),link=node('button','看关联文');
+      check.type='checkbox';check.checked=pickedTerms.has(item.term);
+      check.onchange=()=>{
+        const other=vocabulary.rows.find(t=>t.market&&pickedTerms.has(t.term)&&t.market!==item.market);
+        const err=check.checked&&pickedTerms.size>=5?'最多选择 5 个词。':check.checked&&item.market&&other?'请先清空其他目的地的选词。':'';
+        $('termStatus').textContent=err;
+        if(err){check.checked=false;return;}
+        if(check.checked)pickedTerms.add(item.term);else pickedTerms.delete(item.term);
+        selectionSummary();
+      };
+      link.title=item.title;link.onclick=()=>selectArticle({...item,lang:'zh',slug:item.guide,updated:'关联指南'});
+      label.append(check,node('span',item.term));row.append(label,node('small',`${item.intent} · ${item.market?vocabulary.markets.find(d=>d.id===item.market).label:'通用'}`),link);rows.append(row);
+    }
+    if(!hits.length)rows.textContent='没有匹配词，请更换筛选条件。';
+    rows.scrollTop=0;
+  }
+  function selectionSummary(){
+    $('termPickedCount').textContent=`已选 ${pickedTerms.size} / 5`;
+    $('termSelected').replaceChildren();
+    for(const term of pickedTerms){
+      const button=node('button',term+' ×');button.title='移除长尾词';
+      button.onclick=()=>{pickedTerms.delete(term);$('termStatus').textContent='';selectionSummary();displayTerms();};
+      $('termSelected').append(button);
+    }
+  }
+  async function loadTerms(){
+    try{
+      vocabulary=await articles('longtails');
+      for(const d of vocabulary.markets)termMarket.add(new Option(d.label,d.id));
+      termMarket.add(new Option('通用','general'));
+      for(const intent of vocabulary.intents)termIntent.add(new Option(intent,intent));
+      termMarket.onchange=termIntent.onchange=termFind.oninput=displayTerms;
+      $('termClear').onclick=()=>{pickedTerms.clear();selectionSummary();displayTerms();$('termStatus').textContent='';};
+      displayTerms();
+    }catch(error){$('termStatus').textContent=error.message;}
+  }
   const form=$('articleDraftForm'), picker=$('articleDrafts'), reload=$('articleReload');
   const info=$('articleDraftInfo'), status=$('articleSaveStatus'), body=form.elements.body;
   const names={draft:'草稿',review:'待审核',approved:'已通过'};
@@ -279,7 +325,7 @@ function setupArticles(){
   });
   function init(){
     if(initialized||$('articlePanel').hidden)return;
-    initialized=true;buttons();loadArticles(0);loadDrafts();
+    initialized=true;buttons();loadArticles(0);loadDrafts();loadTerms();
   }
   window.addEventListener('hashchange',init);init();
 }

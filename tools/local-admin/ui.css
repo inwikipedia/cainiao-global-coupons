@@ -133,3 +133,14 @@ body:has(#articlePanel:not([hidden])) #message:empty{display:none}
 #articlePanel .draft-editor{grid-row:auto;scrollbar-width:thin}
 @media(max-width:1050px){#articlePanel .article-grid{grid-template-columns:215px minmax(0,1fr)}#articlePanel .draft-editor{grid-column:1/-1;height:auto;min-height:0}#articlePanel .panel:not(.draft-editor,.focus){height:70dvh}}
 @media(max-width:720px){body:has(#articlePanel:not([hidden])) .sidebar{display:block;padding:10px}body:has(#articlePanel:not([hidden])) .brand{margin-bottom:8px}#articlePanel .article-grid{grid-template-columns:minmax(0,1fr)}#articlePanel .article-shelf{grid-row:3}#articlePanel .reading-desk{grid-row:1}#articlePanel .desk-controls button{padding:6px 8px}#articlePanel .desk-controls{padding:8px;gap:3px}}
+#termFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#termFilters>*{width:100%;min-width:0;font-size:13px}
+#termFind{grid-column:1/-1}
+#termList{max-height:clamp(170px,25vh,330px);overflow:auto;scrollbar-width:thin;margin:8px 0;line-height:1.5;font-size:13px}
+#termList>div{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:9px 4px}
+#termList label{grid-column:1/-1;display:flex;align-items:start;gap:6px;cursor:pointer}
+#termList input{margin:4px 0;accent-color:var(--accent)}
+#termList small{margin:5px 0 0 19px}
+#articlePanel #termList button,#articlePanel #termClear{background:transparent;color:var(--accent);padding:3px 4px;min-height:24px;font-size:12px}
+#articlePanel #termSelected button{display:block;border:0;background:#e9f3f1;color:var(--deep);text-align:left;padding:5px 8px;font-size:12px;margin-bottom:4px;min-height:24px;white-space:normal}
+#termStatus{color:#96420e}
