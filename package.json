@@ -5,6 +5,7 @@
   "type": "module",
   "description": "cainiao集运 static 24-language shipping promo code guide and localized guide library",
   "scripts": {
+    "start": "node tools/local-admin/server.mjs",
     "agent:import": "node tools/local-admin/agent-import.mjs",
     "articles:list": "node tools/article-catalog.mjs",
     "admin": "node tools/local-admin/server.mjs",
