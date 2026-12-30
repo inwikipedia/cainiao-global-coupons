@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "Podwójnie naliczony GST przy zakupach na Taobao z dostawą do Singapuru? Jak uzyskać zwrot",
+    "Dlaczego mam zapłacić ponownie, skoro GST został już opłacony przy zakupie?",
+    "Na przykładzie trzech produktów po S$150 sprawdź, jak działają oba progi S$400. Porównaj oba rachunki i zbierz dokumenty potrzebne do uzyskania zwrotu.",
+    "Poproś firmę kurierską o szczegółowy rachunek. Porównaj każde zamówienie z Taobao z listą pakową i potwierdzeniem opłat importowych. Czy druga opłata to GST od importu tego samego produktu, czy opłata za odprawę celną?",
+    "GST na dwóch rachunkach nie musi oznaczać podwójnego opodatkowania.",
+    "W przypadku zwykłych towarów dostarczanych drogą lotniczą lub pocztą sprawdź cenę sprzedaży każdej sztuki i wartość CIF całej przesyłki.",
+    "Jeśli płatność została pobrana dwukrotnie, najpierw poproś o zwrot dostawcę, który pobrał GST przy zakupie.",
+    "Sprawdź, czego dotyczy każdy rachunek",
+    "Jeśli platforma pobrała GST od importu z góry, zapytaj, czy już go odprowadziła. Opłata za odprawę celną ani GST od tej usługi nie oznaczają ponownego opodatkowania towarów.",
+    "Jeśli mimo zapłaty GST przy zakupie firma kurierska żąda GST od importu, prześlij jej fakturę z wyszczególnieniem pozycji i podatku oraz poproś o sprawdzenie zgłoszenia celnego. → {{guide:taobao-shipping-to-singapore}}",
+    "Dlaczego próg S$400 sprawdza się na dwa sposoby?",
+    "W przypadku zwykłych towarów niepodlegających cłu, sprowadzanych drogą lotniczą lub pocztą, o zaliczeniu do towarów o niskiej wartości decyduje cena sprzedaży jednej sztuki bez kosztów transportu i ubezpieczenia. Dostawca zarejestrowany jako podatnik GST może pobrać GST przy zakupie produktów w cenie do S$400 za sztukę włącznie. Zwolnienie przy imporcie zależy od łącznej wartości towarów w przesyłce wraz z kosztami ubezpieczenia i transportu (CIF). Zwolnienie do S$400 nie obejmuje transportu morskiego.",
+    "Trzy produkty po S$150 kosztują S$450. Przy kosztach transportu S$30 i ubezpieczenia S$0 wartość CIF wynosi S$480. Przekroczenie progu nie oznacza, że za te same produkty trzeba dwa razy zapłacić GST. → {{guide:singapore-route-comparison}}",
+    "Jak uzyskać zwrot w dwóch krokach",
+    "Dostawcy, który pobrał GST przy zakupie, przekaż dowód zapłaty GST od importu, np. fakturę podatkową firmy kurierskiej, pozwolenie na import wydane przez Singapore Customs lub pokwitowanie SingPost.",
+    "Jeśli dostawca nie zwróci pieniędzy, poproś firmę kurierską o pomoc w złożeniu wniosku do Singapore Customs. Dołącz korespondencję w sprawie zwrotu, fakturę handlową wykazującą GST pobrany przy zakupie, dokumenty przewozowe, potwierdzenie płatności i dowód zapłaty GST od importu.",
+    "Oblicz osobno koszt transportu i GST",
+    "Jeśli rabat obejmuje cały koszt transportu w wysokości S$30, ze stale dostępnym kodem promocyjnym SG5BSE zapłacisz S$30 × 80% = S$24. Oszczędzasz S$6.",
+    "Rozważmy inną przesyłkę, dla której przy zakupie nie pobrano GST, a GST od importu jest należny od pełnej wartości. Przy zaakceptowanej wartości CIF wynoszącej S$480 i cle w wysokości S$0 kwota GST od importu wynosi S$480 × 9% = S$43.20. Nie doliczaj podatku z tego przykładu do zamówienia już opodatkowanego przy zakupie.",
+    "Co zrobić, jeśli GST został zapłacony tylko za część produktów?",
+    "Zaznacz przy każdym produkcie kwotę zapłaconego podatku i przed złożeniem wniosku o zwrot poproś firmę kurierską o sprawdzenie pozostałych towarów.",
+    "Czy kod promocyjny obniża GST?",
+    "Nie. Kod SG5BSE obejmuje tylko koszty transportu spełniające warunki promocji. Do obliczenia podatku użyj zadeklarowanej wartości zaakceptowanej przez urząd celny.",
+    "Co zrobić, jeśli firma kurierska nie powiązała mojej paczki z właściwym zamówieniem?",
+    "Prześlij zestawienie, w którym każdemu numerowi zamówienia przypiszesz odpowiedni numer śledzenia i końcową przesyłkę zbiorczą. Zaznacz na fakturze pozycję, która pokazuje podatek zapłacony za dany towar. Zanim wystąpisz o zwrot pieniędzy, poproś firmę kurierską o wskazanie, których towarów dotyczy wystawiony przez nią rachunek.",
+    "Wysyłasz kolejną paczkę do Singapuru?",
+    "Porównaj wyceny różnych tras i użyj kodu SG5BSE, aby uzyskać 20% zniżki na transport objęty promocją."
+  ]
+}

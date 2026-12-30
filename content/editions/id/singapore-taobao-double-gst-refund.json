@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "GST ditagih dua kali untuk pesanan Taobao ke Singapura? Begini cara meminta pengembalian dana",
+    "Mengapa saya diminta membayar lagi padahal sudah membayar GST saat checkout?",
+    "Bandingkan dua ketentuan ambang batas S$400 dengan contoh tiga barang seharga S$150 per barang, periksa kedua tagihan, lalu siapkan dokumen untuk meminta pengembalian dana.",
+    "Minta rincian tagihan dari kurir. Cocokkan setiap pesanan Taobao dengan daftar isi kemasan dan bukti pembayaran impor. Apakah tagihan kedua merupakan GST impor atas barang yang sama atau biaya jasa pengurusan kepabeanan?",
+    "Adanya GST pada dua tagihan belum tentu berarti Anda dikenai pajak dua kali.",
+    "Untuk barang umum yang tiba melalui jalur udara atau pos, periksa harga jual per barang dan nilai CIF per kiriman.",
+    "Jika Anda membayar dua kali, ajukan permintaan pengembalian dana terlebih dahulu kepada pemasok yang memungut GST saat checkout.",
+    "Periksa rincian setiap tagihan",
+    "Jika platform memungut GST impor di muka, tanyakan apakah pajak tersebut sudah disetorkan. Biaya jasa pengurusan kepabeanan atau GST atas jasa tersebut bukan pajak kedua atas barang.",
+    "Jika kurir menagih GST impor setelah Anda membayar GST saat checkout, kirimkan faktur pajak terperinci kepada kurir dan minta kurir memeriksa pemberitahuan pabean. → {{guide:taobao-shipping-to-singapore}}",
+    "Mengapa ada dua ketentuan ambang batas S$400?",
+    "Untuk barang umum yang tidak dikenai bea masuk dan diimpor melalui jalur udara atau pos, kategori barang bernilai rendah ditentukan berdasarkan harga jual per barang, tanpa ongkos kirim dan asuransi. Pemasok yang terdaftar sebagai pemungut GST dapat memungut GST saat checkout untuk barang seharga S$400 atau kurang per barang. Pembebasan pajak impor bergantung pada total harga barang, asuransi, dan ongkos kirim (CIF) untuk satu kiriman. Pembebasan dengan ambang batas S$400 ini tidak berlaku untuk pengiriman melalui laut.",
+    "Tiga barang seharga S$150 per barang berjumlah S$450. Dengan ongkos kirim S$30 dan asuransi S$0, nilai CIF menjadi S$480. Melampaui ambang batas bukan berarti Anda harus membayar GST dua kali atas barang yang sama. → {{guide:singapore-route-comparison}}",
+    "Ajukan pengembalian dana dalam dua langkah",
+    "Berikan bukti pembayaran GST impor kepada pemasok yang memungut GST saat checkout. Bukti ini dapat berupa faktur pajak dari kurir, izin impor dari Singapore Customs, atau tanda terima dari SingPost.",
+    "Jika pemasok tidak mengembalikan dana, minta bantuan kurir untuk mengajukan klaim kepada Singapore Customs. Lampirkan korespondensi mengenai pengembalian dana, faktur komersial yang mencantumkan GST saat checkout, dokumen pengiriman, bukti pembayaran pesanan, dan bukti pembayaran GST impor.",
+    "Hitung ongkos kirim dan GST secara terpisah",
+    "Jika seluruh ongkos kirim sebesar S$30 memenuhi syarat, gunakan kode promo jangka panjang SG5BSE sehingga ongkos kirim menjadi S$30 × 80% = S$24. Anda menghemat S$6.",
+    "Sebagai contoh terpisah, perhatikan kiriman lain yang tidak dipungut GST saat checkout dan dikenai GST impor atas seluruh nilainya. Jika nilai CIF yang disetujui sebesar S$480 dan bea masuk sebesar S$0, GST impor adalah S$480 × 9% = S$43.20. Jangan tambahkan pajak dalam contoh ini ke pesanan yang sudah dikenai pajak saat checkout.",
+    "Bagaimana jika saya hanya membayar GST untuk sebagian barang?",
+    "Catat pajak yang sudah dibayar untuk setiap barang dan minta kurir memeriksa barang lainnya sebelum Anda mengajukan pengembalian dana.",
+    "Apakah kode promo mengurangi GST?",
+    "Tidak. SG5BSE berlaku untuk ongkos kirim yang memenuhi syarat. Untuk menghitung pajak, gunakan nilai yang diberitahukan dan disetujui oleh pihak bea cukai.",
+    "Bagaimana jika pihak kurir belum mencocokkan paket saya dengan pesanan yang benar?",
+    "Kirimkan daftar yang memasangkan setiap nomor pesanan dengan nomor resinya dan kiriman gabungan akhir yang memuat pesanan tersebut. Tandai baris pada faktur yang menunjukkan pajak yang sudah dibayar untuk barang itu. Sebelum mengajukan pengembalian dana, minta pihak kurir menjelaskan barang apa saja yang tercakup dalam tagihannya.",
+    "Ingin mengirim paket lagi ke Singapura?",
+    "Bandingkan penawaran tarif tiap rute dan gunakan SG5BSE untuk mendapatkan diskon 20% atas ongkos kirim yang memenuhi syarat."
+  ]
+}

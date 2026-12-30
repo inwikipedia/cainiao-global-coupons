@@ -335,6 +335,7 @@ export const GUIDE_SOURCES = {
     'jp-maff-animal-products',
     'upu-addressing-solutions'
   ],
+  'singapore-taobao-double-gst-refund': ['sg-iras-lvg', 'sg-customs-import-overview'],
   'taobao-shipping-to-singapore': [
     'sg-customs-import-overview',
     'sg-customs-dutiable-goods',

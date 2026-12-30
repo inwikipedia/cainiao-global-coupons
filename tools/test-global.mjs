@@ -207,7 +207,7 @@ test('all generated guide translations preserve article sections, questions, tab
       assert.doesNotMatch(page,/\{\{[^{}]+\}\}|\uFFFD/);
       const destination=site.destinations.find(d=>{
         const name=d.slug==='united-states'?'us':d.slug;
-        return ['route-comparison','customs-and-duties','shopping-festival-calendar','shopping-holiday-calendar'].some(t=>slug===`${name}-${t}`) || slug===`taobao-shipping-to-${name}`;
+        return ['taobao-double-gst-refund','route-comparison','customs-and-duties','shopping-festival-calendar','shopping-holiday-calendar'].some(t=>slug===`${name}-${t}`) || slug===`taobao-shipping-to-${name}`;
       });
       assert.match(page,/<(?:section|aside) class="(?:code-strip|codebox|cta-panel)" id="codes"/,url);
       const expectedCodes=slug==='cainiao-promo-codes-explained'?site.destinations.map(d=>d.code):destination?[destination.code]:[];

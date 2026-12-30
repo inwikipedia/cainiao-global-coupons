@@ -8,7 +8,7 @@ const overview = '/zh-guides/cainiao-coupon-codes-all-destinations.html';
 
 // A checkout example may use one country's code without being a guide to that country.
 export function guideMarket(g, destinations) {
-  if (!g.code || !/(-route-comparison|-customs-and-duties|-shopping-festival-calendar|-shopping-holiday-calendar)$|^taobao-shipping-to-/.test(g.slug)) return null;
+  if (!g.code || !/(-taobao-double-gst-refund|-route-comparison|-customs-and-duties|-shopping-festival-calendar|-shopping-holiday-calendar)$|^taobao-shipping-to-/.test(g.slug)) return null;
   const market = destinations.find(d => d.code === g.code);
   const id = market?.slug === 'united-states' ? 'us' : market?.slug;
   if (!market || !(g.slug.startsWith(id+'-') || g.slug === 'taobao-shipping-to-'+id)) throw Error(`Destination mismatch: ${g.slug}`);

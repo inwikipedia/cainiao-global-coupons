@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "Ai plătit GST de două ori pentru comenzi de pe Taobao livrate în Singapore? Cum obții rambursarea",
+    "De ce mi se cere să plătesc din nou dacă am achitat GST la plasarea comenzii?",
+    "Vezi cum se aplică cele două praguri de S$400 în exemplul cu trei produse de câte S$150, verifică ambele facturi și pregătește documentele pentru rambursare.",
+    "Cere curierului o factură detaliată. Compară fiecare comandă de pe Taobao cu lista de ambalare și cu chitanța pentru plățile la import. A doua sumă reprezintă GST la import pentru același produs sau un comision de vămuire?",
+    "Faptul că GST apare pe două facturi nu înseamnă neapărat că ai fost taxat de două ori.",
+    "Pentru mărfurile obișnuite care sosesc pe cale aeriană sau prin poștă, verifică prețul de vânzare pe bucată și valoarea CIF a fiecărei expedieri.",
+    "Dacă ai plătit de două ori, cere mai întâi rambursarea de la furnizorul care a încasat GST la plasarea comenzii.",
+    "Verifică ce include fiecare factură",
+    "Dacă platforma a încasat în avans GST la import, întreabă dacă a virat deja suma autorităților. Nici comisionul de vămuire, nici GST aferentă acestui serviciu nu reprezintă o a doua taxă pe mărfuri.",
+    "Dacă ai plătit GST la plasarea comenzii, iar curierul îți cere GST la import, trimite-i factura fiscală detaliată și roagă-l să verifice declarația vamală. → {{guide:taobao-shipping-to-singapore}}",
+    "De ce se verifică pragul de S$400 în două moduri?",
+    "Pentru mărfurile obișnuite nesupuse taxelor vamale, importate pe cale aeriană sau prin poștă, încadrarea în categoria bunurilor de valoare mică depinde de prețul de vânzare pe bucată, fără transport și asigurare. Un furnizor înregistrat în scopuri de GST poate încasa GST la plasarea comenzii pentru produse cu un preț de cel mult S$400 pe bucată. Scutirea la import depinde de valoarea totală a mărfurilor, a asigurării și a transportului pentru întreaga expediere (CIF). Scutirea cu plafonul de S$400 nu se aplică transportului maritim.",
+    "Trei produse de câte S$150 costă S$450. Dacă transportul costă S$30, iar asigurarea S$0, valoarea CIF este de S$480. Depășirea pragului nu înseamnă că trebuie să plătești GST de două ori pentru aceleași produse. → {{guide:singapore-route-comparison}}",
+    "Solicită rambursarea în doi pași",
+    "Trimite furnizorului care a încasat GST la plasarea comenzii dovada plății GST la import, de exemplu factura fiscală a curierului, autorizația de import emisă de Singapore Customs sau chitanța de la SingPost.",
+    "Dacă furnizorul nu îți restituie suma, cere ajutorul curierului pentru a depune o cerere la Singapore Customs. Atașează corespondența privind rambursarea, factura comercială pe care apare GST încasată la plasarea comenzii, documentele de transport, dovada plății și dovada achitării GST la import.",
+    "Calculează separat transportul și GST",
+    "Dacă reducerea se aplică întregului tarif de transport de S$30, cu codul promoțional permanent SG5BSE plătești S$30 × 80% = S$24. Economisești S$6.",
+    "Să luăm o altă expediere, pentru care nu s-a încasat GST la plasarea comenzii și se datorează GST la import pentru întreaga valoare. La o valoare CIF acceptată de S$480 și taxe vamale de S$0, calculul pentru GST la import este S$480 × 9% = S$43.20. Nu adăuga taxa din acest exemplu la o comandă deja taxată la plasare.",
+    "Ce fac dacă am plătit GST doar pentru unele produse?",
+    "Notează taxa plătită pentru fiecare produs și roagă curierul să verifice restul mărfurilor înainte de a solicita rambursarea.",
+    "Codul promoțional reduce GST?",
+    "Nu. SG5BSE se aplică tarifelor de transport eligibile. Pentru calculul taxei, folosește valoarea declarată acceptată de autoritatea vamală.",
+    "Ce fac dacă firma de curierat nu a asociat coletul meu cu comanda corectă?",
+    "Trimite o listă în care să indici, pentru fiecare număr de comandă, numărul de urmărire corespunzător și expedierea consolidată finală din care face parte coletul. Evidențiază rândul din factură care arată taxa plătită pentru produsul respectiv. Înainte de a solicita rambursarea, cere firmei de curierat să precizeze la ce produse se referă factura pe care a emis-o.",
+    "Mai trimiți un colet în Singapore?",
+    "Compară ofertele pentru diferite rute și folosește SG5BSE pentru o reducere de 20% la tarifele de transport eligibile."
+  ]
+}

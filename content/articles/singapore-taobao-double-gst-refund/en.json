@@ -1,0 +1,71 @@
+{
+  "code": "SG5BSE",
+  "keyword": "charged GST twice",
+  "keywords": [
+    "import GST",
+    "Singapore Customs",
+    "consolidated shipment"
+  ],
+  "title": "Charged GST twice on Taobao orders to Singapore? How to get a refund",
+  "h1": "Why am I being asked to pay again after paying GST at checkout?",
+  "desc": "Compare the S$400 thresholds using three S$150 items, check both bills and gather the documents for a refund.",
+  "lead": "Ask the courier for an itemised bill. Match each Taobao order to the packing list and import receipt. Is the second charge import GST on the same item, or a clearance fee?",
+  "takeaways": [
+    "Two bills showing GST do not necessarily mean double taxation.",
+    "For ordinary goods arriving by air or post, check the sale price per item and the CIF value per consignment.",
+    "If you paid twice, ask the supplier that collected GST at checkout for a refund first."
+  ],
+  "sections": [
+    {
+      "h": "Identify what each bill covers",
+      "p": [
+        "If the platform collected import GST in advance, ask whether it has been remitted. A clearance fee or GST on that service is not a second tax on the goods.",
+        "If the courier requests import GST after you paid GST at checkout, send the itemised tax invoice and ask the courier to check the declaration. → {{guide:taobao-shipping-to-singapore}}"
+      ]
+    },
+    {
+      "h": "Why are there two S$400 tests?",
+      "p": [
+        "For ordinary non-dutiable goods imported by air or post, the low-value goods test uses the sale price per item excluding freight and insurance. A GST-registered supplier may collect GST at checkout on items priced at S$400 or less. Import relief depends on the total cost, insurance and freight (CIF) of the consignment. This S$400 relief does not apply to sea freight.",
+        "Three items at S$150 each cost S$450. With S$30 freight and S$0 insurance, CIF is S$480. Exceeding the threshold does not mean GST is due twice on the same items. → {{guide:singapore-route-comparison}}"
+      ]
+    },
+    {
+      "h": "Claim a refund in two steps",
+      "p": [
+        "Give the supplier that collected GST at checkout proof of import GST payment, such as a courier tax invoice, Singapore Customs import permit or SingPost receipt.",
+        "If the supplier does not refund you, ask the courier to help file a claim with Singapore Customs. Include your refund correspondence, the commercial invoice showing checkout GST, shipping documents, proof of payment and proof of import GST payment."
+      ]
+    },
+    {
+      "h": "Calculate freight and GST separately",
+      "p": [
+        "If the entire S$30 freight charge qualifies, the ongoing SG5BSE promo code brings it to S$30 × 80% = S$24. You save S$6.",
+        "Consider a separate shipment with no GST collected at checkout and import GST due on the full value. With an accepted CIF of S$480 and S$0 duty, import GST is S$480 × 9% = S$43.20. Do not add this example tax to an order already taxed at checkout."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What if I paid GST on only some items?",
+      "a": "Mark the tax paid on each item and ask the courier to check the remaining goods before claiming a refund."
+    },
+    {
+      "q": "Does the promo code reduce GST?",
+      "a": "No. SG5BSE applies to eligible freight. Use the declared value accepted by Customs for tax calculations."
+    },
+    {
+      "q": "What if the courier has not linked my parcel to the right order?",
+      "a": "Send a list matching each order number to its tracking number and the final consolidated shipment. Highlight the invoice line showing the tax paid for that item. Ask the courier to identify which items its bill covers before requesting a refund."
+    }
+  ],
+  "related": [
+    "taobao-shipping-to-singapore",
+    "singapore-route-comparison",
+    "weight-and-billing-rules"
+  ],
+  "cta": {
+    "h": "Shipping another parcel to Singapore?",
+    "p": "Compare route quotes and use SG5BSE for 20% off eligible freight."
+  }
+}

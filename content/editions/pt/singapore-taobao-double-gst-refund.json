@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "Pagou GST duas vezes em compras no Taobao com entrega em Singapura? Saiba como pedir o reembolso",
+    "Por que estão cobrando de novo se já paguei GST ao finalizar a compra?",
+    "Veja como os limites de S$400 se aplicam a três itens de S$150 cada, confira as duas cobranças e reúna os documentos para pedir o reembolso.",
+    "Peça à transportadora uma fatura detalhada. Compare cada pedido do Taobao com a lista de volumes e seu conteúdo e com o recibo de importação. A segunda cobrança é de GST de importação sobre o mesmo item ou de uma taxa de desembaraço aduaneiro?",
+    "Duas faturas com GST não significam necessariamente que houve cobrança dupla do imposto.",
+    "Para mercadorias comuns que chegam por via aérea ou postal, confira o preço de venda de cada item e o valor CIF de cada remessa.",
+    "Se pagou duas vezes, peça primeiro o reembolso ao fornecedor que cobrou GST na finalização da compra.",
+    "Confira o que está incluído em cada cobrança",
+    "Se a plataforma cobrou antecipadamente o GST de importação, pergunte se já repassou o valor ao fisco. Nem a taxa de desembaraço aduaneiro nem o GST sobre esse serviço representam uma segunda tributação das mercadorias.",
+    "Se a transportadora cobrar GST de importação depois de você já ter pago GST ao finalizar a compra, envie a nota fiscal detalhada e peça que ela confira a declaração aduaneira. → {{guide:taobao-shipping-to-singapore}}",
+    "Por que há dois critérios com o limite de S$400?",
+    "Para mercadorias comuns não sujeitas a direitos aduaneiros e importadas por via aérea ou postal, a classificação como mercadoria de baixo valor considera o preço de venda de cada item, sem frete nem seguro. Um fornecedor registrado para fins de GST pode cobrar GST na finalização da compra sobre itens de até S$400 cada. A isenção na importação depende da soma do custo das mercadorias, do seguro e do frete (CIF) da remessa. A isenção até S$400 não vale para o transporte marítimo.",
+    "Três itens de S$150 cada custam S$450. Com frete de S$30 e seguro de S$0, o valor CIF é de S$480. Ultrapassar o limite não significa que seja preciso pagar GST duas vezes sobre os mesmos itens. → {{guide:singapore-route-comparison}}",
+    "Peça o reembolso em duas etapas",
+    "Envie ao fornecedor que cobrou GST na finalização da compra um comprovante de pagamento do GST de importação, como uma nota fiscal da transportadora, uma licença de importação emitida pela Singapore Customs ou um recibo da SingPost.",
+    "Se o fornecedor não fizer o reembolso, peça ajuda à transportadora para apresentar o pedido à Singapore Customs. Anexe as mensagens trocadas sobre o reembolso, a fatura comercial que mostra o GST cobrado na finalização da compra, os documentos de transporte, o comprovante de pagamento da compra e o comprovante de pagamento do GST de importação.",
+    "Calcule o frete e o GST separadamente",
+    "Se o desconto valer para todo o frete de S$30, com o código promocional permanente SG5BSE o frete fica em S$30 × 80% = S$24. Você economiza S$6.",
+    "Considere outra remessa, sem cobrança de GST na finalização da compra e com incidência de GST de importação sobre o valor total. Com um valor CIF aceito de S$480 e direitos aduaneiros de S$0, o GST de importação é de S$480 × 9% = S$43.20. Não some o imposto deste exemplo a um pedido já tributado na finalização da compra.",
+    "E se eu tiver pago GST apenas sobre alguns itens?",
+    "Anote o imposto pago por item e peça à transportadora que confira as demais mercadorias antes de solicitar o reembolso.",
+    "O código promocional reduz o GST?",
+    "Não. O código SG5BSE dá desconto no frete elegível. Para calcular o imposto, use o valor declarado aceito pela alfândega.",
+    "O que faço se a transportadora não vinculou meu pacote ao pedido correto?",
+    "Envie uma lista que relacione cada número de pedido ao respectivo código de rastreamento e à remessa consolidada final em que o pacote foi incluído. Destaque a linha da nota fiscal que mostra o imposto pago por esse item. Antes de solicitar o reembolso, peça à transportadora que indique a quais itens se refere a cobrança feita por ela.",
+    "Vai enviar outra encomenda para Singapura?",
+    "Compare as cotações das rotas e use SG5BSE para obter 20% de desconto no frete elegível."
+  ]
+}

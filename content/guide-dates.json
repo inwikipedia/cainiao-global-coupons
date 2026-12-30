@@ -240,5 +240,7 @@
   "/guides/warehouse-storage-overdue/": ["2026-10-28", "2026-11-30"],
   "/guides/weight-and-billing-rules/": ["2026-10-28", "2026-12-16"],
   "/guides/weight-based-vs-volume-based/": ["2026-10-28"],
-  "/guides/what-is-consolidated-shipping/": ["2026-10-28", "2026-11-30"]
+  "/guides/what-is-consolidated-shipping/": ["2026-10-28", "2026-11-30"],
+  "/guides/singapore-taobao-double-gst-refund/": ["2026-12-30"],
+  "/en/guides/singapore-taobao-double-gst-refund/": ["2026-12-30"]
 }

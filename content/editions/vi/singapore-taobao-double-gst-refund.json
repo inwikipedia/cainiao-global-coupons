@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "Đơn Taobao gửi đến Singapore bị thu GST hai lần? Cách yêu cầu hoàn tiền",
+    "Vì sao tôi đã trả GST khi thanh toán mà vẫn bị yêu cầu nộp thêm?",
+    "Qua ví dụ ba món hàng giá S$150 mỗi món, hãy so sánh hai cách áp dụng ngưỡng S$400, kiểm tra cả hai hóa đơn và chuẩn bị hồ sơ hoàn tiền.",
+    "Hãy yêu cầu đơn vị chuyển phát cung cấp hóa đơn ghi rõ từng khoản phí. Đối chiếu từng đơn Taobao với phiếu đóng gói và biên lai nhập khẩu. Khoản thu thứ hai là GST nhập khẩu trên cùng món hàng hay phí dịch vụ thông quan?",
+    "Cả hai hóa đơn đều ghi GST không nhất thiết có nghĩa là bạn bị đánh thuế hai lần.",
+    "Với hàng hóa thông thường gửi qua đường hàng không hoặc bưu điện, hãy kiểm tra giá bán từng món và trị giá CIF của từng lô hàng.",
+    "Nếu đã trả hai lần, trước tiên hãy yêu cầu nhà cung cấp đã thu GST khi thanh toán hoàn tiền cho bạn.",
+    "Kiểm tra từng khoản thu trên hai hóa đơn",
+    "Nếu sàn thương mại điện tử đã thu trước GST nhập khẩu, hãy hỏi xem sàn đã nộp khoản thuế này cho cơ quan chức năng chưa. Phí dịch vụ thông quan hoặc GST tính trên dịch vụ đó không phải là thuế đánh lần thứ hai vào hàng hóa.",
+    "Nếu bạn đã trả GST khi thanh toán mà đơn vị chuyển phát vẫn yêu cầu nộp GST nhập khẩu, hãy gửi hóa đơn thuế ghi chi tiết từng món và đề nghị họ kiểm tra tờ khai hải quan. → {{guide:taobao-shipping-to-singapore}}",
+    "Vì sao ngưỡng S$400 được áp dụng theo hai cách?",
+    "Với hàng hóa thông thường không chịu thuế nhập khẩu, được nhập qua đường hàng không hoặc bưu điện, việc xác định hàng có giá trị thấp dựa trên giá bán từng món, không tính cước vận chuyển và phí bảo hiểm. Nhà cung cấp đã đăng ký GST có thể thu GST khi thanh toán đối với từng món có giá từ S$400 trở xuống. Việc miễn thuế khi nhập khẩu phụ thuộc vào tổng trị giá hàng hóa, phí bảo hiểm và cước vận chuyển (CIF) của cả lô. Mức miễn thuế S$400 này không áp dụng cho hàng vận chuyển bằng đường biển.",
+    "Ba món hàng giá S$150 mỗi món có tổng giá là S$450. Với cước vận chuyển S$30 và phí bảo hiểm S$0, trị giá CIF là S$480. Vượt ngưỡng không có nghĩa là bạn phải trả GST hai lần cho cùng những món hàng đó. → {{guide:singapore-route-comparison}}",
+    "Hai bước yêu cầu hoàn tiền",
+    "Gửi cho nhà cung cấp đã thu GST khi thanh toán chứng từ nộp GST nhập khẩu, chẳng hạn như hóa đơn thuế của đơn vị chuyển phát, giấy phép nhập khẩu do Singapore Customs cấp hoặc biên lai của SingPost.",
+    "Nếu nhà cung cấp không hoàn tiền, hãy nhờ đơn vị chuyển phát hỗ trợ nộp yêu cầu hoàn tiền cho Singapore Customs. Đính kèm nội dung trao đổi về việc hoàn tiền, hóa đơn thương mại ghi rõ GST đã thu khi thanh toán, chứng từ vận chuyển, chứng từ thanh toán và chứng từ nộp GST nhập khẩu.",
+    "Tính riêng cước vận chuyển và GST",
+    "Nếu toàn bộ cước vận chuyển S$30 đủ điều kiện giảm giá, dùng mã ưu đãi dài hạn SG5BSE thì cước còn S$30 × 80% = S$24. Bạn tiết kiệm S$6.",
+    "Xét một lô hàng khác chưa bị thu GST khi thanh toán và phải nộp GST nhập khẩu trên toàn bộ trị giá. Nếu trị giá CIF được chấp nhận là S$480 và thuế nhập khẩu là S$0, số GST nhập khẩu phải nộp là S$480 × 9% = S$43.20. Không cộng khoản thuế trong ví dụ này vào đơn hàng đã bị tính thuế khi thanh toán.",
+    "Nếu tôi chỉ trả GST cho một số món hàng thì sao?",
+    "Ghi rõ số thuế đã trả cho từng món và nhờ đơn vị chuyển phát kiểm tra những món còn lại trước khi yêu cầu hoàn tiền.",
+    "Mã ưu đãi có làm giảm GST không?",
+    "Không. SG5BSE áp dụng cho cước vận chuyển đủ điều kiện. Khi tính thuế, hãy dùng trị giá khai báo được hải quan chấp nhận.",
+    "Tôi nên làm gì nếu đơn vị chuyển phát chưa ghép kiện hàng của tôi với đúng đơn hàng?",
+    "Gửi cho đơn vị chuyển phát danh sách ghi rõ mã vận đơn tương ứng với từng mã đơn hàng và lô hàng ghép cuối cùng chứa kiện hàng đó. Đánh dấu dòng trên hóa đơn thể hiện số thuế đã nộp cho món hàng đó. Trước khi yêu cầu hoàn tiền, hãy đề nghị đơn vị chuyển phát chỉ rõ hóa đơn của họ tính phí cho những món hàng nào.",
+    "Bạn muốn gửi thêm một kiện hàng đến Singapore?",
+    "So sánh báo giá của các tuyến vận chuyển và dùng SG5BSE để được giảm 20% cước vận chuyển đủ điều kiện."
+  ]
+}

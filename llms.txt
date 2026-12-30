@@ -5,8 +5,8 @@
 ## Site facts
 
 - 10 destination-specific promo codes
-- 2904 guide pages (121 Simplified Chinese, 121 English, 121 Traditional Chinese and 2541 other localized articles)
-- 121 Chinese–English pairs, including 20 originally written in English; 121 Traditional Chinese editions
+- 2928 guide pages (122 Simplified Chinese, 122 English, 122 Traditional Chinese and 2562 other localized articles)
+- 122 Chinese–English pairs, including 20 originally written in English; 122 Traditional Chinese editions
 - 24 homepage languages (zh-CN, en, ja, th, ru, fr-CA, zh-TW, es, ms, ta, pa, vi, fil, ar, ko, pt, ur, pl, ro, bn, hi, id, my, km); full guide library in Chinese and English
 - 29 standalone Simplified Chinese guides and 1 standalone Chinese guide index
 - No sign-up, no payment and no order processing on this site
@@ -1561,7 +1561,7 @@
 - [马来西亚菜鸟集运优惠码 MYONLY：新房家具灯具与分箱防护指南](https://cainiao-coupons.biggemedtech.com/zh-guides/malaysia-myonly-furniture-lighting-guide.html): 寄马来西亚新房家具灯具使用菜鸟集运8折优惠码MYONLY：核对西马东马服务、玻璃灯罩防护、含电与灯泡属性、木质包装及分箱清单。
 - [台湾菜鸟集运优惠码 TW8LLQ：110V小家电核对、包装与申报指南](https://cainiao-coupons.biggemedtech.com/zh-guides/taiwan-tw8llq-110v-appliances-guide.html): 寄台湾110V小家电使用菜鸟集运8折优惠码TW8LLQ：核对额定电压、频率、功率、插头与电池属性，做好原厂防护、实名委任和申报。
 
-## Guide library (2904 articles)
+## Guide library (2928 articles)
 
 - Chinese index: https://cainiao-coupons.biggemedtech.com/guides/
 - English index: https://cainiao-coupons.biggemedtech.com/en/guides/
@@ -1613,12 +1613,14 @@
 
 ### Shipping Costs
 
+- [淘宝集运到新加坡，GST 收了两次怎么退？](https://cainiao-coupons.biggemedtech.com/guides/singapore-taobao-double-gst-refund/): 用三件 S$150 商品看懂 S$400 门槛下单件售价与整票 CIF 的区别，核对两张账单，备齐退款凭证。
 - [从中国寄往海外，用不用优惠码运费差多少？](https://cainiao-coupons.biggemedtech.com/guides/reduce-china-shipping-cost-promo-codes/): 比较不同的配送方案，再用同一票货在结算页使用目的地专属集运8折优惠码，比较折后应付总额。
 - [菜鸟优惠码详解：AUONLY、USONLY、CAONLY 等分别怎么用](https://cainiao-coupons.biggemedtech.com/guides/cainiao-promo-codes-explained/): 查找本站整理的各目的地菜鸟运费8折优惠码，了解如何在结算时使用并在付款前比较应付总额。
 - [付款前如何正确使用目的地专属优惠码](https://cainiao-coupons.biggemedtech.com/guides/verify-destination-promo-code/): 每次使用目的地专属运费优惠码时，都可以按这份清单核对线路、最低消费金额、账号资格、优惠叠加规则和最终应付总额。
 - [体积重详解：为什么轻包裹的运费反而更高？](https://cainiao-coupons.biggemedtech.com/guides/volumetric-weight-explained/): 了解体积重的计算原理、外箱测量方法，以及不同线路采用不同除数的原因，掌握五种兼顾商品安全和降低计费重的打包方法。
 - [从中国买东西，如何计算到手总成本？](https://cainiao-coupons.biggemedtech.com/guides/landed-cost-calculation/): 用一张成本表算清从中国采购的实际花费：从商品价格、境内运费和国际运费，到体积重、关税、其他税费及退货风险。
 - [如何通过调整包装降低体积重](https://cainiao-coupons.biggemedtech.com/guides/packing-hacks-volumetric-weight/): 想降低包裹的体积重，可以从选对纸箱、压缩纺织品、去掉鞋盒和家具拆平包装入手，再对照计费档位和换箱费算算能省多少。
+- [Charged GST twice on Taobao orders to Singapore? How to get a refund](https://cainiao-coupons.biggemedtech.com/en/guides/singapore-taobao-double-gst-refund/): Compare the S$400 thresholds using three S$150 items, check both bills and gather the documents for a refund.
 - [How to Compare China Shipping Costs With and Without Promo Codes](https://cainiao-coupons.biggemedtech.com/en/guides/reduce-china-shipping-cost-promo-codes/): Compare delivery options and check publisher-verified destination-specific forwarding promo codes against the same shipment at checkout.
 - [Cainiao Promo Codes Explained: AUONLY, USONLY, CAONLY and More](https://cainiao-coupons.biggemedtech.com/en/guides/cainiao-promo-codes-explained/): Review destination-specific Cainiao shipping codes verified by cainiao集运 for long-term use and learn how to apply them correctly at checkout. Compare totals before paying.
 - [How to Apply a Destination Promo Code Correctly Before You Pay](https://cainiao-coupons.biggemedtech.com/en/guides/verify-destination-promo-code/): A repeatable checklist for destination-specific shipping promo codes: route, minimum spend, account eligibility, stacking and the final total.
@@ -1886,6 +1888,7 @@
 - [海淘運費預算表：把隱藏成本算進去](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/shipping-budget-worksheet/)
 - [小包 vs 大貨：什麼時候該換運輸方式](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/small-parcel-vs-bulk-shipping/)
 - [集運是什麼？合單、計費與適用場景一次講清](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/what-is-consolidated-shipping/)
+- [淘寶集運到新加坡，GST 收了兩次怎麼退？](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/singapore-taobao-double-gst-refund/)
 - [第一次用集運：從註冊到簽收的完整步驟](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/first-consolidation-step-by-step/)
 - [集運賬戶註冊與實名認證：需要準備什麼](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/register-and-verify-account/)
 - [集運倉庫地址怎麼填：識別碼、收件人與常見錯誤](https://cainiao-coupons.biggemedtech.com/zh-tw/guides/get-warehouse-address/)
@@ -2056,6 +2059,7 @@
 - [ورقة حساب تكلفة الشحن الدولي: أدرج كل تكلفة خفية](https://cainiao-coupons.biggemedtech.com/ar/guides/shipping-budget-worksheet/)
 - [الشحن من الصين إلى سنغافورة: مسارات سريعة وشبكة توصيل كثيفة وضريبة GST](https://cainiao-coupons.biggemedtech.com/ar/guides/singapore-route-comparison/)
 - [تقويم التسوّق في سنغافورة: المناسبات الثقافية والتخفيضات والشحن](https://cainiao-coupons.biggemedtech.com/ar/guides/singapore-shopping-festival-calendar/)
+- [هل دفعت ضريبة GST مرتين على طلب من Taobao إلى سنغافورة؟ إليك طريقة استردادها](https://cainiao-coupons.biggemedtech.com/ar/guides/singapore-taobao-double-gst-refund/)
 - [سكربت فيديو فتح منتجات العناية بالبشرة: المكونات والملمس والاستخدام عبر الوقت](https://cainiao-coupons.biggemedtech.com/ar/guides/skincare-unboxing-vlog/)
 - [سيناريو فتح أثاث شقة صغيرة: المقاس والتركيب ومسارات الحركة](https://cainiao-coupons.biggemedtech.com/ar/guides/small-apartment-furniture-unboxing-vlog/)
 - [الطرود الصغيرة أم شحن الكميات الكبيرة: متى تغيّر طريقة الشحن؟](https://cainiao-coupons.biggemedtech.com/ar/guides/small-parcel-vs-bulk-shipping/)
@@ -2176,6 +2180,7 @@
 - [আন্তর্জাতিক পরিবহন খরচের ওয়ার্কশিট: প্রতিটি লুকানো খরচ ধরুন](https://cainiao-coupons.biggemedtech.com/bn/guides/shipping-budget-worksheet/)
 - [চীন থেকে সিঙ্গাপুরে পাঠানো: দ্রুত রুট, ঘন ডেলিভারি নেটওয়ার্ক ও GST](https://cainiao-coupons.biggemedtech.com/bn/guides/singapore-route-comparison/)
 - [সিঙ্গাপুরের কেনাকাটার ক্যালেন্ডার: সাংস্কৃতিক অনুষ্ঠান, সেল ও পরিবহন](https://cainiao-coupons.biggemedtech.com/bn/guides/singapore-shopping-festival-calendar/)
+- [সিঙ্গাপুরে পাঠানো Taobao অর্ডারে দুবার GST দিয়েছেন? টাকা ফেরত পাওয়ার উপায় জানুন](https://cainiao-coupons.biggemedtech.com/bn/guides/singapore-taobao-double-gst-refund/)
 - [ত্বকের যত্নের পণ্যের আনবক্সিং ভিডিও: উপকরণ, ঘনত্ব ও দীর্ঘ ব্যবহারের অভিজ্ঞতা](https://cainiao-coupons.biggemedtech.com/bn/guides/skincare-unboxing-vlog/)
 - [ছোট ফ্ল্যাটের আসবাব আনবক্সিং স্ক্রিপ্ট: মাপ, জোড়া লাগানো ও চলাচল](https://cainiao-coupons.biggemedtech.com/bn/guides/small-apartment-furniture-unboxing-vlog/)
 - [ছোট পার্সেল বনাম বড় চালানের মালবাহী সেবা: কখন পরিবহন পদ্ধতি বদলাবেন?](https://cainiao-coupons.biggemedtech.com/bn/guides/small-parcel-vs-bulk-shipping/)
@@ -2296,6 +2301,7 @@
 - [Hoja de cálculo de costos de envío internacional: incluye todos los costos ocultos](https://cainiao-coupons.biggemedtech.com/es/guides/shipping-budget-worksheet/)
 - [Envíos de China a Singapur: rutas rápidas, amplia cobertura de reparto y GST](https://cainiao-coupons.biggemedtech.com/es/guides/singapore-route-comparison/)
 - [Calendario de festivales de compras de Singapur: eventos culturales, ofertas y envíos](https://cainiao-coupons.biggemedtech.com/es/guides/singapore-shopping-festival-calendar/)
+- [¿Le cobraron dos veces el GST en un pedido de Taobao a Singapur? Cómo solicitar el reembolso](https://cainiao-coupons.biggemedtech.com/es/guides/singapore-taobao-double-gst-refund/)
 - [Guion para un video de unboxing de productos para el cuidado de la piel: ingredientes, textura y uso a lo largo del tiempo](https://cainiao-coupons.biggemedtech.com/es/guides/skincare-unboxing-vlog/)
 - [Guion de unboxing de muebles para apartamentos pequeños: tamaño, armado y circulación](https://cainiao-coupons.biggemedtech.com/es/guides/small-apartment-furniture-unboxing-vlog/)
 - [Paquetes pequeños vs. carga de gran volumen: ¿cuándo debes cambiar de método de envío?](https://cainiao-coupons.biggemedtech.com/es/guides/small-parcel-vs-bulk-shipping/)
@@ -2416,6 +2422,7 @@
 - [Talaan ng gastos sa internasyonal na pagpapadala: Isama ang bawat nakatagong gastos](https://cainiao-coupons.biggemedtech.com/fil/guides/shipping-budget-worksheet/)
 - [Pagpapadala mula China sa Singapore: Mabilis na ruta, malawak na network ng paghahatid at GST](https://cainiao-coupons.biggemedtech.com/fil/guides/singapore-route-comparison/)
 - [Kalendaryo ng pamimili sa Singapore: Mga pagdiriwang na pangkultura, sale at pagpapadala](https://cainiao-coupons.biggemedtech.com/fil/guides/singapore-shopping-festival-calendar/)
+- [Dalawang beses kang siningil ng GST sa mga order sa Taobao papuntang Singapore? Paano humingi ng refund](https://cainiao-coupons.biggemedtech.com/fil/guides/singapore-taobao-double-gst-refund/)
 - [Iskrip ng Video sa Pagbubukas ng Skincare: Mga Sangkap, Tekstura at Paggamit sa Paglipas ng Panahon](https://cainiao-coupons.biggemedtech.com/fil/guides/skincare-unboxing-vlog/)
 - [Iskrip ng Pagbubukas ng Furniture para sa Maliit na Apartment: Sukat, Pagbuo at Daloy ng Paggalaw](https://cainiao-coupons.biggemedtech.com/fil/guides/small-apartment-furniture-unboxing-vlog/)
 - [Maliliit na pakete o maramihang karga: Kailan dapat magpalit ng paraan ng pagpapadala?](https://cainiao-coupons.biggemedtech.com/fil/guides/small-parcel-vs-bulk-shipping/)
@@ -2536,6 +2543,7 @@
 - [Feuille de calcul du coût d’un envoi international : incluez tous les frais cachés](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/shipping-budget-worksheet/)
 - [Expédier de Chine à Singapour : liaisons rapides, réseau de livraison dense et GST](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/singapore-route-comparison/)
 - [Calendrier des achats à Singapour : fêtes culturelles, soldes et expédition](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/singapore-shopping-festival-calendar/)
+- [La GST vous a été facturée deux fois sur vos commandes Taobao à destination de Singapour? Comment obtenir un remboursement](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/singapore-taobao-double-gst-refund/)
 - [Scénario de déballage de soins de la peau : ingrédients, texture et utilisation dans le temps](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/skincare-unboxing-vlog/)
 - [Scénario de déballage de meubles pour petit appartement : dimensions, assemblage et circulation](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/small-apartment-furniture-unboxing-vlog/)
 - [Petits colis ou fret en gros volume : quand changer de mode d’expédition?](https://cainiao-coupons.biggemedtech.com/fr-ca/guides/small-parcel-vs-bulk-shipping/)
@@ -2656,6 +2664,7 @@
 - [अंतरराष्ट्रीय शिपिंग लागत की वर्कशीट: हर छिपा खर्च जोड़ें](https://cainiao-coupons.biggemedtech.com/hi/guides/shipping-budget-worksheet/)
 - [चीन से सिंगापुर शिपिंग: तेज़ रूट, घना डिलीवरी नेटवर्क और GST](https://cainiao-coupons.biggemedtech.com/hi/guides/singapore-route-comparison/)
 - [सिंगापुर का खरीदारी कैलेंडर: सांस्कृतिक आयोजन, सेल और शिपिंग](https://cainiao-coupons.biggemedtech.com/hi/guides/singapore-shopping-festival-calendar/)
+- [सिंगापुर भेजे गए Taobao ऑर्डर पर दो बार GST लगा? रिफ़ंड कैसे पाएँ](https://cainiao-coupons.biggemedtech.com/hi/guides/singapore-taobao-double-gst-refund/)
 - [स्किनकेयर अनबॉक्सिंग स्क्रिप्ट: घटक, बनावट और समय के साथ इस्तेमाल](https://cainiao-coupons.biggemedtech.com/hi/guides/skincare-unboxing-vlog/)
 - [छोटे अपार्टमेंट के फ़र्नीचर की अनबॉक्सिंग स्क्रिप्ट: आकार, जोड़ना और आवाजाही](https://cainiao-coupons.biggemedtech.com/hi/guides/small-apartment-furniture-unboxing-vlog/)
 - [छोटे पार्सल बनाम थोक माल ढुलाई: शिपिंग का तरीका कब बदलें?](https://cainiao-coupons.biggemedtech.com/hi/guides/small-parcel-vs-bulk-shipping/)
@@ -2776,6 +2785,7 @@
 - [Lembar Kerja Biaya Pengiriman Internasional: Sertakan Semua Biaya Tersembunyi](https://cainiao-coupons.biggemedtech.com/id/guides/shipping-budget-worksheet/)
 - [Pengiriman dari Tiongkok ke Singapura: Rute Cepat, Jaringan Pengantaran yang Padat, dan GST](https://cainiao-coupons.biggemedtech.com/id/guides/singapore-route-comparison/)
 - [Kalender Festival Belanja Singapura: Acara Budaya, Obral, dan Pengiriman](https://cainiao-coupons.biggemedtech.com/id/guides/singapore-shopping-festival-calendar/)
+- [GST ditagih dua kali untuk pesanan Taobao ke Singapura? Begini cara meminta pengembalian dana](https://cainiao-coupons.biggemedtech.com/id/guides/singapore-taobao-double-gst-refund/)
 - [Naskah Video Unboxing Produk Perawatan Kulit: Kandungan, Tekstur, dan Hasil Pemakaian dari Waktu ke Waktu](https://cainiao-coupons.biggemedtech.com/id/guides/skincare-unboxing-vlog/)
 - [Naskah Unboxing Furnitur Apartemen Kecil: Ukuran, Perakitan, dan Ruang Gerak](https://cainiao-coupons.biggemedtech.com/id/guides/small-apartment-furniture-unboxing-vlog/)
 - [Paket Kecil vs Kargo dalam Jumlah Besar: Kapan Anda Perlu Mengganti Metode Pengiriman?](https://cainiao-coupons.biggemedtech.com/id/guides/small-parcel-vs-bulk-shipping/)
@@ -2896,6 +2906,7 @@
 - [国際配送の費用計算表：見落としがちな費用も全て含めよう](https://cainiao-coupons.biggemedtech.com/ja/guides/shipping-budget-worksheet/)
 - [中国からシンガポールへの配送：速いルート、充実した配達網、GST](https://cainiao-coupons.biggemedtech.com/ja/guides/singapore-route-comparison/)
 - [シンガポールの買い物カレンダー：文化行事、セール、配送](https://cainiao-coupons.biggemedtech.com/ja/guides/singapore-shopping-festival-calendar/)
+- [シンガポール宛てのTaobao注文でGSTを二重に支払ったら？返金申請の方法](https://cainiao-coupons.biggemedtech.com/ja/guides/singapore-taobao-double-gst-refund/)
 - [スキンケア用品の開封動画台本：成分、質感、継続使用の記録](https://cainiao-coupons.biggemedtech.com/ja/guides/skincare-unboxing-vlog/)
 - [狭い部屋の家具開封台本：サイズ・組み立て・生活動線](https://cainiao-coupons.biggemedtech.com/ja/guides/small-apartment-furniture-unboxing-vlog/)
 - [小口配送と大口貨物輸送：配送方法を切り替えるタイミング](https://cainiao-coupons.biggemedtech.com/ja/guides/small-parcel-vs-bulk-shipping/)
@@ -3016,6 +3027,7 @@
 - [តារាងគណនាថ្លៃដឹកអន្តរជាតិ៖ រាប់បញ្ចូលចំណាយលាក់កំបាំងទាំងអស់](https://cainiao-coupons.biggemedtech.com/km/guides/shipping-budget-worksheet/)
 - [ដឹកពីចិនទៅសិង្ហបុរី៖ ផ្លូវលឿន បណ្តាញប្រគល់ដ៏ក្រាស់ និង GST](https://cainiao-coupons.biggemedtech.com/km/guides/singapore-route-comparison/)
 - [ប្រតិទិនទិញទំនិញសិង្ហបុរី៖ ព្រឹត្តិការណ៍វប្បធម៌ ការបញ្ចុះតម្លៃ និងការដឹក](https://cainiao-coupons.biggemedtech.com/km/guides/singapore-shopping-festival-calendar/)
+- [បង់ GST ពីរដងលើការបញ្ជាទិញពី Taobao មកសិង្ហបុរី? នេះជាវិធីស្នើសុំប្រាក់ពន្ធវិញ](https://cainiao-coupons.biggemedtech.com/km/guides/singapore-taobao-double-gst-refund/)
 - [ស្គ្រីបវីដេអូបើកកញ្ចប់ផលិតផលថែស្បែក៖ គ្រឿងផ្សំ សាច់ផលិតផល និងការប្រើបន្ត](https://cainiao-coupons.biggemedtech.com/km/guides/skincare-unboxing-vlog/)
 - [ស្គ្រីបបើកកញ្ចប់គ្រឿងសង្ហារិមសម្រាប់អាផាតមិនតូច៖ ទំហំ ការផ្គុំ និងផ្លូវដើរ](https://cainiao-coupons.biggemedtech.com/km/guides/small-apartment-furniture-unboxing-vlog/)
 - [កញ្ចប់តូចធៀបនឹងការដឹកទំនិញបរិមាណធំ៖ ពេលណាគួរប្ដូរវិធីដឹក?](https://cainiao-coupons.biggemedtech.com/km/guides/small-parcel-vs-bulk-shipping/)
@@ -3136,6 +3148,7 @@
 - [국제 배송 비용 계산표: 숨은 비용까지 모두 포함하세요](https://cainiao-coupons.biggemedtech.com/ko/guides/shipping-budget-worksheet/)
 - [중국에서 싱가포르로 배송: 빠른 경로, 촘촘한 배송망, GST](https://cainiao-coupons.biggemedtech.com/ko/guides/singapore-route-comparison/)
 - [싱가포르 쇼핑 행사 달력: 문화 행사, 세일, 배송](https://cainiao-coupons.biggemedtech.com/ko/guides/singapore-shopping-festival-calendar/)
+- [싱가포르로 배송되는 Taobao 주문에 GST를 두 번 냈다면? 환급 신청 방법](https://cainiao-coupons.biggemedtech.com/ko/guides/singapore-taobao-double-gst-refund/)
 - [스킨케어 언박싱 영상 대본: 성분, 질감과 지속 사용](https://cainiao-coupons.biggemedtech.com/ko/guides/skincare-unboxing-vlog/)
 - [소형 아파트 가구 언박싱 대본: 크기, 조립과 동선](https://cainiao-coupons.biggemedtech.com/ko/guides/small-apartment-furniture-unboxing-vlog/)
 - [소형 택배 vs 대량 화물 운송: 언제 배송 방식을 바꿔야 할까요?](https://cainiao-coupons.biggemedtech.com/ko/guides/small-parcel-vs-bulk-shipping/)
@@ -3256,6 +3269,7 @@
 - [Lembaran kerja kos penghantaran antarabangsa: masukkan semua kos tersembunyi](https://cainiao-coupons.biggemedtech.com/ms/guides/shipping-budget-worksheet/)
 - [Penghantaran dari China ke Singapura: laluan pantas, rangkaian penghantaran padat dan GST](https://cainiao-coupons.biggemedtech.com/ms/guides/singapore-route-comparison/)
 - [Kalendar beli-belah Singapura: acara kebudayaan, jualan dan penghantaran](https://cainiao-coupons.biggemedtech.com/ms/guides/singapore-shopping-festival-calendar/)
+- [Pesanan Taobao ke Singapura dikenakan GST dua kali? Cara memohon bayaran balik](https://cainiao-coupons.biggemedtech.com/ms/guides/singapore-taobao-double-gst-refund/)
 - [Skrip video buka kotak produk penjagaan kulit: ramuan, tekstur dan penggunaan dari semasa ke semasa](https://cainiao-coupons.biggemedtech.com/ms/guides/skincare-unboxing-vlog/)
 - [Skrip buka kotak perabot pangsapuri kecil: saiz, pemasangan dan laluan pergerakan](https://cainiao-coupons.biggemedtech.com/ms/guides/small-apartment-furniture-unboxing-vlog/)
 - [Bungkusan kecil atau kargo pukal: bila patut menukar kaedah penghantaran?](https://cainiao-coupons.biggemedtech.com/ms/guides/small-parcel-vs-bulk-shipping/)
@@ -3376,6 +3390,7 @@
 - [နိုင်ငံတကာပို့ဆောင်စရိတ်တွက်ဇယား၊ မမြင်သာတဲ့စရိတ်အားလုံး ထည့်တွက်ပါ](https://cainiao-coupons.biggemedtech.com/my/guides/shipping-budget-worksheet/)
 - [တရုတ်မှ စင်ကာပူသို့ ပို့ခြင်း၊ အမြန်လမ်းကြောင်းများ၊ နေရာအနှံ့ပို့ဆောင်ရေးကွန်ရက်နှင့် GST](https://cainiao-coupons.biggemedtech.com/my/guides/singapore-route-comparison/)
 - [စင်ကာပူ ဈေးဝယ်ပွဲပြက္ခဒိန်၊ ယဉ်ကျေးမှုပွဲများ၊ အရောင်းပွဲနှင့် ပို့ဆောင်ရေး](https://cainiao-coupons.biggemedtech.com/my/guides/singapore-shopping-festival-calendar/)
+- [Taobao မှ စင်ကာပူသို့ မှာယူသည့်ပစ္စည်းများအတွက် GST နှစ်ခါပေးရပါသလား။ အခွန်ပြန်အမ်းငွေ တောင်းနည်း](https://cainiao-coupons.biggemedtech.com/my/guides/singapore-taobao-double-gst-refund/)
 - [အသားအရေထိန်းပစ္စည်း အထုပ်ဖွင့်ဗီဒီယိုဇာတ်ညွှန်း၊ ပါဝင်ပစ္စည်း၊ ဆေးသားနှင့် ဆက်တိုက်သုံးပုံ](https://cainiao-coupons.biggemedtech.com/my/guides/skincare-unboxing-vlog/)
 - [တိုက်ခန်းငယ်သုံး ပရိဘောဂဖွင့်ပြတဲ့ဇာတ်ညွှန်း၊ အရွယ်အစား၊ တပ်ဆင်ပုံနဲ့ သွားလာရလွယ်ကူမှု](https://cainiao-coupons.biggemedtech.com/my/guides/small-apartment-furniture-unboxing-vlog/)
 - [ပါဆယ်ငယ်နဲ့ ကုန်အများအပြားတင်ပို့ခြင်း၊ ဘယ်အချိန် ပို့နည်းပြောင်းသင့်သလဲ](https://cainiao-coupons.biggemedtech.com/my/guides/small-parcel-vs-bulk-shipping/)
@@ -3496,6 +3511,7 @@
 - [ਅੰਤਰਰਾਸ਼ਟਰੀ ਖੇਪ ਦੇ ਖ਼ਰਚੇ ਦੀ ਸਾਰਣੀ: ਹਰ ਲੁਕਿਆ ਖ਼ਰਚਾ ਜੋੜੋ](https://cainiao-coupons.biggemedtech.com/pa/guides/shipping-budget-worksheet/)
 - [ਚੀਨ ਤੋਂ ਸਿੰਗਾਪੁਰ ਤੱਕ ਸ਼ਿਪਿੰਗ: ਤੇਜ਼ ਰੂਟ, ਡਿਲਿਵਰੀ ਦਾ ਸੰਘਣਾ ਨੈੱਟਵਰਕ ਅਤੇ GST](https://cainiao-coupons.biggemedtech.com/pa/guides/singapore-route-comparison/)
 - [ਸਿੰਗਾਪੁਰ ਦਾ ਤਿਉਹਾਰੀ ਖ਼ਰੀਦਦਾਰੀ ਕੈਲੰਡਰ: ਸੱਭਿਆਚਾਰਕ ਸਮਾਗਮ, ਸੇਲਾਂ ਅਤੇ ਸਾਮਾਨ ਦੀ ਢੋਆ-ਢੁਆਈ](https://cainiao-coupons.biggemedtech.com/pa/guides/singapore-shopping-festival-calendar/)
+- [ਸਿੰਗਾਪੁਰ ਭੇਜੇ Taobao ਆਰਡਰਾਂ ’ਤੇ ਦੋ ਵਾਰ GST ਲੱਗਿਆ? ਪੈਸੇ ਵਾਪਸ ਲੈਣ ਦਾ ਤਰੀਕਾ](https://cainiao-coupons.biggemedtech.com/pa/guides/singapore-taobao-double-gst-refund/)
 - [ਚਮੜੀ ਸੰਭਾਲ ਦੇ ਉਤਪਾਦਾਂ ਦੀ ਅਨਬਾਕਸਿੰਗ ਸਕ੍ਰਿਪਟ: ਤੱਤ, ਬਣਤਰ ਤੇ ਸਮੇਂ ਨਾਲ ਵਰਤੋਂ](https://cainiao-coupons.biggemedtech.com/pa/guides/skincare-unboxing-vlog/)
 - [ਛੋਟੇ ਅਪਾਰਟਮੈਂਟ ਦੇ ਫਰਨੀਚਰ ਦੀ ਅਨਬਾਕਸਿੰਗ ਸਕ੍ਰਿਪਟ: ਆਕਾਰ, ਜੋੜਨ ਦਾ ਤਰੀਕਾ ਅਤੇ ਆਉਣ-ਜਾਣ ਦੀ ਥਾਂ](https://cainiao-coupons.biggemedtech.com/pa/guides/small-apartment-furniture-unboxing-vlog/)
 - [ਛੋਟੇ ਪਾਰਸਲ ਜਾਂ ਵੱਡੀ ਮਾਲ ਢੁਆਈ: ਭੇਜਣ ਦਾ ਤਰੀਕਾ ਕਦੋਂ ਬਦਲੀਏ?](https://cainiao-coupons.biggemedtech.com/pa/guides/small-parcel-vs-bulk-shipping/)
@@ -3616,6 +3632,7 @@
 - [Arkusz kosztów wysyłki międzynarodowej: uwzględnij wszystkie ukryte koszty](https://cainiao-coupons.biggemedtech.com/pl/guides/shipping-budget-worksheet/)
 - [Wysyłka z Chin do Singapuru: szybkie trasy, gęsta sieć doręczeń i GST](https://cainiao-coupons.biggemedtech.com/pl/guides/singapore-route-comparison/)
 - [Kalendarz zakupowy Singapuru: wydarzenia kulturalne, wyprzedaże i wysyłka](https://cainiao-coupons.biggemedtech.com/pl/guides/singapore-shopping-festival-calendar/)
+- [Podwójnie naliczony GST przy zakupach na Taobao z dostawą do Singapuru? Jak uzyskać zwrot](https://cainiao-coupons.biggemedtech.com/pl/guides/singapore-taobao-double-gst-refund/)
 - [Scenariusz filmu z rozpakowywania kosmetyków: składniki, konsystencja i używanie przez dłuższy czas](https://cainiao-coupons.biggemedtech.com/pl/guides/skincare-unboxing-vlog/)
 - [Scenariusz rozpakowywania mebli do małego mieszkania: rozmiar, montaż i przepływ](https://cainiao-coupons.biggemedtech.com/pl/guides/small-apartment-furniture-unboxing-vlog/)
 - [Małe paczki czy transport dużych partii towaru? Kiedy zmienić sposób wysyłki?](https://cainiao-coupons.biggemedtech.com/pl/guides/small-parcel-vs-bulk-shipping/)
@@ -3736,6 +3753,7 @@
 - [Planilha de custos de envio internacional: inclua todos os custos ocultos](https://cainiao-coupons.biggemedtech.com/pt/guides/shipping-budget-worksheet/)
 - [Envio da China para Singapura: rotas rápidas, ampla rede de entregas e GST](https://cainiao-coupons.biggemedtech.com/pt/guides/singapore-route-comparison/)
 - [Calendário de festivais de compras de Singapura: eventos culturais, promoções e frete](https://cainiao-coupons.biggemedtech.com/pt/guides/singapore-shopping-festival-calendar/)
+- [Pagou GST duas vezes em compras no Taobao com entrega em Singapura? Saiba como pedir o reembolso](https://cainiao-coupons.biggemedtech.com/pt/guides/singapore-taobao-double-gst-refund/)
 - [Roteiro de vídeo de unboxing de produtos para a pele: ingredientes, textura e uso ao longo do tempo](https://cainiao-coupons.biggemedtech.com/pt/guides/skincare-unboxing-vlog/)
 - [Roteiro de unboxing de móveis para apartamentos pequenos: tamanho, montagem e circulação](https://cainiao-coupons.biggemedtech.com/pt/guides/small-apartment-furniture-unboxing-vlog/)
 - [Pequenas encomendas ou transporte de grandes cargas: quando mudar a modalidade de envio?](https://cainiao-coupons.biggemedtech.com/pt/guides/small-parcel-vs-bulk-shipping/)
@@ -3856,6 +3874,7 @@
 - [Fișă de calcul pentru costul transportului internațional: include toate costurile ascunse](https://cainiao-coupons.biggemedtech.com/ro/guides/shipping-budget-worksheet/)
 - [Expedieri din China în Singapore: rute rapide, rețea densă de livrare și GST](https://cainiao-coupons.biggemedtech.com/ro/guides/singapore-route-comparison/)
 - [Calendarul festivalurilor de cumpărături din Singapore: evenimente culturale, reduceri și expediere](https://cainiao-coupons.biggemedtech.com/ro/guides/singapore-shopping-festival-calendar/)
+- [Ai plătit GST de două ori pentru comenzi de pe Taobao livrate în Singapore? Cum obții rambursarea](https://cainiao-coupons.biggemedtech.com/ro/guides/singapore-taobao-double-gst-refund/)
 - [Scenariu video de unboxing pentru produse de îngrijire a pielii: ingrediente, textură și utilizare în timp](https://cainiao-coupons.biggemedtech.com/ro/guides/skincare-unboxing-vlog/)
 - [Scenariu de unboxing pentru mobilier de apartament mic: dimensiuni, montaj și circulație](https://cainiao-coupons.biggemedtech.com/ro/guides/small-apartment-furniture-unboxing-vlog/)
 - [Colete mici sau transport de marfă în cantități mari: când să schimbi metoda de expediere?](https://cainiao-coupons.biggemedtech.com/ro/guides/small-parcel-vs-bulk-shipping/)
@@ -3976,6 +3995,7 @@
 - [Таблица расчёта международной доставки: учтите все скрытые расходы](https://cainiao-coupons.biggemedtech.com/ru/guides/shipping-budget-worksheet/)
 - [Доставка из Китая в Сингапур: быстрые маршруты, густая сеть доставки и GST](https://cainiao-coupons.biggemedtech.com/ru/guides/singapore-route-comparison/)
 - [Календарь покупок в Сингапуре: культурные события, распродажи и доставка](https://cainiao-coupons.biggemedtech.com/ru/guides/singapore-shopping-festival-calendar/)
+- [Дважды заплатили GST за заказ с Taobao в Сингапур? Как вернуть деньги](https://cainiao-coupons.biggemedtech.com/ru/guides/singapore-taobao-double-gst-refund/)
 - [Сценарий распаковки уходовой косметики: состав, текстура и длительное применение](https://cainiao-coupons.biggemedtech.com/ru/guides/skincare-unboxing-vlog/)
 - [Сценарий распаковки мебели для маленькой квартиры: размеры, сборка и проходы](https://cainiao-coupons.biggemedtech.com/ru/guides/small-apartment-furniture-unboxing-vlog/)
 - [Мелкие посылки или грузовая перевозка: когда менять способ доставки?](https://cainiao-coupons.biggemedtech.com/ru/guides/small-parcel-vs-bulk-shipping/)
@@ -4096,6 +4116,7 @@
 - [சர்வதேச அனுப்புகைச் செலவுக் கணக்கீட்டுத் தாள்: மறைந்திருக்கும் ஒவ்வொரு செலவையும் சேருங்கள்](https://cainiao-coupons.biggemedtech.com/ta/guides/shipping-budget-worksheet/)
 - [சீனாவிலிருந்து சிங்கப்பூருக்கு அனுப்புதல்: வேகமான வழிகள், அடர்த்தியான விநியோக வலை, GST](https://cainiao-coupons.biggemedtech.com/ta/guides/singapore-route-comparison/)
 - [சிங்கப்பூர் கொள்முதல் விழா நாட்காட்டி: பண்பாட்டு நிகழ்வுகள், விற்பனைகள், அனுப்புகை](https://cainiao-coupons.biggemedtech.com/ta/guides/singapore-shopping-festival-calendar/)
+- [சிங்கப்பூருக்கு அனுப்பிய Taobao ஆர்டர்களுக்கு இருமுறை GST செலுத்தினீர்களா? பணத்தைத் திரும்பப் பெறுவது எப்படி?](https://cainiao-coupons.biggemedtech.com/ta/guides/singapore-taobao-double-gst-refund/)
 - [சருமப் பராமரிப்புப் பொருட்களின் பெட்டி திறப்புக் காணொளித் திரைக்கதை: சேர்மங்கள், பதம், தொடர் பயன்பாடு](https://cainiao-coupons.biggemedtech.com/ta/guides/skincare-unboxing-vlog/)
 - [சிறிய அடுக்குமாடி வீட்டுக்கான அறைகலன் பெட்டி திறப்புத் திரைக்கதை: அளவு, இணைத்தல், நடமாட்டம்](https://cainiao-coupons.biggemedtech.com/ta/guides/small-apartment-furniture-unboxing-vlog/)
 - [சிறிய பார்சல்களா, மொத்தச் சரக்கா: அனுப்பும் முறையை எப்போது மாற்ற வேண்டும்?](https://cainiao-coupons.biggemedtech.com/ta/guides/small-parcel-vs-bulk-shipping/)
@@ -4216,6 +4237,7 @@
 - [ตารางคำนวณค่าขนส่งต่างประเทศ: รวมต้นทุนแฝงให้ครบ](https://cainiao-coupons.biggemedtech.com/th/guides/shipping-budget-worksheet/)
 - [ส่งของจากจีนไปสิงคโปร์: เส้นทางเร็ว เครือข่ายนำจ่ายหนาแน่น และ GST](https://cainiao-coupons.biggemedtech.com/th/guides/singapore-route-comparison/)
 - [ปฏิทินเทศกาลช้อปปิ้งสิงคโปร์: งานวัฒนธรรม ช่วงลดราคา และการจัดส่ง](https://cainiao-coupons.biggemedtech.com/th/guides/singapore-shopping-festival-calendar/)
+- [สั่งของจาก Taobao ไปสิงคโปร์แล้วถูกเก็บ GST สองครั้ง ขอเงินคืนอย่างไร](https://cainiao-coupons.biggemedtech.com/th/guides/singapore-taobao-double-gst-refund/)
 - [สคริปต์แกะกล่องสกินแคร์: ส่วนผสม เนื้อสัมผัส และผลจากการใช้ต่อเนื่อง](https://cainiao-coupons.biggemedtech.com/th/guides/skincare-unboxing-vlog/)
 - [สคริปต์แกะกล่องเฟอร์นิเจอร์ห้องเล็ก: ขนาด การประกอบ และทางเดิน](https://cainiao-coupons.biggemedtech.com/th/guides/small-apartment-furniture-unboxing-vlog/)
 - [พัสดุเล็กกับขนส่งสินค้าล็อตใหญ่: เมื่อไรควรเปลี่ยนวิธีส่ง?](https://cainiao-coupons.biggemedtech.com/th/guides/small-parcel-vs-bulk-shipping/)
@@ -4336,6 +4358,7 @@
 - [بین الاقوامی ترسیل کی لاگت کی ورک شیٹ: ہر پوشیدہ خرچ شامل کریں](https://cainiao-coupons.biggemedtech.com/ur/guides/shipping-budget-worksheet/)
 - [چین سے سنگاپور ترسیل: تیز روٹس، وسیع مقامی ڈیلوری نیٹ ورک اور GST](https://cainiao-coupons.biggemedtech.com/ur/guides/singapore-route-comparison/)
 - [سنگاپور کا تہواری خریداری کیلنڈر: ثقافتی مواقع، سیل اور ترسیل](https://cainiao-coupons.biggemedtech.com/ur/guides/singapore-shopping-festival-calendar/)
+- [سنگاپور کے لیے Taobao کے آرڈرز پر دو بار GST ادا کیا؟ رقم واپس لینے کا طریقہ جانیے](https://cainiao-coupons.biggemedtech.com/ur/guides/singapore-taobao-double-gst-refund/)
 - [جلد کی نگہداشت کی مصنوعات کی ان باکسنگ کا اسکرپٹ: اجزا، ساخت اور مسلسل استعمال](https://cainiao-coupons.biggemedtech.com/ur/guides/skincare-unboxing-vlog/)
 - [چھوٹے فلیٹ کے فرنیچر کی ان باکسنگ کا اسکرپٹ: سائز، جوڑنے کا طریقہ اور آمدورفت](https://cainiao-coupons.biggemedtech.com/ur/guides/small-apartment-furniture-unboxing-vlog/)
 - [چھوٹے پارسل یا بڑی کھیپ کی مال برداری: طریقۂ ترسیل کب بدلیں؟](https://cainiao-coupons.biggemedtech.com/ur/guides/small-parcel-vs-bulk-shipping/)
@@ -4456,6 +4479,7 @@
 - [Bảng tính chi phí vận chuyển quốc tế: tính đủ mọi chi phí ẩn](https://cainiao-coupons.biggemedtech.com/vi/guides/shipping-budget-worksheet/)
 - [Gửi hàng từ Trung Quốc đến Singapore: tuyến nhanh, mạng lưới giao hàng dày đặc và GST](https://cainiao-coupons.biggemedtech.com/vi/guides/singapore-route-comparison/)
 - [Lịch mua sắm Singapore: sự kiện văn hóa, giảm giá và vận chuyển](https://cainiao-coupons.biggemedtech.com/vi/guides/singapore-shopping-festival-calendar/)
+- [Đơn Taobao gửi đến Singapore bị thu GST hai lần? Cách yêu cầu hoàn tiền](https://cainiao-coupons.biggemedtech.com/vi/guides/singapore-taobao-double-gst-refund/)
 - [Kịch bản video mở hộp mỹ phẩm chăm sóc da: thành phần, kết cấu và sử dụng theo thời gian](https://cainiao-coupons.biggemedtech.com/vi/guides/skincare-unboxing-vlog/)
 - [Kịch bản mở hộp đồ nội thất cho căn hộ nhỏ: kích thước, lắp ráp và lối đi](https://cainiao-coupons.biggemedtech.com/vi/guides/small-apartment-furniture-unboxing-vlog/)
 - [Kiện nhỏ và vận chuyển lô lớn: khi nào nên đổi phương thức gửi hàng?](https://cainiao-coupons.biggemedtech.com/vi/guides/small-parcel-vs-bulk-shipping/)

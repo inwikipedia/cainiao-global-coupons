@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "La GST vous a été facturée deux fois sur vos commandes Taobao à destination de Singapour? Comment obtenir un remboursement",
+    "Pourquoi me demande-t-on de payer de nouveau si j’ai déjà payé la GST à la caisse?",
+    "Comparez les deux seuils de S$400 à l’aide de trois articles à S$150 chacun, vérifiez les deux factures et rassemblez les pièces justificatives pour demander un remboursement.",
+    "Demandez une facture détaillée au service de messagerie. Repérez chaque commande Taobao sur la liste de colisage et le reçu d’importation. Le deuxième montant correspond-il à la GST à l’importation sur le même article ou à des frais de dédouanement?",
+    "La présence de la GST sur deux factures ne signifie pas nécessairement que vous avez été taxé deux fois.",
+    "Pour les marchandises ordinaires qui arrivent par avion ou par la poste, vérifiez le prix de vente de chaque article et la valeur CIF de chaque envoi.",
+    "Si vous avez payé deux fois, demandez d’abord un remboursement au fournisseur qui a perçu la GST à la caisse.",
+    "Vérifiez ce que couvre chaque facture",
+    "Si la plateforme a perçu la GST à l’importation à l’avance, demandez si elle l’a versée aux autorités. Les frais de dédouanement et la GST sur ce service ne constituent pas une deuxième taxe sur les marchandises.",
+    "Si le service de messagerie vous réclame la GST à l’importation alors que vous avez payé la GST à la caisse, envoyez-lui la facture fiscale détaillée et demandez-lui de vérifier la déclaration. → {{guide:taobao-shipping-to-singapore}}",
+    "Pourquoi y a-t-il deux seuils de S$400?",
+    "Pour les marchandises ordinaires exemptes de droits de douane importées par avion ou par la poste, le critère de faible valeur repose sur le prix de vente de chaque article, hors transport et assurance. Un fournisseur inscrit au régime de la GST peut percevoir la GST à la caisse sur les articles dont le prix ne dépasse pas S$400. L’exonération à l’importation dépend de la valeur totale de l’envoi, qui comprend le coût des marchandises, l’assurance et le fret (CIF). Cette exonération assortie d’un seuil de S$400 ne s’applique pas au fret maritime.",
+    "Trois articles à S$150 chacun coûtent S$450. Avec S$30 de frais de transport et S$0 d’assurance, la valeur CIF s’élève à S$480. Le dépassement du seuil ne signifie pas que vous devez payer deux fois la GST sur les mêmes articles. → {{guide:singapore-route-comparison}}",
+    "Demandez un remboursement en deux étapes",
+    "Remettez au fournisseur qui a perçu la GST à la caisse une preuve de paiement de la GST à l’importation, comme une facture fiscale du service de messagerie, un permis d’importation de Singapore Customs ou un reçu de SingPost.",
+    "Si le fournisseur ne vous rembourse pas, demandez au service de messagerie de vous aider à présenter une demande à Singapore Customs. Joignez vos échanges au sujet du remboursement, la facture commerciale indiquant la GST perçue à la caisse, les documents d’expédition, la preuve de paiement de la commande et celle du paiement de la GST à l’importation.",
+    "Calculez séparément les frais de transport et la GST",
+    "Si la totalité des frais de transport de S$30 est admissible, le code promo permanent SG5BSE ramène ces frais à S$30 × 80% = S$24. Vous économisez S$6.",
+    "Prenons un autre envoi pour lequel aucune GST n’a été perçue à la caisse et dont la valeur totale est assujettie à la GST à l’importation. Avec une valeur CIF acceptée de S$480 et des droits de douane de S$0, la GST à l’importation se calcule ainsi : S$480 × 9% = S$43.20. N’ajoutez pas la taxe de cet exemple à une commande déjà taxée à la caisse.",
+    "Que faire si j’ai payé la GST sur une partie des articles seulement?",
+    "Notez le montant de taxe payé pour chaque article et demandez au service de messagerie de vérifier les autres articles avant de demander un remboursement.",
+    "Le code promo réduit-il la GST?",
+    "Non. SG5BSE s’applique aux frais de transport admissibles. Pour calculer la taxe, utilisez la valeur déclarée que les douanes ont acceptée.",
+    "Que faire si le service de messagerie n’a pas associé mon colis à la bonne commande?",
+    "Envoyez au service de messagerie une liste qui associe chaque numéro de commande à son numéro de suivi et à l’envoi groupé final. Surlignez la ligne de la facture qui indique la taxe payée pour cet article. Avant de demander un remboursement, demandez au service de messagerie de préciser quels articles figurent sur sa facture.",
+    "Vous envoyez un autre colis à Singapour?",
+    "Comparez les tarifs des différents itinéraires et utilisez SG5BSE pour obtenir un rabais de 20% sur les frais de transport admissibles."
+  ]
+}

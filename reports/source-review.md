@@ -1,6 +1,6 @@
 # 来源复核队列
 
-基准日：2026-12-27（Asia/Shanghai）｜扫描 4446 页｜登记 38 项｜已过期 0，今日到期 0，临期 11，正常 27｜未引用 0 项
+基准日：2026-12-30（Asia/Shanghai）｜扫描 4470 页｜登记 38 项｜已过期 0，今日到期 11，临期 0，正常 27｜未引用 0 项
 
 到期日 = checked + 表列周期（自然日）。提前 7 天提醒，到期次日算过期。过期只警告。
 
@@ -8,44 +8,44 @@
 
 | 状态 | 国家/地区 | 主题 | 来源 ID | 上次复核 | 周期（天） | 到期日 | 剩余天数 | 引用页数 |
 | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 临期 | 加拿大 | 进口与清关 | ca-cbsa-importing-by-mail | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
-| 临期 | 加拿大 | 禁限运与产品监管 | ca-cbsa-restricted-goods | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
-| 临期 | 日本 | 关税与进口税 | jp-customs-low-value-imports | 2026-11-30 | 30 | 2026-12-30 | 3 | 193 |
-| 临期 | 日本 | 食品与检疫 | jp-maff-animal-products | 2026-11-30 | 30 | 2026-12-30 | 3 | 73 |
-| 临期 | 马来西亚 | 进口与清关 | my-customs-portal | 2026-11-30 | 30 | 2026-12-30 | 3 | 24 |
-| 临期 | 新加坡 | 禁限运与产品监管 | sg-hsa-cosmetic-products | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
-| 临期 | 新加坡 | 食品与检疫 | sg-sfa-private-food | 2026-11-30 | 30 | 2026-12-30 | 3 | 96 |
-| 临期 | 泰国 | 进口与清关 | th-customs-postal-import | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
-| 临期 | 美国 | 进口与清关 | us-cbp-ecommerce | 2026-11-30 | 30 | 2026-12-30 | 3 | 72 |
-| 临期 | 美国 | 食品与检疫 | us-fda-food-imports | 2026-11-30 | 30 | 2026-12-30 | 3 | 24 |
-| 临期 | 美国 | 禁限运与产品监管 | us-fda-personal-importation | 2026-11-30 | 30 | 2026-12-30 | 3 | 120 |
-| 正常 | 加拿大 | 食品与检疫 | ca-cfia-food-imports | 2026-12-16 | 30 | 2027-01-15 | 19 | 24 |
-| 正常 | 全球 | 航空危险品 | iata-batteries | 2026-12-16 | 30 | 2027-01-15 | 19 | 242 |
-| 正常 | 日本 | 食品与检疫 | jp-mhlw-imported-food | 2026-12-16 | 30 | 2027-01-15 | 19 | 97 |
-| 正常 | 新加坡 | 禁限运与产品监管 | sg-customs-controlled-prohibited | 2026-12-16 | 30 | 2027-01-15 | 19 | 144 |
-| 正常 | 新加坡 | 关税与进口税 | sg-customs-dutiable-goods | 2026-12-16 | 30 | 2027-01-15 | 19 | 48 |
-| 正常 | 新加坡 | 进口与清关 | sg-customs-import-overview | 2026-12-16 | 30 | 2027-01-15 | 19 | 72 |
-| 正常 | 新加坡 | 食品与检疫 | sg-sfa-food-import-requirements | 2026-12-16 | 30 | 2027-01-15 | 19 | 48 |
-| 正常 | 泰国 | 禁限运与产品监管 | th-customs-restricted-prohibited | 2026-12-16 | 30 | 2027-01-15 | 19 | 100 |
-| 正常 | 澳大利亚 | 食品与检疫 | au-daff-post | 2026-12-25 | 30 | 2027-01-24 | 28 | 50 |
-| 正常 | 澳大利亚 | 食品与检疫 | au-daff-timber | 2026-12-25 | 30 | 2027-01-24 | 28 | 49 |
-| 正常 | 加拿大 | 关税与进口税 | ca-cbsa-mail-courier-duty | 2026-12-25 | 30 | 2027-01-24 | 28 | 168 |
-| 正常 | 加拿大 | 食品与检疫 | ca-cfia-personal-food | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
-| 正常 | 加拿大 | 关税与进口税 | ca-cra-import-tax | 2026-12-25 | 30 | 2027-01-24 | 28 | 51 |
-| 正常 | 英国 | 关税与进口税 | gb-hmrc-parcels | 2026-12-25 | 30 | 2027-01-24 | 28 | 49 |
-| 正常 | 日本 | 禁限运与产品监管 | jp-customs-prohibited-goods | 2026-12-25 | 30 | 2027-01-24 | 28 | 145 |
-| 正常 | 马来西亚 | 关税与进口税 | my-rmcd-lvg | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
-| 正常 | 俄罗斯 | 进口与清关 | ru-eec-personal | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
-| 正常 | 新加坡 | 关税与进口税 | sg-iras-lvg | 2026-12-25 | 30 | 2027-01-24 | 28 | 48 |
-| 正常 | 泰国 | 进口与清关 | th-customs-post | 2026-12-25 | 30 | 2027-01-24 | 28 | 49 |
-| 正常 | 泰国 | 关税与进口税 | th-revenue-vat | 2026-12-25 | 30 | 2027-01-24 | 28 | 25 |
-| 正常 | 中国台湾 | 进口与清关 | tw-customs-consignee-authentication | 2026-12-25 | 30 | 2027-01-24 | 28 | 96 |
-| 正常 | 美国 | 进口与清关 | us-cbp-internet-purchases | 2026-12-25 | 30 | 2027-01-24 | 28 | 216 |
-| 正常 | 澳大利亚 | 进口与清关 | au-abf-importing | 2026-12-26 | 30 | 2027-01-25 | 29 | 97 |
-| 正常 | 全球 | 集运服务 | cainiao-consolidation | 2026-11-30 | 60 | 2027-01-29 | 33 | 1711 |
-| 正常 | 全球 | 物流查询 | cainiao-tracking | 2026-12-16 | 60 | 2027-02-14 | 49 | 94 |
-| 正常 | 全球 | 邮政地址 | upu-addressing-solutions | 2026-11-30 | 90 | 2027-02-28 | 63 | 216 |
-| 正常 | 全球 | 计费重量 | dhl-volumetric-weight | 2026-12-16 | 90 | 2027-03-16 | 79 | 72 |
+| 今日到期 | 加拿大 | 进口与清关 | ca-cbsa-importing-by-mail | 2026-11-30 | 30 | 2026-12-30 | 0 | 72 |
+| 今日到期 | 加拿大 | 禁限运与产品监管 | ca-cbsa-restricted-goods | 2026-11-30 | 30 | 2026-12-30 | 0 | 72 |
+| 今日到期 | 日本 | 关税与进口税 | jp-customs-low-value-imports | 2026-11-30 | 30 | 2026-12-30 | 0 | 193 |
+| 今日到期 | 日本 | 食品与检疫 | jp-maff-animal-products | 2026-11-30 | 30 | 2026-12-30 | 0 | 73 |
+| 今日到期 | 马来西亚 | 进口与清关 | my-customs-portal | 2026-11-30 | 30 | 2026-12-30 | 0 | 24 |
+| 今日到期 | 新加坡 | 禁限运与产品监管 | sg-hsa-cosmetic-products | 2026-11-30 | 30 | 2026-12-30 | 0 | 72 |
+| 今日到期 | 新加坡 | 食品与检疫 | sg-sfa-private-food | 2026-11-30 | 30 | 2026-12-30 | 0 | 96 |
+| 今日到期 | 泰国 | 进口与清关 | th-customs-postal-import | 2026-11-30 | 30 | 2026-12-30 | 0 | 72 |
+| 今日到期 | 美国 | 进口与清关 | us-cbp-ecommerce | 2026-11-30 | 30 | 2026-12-30 | 0 | 72 |
+| 今日到期 | 美国 | 食品与检疫 | us-fda-food-imports | 2026-11-30 | 30 | 2026-12-30 | 0 | 24 |
+| 今日到期 | 美国 | 禁限运与产品监管 | us-fda-personal-importation | 2026-11-30 | 30 | 2026-12-30 | 0 | 120 |
+| 正常 | 加拿大 | 食品与检疫 | ca-cfia-food-imports | 2026-12-16 | 30 | 2027-01-15 | 16 | 24 |
+| 正常 | 全球 | 航空危险品 | iata-batteries | 2026-12-16 | 30 | 2027-01-15 | 16 | 242 |
+| 正常 | 日本 | 食品与检疫 | jp-mhlw-imported-food | 2026-12-16 | 30 | 2027-01-15 | 16 | 97 |
+| 正常 | 新加坡 | 禁限运与产品监管 | sg-customs-controlled-prohibited | 2026-12-16 | 30 | 2027-01-15 | 16 | 144 |
+| 正常 | 新加坡 | 关税与进口税 | sg-customs-dutiable-goods | 2026-12-16 | 30 | 2027-01-15 | 16 | 48 |
+| 正常 | 新加坡 | 进口与清关 | sg-customs-import-overview | 2026-12-16 | 30 | 2027-01-15 | 16 | 96 |
+| 正常 | 新加坡 | 食品与检疫 | sg-sfa-food-import-requirements | 2026-12-16 | 30 | 2027-01-15 | 16 | 48 |
+| 正常 | 泰国 | 禁限运与产品监管 | th-customs-restricted-prohibited | 2026-12-16 | 30 | 2027-01-15 | 16 | 100 |
+| 正常 | 澳大利亚 | 食品与检疫 | au-daff-post | 2026-12-25 | 30 | 2027-01-24 | 25 | 50 |
+| 正常 | 澳大利亚 | 食品与检疫 | au-daff-timber | 2026-12-25 | 30 | 2027-01-24 | 25 | 49 |
+| 正常 | 加拿大 | 关税与进口税 | ca-cbsa-mail-courier-duty | 2026-12-25 | 30 | 2027-01-24 | 25 | 168 |
+| 正常 | 加拿大 | 食品与检疫 | ca-cfia-personal-food | 2026-12-25 | 30 | 2027-01-24 | 25 | 48 |
+| 正常 | 加拿大 | 关税与进口税 | ca-cra-import-tax | 2026-12-25 | 30 | 2027-01-24 | 25 | 51 |
+| 正常 | 英国 | 关税与进口税 | gb-hmrc-parcels | 2026-12-25 | 30 | 2027-01-24 | 25 | 49 |
+| 正常 | 日本 | 禁限运与产品监管 | jp-customs-prohibited-goods | 2026-12-25 | 30 | 2027-01-24 | 25 | 145 |
+| 正常 | 马来西亚 | 关税与进口税 | my-rmcd-lvg | 2026-12-25 | 30 | 2027-01-24 | 25 | 48 |
+| 正常 | 俄罗斯 | 进口与清关 | ru-eec-personal | 2026-12-25 | 30 | 2027-01-24 | 25 | 48 |
+| 正常 | 新加坡 | 关税与进口税 | sg-iras-lvg | 2026-12-25 | 30 | 2027-01-24 | 25 | 72 |
+| 正常 | 泰国 | 进口与清关 | th-customs-post | 2026-12-25 | 30 | 2027-01-24 | 25 | 49 |
+| 正常 | 泰国 | 关税与进口税 | th-revenue-vat | 2026-12-25 | 30 | 2027-01-24 | 25 | 25 |
+| 正常 | 中国台湾 | 进口与清关 | tw-customs-consignee-authentication | 2026-12-25 | 30 | 2027-01-24 | 25 | 96 |
+| 正常 | 美国 | 进口与清关 | us-cbp-internet-purchases | 2026-12-25 | 30 | 2027-01-24 | 25 | 216 |
+| 正常 | 澳大利亚 | 进口与清关 | au-abf-importing | 2026-12-26 | 30 | 2027-01-25 | 26 | 97 |
+| 正常 | 全球 | 集运服务 | cainiao-consolidation | 2026-11-30 | 60 | 2027-01-29 | 30 | 1714 |
+| 正常 | 全球 | 物流查询 | cainiao-tracking | 2026-12-16 | 60 | 2027-02-14 | 46 | 94 |
+| 正常 | 全球 | 邮政地址 | upu-addressing-solutions | 2026-11-30 | 90 | 2027-02-28 | 60 | 216 |
+| 正常 | 全球 | 计费重量 | dhl-volumetric-weight | 2026-12-16 | 90 | 2027-03-16 | 76 | 72 |
 
 ## 受影响路径
 
@@ -1725,80 +1725,104 @@ Singapore Customs · [新加坡进口操作与清关流程](<https://www.customs
 Import Operations Overview
 
 <details>
-<summary>引用页面：72</summary>
+<summary>引用页面：96</summary>
 
 ```text
 /ar/guides/customs-duties-basics/
 /ar/guides/singapore-route-comparison/
+/ar/guides/singapore-taobao-double-gst-refund/
 /ar/guides/taobao-shipping-to-singapore/
 /bn/guides/customs-duties-basics/
 /bn/guides/singapore-route-comparison/
+/bn/guides/singapore-taobao-double-gst-refund/
 /bn/guides/taobao-shipping-to-singapore/
 /en/guides/customs-duties-basics/
 /en/guides/singapore-route-comparison/
+/en/guides/singapore-taobao-double-gst-refund/
 /en/guides/taobao-shipping-to-singapore/
 /es/guides/customs-duties-basics/
 /es/guides/singapore-route-comparison/
+/es/guides/singapore-taobao-double-gst-refund/
 /es/guides/taobao-shipping-to-singapore/
 /fil/guides/customs-duties-basics/
 /fil/guides/singapore-route-comparison/
+/fil/guides/singapore-taobao-double-gst-refund/
 /fil/guides/taobao-shipping-to-singapore/
 /fr-ca/guides/customs-duties-basics/
 /fr-ca/guides/singapore-route-comparison/
+/fr-ca/guides/singapore-taobao-double-gst-refund/
 /fr-ca/guides/taobao-shipping-to-singapore/
 /guides/customs-duties-basics/
 /guides/singapore-route-comparison/
+/guides/singapore-taobao-double-gst-refund/
 /guides/taobao-shipping-to-singapore/
 /hi/guides/customs-duties-basics/
 /hi/guides/singapore-route-comparison/
+/hi/guides/singapore-taobao-double-gst-refund/
 /hi/guides/taobao-shipping-to-singapore/
 /id/guides/customs-duties-basics/
 /id/guides/singapore-route-comparison/
+/id/guides/singapore-taobao-double-gst-refund/
 /id/guides/taobao-shipping-to-singapore/
 /ja/guides/customs-duties-basics/
 /ja/guides/singapore-route-comparison/
+/ja/guides/singapore-taobao-double-gst-refund/
 /ja/guides/taobao-shipping-to-singapore/
 /km/guides/customs-duties-basics/
 /km/guides/singapore-route-comparison/
+/km/guides/singapore-taobao-double-gst-refund/
 /km/guides/taobao-shipping-to-singapore/
 /ko/guides/customs-duties-basics/
 /ko/guides/singapore-route-comparison/
+/ko/guides/singapore-taobao-double-gst-refund/
 /ko/guides/taobao-shipping-to-singapore/
 /ms/guides/customs-duties-basics/
 /ms/guides/singapore-route-comparison/
+/ms/guides/singapore-taobao-double-gst-refund/
 /ms/guides/taobao-shipping-to-singapore/
 /my/guides/customs-duties-basics/
 /my/guides/singapore-route-comparison/
+/my/guides/singapore-taobao-double-gst-refund/
 /my/guides/taobao-shipping-to-singapore/
 /pa/guides/customs-duties-basics/
 /pa/guides/singapore-route-comparison/
+/pa/guides/singapore-taobao-double-gst-refund/
 /pa/guides/taobao-shipping-to-singapore/
 /pl/guides/customs-duties-basics/
 /pl/guides/singapore-route-comparison/
+/pl/guides/singapore-taobao-double-gst-refund/
 /pl/guides/taobao-shipping-to-singapore/
 /pt/guides/customs-duties-basics/
 /pt/guides/singapore-route-comparison/
+/pt/guides/singapore-taobao-double-gst-refund/
 /pt/guides/taobao-shipping-to-singapore/
 /ro/guides/customs-duties-basics/
 /ro/guides/singapore-route-comparison/
+/ro/guides/singapore-taobao-double-gst-refund/
 /ro/guides/taobao-shipping-to-singapore/
 /ru/guides/customs-duties-basics/
 /ru/guides/singapore-route-comparison/
+/ru/guides/singapore-taobao-double-gst-refund/
 /ru/guides/taobao-shipping-to-singapore/
 /ta/guides/customs-duties-basics/
 /ta/guides/singapore-route-comparison/
+/ta/guides/singapore-taobao-double-gst-refund/
 /ta/guides/taobao-shipping-to-singapore/
 /th/guides/customs-duties-basics/
 /th/guides/singapore-route-comparison/
+/th/guides/singapore-taobao-double-gst-refund/
 /th/guides/taobao-shipping-to-singapore/
 /ur/guides/customs-duties-basics/
 /ur/guides/singapore-route-comparison/
+/ur/guides/singapore-taobao-double-gst-refund/
 /ur/guides/taobao-shipping-to-singapore/
 /vi/guides/customs-duties-basics/
 /vi/guides/singapore-route-comparison/
+/vi/guides/singapore-taobao-double-gst-refund/
 /vi/guides/taobao-shipping-to-singapore/
 /zh-tw/guides/customs-duties-basics/
 /zh-tw/guides/singapore-route-comparison/
+/zh-tw/guides/singapore-taobao-double-gst-refund/
 /zh-tw/guides/taobao-shipping-to-singapore/
 ```
 
@@ -2769,57 +2793,81 @@ IRAS Singapore · [空运、邮寄低价值商品的 GST 及重复征收处理](
 GST on imported low-value goods and duplicate charges
 
 <details>
-<summary>引用页面：48</summary>
+<summary>引用页面：72</summary>
 
 ```text
 /ar/coupons/singapore/
 /ar/coupons/singapore/shipping-calculator/
+/ar/guides/singapore-taobao-double-gst-refund/
 /bn/coupons/singapore/
 /bn/coupons/singapore/shipping-calculator/
+/bn/guides/singapore-taobao-double-gst-refund/
 /coupons/singapore/
 /coupons/singapore/shipping-calculator/
 /en/coupons/singapore/
 /en/coupons/singapore/shipping-calculator/
+/en/guides/singapore-taobao-double-gst-refund/
 /es/coupons/singapore/
 /es/coupons/singapore/shipping-calculator/
+/es/guides/singapore-taobao-double-gst-refund/
 /fil/coupons/singapore/
 /fil/coupons/singapore/shipping-calculator/
+/fil/guides/singapore-taobao-double-gst-refund/
 /fr-ca/coupons/singapore/
 /fr-ca/coupons/singapore/shipping-calculator/
+/fr-ca/guides/singapore-taobao-double-gst-refund/
+/guides/singapore-taobao-double-gst-refund/
 /hi/coupons/singapore/
 /hi/coupons/singapore/shipping-calculator/
+/hi/guides/singapore-taobao-double-gst-refund/
 /id/coupons/singapore/
 /id/coupons/singapore/shipping-calculator/
+/id/guides/singapore-taobao-double-gst-refund/
 /ja/coupons/singapore/
 /ja/coupons/singapore/shipping-calculator/
+/ja/guides/singapore-taobao-double-gst-refund/
 /km/coupons/singapore/
 /km/coupons/singapore/shipping-calculator/
+/km/guides/singapore-taobao-double-gst-refund/
 /ko/coupons/singapore/
 /ko/coupons/singapore/shipping-calculator/
+/ko/guides/singapore-taobao-double-gst-refund/
 /ms/coupons/singapore/
 /ms/coupons/singapore/shipping-calculator/
+/ms/guides/singapore-taobao-double-gst-refund/
 /my/coupons/singapore/
 /my/coupons/singapore/shipping-calculator/
+/my/guides/singapore-taobao-double-gst-refund/
 /pa/coupons/singapore/
 /pa/coupons/singapore/shipping-calculator/
+/pa/guides/singapore-taobao-double-gst-refund/
 /pl/coupons/singapore/
 /pl/coupons/singapore/shipping-calculator/
+/pl/guides/singapore-taobao-double-gst-refund/
 /pt/coupons/singapore/
 /pt/coupons/singapore/shipping-calculator/
+/pt/guides/singapore-taobao-double-gst-refund/
 /ro/coupons/singapore/
 /ro/coupons/singapore/shipping-calculator/
+/ro/guides/singapore-taobao-double-gst-refund/
 /ru/coupons/singapore/
 /ru/coupons/singapore/shipping-calculator/
+/ru/guides/singapore-taobao-double-gst-refund/
 /ta/coupons/singapore/
 /ta/coupons/singapore/shipping-calculator/
+/ta/guides/singapore-taobao-double-gst-refund/
 /th/coupons/singapore/
 /th/coupons/singapore/shipping-calculator/
+/th/guides/singapore-taobao-double-gst-refund/
 /ur/coupons/singapore/
 /ur/coupons/singapore/shipping-calculator/
+/ur/guides/singapore-taobao-double-gst-refund/
 /vi/coupons/singapore/
 /vi/coupons/singapore/shipping-calculator/
+/vi/guides/singapore-taobao-double-gst-refund/
 /zh-tw/coupons/singapore/
 /zh-tw/coupons/singapore/shipping-calculator/
+/zh-tw/guides/singapore-taobao-double-gst-refund/
 ```
 
 </details>
@@ -3384,7 +3432,7 @@ Importing Goods into Australia
 Cainiao Consolidation — Official Service Portal
 
 <details>
-<summary>引用页面：1711</summary>
+<summary>引用页面：1714</summary>
 
 ```text
 /
@@ -3681,6 +3729,7 @@ Cainiao Consolidation — Official Service Portal
 /en/guides/shipping-budget-worksheet/
 /en/guides/singapore-route-comparison/
 /en/guides/singapore-shopping-festival-calendar/
+/en/guides/singapore-taobao-double-gst-refund/
 /en/guides/skincare-unboxing-vlog/
 /en/guides/small-apartment-furniture-unboxing-vlog/
 /en/guides/small-parcel-vs-bulk-shipping/
@@ -3977,6 +4026,7 @@ Cainiao Consolidation — Official Service Portal
 /guides/shipping-budget-worksheet/
 /guides/singapore-route-comparison/
 /guides/singapore-shopping-festival-calendar/
+/guides/singapore-taobao-double-gst-refund/
 /guides/skincare-unboxing-vlog/
 /guides/small-apartment-furniture-unboxing-vlog/
 /guides/small-parcel-vs-bulk-shipping/
@@ -5061,6 +5111,7 @@ Cainiao Consolidation — Official Service Portal
 /zh-tw/guides/shipping-budget-worksheet/
 /zh-tw/guides/singapore-route-comparison/
 /zh-tw/guides/singapore-shopping-festival-calendar/
+/zh-tw/guides/singapore-taobao-double-gst-refund/
 /zh-tw/guides/skincare-unboxing-vlog/
 /zh-tw/guides/small-apartment-furniture-unboxing-vlog/
 /zh-tw/guides/small-parcel-vs-bulk-shipping/

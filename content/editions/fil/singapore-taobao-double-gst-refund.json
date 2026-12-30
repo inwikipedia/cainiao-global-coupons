@@ -1,0 +1,32 @@
+{
+  "hash": "e0adae47520106b0",
+  "lines": [
+    "Dalawang beses kang siningil ng GST sa mga order sa Taobao papuntang Singapore? Paano humingi ng refund",
+    "Bakit pinagbabayad ulit ako kahit nagbayad na ako ng GST sa checkout?",
+    "Ihambing ang dalawang limitasyong S$400 gamit ang tatlong item na tig-S$150, suriin ang dalawang singil at ihanda ang mga dokumento para sa refund.",
+    "Humingi sa courier ng detalyadong listahan ng mga singil. Itugma ang bawat order sa Taobao sa packing list at sa resibo sa pag-import. Ang ikalawang singil ba ay GST sa pag-import ng parehong item o bayad sa pagproseso sa adwana?",
+    "Kahit may GST sa dalawang bill, hindi ibig sabihin na dalawang beses ka nang pinatawan ng buwis.",
+    "Para sa mga karaniwang kalakal na dumarating sa eroplano o sa koreo, tingnan ang presyo ng bawat item at ang halaga ng CIF ng bawat padala.",
+    "Kung dalawang beses kang nagbayad, humingi muna ng refund sa supplier na nangolekta ng GST sa checkout.",
+    "Alamin kung para saan ang bawat singil",
+    "Kung paunang siningil ng platform ang GST sa pag-import, itanong kung naipadala na nito ang buwis sa awtoridad. Ang bayad sa pagproseso sa adwana o ang GST sa serbisyong iyon ay hindi pangalawang buwis sa mga kalakal.",
+    "Kung sinisingil ka ng courier ng GST sa pag-import kahit nagbayad ka na ng GST sa checkout, ipadala sa courier ang detalyadong tax invoice at ipasuri ang deklarasyon. → {{guide:taobao-shipping-to-singapore}}",
+    "Bakit may dalawang batayan para sa limitasyong S$400?",
+    "Para sa mga karaniwang kalakal na walang taripa at inaangkat sa pamamagitan ng eroplano o koreo, ang batayan kung mababa ang halaga ay ang presyo ng bawat item, hindi kasama ang pagpapadala at seguro. Maaaring maningil ng GST sa checkout ang supplier na rehistrado para sa GST kung ang presyo ng bawat item ay S$400 o mas mababa. Ang exemption sa pag-import ay nakabatay sa kabuuang halaga ng mga kalakal, seguro at pagpapadala (CIF) para sa buong padala. Hindi sakop ng exemption na may limitasyong S$400 ang mga padalang pandagat.",
+    "Ang tatlong item na tig-S$150 ay nagkakahalaga ng S$450. Kung S$30 ang pagpapadala at S$0 ang seguro, ang CIF ay S$480. Kahit lumampas sa limitasyon, hindi ibig sabihin na dapat magbayad ng GST nang dalawang beses para sa parehong mga item. → {{guide:singapore-route-comparison}}",
+    "Dalawang hakbang para humingi ng refund",
+    "Bigyan ang supplier na nangolekta ng GST sa checkout ng katibayan ng pagbabayad ng GST sa pag-import, gaya ng tax invoice ng courier, permit sa pag-import mula sa Singapore Customs o resibo ng SingPost.",
+    "Kung hindi ka binigyan ng refund ng supplier, magpatulong sa courier na maghain ng kahilingan sa Singapore Customs. Isama ang mga mensahe tungkol sa refund, ang commercial invoice na nagpapakita ng GST sa checkout, mga dokumento sa pagpapadala, katibayan ng pagbabayad sa order at katibayan ng pagbabayad ng GST sa pag-import.",
+    "Hiwalay na kalkulahin ang bayad sa pagpapadala at ang GST",
+    "Kung kuwalipikado ang buong bayad sa pagpapadala na S$30, ito na lang ang babayaran mo gamit ang pangmatagalang promo code na SG5BSE: S$30 × 80% = S$24. Makakatipid ka ng S$6.",
+    "Halimbawa, sa ibang padala, walang siningil na GST sa checkout at dapat bayaran ang GST sa pag-import batay sa buong halaga. Kung S$480 ang tinanggap na halaga ng CIF at S$0 ang taripa, ang GST sa pag-import ay S$480 × 9% = S$43.20. Huwag idagdag ang buwis sa halimbawang ito sa order na binuwisan na sa checkout.",
+    "Paano kung ilang item lang ang binayaran ko ng GST?",
+    "Itala ang buwis na binayaran sa bawat item at ipasuri sa courier ang natitirang mga kalakal bago humingi ng refund.",
+    "Nakakabawas ba sa GST ang promo code?",
+    "Hindi. Para sa kuwalipikadong bayad sa pagpapadala ang SG5BSE. Sa pagkalkula ng buwis, gamitin ang idineklarang halaga na tinanggap ng adwana.",
+    "Paano kung hindi naiugnay ng courier ang pakete ko sa tamang order?",
+    "Magpadala ng listahan sa courier. Sa tabi ng bawat order number, ilagay ang kaukulang tracking number at tukuyin ang pinagsamang kargamento na kinabilangan ng order sa huling pagpapadala. I-highlight ang linya sa invoice na nagpapakita ng buwis na binayaran para sa item na iyon. Bago humiling ng refund, itanong sa courier kung aling mga item ang sakop ng singil nito.",
+    "May ipapadala ka pa bang pakete sa Singapore?",
+    "Ihambing ang mga presyo sa bawat ruta at gamitin ang SG5BSE para sa 20% diskuwento sa kuwalipikadong bayad sa pagpapadala."
+  ]
+}
