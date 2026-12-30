@@ -99,7 +99,12 @@ export function renderCoupon(page, pages, site, esc, reading='', guideFor) {
     body+=canadaPanel(page,esc);
     if(!example) body+=next;
   } else body+=canadaPanel(page,esc);
-  body+=malaysiaRates(page,key);
+  const rates=malaysiaRates(page,key);
+  if (rates) {
+    const calculator=pages.find(p=>p.d===d && p.lang===lang && p.slug==='shipping-calculator');
+    const label={zh:'试算我的运费',ms:'Kira kos penghantaran saya',en:'Calculate my shipping cost'}[key];
+    body+=rates+`<p><button class="copy" type="button" data-copy="${esc(d.code)}">${copy} ${esc(d.code)}</button> · <a href="${esc(calculator.url)}">${label}</a></p>`;
+  }
   body+=canadaImportCheck(page,key,esc);
   body+=marketImportDecision(page,key,esc);
   if (d.slug==='canada') body+=canadaReadingPaths(page.landing?'':page.slug,key,home,guideFor,esc);
